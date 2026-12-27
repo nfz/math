@@ -8,7 +8,7 @@ from runpy import run_path
 # A change in the calculation or source must fail at the named check.
 EDITS = (
     ("walk cut", r"\\3^j<2^k", r"\\3^j>2^k", "expression lower"),
-    ("reward", "4^{T-k}", "4^{k-T}", "expression stopval"),
+    ("reward", "4^{T-k}.", "4^{k-T}.", "expression stopval"),
     ("recursion", r"\max\{Q_{k,j},", r"\min\{Q_{k,j},", "expression rec"),
     ("scaling", "2^{2T-k}V_{k,j}", "2^{2T+k}V_{k,j}", "expression scale"),
     ("coefficient", "2^{1-B}.", "2^{-B}.", "expression truncated"),

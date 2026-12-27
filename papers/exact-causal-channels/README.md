@@ -1,59 +1,62 @@
 # The asymptotic seed entropy of exact causal channel realizations
 
-Kevin Cui · Working paper, version 2 · 27 December 2026
+**Kevin Cui** · Working paper P01 · Version 3.0 · 27 December 2026 · 44 pages
 
-[Paper](output/pdf/Exact-Causal-Channels-v2.pdf) · [LaTeX](main.tex) · [Revision notes](REVISION.md) · [Check output](checks/expected.txt) · [Citation](../../CITATION.cff)
+[Read the paper](output/pdf/Exact-Causal-Channels-v3.pdf) · [LaTeX source](main.tex) · [Scope](SCOPE.md) · [Revision notes](REVISION.md) · [Citation](CITATION.cff)
 
-The simulator knows the horizon and draws one seed before the first request. The same seed law must work for every prescribed input word of that length. Each response uses only the observed input prefix. The cost is the Shannon entropy of the seed.
+A caller asks for a fair coin or a biased coin at each step. The simulator has to answer immediately. How much randomness must it draw before it knows the first request?
 
-For a finite memoryless channel, the cost per use tends to the largest row entropy. For the two-row channel in [Maniches, Section 10](https://arxiv.org/abs/2612.27484v1), the rate is one bit. The limiting **total** excess above one bit per use lies strictly between 1.0666928 and 1.3656151 bits. Its exact value remains open in this paper.
+For any finite memoryless channel $W$, let $C_n(W)$ be the least Shannon entropy of a seed that realizes every length-$n$ input word exactly using only the input prefix seen so far. The seed law can depend on $n$ and $W$. The limiting cost per use is the largest row entropy.
 
-## Read the proof
+$$
+\lim_{n\to\infty} C_n(W)/n=\max_x H(W_x).
+$$
 
-- Sections 1 and 2 give the model, the construction and the short proof for the binary channel.
-- Section 3 bounds the cost using the information tails of adaptive tests. A one-use example explains why the order of maximization and integration matters.
-- Sections 4 and 5 derive the binary bounds. The lower bound uses channel probabilities. The upper bound averages uniformly over output words.
-- Section 6 gives exact finite calculations for the interval, then tests the construction at horizons 1 through 5.
-- Section 7 gives a sufficient condition for a common rate in a finite public state model.
+For rows $(1/4,3/4)$ and $(1/2,1/2)$ the rate is one bit per use. The **total** excess $C_n(W)-n$ converges monotonically to a constant. Version 3.0 proves
 
-## Reproduce the calculations
+$$
+1.079605930131 \le c_* < 1.204220943369 \quad \text{bits}.
+$$
 
-From the unpacked directory, run the following command with Python 3.9 or later. All five checks use only the standard library, require no network connection and leave the manuscript unchanged.
+The precise value remains open. The proof combines a lower bound under channel probabilities with an upper construction under uniform counting of test leaves.
 
-~~~sh
-python3 -I -B checks/run.py
-~~~
+## Reading guide
 
-The runner stops on any failed check and also compares all output with [the saved transcript](checks/expected.txt). Running the same command with the additional flag -O exercises the checks with Python assertions disabled.
+| Sections | Question |
+|---|---|
+| 1–3 | How does a feedback test bound entropy while preserving common prefixes? |
+| 4–6 | How do stopping rules, plan weights and integer calculations bound the binary constant? |
+| 7–8 | Which seed lists work for every channel table at a fixed horizon? What happens as the rows approach uniformity? |
+| 9 | What is the limiting excess when the horizon times the largest row chi-squared divergence approaches a positive constant? |
+| 10 | How does the integer count recursion retain causal feasibility at fixed bias? |
+| 11 | When do all initial states admit a common rate? |
 
-| Program | What it tests |
-| --- | --- |
-| [verify.py](checks/verify.py) | Rational bounds, greedy plan selection, tie choices, input labels and all 1,364 probability equations |
-| [crosscheck.py](checks/crosscheck.py) | A second calculation, both tables, the one-step seed, selected formulas and printed thresholds in the LaTeX source |
-| [test_feedback.py](checks/test_feedback.py) | All deterministic feedback tests through four uses, the one-use example, and 18 truncation choices including levels beyond the horizon |
-| [test_mutations.py](checks/test_mutations.py) | Eight deliberately corrupted versions of the primary verifier, each rejected for its intended reason |
-| [test_manuscript.py](checks/test_manuscript.py) | One deliberately mislabeled path calculation and sixteen individual changes to the manuscript |
+The transition results use a fixed output alphabet and a uniform row. The half-normal limit needs relative optimality of the excess. [Scope](SCOPE.md) gives the precise distinction from additive near-optimality.
 
-Each program also runs on its own. The two mutation tests substitute fixed fragments in memory. The source comparisons depend on the present notation and layout. After editing the paper, inspect any mismatch before changing those checks. These programs verify finite calculations and selected transcriptions. The mathematical arguments for arbitrary channels and horizons are in the paper.
+## Verify the package
 
-## Build the paper
-
-~~~sh
-tectonic main.tex
-~~~
-
-The result is main.pdf. The distributed PDF was built with Tectonic 0.15.0. The first build may fetch standard TeX packages. All tables and references are in [main.tex](main.tex). No bibliography tool or external figures are needed. An online LaTeX editor can use main.tex as the root file.
-
-To check the files as distributed, run the following command before making edits.
+From the extracted directory, run the following commands. The first uses a SHA-256 utility. The second uses only the Python 3.9+ standard library and works offline.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS
+python3 -I -B -O checks/run.py
 ~~~
 
-A rebuild may change the PDF metadata. The manifest identifies the supplied files.
+The runner executes 16 checks and compares the complete output with the [reference transcript](checks/expected.txt). The [two certificate calculations](checks/barriers.py) and the [independent recomputation](checks/final_audit.py) use integers and rational bounds. The [prefix tests](checks/test_prefixes.py) show where separate packings or fixed input sequences lose information. The limiting statements depend on the proofs in the paper.
 
-## License and citation
+## Rebuild the PDF
 
-- **Code and verification scripts** (`checks/`): licensed under the [Apache License 2.0](../../LICENSE).
-- **Manuscript and PDF** (`main.tex`, `output/pdf/Exact-Causal-Channels-v2.pdf`, `REVISION.md`): licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](../../LICENSE-PAPER).
-- See [NOTICE](../../NOTICE) for attribution details, [CITATION.cff](../../CITATION.cff) for BibTeX/CFF citation metadata, and [.zenodo.json](../../.zenodo.json) for Zenodo DOI archiving metadata.
+Use Tectonic with an existing TeX cache and a fresh output path outside this directory.
+
+~~~sh
+python3 -I -B build.py --offline ../P01-rebuilt.pdf
+cmp ../P01-rebuilt.pdf output/pdf/Exact-Causal-Channels-v3.pdf
+~~~
+
+The supplied PDF uses Tectonic 0.17.0 and a fixed build date. Omit the offline flag if Tectonic needs to retrieve packages. A different TeX bundle may change the PDF bytes.
+
+## Citation and terms
+
+Kevin Cui, *The asymptotic seed entropy of exact causal channel realizations*, working paper P01, version 3.0, 27 December 2026.
+
+[CC BY 4.0](LICENSE-PAPER) covers the manuscript, PDF and documentation. [Apache 2.0](LICENSE) covers the code and test data. See [NOTICE](NOTICE) and [review disclosures](REVISION.md).

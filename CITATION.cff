@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use or cite papers or verification code from this repository, please cite using these metadata (and specify the individual paper title/ID and release tag or Zenodo DOI)."
 type: software
 title: "nfz/math: Tensor Subrank, Arithmetic Tensor Geometry, and Selected Mathematical Working Papers"
-version: "2026.12.27-p52c-v2"
+version: "2026.12.27-p01-v3"
 doi: "10.5281/zenodo.25680005"
 date-released: "2026-12-27"
 license: Apache-2.0

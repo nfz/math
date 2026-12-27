@@ -53,3 +53,79 @@ partial sum rejected: interval $P_{512,28}$
 tail bound rejected: interval $4(0.966)^{512}+2^{-27}$
 addition rejected: excess inequalities
 PASS: rejected the path error and 16 changes to the manuscript.
+--- test_binary.py ---
+Biased law: 8 strict barriers checked, 0.057 < gap < 0.058
+Cell sums in trigger order: 14852457234 13095685889 8612081643 19302941274 7425914591 4106520495 2940351435 3287460276 364960031 630347535 560042313 1230162312
+Walk + bonus in 10^-12 bits: 1066692858174 + 9936492798 = 1076629350972
+Bonus with only the cell and final floors: 9936492833
+Uniform law: 71 stages, 0.45182687339 < M < 0.45182687340
+0.11900286727 < prefix cost < 0.11900286728
+1.28871624881 < construction bound < 1.28871624882
+n=1: 1 scheduled, 3 greedy, 4 leaves
+n=2: 2 scheduled, 6 greedy, 16 leaves
+n=3: 5 scheduled, 18 greedy, 64 leaves
+n=3 numerators over 1024: 128 128 115 81 64 77 64 64 63 33 32 32 32 16 16 16 16 16 15 12 2 1 1
+n=4: 10 scheduled, 44 greedy, 256 leaves
+n=5: 21 scheduled, 99 greedy, 1024 leaves
+PASS: local certificates, printed examples and 8 transcription mutations.
+--- test_refinement.py ---
+Potential: positive states, G(27/16), G(243/64): 163 15542281140 10367968581
+Walk, bonus and total in 10^-12 bits: 1066692858174 12308520063 1079001378237
+Stage and residual floors at scale 10^12: [(512, 627800559538), (384, 537429006830), (320, 500000000000), (256, 375000000000), (192, 289884896237), (160, 256119412745), (128, 199191468804), (96, 153675426115), (80, 132046869431), (64, 104521496874), (56, 98386438884), (48, 83011247933), (40, 68099213880), (32, 54312594612), (28, 50216134786), (24, 42672986209), (22, 40513392897), (20, 36664795027), (18, 32988415104), (17, 32073687237), (16, 29960724173), (15, 28136730959), (14, 26193255508), (13, 24475425219)]
+Upper estimate times 10^12, outward bounds: 1217259705158 1217259705159
+First-fair extension: verified 1364 labeled probabilities through n=5.
+All 24 stage bounds match independent coin and minimum-cost recursions.
+n=1: 3 scheduled, 0 greedy, 4 leaves
+n=2: 8 scheduled, 0 greedy, 16 leaves
+n=3: 20 scheduled, 0 greedy, 64 leaves
+Three-use weights over 4096: [512, 512, 512, 512, 256, 256, 256, 256, 128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64] []
+n=4: 46 scheduled, 0 greedy, 256 leaves
+n=5: 106 scheduled, 0 greedy, 1024 leaves
+64 integer logarithm intervals contain the independent rational bounds.
+Printed series bound, potential, stage order and interval checked.
+--- transition.py ---
+multirow: 11 classes, 20 discarded, 22 retained, 0.39 < residual < 0.40, 343 paths
+universal: 81 distinguished-leaf tests, 12 geometric removals
+stopping: 125 exact thresholds, n=2,3,4, last area 4813/65536
+near-uniform example: 1.44128 < excess < 1.44270 bits, TV < 0.001954
+--- prices.py ---
+Prefix sharing: parent, bonus and total in 10^-12 bits: 16003423845 12537331447 1079230189621
+Elimination coefficients in natural units >= 175/3264.
+Priced upper estimate times 10^12: 1207581789652 1207581789653
+All 14 prices verified by explicit enumeration and minimum-cost stopping.
+Updated gains, price triples and enclosures agree with the manuscript.
+--- combined.py ---
+Child, updated parent, restart, lower total: 2378692045 16211288277 12640470341 1079333328515
+Minimum elimination coefficient lower bound: 6199/121856
+Simultaneous price stages, charges: 17 31
+Upper estimate in 10^-12 bits: 1207113510829 1207113510830
+Combined certificates and all 31 price entries agree with the manuscript.
+--- critical.py ---
+Curve in bits: at 1/25 < 0.843, at 4 > 1.2253 (rational enclosures).
+One-use obstruction: joint integer maximum 13, relaxed witness 27/2.
+Two uses: 143 count vectors, minimum 3/4 bit attained by (2, 2, 4).
+Nesting and partial-list extension losses checked through horizon 3.
+--- packing.py ---
+Exact polytope has the fractional vertex (9/20, 1/2) in mass units.
+n=4, two-size relaxed objective in bits, scaled by 10^9: 1309521892, 1309521893
+Eight scalar projections and the two-step integer objective verified.
+--- barriers.py ---
+Nested credits: states, improved, G(27/16), G(729/256), bonus and total: (163, 109, 16631671899, 12914588018, 12913071957, 1079605930131)
+Running minimum: stages 2 and 4, upper enclosure in 10^-12 bits: (530141109719, 359991531545, 1204220943368, 1204220943369)
+Checked full depth-six path recursions at five stages and nine meshes.
+--- ranks.py ---
+j, full, maximal, with cuts, rounded maximal: 0 10 4 6 4
+j, full, maximal, with cuts, rounded maximal: 1 34 8 14 5
+j, full, maximal, with cuts, rounded maximal: 2 143 15 30 6
+j, full, maximal, with cuts, rounded maximal: 3 625 45 90 6
+Exact and rounded dominance and truncations verified on 12 instances.
+One use, sizes 1 and 1/8: truncation beats both maximal profiles.
+Both entropy prices checked on 2508 partition and cutoff pairs.
+--- final_audit.py ---
+Two uses: 16 exact equations, 42 single-bit mutations rejected, strict grid gap.
+Upper: 24 depth-144 debit recursions, 31 charges, reverse elimination.
+Enclosing upper estimate in 10^-12 bits: 1204220943368 1204220943369
+Lower: direct positive suffixes, binomial walk, 80-term log bounds, restart.
+Walk and audit bonus in 10^-12 bits: 1066692858174 12913071969
+--- test_prefixes.py ---
+Prefix tests passed. All four words admit separate packings, no causal packing. Uniform crossing fractions: fixed 8/27, adaptive 9/27.

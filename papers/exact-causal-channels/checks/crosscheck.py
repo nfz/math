@@ -219,14 +219,18 @@ def check_tex(raw, results):
         check(left < a <= b < right and right-left == F(1, 10**12), "interval " + name)
         endpoints.append((left, right))
 
-    lower, upper = unique(r"\\label\{eq:constant\}(\d+\.\d{7})<c_\*<(\d+\.\d{7})"
-                          r"\.?\\end\{equation\}", tex, "excess theorem")
+    lower, upper = unique(r"\\label\{eq:baseline\}(\d+\.\d{7})<c_\*<(\d+\.\d{7})"
+                          r"\.?\\end\{equation\}", tex, "earlier interval")
     abstract = unique(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, "abstract")
-    check(re.findall(r"\d+\.\d+", abstract) == [lower, upper], "abstract bounds")
+    revised = unique(r"\\label\{eq:constant\}(\d+\.\d{12})\\lec_\*<(\d+\.\d{12})"
+                     r"\.?\\end\{equation\}", tex, "revised theorem")
+    check(revised == ("1.079605930131", "1.204220943369"), "revised endpoints")
+    check(re.findall(r"\d+\.\d+", abstract) == list(revised) and
+          r"1.079605930131\lec_*<1.204220943369" in abstract, "abstract bounds")
     check(unique(r"\$c_\*>(\d+\.\d+)\$", tex, "lower conclusion") == lower, "lower claim")
     rounded, claim = unique(r"\$c_\*\\le(\d+\.\d{12})<(\d+\.\d+)\$", tex, "upper conclusion")
     check(upper == claim, "upper claim")
-    check((lower, upper) == ("1.0666928", "1.3656151"), "published thresholds")
+    check((lower, upper) == ("1.0666928", "1.3656151"), "earlier thresholds")
     check(F(lower) < endpoints[0][0] < lo <= hi < packed+tail <
           endpoints[1][1]+endpoints[2][1] == F(rounded) < F(upper), "excess inequalities")
 

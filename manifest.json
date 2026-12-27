@@ -229,13 +229,13 @@
     "slug": "exact-causal-channels",
     "path": "papers/exact-causal-channels",
     "title": "The asymptotic seed entropy of exact causal channel realizations",
-    "pages": 10,
-    "version": "2.0",
-    "pdf": "papers/exact-causal-channels/output/pdf/Exact-Causal-Channels-v2.pdf",
+    "pages": 44,
+    "version": "3.0",
+    "pdf": "papers/exact-causal-channels/output/pdf/Exact-Causal-Channels-v3.pdf",
     "tex": "papers/exact-causal-channels/main.tex",
     "verifier": "checks/run.py",
-    "pdf_sha256": "ffce1cae5301c515d058d17f88799e17189bcbb7417d013ee7754e98629809f5",
-    "tex_sha256": "33e2761a055f9e125e93d469a3e77aba4505d8bf3417aa118b1aeef08ff6a38a"
+    "pdf_sha256": "90716fd5b339962522cf7cd8bb380bde038e6d41733f83bfdb64ae502c2be4fb",
+    "tex_sha256": "8f3f4c5f3a1317d43ec46c06b5b02c15b951618884e4dcc8d825fe2eb452ecc6"
   },
   {
     "id": "P32",

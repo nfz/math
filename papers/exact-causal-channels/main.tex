@@ -7,11 +7,15 @@
   \usepackage{lmodern}
 \fi
 \usepackage{amsmath,amssymb,booktabs}
+% Scale the standard math extension font in the cache-only XeTeX build.
+\ifXeTeX
+  \DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\fi
 \usepackage[expansion=false]{microtype}
 \usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
 \hypersetup{
   pdftitle={The asymptotic seed entropy of exact causal channel realizations},
-  pdfsubject={Information theory. Exact simulation of finite memoryless channels},
+  pdfsubject={Working paper, version 3.0. Exact causal simulation, binary excess entropy and the transition near uniform rows},
   pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
 }
 \setlength{\emergencystretch}{1.75em}
@@ -39,7 +43,7 @@
   {The asymptotic seed entropy of exact causal channel realizations}
 \author{Kevin Cui}
 \date{December 27, 2026}
-\thanks{Revised working paper, version 2. Code for the finite computations in Section~\ref{sec:checks} accompanies this paper.}
+\thanks{Working paper, version 3.0.}
 % Use sentence case in the title and running heads.
 \makeatletter
 \renewcommand{\@settitle}{\begingroup\centering
@@ -48,17 +52,29 @@
 \makeatother
 \begin{document}
 \begin{abstract}
-A simulator draws one seed before seeing the inputs of a finite
-memoryless channel and answers each request as it arrives. We prove
-that the minimum seed entropy per use for exact simulation converges
-to the largest row entropy. For a binary channel studied by Maniches,
-the rate is one bit per use. The excess above $n$ bits converges
-monotonically to a constant between $1.0666928$ and $1.3656151$ bits.
-We bound seed entropy from below by maximizing the information tail
-over adaptive input tests at each threshold, then integrating.
-For each fixed horizon we construct a distribution on deterministic
-response trees that works for every input word and comes within
-$\log_2 e$ bits of this bound.
+A simulator draws a single random seed before the first input to a
+finite memoryless channel. It sees each input in turn and must produce
+the corresponding output immediately and exactly. We prove that the
+minimum seed entropy per use converges to the largest row entropy.
+For the binary channel studied by Maniches the rate is one bit per use.
+The excess above $n$ bits converges to $c_*$ bits, where
+$1.079605930131\le c_*<1.204220943369$.
+
+We then study channels with a uniform row on a fixed alphabet of
+$s\ge2$ outputs. Let $v_n$ be the largest chi-squared divergence of
+a row from uniformity and suppose $v_n\to0$. The total excess above
+$n\log_2 s$ bits tends to zero exactly when $nv_n\to0$, and to
+$\log_2 e$ exactly when $nv_n\to\infty$. In these two regimes the
+ranked laws of exact seeds within $o(1)$ bits of the minimum approach
+the uniform and geometric lists, respectively, in total variation.
+If $h_n=\sqrt{nv_n}$ tends to zero through positive values, the
+leading excess is $\sqrt{2/\pi}\,h_n\log_2(1/h_n)$. For seeds whose
+excess divided by the optimal excess tends to one, the scaled
+deficit of a sampled atom has a half-normal limit. When $nv_n$ tends
+to a positive finite value, a universal variational formula determines
+the limiting excess. We give a finite evaluation rule with an error
+bound and prove that the curve strictly exceeds the Gaussian crossing
+area. A separate integer recursion treats fixed binary bias.
 \end{abstract}
 \maketitle
 \markboth{Kevin Cui}{Asymptotic seed entropy of exact causal channel realizations}
@@ -123,9 +139,31 @@ We also study the \emph{total excess} $c_n=C_n(\W)-n$.
 \begin{theorem}\label{th:excess}
 The sequence $(c_n)$ is nondecreasing and converges to a limit $c_*$ with
 \begin{equation}\label{eq:constant}
- 1.0666928<c_*<1.3656151 .
+ 1.079605930131\le c_*<1.204220943369 .
 \end{equation}
 \end{theorem}
+
+The lower bound in~\eqref{eq:constant} uses a stopping rule to select
+a second prefix. For the upper bound we restrict the earlier weights
+by the running minimum of each test path. Section~\ref{sec:checks}
+shows how each refinement affects the interval.
+Theorem~\ref{th:extension} gives a computable error bound for the
+finite optima and an exact series in~\eqref{eq:series}.
+
+\subsection{A vanishing bias can change the seed law}
+Replace the biased coin by one whose probability of heads is
+$1/2-\epsilon_n$, with $\epsilon_n\to0$. At every fixed horizon
+the cost is continuous in the bias. Yet the total excess tends to
+zero for $n\epsilon_n^2\to0$ and to $\log e$ bits for
+$n\epsilon_n^2\to\infty$. In the second regime a pair of rows
+forces essentially the same ranked probabilities as a seed designed
+for every binary table. Theorems~\ref{th:universal},
+\ref{th:transition} and~\ref{th:jump} give the precise statements
+and explain the order of limits. At the intervening scale
+$n\epsilon_n^2\to t\in(0,\infty)$,
+Theorem~\ref{th:curve} gives a universal function of $4t$.
+Theorem~\ref{th:integer} gives a separate count formula with
+certified approximation for fixed bias.
 
 \subsection{Seeds and response trees}
 A seed value specifies a deterministic response at every input prefix.
@@ -161,12 +199,22 @@ For several uses, coupling the output laws for complete input words
 alone does not enforce their agreement on shared prefixes. The conversion
 of behavioral strategies into distributions on pure strategies in games
 with perfect recall supplies the relevant tree structure
-\cite[\S4]{KM}. We use it to bound the entropy of an exact realization.
+\cite[\S4]{KM}. The maximum-weight plan removal below specializes
+the reconstruction rule of Celli et al.~\cite[Algorithm~2 and
+Theorem~4]{Celli} to the output player. We pair each removal with
+an adaptive input test. This test controls the mass carried by
+small plan weights and hence the entropy of the seed.
 
 Section~\ref{sec:tree} gives a short proof of~\eqref{eq:W}.
 Section~\ref{sec:profile} proves the general rate.
 Sections~\ref{sec:walk}--\ref{sec:checks} bound $c_*$ using two
 different probability measures on binary trees.
+Section~\ref{sec:multi} extends the convergence argument to several
+nonuniform rows. Section~\ref{sec:phase} studies the shape of
+near-optimal seeds. Section~\ref{sec:curve} determines the
+critical curve and separates it from the Gaussian crossing area.
+Section~\ref{sec:integer} treats fixed bias and reduces the count
+recursion by cumulative ordering. We close with a finite-state extension.
 
 
 \section{Response trees and a short proof for the binary channel}\label{sec:tree}
@@ -203,7 +251,9 @@ a fair bit determined by $Z$.
 Start with $r=q$. A residual table is nonnegative with root mass
 $M\le1$. At input nodes $r_{ux}=r_u$ for each $x$, and at output
 nodes $r_u=\sum_y r_{uy}$. The output proportions may change.
-Compute a capacity from the leaves upward by
+The largest removable weight is the maximum, over plans, of the
+minimum residual mass on their retained leaves. To compute it,
+propagate capacities from the leaves upward by
 \begin{equation}\label{eq:cap}
  d_u=
  \begin{cases}
@@ -492,9 +542,287 @@ rule instead succeeds if the first biased outcome is rare or if a
 common outcome is followed by two rare ones. This gives
 $F_3(4)=1/4+(3/4)(1/4)^2=19/64$.
 
-\section{A dyadic construction for the upper bound}\label{sec:dyadic}
+\subsection{A constraint from a shared prefix}\label{sec:prefix}
+The walk bound controls each atom separately. A fair continuation
+imposes a further constraint on the collection of atoms that share
+a prefix. We use the actual channel probabilities in this subsection.
 
-Throughout this section the level $b$ is a nonnegative integer.
+Fix a horizon $N$ and run the biased row throughout. Let $\eta_k$
+be the output prefix of length $k$, with probability $q_{\eta_k}$.
+Write
+\[
+ \widehat U_k=2^k q_{\eta_k},\quad
+ m_k=\min_{0\le i\le k}\widehat U_i,\quad V=m_N,\quad R=2^N p_Z(Z).
+\]
+Here $\widehat U_0=1$. Each step multiplies $\widehat U$ by $1/2$ or
+$3/2$ with probabilities $1/4$ and $3/4$, respectively.
+Change the requests after step $k$ to fair ones. Each seed retains
+its first $k$ outputs and reaches a leaf of mass
+$q_{\eta_k}2^{-(N-k)}$. Hence $R\le m_k$ for every $k$.
+Since $-\log V=M_N$, we have the decomposition
+\begin{equation}\label{eq:split}
+ H(Z)-N=L_N+\E\log(V/R).
+\end{equation}
+
+Fix a prefix $\eta=\eta_k$. Write $\PP_\eta,\E_\eta$ for the
+conditional seed law and expectation, and put
+\[
+ m=m_k,\qquad w=\widehat U_k/m=d+\beta,\qquad
+ d=\lfloor w\rfloor\ge1,\qquad r=R/m\le1 .
+\]
+We use only prefixes with $0<\beta<1$.
+
+\begin{lemma}\label{lem:pair}
+For $\beta<t<w/(d+1)$ and $s=(w-t)/d$,
+\begin{equation}\label{eq:pair}
+ \PP_\eta(r>t)+\beta\PP_\eta(r>s)\le 1+\frac{\beta(d-1)}{w}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Group the seeds by their complete output leaf under the fair
+continuation. In each group the scaled masses $r$ sum to
+$2^Nq_\eta 2^{-(N-k)}/m=w$.
+Since $s>w/(d+1)>t$, at most $d$ masses exceed $s$. If exactly $d$
+do, all the remaining masses together weigh less than $w-ds=t$.
+Thus, summing over the atoms in that group,
+\[
+ \sum r\big(\ind_{\{r>t\}}+\beta\ind_{\{r>s\}}\big)
+ \le d(1+\beta)=w+\beta(d-1).
+\]
+If fewer do, the first term sums to at most $w$ and the second to
+at most $\beta(d-1)$. Divide by $w$ and average over the groups.
+The conditioning event $\eta$ is unchanged by the choice of suffix.
+\end{proof}
+
+Let $C(x)=\PP(V>x)$ and $D_\eta(x)=\PP_\eta(V/m>x)-\PP_\eta(r>x)$.
+The latter is nonnegative. Under the biased continuation, $V/m$ has
+conditional law $\min(1,wV'_{N-k})$, where $V'_j$ is the minimum of a
+fresh product through step $j$. For $0<x<1$ this gives
+$\PP_\eta(V/m>x)\ge C(x/w)$, since extending the product to $N$
+steps can only lower its minimum. By Lemma~\ref{lem:pair},
+\[
+ D_\eta(t)+\beta D_\eta(s)\ge
+ \left[C(t/w)+\beta C(s/w)-1-\beta(d-1)/w\right]_+ =: B_w(t).
+\]
+For instance, three common outcomes followed by one rare outcome
+give $w=27/16$. At $s=9/10$ the two arguments of $C$ are $7/15$
+and $8/15$. At $N=512$ the right side exceeds $0.057$, as verified
+in Section~\ref{sec:prefix-check}. Thus the assignment $R=V$
+cannot attain the walk bound.
+
+To turn this obstruction into entropy, split $[\beta,1]$ at
+$w/(d+1)$ and substitute $s=(w-t)/d$ in the upper part. This gives
+\begin{align}
+ \E_\eta\int_{m\beta}^{m}\ind_{\{R\le z<V\}}\frac{dz}{z\ln 2}
+ &=\int_\beta^1 D_\eta(x)\frac{dx}{x\ln 2}\notag\\
+ &\ge\int_{\beta}^{w/(d+1)}
+ B_w(t)\min\left(\frac1t,\frac{1}{\beta(w-t)}\right)\frac{dt}{\ln 2}
+ =:\Gamma(w).\label{eq:paired-integral}
+\end{align}
+Indeed the two integrands after substitution have coefficients
+$1/t$ and $1/(w-t)$ before division by $\ln 2$.
+
+\subsection{Using several prefixes without counting a threshold twice}
+Choose a finite set $\mathcal A$ of nonintegral states $w>1$,
+an integer scale $Q>0$ and integers $0\le G(w)\le Q\Gamma(w)$
+for $w\in\mathcal A$. We may select prefixes through time $H\le N$,
+including time $H$ itself. On selecting a prefix, charge the interval
+$[m\beta,m]$ in~\eqref{eq:paired-integral}. Wait until the product
+first falls to or below $m\beta$ before selecting another prefix.
+At this crossing $m$ has decreased and the state $w$ is again $1$.
+The waiting time therefore has the law
+\[
+ T_w=\inf\{i\ge1:\widehat U'_i\le\beta/w\},
+ \qquad h_i(w)=4^i\PP(T_w=i),
+\]
+with $\widehat U'$ a fresh biased product. The integer $h_i(w)$
+counts first crossings with weight three for each common move.
+
+\begin{proposition}\label{prop:prefix}
+For $a$ steps left before the selection deadline, define the skip value
+$\mathcal S_0(w)=0$ and, for $a\ge1$,
+\[
+ \mathcal S_a(w)=\left\lfloor
+ \frac{b_{a-1}(\max(1,w/2))+3b_{a-1}(3w/2)}4
+ \right\rfloor .
+\]
+For $a\ge0$ set $b_a(w)=\mathcal S_a(w)$ outside $\mathcal A$, and inside it set
+\begin{equation}\label{eq:restart}
+ b_a(w)=\max\left\{\mathcal S_a(w),\,
+ G(w)+\sum_{i=1}^{a}\left\lfloor\frac{h_i(w)b_{a-i}(1)}{4^i}\right\rfloor
+ \right\}.
+\end{equation}
+Then $c_*\ge c_N\ge L_N+b_H(1)/Q$.
+\end{proposition}
+
+\begin{proof}
+At each eligible prefix take an action giving the maximum in this
+recursion. A skip uses the next biased output if time remains.
+A selection earns the stated conditional lower bound even if no
+crossing occurs by the deadline. At a crossing the future output law
+is again the biased product. Induction on $a$ shows that the expected
+sum of the selected $G(w)$ is at least $b_H(1)$, since each rounding
+is downwards.
+
+On every path the selected intervals have disjoint interiors.
+Their integrals sum to at most $\log(V/R)$, the integral over all
+positive $z$. Each selection event is determined at its prefix, so
+we can apply~\eqref{eq:paired-integral} there before summing
+expectations. This uses no independence between $R$ and subsequent
+outputs. Now use~\eqref{eq:split} and monotonicity.
+\end{proof}
+
+\subsection{A potential for all the atoms in one leaf}\label{sec:potential}
+
+The two thresholds in Lemma~\ref{lem:pair} constrain two tails of the
+atom law. We can instead test that law against one function of the
+atom size. The new function uses the entire interval $[\beta,1]$.
+In this subsection $m$ continues to denote the running minimum.
+Write $w=d+\beta$, $1/2\le\beta<1$, and set
+\[
+ b=\frac{w}{d+1},\qquad \lambda=\ln(b/\beta),\qquad
+ K_w=w\lambda .
+\]
+Assume $K_w\le d$. Use natural logarithms in the function
+\begin{equation}\label{eq:potential}
+ g(x)=\begin{cases}
+ 0,&0\le x\le\beta,\\
+ x\ln(x/\beta),&\beta<x\le b,\\
+ (K_w-g(w-dx))/d,&b<x\le1.
+ \end{cases}
+\end{equation}
+The last line only calls the first two lines. Put $f(x)=g(x)/x$
+for $x>0$ and $f(0)=0$.
+
+\begin{lemma}\label{lem:potential}
+For $0<r\le v\le1$ we have
+$0\le f(v)-f(r)\le\int_\beta^1\ind_{\{r\le z<v\}}\,dz/z$.
+If $0\le x_i\le1$ and $\sum_i x_i=w$, then
+\begin{equation}\label{eq:leaf-potential}
+ \sum_i g(x_i)\le K_w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The branches agree at $b$ because $(d+1)g(b)=K_w$.
+On $(b,1)$, put $t=w-dx$. Then $g'(x)=1+\ln(t/\beta)$
+and $g''(x)=-d/t<0$. The function $xg'(x)-g(x)$ decreases there
+to $1-K_w/d\ge0$. Hence $xf'(x)=g'(x)-f(x)\ge0$ and
+$f(x)\ge f(b)=\lambda$. As $t\le b$, this also gives $xf'(x)\le1$.
+Below $b$ the derivative bound follows directly from the formula.
+Integration proves the first claim.
+
+For the second, let $j$ entries exceed $b$, so $j\le d$.
+The mass $v_0$ of the remaining entries lies between $(d-j)b$
+and $(d-j+1)b$. The lower bound follows from
+$v_0\ge w-j\ge(d-j)b$ and the upper bound from $w=(d+1)b$.
+On $[0,b]$ the function $g$ is convex and vanishes at zero.
+For a fixed sum the largest total on this interval is achieved by
+filling entries to $b$ one at a time, leaving at most one partial
+entry. This follows by shifting mass from the smaller to the larger
+of any two partial entries. We may take $d-j$ full entries and one
+of size $t=v_0-(d-j)b$. In fact $t\ge\beta$ since
+$w-j-(d-j)b=\beta+(d-j)(1-b)$.
+The $j$ original large entries and the $d-j$ full entries are all
+in $[b,1]$, where $g$ is concave. Thus the total is at most
+$d g((w-t)/d)+g(t)=K_w$. We may work with finite seeds by
+Section~\ref{sec:intro}. For a countable list only finitely many
+entries exceed $\beta$, and the tail of sufficiently small total
+mass can be combined into a single entry below $\beta$.
+\end{proof}
+
+Apply~\eqref{eq:leaf-potential} in each group in the proof of
+Lemma~\ref{lem:pair}. The law inside a group weights an atom of size
+$r$ by $r/w$, so $\E_\eta f(r)\le K_w/w=\lambda$. By monotonicity
+and the fresh-product comparison in Section~\ref{sec:prefix},
+$\E_\eta f(V/m)\ge\E f(\min(1,wV'))$, where $V'$ has the full
+$N$-step minimum law. The first part of Lemma~\ref{lem:potential}
+therefore permits the following replacement for $\Gamma(w)$
+in Proposition~\ref{prop:prefix}.
+\begin{equation}\label{eq:improved-gain}
+ \Gamma_{\rm pot}(w)=
+ \frac{[\E f(\min(1,wV'))-\lambda]_+}{\ln 2}.
+\end{equation}
+The interval charged is still $[m\beta,m]$. The two estimates are
+alternatives for that interval and cannot simply be added.
+
+\subsection{An effective series for the limit}\label{sec:extension}
+
+A finite optimum gives both a lower bound and a controlled upper
+bound on $c_*$. The key is that one extra fair bit handles the
+first fair request wherever it occurs.
+
+\begin{theorem}\label{th:extension}
+Let $q_h$ denote the probability of output word $h$ on $n$ biased
+requests. With $\rho=(\sqrt{1/2}+\sqrt{3/2})/2$, for all $n\ge0$,
+\begin{align}
+ 0\le c_{n+1}-c_n
+ &\le \tfrac12\sum_{h\in\{0,1\}^n}\min(q_h,2^{-n})
+ \le \tfrac12\rho^n,\label{eq:increment}\\
+ 0\le c_*-c_n &\le \frac{\rho^n}{2(1-\rho)}.\label{eq:modulus}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Take a finite optimal $n$-step seed $Z$ and an independent fair bit
+$F$. Projecting any refinement back to $(Z,F)$ preserves this joint
+law. Answer the first fair request with $F$ and pass the other
+requests to the $n$-step simulator, in their original order.
+Before seeing a fair request pass every biased request directly
+to that simulator while it has a step left. On every word with a
+fair request the resulting output law is exact by independence.
+
+Only the all-biased word requires another rule at the last step.
+Before any inputs arrive, partition the atoms of $(Z,F)$ by the
+hypothetical $n$-step biased output $h$. In the half with $F=0$
+choose a subset of total mass $q_h/4$, splitting at most one atom
+by taking them in any fixed order up to that mass. On the all-biased
+word return the rare outcome at the last step exactly for the chosen
+pieces. Conditional on $h$ the probability is $1/4$. The two rules
+use the same refined seed, and they agree up to the first fair request
+or the final step. No step needs a future input.
+
+Splitting an atom of mass $p$ in two adds at most $p$ bits.
+In group $h$ such an atom has mass at most $q_h/2$ and at most
+$2^{-n}/2$ by the all-fair test for $Z$. This proves the first upper
+bound. The lower bound is monotonicity. Finally
+$\min(q_h,2^{-n})\le\sqrt{q_h2^{-n}}$ and the sum of the square
+roots factors as $\rho^n$. Summing the geometric tail gives
+\eqref{eq:modulus}.
+\end{proof}
+
+Here is an exact series with coefficients specified by finite rational
+operations and logarithms. For $n\ge1$ form the matrix with one column
+per deterministic response tree and one row per $(x^n,y^n)$, whose
+entries indicate agreement. For every linearly independent subset of
+columns solve the equations with right side~\eqref{eq:exact}.
+Retain the consistent nonnegative solutions, extending by zeros.
+For each such vector $p$ use a common denominator $b_n$ of all
+retained coordinates and form the positive rational
+\[
+ J(p)=\prod_{i:p_i>0} p_i^{-b_n p_i},\qquad J_n=\min_p J(p).
+\]
+Use $J_0=b_0=1$. All columns and right sides are rational.
+A vertex has independent support columns, since a dependence allows
+a small perturbation of both signs. Conversely independent support
+makes a feasible vector a vertex. Concavity gives an entropy minimum
+at a vertex. Hence $\log J_n/b_n=C_n(\W)$ and
+\begin{equation}\label{eq:series}
+ c_*=\sum_{n=0}^{\infty}
+ \left(\frac{\log J_{n+1}}{b_{n+1}}-\frac{\log J_n}{b_n}-1\right).
+\end{equation}
+All terms are nonnegative. After $n$ terms the remainder satisfies
+\eqref{eq:modulus}. This makes the representation effective, though
+enumerating response trees rapidly becomes impractical. For instance
+$\rho<0.966$ gives $c_*-c_{512}<3\cdot10^{-7}$ bits.
+The walk sum $L_{512}$ is only a lower bound on $c_{512}$.
+The numerical interval in Theorem~\ref{th:excess} uses no assumed
+value of that finite optimum.
+
+\section{Constructions for the binary upper bound}\label{sec:dyadic}
+
+We first work with levels indexed by nonnegative integers $b$.
 We restrict the seed probabilities to $a_b=2^{-n-b}$ for $0\le b\le n$. For $\W$ all leaf masses are integer
 multiples of $a_n=4^{-n}$. We use a sequence of integer packing
 problems to obtain a single feasible seed law across these scales.
@@ -629,15 +957,180 @@ by squaring twice, since $\rho^2=(2+\sqrt3)/4$.
 \end{proof}
 
 
+\subsection{Counting plans of unequal weights}\label{sec:unequal}
+
+The construction in~\eqref{eq:upper} is optimal if every atom must
+be a power of two, even allowing all integer levels $b\ge0$.
+Indeed, the all-fair test bounds each atom by $2^{-n}$. Splitting
+the atoms through level $b$ into units of size $a_b$ gives a feasible
+packing. By Lemma~\ref{lem:pack} their total mass is at most
+$1-R_{n,b}$. Summing the resulting lower bounds on the level tails
+gives equality in the restricted minimum in~\eqref{eq:upper}.
+We now allow other numerators in dyadic rational probabilities.
+
+Write $K=2^n$. Suppose $h$ plans of possibly different weights at most
+$1/K$ have been removed. For $0<y\le1$ define
+\[
+ g_y(u)=\frpart{u}\ind_{\{\frpart{u}<y\}}.
+\]
+If a plan of weight $y/K$ no longer fits, Lemma~\ref{lem:peel}
+gives a test with every residual leaf mass strictly below $y/K$.
+For zero residual mass any test works. Let $h_\ell$ count the removed
+plans meeting this test at leaf $\ell$. Writing
+$u=Kq_\ell=m+x$ with $m=\lfloor u\rfloor$ gives
+\[
+ h_\ell>u-y,\qquad
+ h_\ell\ge m+\ind_{\{x\ge y\}}\ge u-g_y(u).
+\]
+Each removed plan counts once, regardless of its weight. Consequently
+\begin{equation}\label{eq:count}
+ h/K\ge1-K^{-1}\sum_{\ell\in L_\sigma}g_y(Kq_\ell).
+\end{equation}
+
+Under uniform counting, the proof of Lemma~\ref{lem:stop} identifies
+the average on the right with an average of stopped rewards
+$\E_{\rm u}g_y(U_\tau)$ for $\tau\le n$. Fix a depth $T$ and define
+$B_y$ by backward induction. At depth $T$ take $\min(U_T,1)$.
+Earlier take the larger of the current reward $g_y(U_k)$ and the
+mean of the two next values. The root value $B_y$ bounds the reward
+of every bounded stopping time, even when $n>T$. Indeed,
+$g_y(u)\le\min(u,1)$ and $\min(U_k,1)$ is a supermartingale by
+concavity. On $\{\tau>T\}$ optional sampling bounds the conditional
+reward by the terminal value used in the recursion. Thus failure to
+fit a plan implies $h/K\ge 1-B_y$.
+
+\begin{proposition}\label{prop:count}
+Fix integers $D\ge L\ge1$ and a depth $T$. For $i=D,D-1,\ldots,L$
+put
+\[
+ y_i=i/D,\quad f_i=1-B_{y_i},\quad f_{D+1}=0,\quad
+ p_i=y_i(f_i-f_{i+1}),\quad M=1-\sum_{i=L}^D p_i .
+\]
+Then, interpreting the last term by continuity at $M=0$,
+\begin{equation}\label{eq:unequal}
+ c_*\le\sum_{i=L}^D p_i\log(1/y_i)+M\log(e/M).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The rewards are nonincreasing as $i$ decreases. The terminal value
+lies in $[0,1]$, so $0\le f_{i+1}\le f_i\le1$.
+At stage $i$ remove plans of weight $y_i/K$ until the cumulative
+number of removals is $\lfloor K f_i\rfloor$. Stopping earlier for
+lack of capacity would contradict~\eqref{eq:count} and the bound
+$B_{y_i}$. At each removal the plan in Lemma~\ref{lem:peel} can be
+used with the prescribed weight. Its subtraction preserves
+the residual rules. The mass removed at this stage is
+\[
+ p_{n,i}=\frac{y_i}{K}
+ \big(\lfloor K f_i\rfloor-\lfloor K f_{i+1}\rfloor\big).
+\]
+Complete the residual table of mass $M_n'=1-\sum_i p_{n,i}$
+by maximum-weight removals. Each weight $v$ is at most $1/K$ by
+the all-fair test. For $0<t\le1$, the total mass of greedy removals
+of weight at most $t/K$ is at most $\min(M_n',t)$. Just before the
+first such removal the bounding test has $K$ leaves, each of mass
+at most $t/K$, as in Lemma~\ref{lem:tail}.
+
+Give each removal its own seed label. Its contribution to excess
+entropy is $v\log(1/(Kv))$. Hence the greedy part contributes at most
+\[
+ \int_0^\infty\min(M_n',2^{-s})\,ds=M_n'\log(e/M_n').
+\]
+The scheduled part contributes $\sum_i p_{n,i}\log(1/y_i)$.
+Since the number of stages is fixed, $p_{n,i}\to p_i$ and $M_n'\to M$.
+Passing to the limit proves~\eqref{eq:unequal}.
+\end{proof}
+
+\subsection{Using all possible sums of earlier weights}\label{sec:sums}
+
+A test that blocks a proposed weight also limits the possible total
+weight removed at each of its leaves. This observation gives a
+stronger bound for a short list of carefully chosen weights.
+
+Fix an integer $D>0$ and integers $D\ge i_1>\cdots>i_s>0$.
+Set $y_j=i_j/D$ and, as before, $K=2^n$. At stage $j$ remove plans
+of weight $y_j/K$ until no more fit. Use a plan attaining the
+current capacity and subtract only the prescribed amount. There are
+finitely many removals because this amount is positive. Define
+\[
+ \mathcal L_j=\left\{\sum_{a=1}^j i_a n_a:
+                 n_a\in\mathbb Z_{\ge0}\right\},\qquad
+ e_j(p)=\max\{r\in\{0,\ldots,i_j-1\}: p-r\in\mathcal L_j\}.
+\]
+For integer $p\ge0$ this set contains $p\bmod i_j$, since $i_j$
+is a generator. Use the following stopping reward:
+\begin{equation}\label{eq:reward-sums}
+ R_j(u)=\frac{e_j(\lfloor Du\rfloor)+\frpart{Du}}{D}.
+\end{equation}
+For example, with $D=4$, generators $4,3$ and $u=3/2$, the scaled
+leaf starts at $Du=6$. Removing a total of $4$ leaves $2$, while
+removing $6$ leaves zero. The reward is $2/4$. A remainder of $1$
+would require the unrepresentable sum $5$.
+
+Let $B_j$ be the value at $U_0=1$ of the uniform stopping recursion
+of Section~\ref{sec:unequal} with reward $R_j$ and terminal bound
+$\min(U_T,y_j)$ at a fixed depth $T$. Put $B_0=1$.
+
+\begin{proposition}\label{prop:sums}
+The residual mass after stage $j$ is at most $B_j\le y_j$, and
+\begin{equation}\label{eq:sum-bound}
+ c_*\le \sum_{j=1}^s(B_{j-1}-B_j)\log(1/y_j)+B_s\log(e/B_s).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+When stage $j$ ends, one test has every residual leaf mass strictly
+below $y_j/K$. At any of its leaves put $u=Kq_\ell$ and
+$p=\lfloor Du\rfloor$. The total removed at that leaf, in units of
+$1/(DK)$, is an integer $z\in\mathcal L_j$. The residual condition
+reads $0\le Du-z<i_j$. Hence $0\le p-z<i_j$ and the normalized
+residual mass is at most $R_j(u)$. Averaging over the $K$ leaves
+bounds the remaining root mass by $B_j$. This uses
+$R_j(u)\le\min(u,y_j)$ and the supermartingale argument of
+Section~\ref{sec:unequal}, so it applies even for $n>T$.
+
+Let $m_0=1$ and let $m_j$ be the actual residual masses. Complete
+the last residual by maximum-weight removals. By the greedy tail
+estimate in Proposition~\ref{prop:count}, the right side of
+\eqref{eq:sum-bound} with $m_j$ in place of $B_j$ bounds the
+excess at horizon $n$. Each intermediate $m_j$ has coefficient
+$\log(y_j/y_{j+1})>0$. The final variable occurs through
+$m_s\log(e y_s/m_s)$, which is nondecreasing on $[0,y_s]$ with
+value zero at zero. Thus all substitutions $m_j\le B_j$ are valid.
+Taking the limit proves the claim.
+\end{proof}
+
 \section{Finite computations and the excess interval}\label{sec:checks}
 
-This section gives the arithmetic needed to reproduce
-Theorem~\ref{th:excess}. Only the two finite sums $L_T$ and $P_{T,B}$
-need numerical evaluation. Proposition~\ref{prop:tails} controls every
-larger horizon.
+Version 2 of this paper gave the bounds
+\begin{equation}\label{eq:baseline}
+ 1.0666928<c_*<1.3656151 .
+\end{equation}
+The two-threshold argument and the plan-count construction give the
+intermediate bounds
+\begin{equation}\label{eq:intermediate}
+ 1.076629350972\le c_*<1.28871624882 .
+\end{equation}
+Testing all atom sizes in a shared leaf and tracking sums of
+removed weights improve these to
+\begin{equation}\label{eq:previous}
+ 1.079001378237\le c_*<1.217259705159 .
+\end{equation}
+Sharing an integration interval between two prefixes and charging
+for earlier plan weights yield
+\begin{equation}\label{eq:third}
+ 1.079230189621\le c_*<1.207581789653 .
+\end{equation}
+A varying derivative allowance and simultaneous charges give
+\begin{equation}\label{eq:fourth}
+ 1.079333328515\le c_*<1.207113510830 .
+\end{equation}
+The last two steps, in Sections~\ref{sec:nested} and~\ref{sec:caps},
+give the bounds in~\eqref{eq:constant}.
 
 \subsection{Rational bounds for the walk}
-For $x\in\{2,3\}$ put $z=(x-1)/(x+1)$ and set
+For $1<x\le3$ put $z=(x-1)/(x+1)$ and set
 \[
  A(x)=2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1},\qquad
  E(x)=\frac{2z^{81}}{81(1-z^2)} .
@@ -672,8 +1165,7 @@ $A_{T,j}=Q_{T,j}$. For $k=T-1,\ldots,0$ use
 The factor $1/2$ in the continuation value is absorbed by the change
 of scale. In particular $R_{T,b}=A_{0,0}/4^T$.
 
-\begin{proof}[Completion of the proof of Theorem~\ref{th:excess}]
-Existence and monotonicity were proved in Section~\ref{sec:walk}.
+\subsection{Earlier bounds for comparison}
 Taking $T=512$ and $B=28$ in~\eqref{eq:lower} and
 \eqref{eq:stopval}--\eqref{eq:rec} gives the following rational
 enclosures, rounded outwards.
@@ -691,11 +1183,123 @@ $4(0.966)^{512}+2^{-27}$ & $0.000000088798$ & $0.000000088799$\\
 The first row gives $c_*>1.0666928$. By~\eqref{eq:truncated}, the sum
 of the upper endpoints in the last two rows gives
 $c_*\le1.365614992604<1.3656151$.
+Moreover the limiting excess with power-of-two atoms is at least
+$P_{512,28}$ by the optimality argument in Section~\ref{sec:unequal}
+and monotonicity of each $R_{n,b}$.
+
+\subsection{Integer certificate for the prefix gain}\label{sec:prefix-check}
+Set $N=512$, $H=100$, $Q=10^{12}$ and $J=512$. The following
+calculation uses integer path weights and rational arithmetic.
+First compute the strict tail $C$ from Section~\ref{sec:prefix}.
+The minimum of $\widehat U$ is attained at a unique time, since
+no nonempty product of the factors equals one. At this time $k$,
+every nonempty prefix of the reversed first $k$ factors has product
+below one. Every nonempty prefix of the suffix has product above one.
+Conversely these two conditions identify the minimum.
+
+Let $d_{k,j}$ count the first type of paths with $j$ common moves,
+with weight $3^j$. Start from $d_{0,0}=1$ and use zero outside
+$0\le j\le k$. For $k>0$ set
+\[
+ d_{k,j}=\ind_{\{3^j<2^k\}}(d_{k-1,j}+3d_{k-1,j-1}).
+\]
+For the second type, let $a_m$ be the total weight at length $m$.
+Partitioning by the minimum time gives
+$a_0=1$ and $a_m=4^m-\sum_{k=1}^m a_{m-k}\sum_j d_{k,j}$. Thus
+\begin{equation}\label{eq:tailmin}
+ C(x)=4^{-N}\sum_{k=0}^N\sum_{j=0}^k
+ d_{k,j}a_{N-k}\ind_{\{3^j>2^k x\}} .
+\end{equation}
+For the example in Section~\ref{sec:prefix}, this gives
+$0.057<C(7/15)+(11/16)C(8/15)-1<0.058$.
+A separate forward count discards paths as soon as the product is
+at most a given barrier. At barrier $\beta/w$ let $l_i$ denote the
+surviving weight at step $i$, starting with $l_0=1$. Then
+$h_i(w)=4l_{i-1}-l_i$ in~\eqref{eq:restart}.
+
+Divide $[\beta,w/(d+1)]$ into $J$ equal cells $[l,u]$ of length
+$\delta$. For each cell set $s_l=(w-l)/d$ and
+\[
+ B_{l,u}=\left[C(u/w)+\beta C(s_l/w)-1-\frac{\beta(d-1)}{w}\right]_+.
+\]
+Use the integer
+\begin{equation}\label{eq:cells}
+ G(w)=\sum_{[l,u]}\left\lfloor
+ \frac{Q\delta B_{l,u}}{0.693148}
+ \min\left(\frac1u,\frac1{\beta(w-l)}\right)
+ \right\rfloor .
+\end{equation}
+Both tail arguments are upper bounds on the corresponding arguments
+in the cell. The two weights are lower bounds, and
+$\ln 2<0.693148$ follows from $A(2)+E(2)$. Hence
+$G(w)\le Q\Gamma(w)$. A single prefix with $w=27/16$ and probability
+$27/256$ already contributes at least $1566470098/Q$ bits.
+
+Specify each trigger by $(j,k)$ with $w=3^j/2^{j+k}$, where $j$
+counts common moves and $k$ rare moves since the last minimum.
+Here are all twelve triggers and the resulting integers.
+\[
+\begin{array}{@{}rr@{\qquad}rr@{}}
+\toprule
+(j,k)&G(w)&(j,k)&G(w)\\
+\midrule
+(3,1)&14852457234 &(9,3)&2940351435\\
+(5,2)&13095685889 &(8,4)&3287460276\\
+(6,2)&8612081643 &(8,1)&364960031\\
+(10,5)&19302941274 &(10,4)&630347535\\
+(11,5)&7425914591 &(11,3)&560042313\\
+(5,1)&4106520495 &(13,7)&1230162312\\
+\bottomrule
+\end{array}
+\]
+Starting at $w=1$, form the reachable sets for $H$ steps using the
+two skip transitions. In reverse time, evaluate~\eqref{eq:restart}
+on these sets, including the option to select at $a=0$. This yields
+\begin{equation}\label{eq:integer}
+ \lfloor Q L_{512}\rfloor=1066692858174,\qquad b_{100}(1)=9936492798 .
+\end{equation}
+
+\subsection{Integer certificate for unequal weights}\label{sec:count-check}
+Use $T=128$, $D=128$ and $L=58$ in Proposition~\ref{prop:count}.
+We compute $f_i$ directly. Subtracting the stopping value from the
+current martingale value $u$ turns the maximum into a minimum.
+At depth $k$ multiply this difference by $2^{2T-k}$, as in the
+earlier stopping calculation. For each $i$, initialize
+$Z_{T,j}=(3^j-2^T)_+$. For $k=T-1,\ldots,0$ put $r=3^j\bmod 2^k$
+and set
+\begin{equation}\label{eq:complement}
+ Z_{k,j}=\min\left\{
+ 4^{T-k}\big(3^j-r\ind_{\{Dr<i2^k\}}\big),\,
+ Z_{k+1,j}+Z_{k+1,j+1}\right\}.
+\end{equation}
+Then $f_i=Z_{0,0}/4^T$. The strict test keeps a fractional part equal
+to $y_i$ out of $g_{y_i}$. For $P=\sum_{i=L}^D p_i\log(1/y_i)$,
+the rational bounds on natural logarithms above give
+\begin{align*}
+ 0.45182687339 &< M < 0.45182687340,\\
+ 0.11900286727 &< P < 0.11900286728,\\
+ 1.28871624881 &< P+M\log(e/M) < 1.28871624882 .
+\end{align*}
+Use the exact rational $M$ in the last line. For the upper endpoint,
+replace each positive $\ln x$ in a numerator by $A(x)+E(x)$ and
+each denominator $\ln 2$ by $A(2)$. The $i=D$ term is zero.
+The last line encloses the upper bound from this construction.
+Its left endpoint supplies no lower bound on $c_*$.
+
+\begin{proof}[Proof of~\eqref{eq:intermediate}]
+Section~\ref{sec:walk} proves monotonicity and existence of the limit.
+By Proposition~\ref{prop:prefix} and~\eqref{eq:integer},
+\[
+ c_*\ge c_{512}\ge
+ \frac{1066692858174+9936492798}{10^{12}}=1.076629350972 .
+\]
+Proposition~\ref{prop:count} and the last enclosure above give
+$c_*<1.28871624882$. This proves~\eqref{eq:intermediate}.
 \end{proof}
 
-\subsection{Finite realizations}
-The program \texttt{checks/verify.py} evaluates the rational bounds
-above. It also implements~\eqref{eq:cap}, choosing output $0$ in a tie.
+\subsection{Finite realizations}\label{sec:finite-witness}
+The program \texttt{checks/verify.py} evaluates the earlier bounds
+in~\eqref{eq:baseline}. It also implements~\eqref{eq:cap}, choosing output $0$ in a tie.
 For each plan it checks agreement on common prefixes and replays every
 input word. For each of the $1{,}364$ pairs $(x^n,y^n)$ the program
 computes the target separately from the construction. In units of
@@ -721,15 +1325,2192 @@ of entropy $11/4$ bits. The exact optimum reported in
 The greedy construction therefore incurs a strict penalty at two uses
 even though it attains the optimal asymptotic rate.
 
+For the unequal-weight construction, \texttt{checks/binary.py}
+independently replays all labeled words at the same five horizons.
+For instance, at three uses the scheduled weights have numerators
+$(128,128,115,81,64)$ over $1024$. With ties going to output zero,
+the greedy continuation has numerators
+\[
+ (77,64,64,63,33,32,32,32,16,16,16,16,16,15,12,2,1,1).
+\]
+The first greedy weight can exceed the last scheduled weight.
+The small-weight estimate in Proposition~\ref{prop:count} uses ordering
+only within the greedy continuation.
+
 \subsection{Independent arithmetic check}
-The program \texttt{checks/crosscheck.py} compares the numerical
+The program \texttt{checks/crosscheck.py} compares the two original
 tables with a second calculation. It uses a different logarithm
 series for the walk and computes the stopping values by counting
 whole units in~\eqref{eq:pack}. At horizons one through four,
 \texttt{checks/test\_feedback.py} enumerates all deterministic tests
 and compares the maximum tails at every breakpoint with the law of
-$n+M_n$. These calculations check finite cases. The arguments in
+$n+M_n$. The program \texttt{checks/binary.py} reconstructs
+$L_{512}$ from the minimum distribution, checks eight strict tails
+by a direct forward count and evaluates the two new certificates.
+These calculations check finite cases. The arguments in
 Sections~\ref{sec:profile}--\ref{sec:dyadic} establish the general bounds.
+
+\subsection{Certificate for the potential}\label{sec:cert-pot}
+
+We give reproducible parameters for~\eqref{eq:improved-gain}.
+Use $N=512$, $Q=10^{12}$ and a selection deadline of $H=180$.
+For each $1\le j\le42$, $0\le k<j$ form $w=3^j/2^{j+k}$ and
+keep $1<w<1024$ with $\beta\ge1/2$. The condition $K_w\le d$
+is checked with an upper bound on $\lambda$. Form a grid containing
+$\beta,b,1$ and every point strictly between $\beta$ and $1$ of
+the form $w3^a/2^l$ for $1\le l\le112$, $0\le a\le l$.
+Use adjacent grid points $x<y$. Monotonicity gives
+\[
+ \E f(\min(1,wV'))\ge
+ \sum_{[x,y]}(f(y)-f(x))\PP(V'\ge y/w).
+\]
+Here inclusion of equality matters. For $z=y/w$, the probability is
+$C((\lceil 2^N z\rceil-1)/2^N)$ by the lattice of $V'$.
+The grid limits only the quadrature. The tail still uses all $512$
+steps of~\eqref{eq:tailmin}.
+
+The following integer rule bounds natural logarithms without a
+floating-point evaluation. Put $A=10^{15}$ and for $1\le u\le2$ set
+$z=(u-1)/(u+1)$, $v_0=Z=\lfloor Az\rfloor$ and
+$v_{i+1}=\lfloor v_i Z^2/A^2\rfloor$. Then
+\[
+ L=2\sum_{i=0}^{19}\left\lfloor\frac{v_i}{2i+1}\right\rfloor,
+ \qquad L\le A\ln u\le L+128 .
+\]
+Indeed $0\le Az^{2i+1}-v_i<2$ by induction. Each step contracts
+the prior error by at least a factor of nine and adds at most
+$2/9+1$ from the squared argument and flooring. The twenty divisions
+and power errors together cost at most $120$ units. The series tail
+is at most $2A/(41\cdot3^{41}(1-1/9))<1$.
+
+Use these endpoints in~\eqref{eq:potential} to enclose $Af(x)$,
+rounding the lower quotient down and the upper quotient down plus
+one on the upper branch. Use zero exactly at $\beta$. Denote the
+bounds by $l_x,u_x$ and the upper logarithm endpoint for $A\ln t$
+by $U(t)$. The credited integer is
+\[
+ G(w)=\left\lfloor\frac{Q}{U(2)}
+ \left[\sum_{[x,y]}(l_y-u_x)_+\PP(V'\ge y/w)-U(b/\beta)\right]_+
+ \right\rfloor .
+\]
+There are $163$ positive gains. For example,
+$G(27/16)=15542281140$ and $G(243/64)=10367968581$.
+Use the selection rule of Proposition~\ref{prop:prefix} with these
+gains. This time retain denominators $4^a$ up to the final step.
+Writing $P_a(w)$ for the numerator, the skip numerator for $a>0$ is
+$P_{a-1}(\max(1,w/2))+3P_{a-1}(3w/2)$ and is zero at $a=0$.
+The competing selection numerator is
+$4^a G(w)+\sum_{i=1}^a h_i(w)P_{a-i}(1)$. The same proof applies
+with exact expectations. This gives
+\begin{equation}\label{eq:new-floor}
+ \left\lfloor P_{180}(1)/4^{180}\right\rfloor=12308520063 .
+\end{equation}
+
+\subsection{Certificate for the sums of weights}\label{sec:cert-sums}
+
+Use $D=512$, $T=256$ and take the $24$ generators in the order shown below.
+\[
+\begin{gathered}
+ 512,384,320,256,192,160,128,96,80,64,56,48,\\
+ 40,32,28,24,22,20,18,17,16,15,14,13 .
+\end{gathered}
+\]
+For each stage $j$ find the smallest attainable sum in each residue
+class modulo $i_j$. Start at residue zero and add any of the first
+$j$ generators, charging its value. A shortest path to a reachable
+residue uses at most $i_j-1$ edges, since a repeated vertex could
+be removed at positive savings. An integer belongs to $\mathcal L_j$
+exactly when it is at least the minimum in its residue class, since
+one can add copies of $i_j$. This tests all candidates in $e_j(p)$.
+
+At depth $k$ after $a$ common moves let
+$D3^a=2^k p+r$ with $0\le r<2^k$. Scale the stopping value by
+$D2^{2T-k}$. At depth $T$ start with $\min(D3^a,2^T i_j)$.
+At earlier depths take the maximum of
+\begin{equation}\label{eq:sum-integer}
+ (2^k e_j(p)+r)4^{T-k}
+\end{equation}
+and the sum of the two child integers. Divide the root by $D4^T$
+to obtain $B_j$. For example $B_3=1/2$, $B_4=3/8$ and
+$\lfloor10^{12}B_{24}\rfloor=24475425219$.
+For each logarithm, extract powers of two before using the series in
+Section~\ref{sec:checks}. The computed $B_j$ are nonincreasing.
+With their exact rational values the right side $U$ of
+\eqref{eq:sum-bound} satisfies
+\begin{equation}\label{eq:sum-certificate}
+ 1.217259705158<U<1.217259705159 .
+\end{equation}
+
+\begin{proof}[Proof of~\eqref{eq:previous}]
+Monotonicity and convergence were established in Section~\ref{sec:walk}.
+The potential bound and~\eqref{eq:new-floor} yield
+\[
+ c_*\ge c_{512}\ge
+ \frac{1066692858174+12308520063}{10^{12}}=1.079001378237.
+\]
+Proposition~\ref{prop:sums} and~\eqref{eq:sum-certificate} give
+the upper bound. The program \texttt{checks/refinement.py}
+evaluates both certificates.
+\end{proof}
+
+\subsection{Charging a descendant within a selected interval}\label{sec:share}
+
+A potential can use less than the full logarithmic derivative on
+part of its interval. We exploit this for one pair of states. Keep
+$N=512$, $H=180$ and all the choices in Section~\ref{sec:cert-pot}.
+Use the notation $f_w$ for the function $f$ of
+Lemma~\ref{lem:potential} at state $w$.
+
+\begin{proposition}\label{prop:share}
+The same selection recursion remains valid if the gain at $w=27/16$
+is increased by $\lfloor 9 G(243/128)/256\rfloor$.
+\end{proposition}
+
+\begin{proof}
+Write $w=216/128$ and $w'=243/128$. In the next three biased
+outputs, consider the orders common--common--rare and
+common--rare--common. Their combined probability is $9/32$.
+In either order the product stays above the current minimum $m$
+and finishes at $mw'$. For example, the second order passes through
+$81m/32$ and $81m/64$. Thus the minimum has not changed and
+no restart has occurred. Even a selection at the deadline leaves
+at least three biased steps before $N$.
+
+The descendant potential is supported in logarithmic derivative on
+$[\beta',1]$, where $\beta'=115/128$. The parent's breakpoint is
+$b=108/128$. For $\beta'\le x\le1$, set $t=w-x$. The upper branch
+in~\eqref{eq:potential} gives, away from endpoints,
+\[
+ 1-x f'_w(x)=\frac{w}{x}\ln(b/t)
+ \ge 2w\frac{1-b/x}{b+t}
+ \ge \frac{216}{115}\frac{14}{209}>\frac18 .
+\]
+We used $\ln(b/t)\ge 2(b-t)/(b+t)$, obtained by integrating or
+by the odd-power logarithm series. The last inequality follows
+because $1-b/x$ increases and $b+t$ decreases.
+Hence $f_w+\tfrac18 f_{w'}$ still has logarithmic derivative in
+$[0,1]$. Its derivative is zero below the parent's cutoff.
+
+On the two specified continuations charge both potential differences
+between $R/m$ and $V/m$, with the second scaled by $1/8$. Elsewhere
+charge only the parent. Pathwise this is bounded by the same integral
+over $[m\beta,m]$ as before. The parent's expectation is evaluated
+over the whole prefix. Conditional on either descendant prefix the
+second difference earns at least $G(w')/Q$ before scaling, by
+the same fresh-product comparison. The two positive gains here
+permit direct use of the potential differences. The total extra
+credit is at least $(9/32)(1/8)G(w')/Q$. The original restart rule
+keeps every later selected interval disjoint from the parent's
+interior. This proves the claim.
+\end{proof}
+
+In integer units $G(243/128)=13116948054$, and the updated gain at
+$27/16$ is $16003423845$. With this single change the recursion gives
+\begin{equation}\label{eq:share}
+ \left\lfloor P^{\rm new}_{180}(1)/4^{180}\right\rfloor=12537331447 .
+\end{equation}
+
+\subsection{Keeping track of earlier multiplicities}\label{sec:prices}
+
+All the removals of one weight form the same collection of plans
+regardless of the test. A leaf can use a given numerator many times,
+but the total number of such uses across the test is fixed. This
+couples the choices made at different leaves in~\eqref{eq:reward-sums}.
+
+Use the stages of Section~\ref{sec:cert-sums} and let $m_j$ be the
+actual remaining mass after stage $j$. For a stage $j$ choose $k<j$
+and a nonnegative integer $l$. Put $M=128$. For $p\ge0$ an integer
+define
+\begin{equation}\label{eq:priced}
+ A(p)=
+ \begin{cases}
+ Mp,&p<i_j,\\
+ \displaystyle\max_{a\le j,\ i_a\le p}
+  \left(A(p-i_a)-l i_a\ind_{\{a=k\}}\right),&p\ge i_j .
+ \end{cases}
+\end{equation}
+Use the stopping recursion defining $B_j$ with the same terminal
+bound and with the new reward
+\[
+ R_{j,k,l}(u)=\frac{A(\lfloor Du\rfloor)+M\frpart{Du}}{MD}.
+\]
+Write $B_{j,k,l}$ for the resulting root value.
+
+\begin{proposition}\label{prop:prices}
+For every horizon and any such price,
+\begin{equation}\label{eq:priced-bound}
+ m_j\le B_{j,k,l}+(l/M)(m_{k-1}-m_k).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the bounding test of stage $j$, write $n_a$ for the count of
+stage $a$ plans at a given leaf. With $u=Kq_\ell$ and
+$p=\lfloor Du\rfloor$, the integer $r=p-\sum_{a\le j} i_a n_a$
+satisfies $0\le r<i_j$. Removing the summands one at a time shows
+that $A(p)$ is the maximum of $Mr-l i_k n_k$ over these admissible
+representations. Indeed no further summand fits once $p<i_j$.
+Thus the new reward bounds the normalized residual less a charge of
+$l i_k n_k/(MD)$. Its upper bound is still $\min(u,y_j)$, so the
+terminal argument is unchanged. Every stage $k$ plan meets the
+test exactly once. The average charge over all $K$ leaves is
+therefore $(l/M)(m_{k-1}-m_k)$. This proves~\eqref{eq:priced-bound}.
+\end{proof}
+
+Use the following triples $(j,k,l)$, with zero prices elsewhere,
+\[
+\begin{gathered}
+ (4,3,4),(5,4,12),(6,4,1),(7,6,5),(8,7,12),\\
+ (10,9,7),(11,9,4),(12,11,7),(14,13,3),(16,15,7),\\
+ (17,15,3),(18,17,12),(20,19,1),(21,20,10).
+\end{gathered}
+\]
+At priced stages evaluate $A$ until $D$ consecutive entries agree
+with the entries $i_j$ positions earlier. The agreement then
+continues by~\eqref{eq:priced}, since every shift is at most $D$.
+Such a run exists since $A(p+i_j)\ge A(p)$ and $A$ is integer and
+bounded by $M(i_j-1)$. In the integer recursion of
+Section~\ref{sec:cert-sums}, multiply the terminal and denominator by
+$M$ and replace $2^k e_j(p)+r$ at depth $k$ by $2^k A(p)+Mr$.
+Here the depth index is independent of the index of the priced stage.
+
+Set $b_0=1$ and $b_j=B_j$ at unpriced stages. At the priced stages
+use $b_j=B_{j,k,l}+(l/M)(b_{k-1}-b_k)$ in increasing order.
+For example $\lfloor10^{12}b_4\rfloor=360410778721$.
+Because of the minus sign, we need a separate justification for
+substitution of these numbers into the entropy expression.
+
+Start from the right side of~\eqref{eq:sum-bound} with the actual
+$m_j$. Substitute $m_{24}\le B_{24}$ by monotonicity as before.
+In natural units the intermediate coefficients are
+$d_j=\ln(i_j/i_{j+1})$. Eliminate $m_j$ in decreasing order,
+using~\eqref{eq:priced-bound} or $m_j\le B_j$. At a priced stage
+this adds $(l/M)d_j$ to the current coefficient of $m_{k-1}$
+and subtracts it from that of $m_k$, using the current $d_j$.
+All coefficients at elimination are positive. To verify this with
+rationals initialize lower and upper bounds by
+\[
+ L_j=(i_j-i_{j+1})/i_j,\qquad U_j=(i_j-i_{j+1})/i_{j+1}.
+\]
+In the same reverse order update only
+$L_k\gets L_k-lU_j/M$ and $U_{k-1}\gets U_{k-1}+lU_j/M$ at
+each priced stage. The minimum lower bound is $175/3264$.
+Thus every elimination preserves an upper bound. Evaluating this
+triangular substitution in forward order gives precisely the
+expression with the $b_j$. No individual bound $m_j\le b_j$ at a
+priced stage is needed. Using rational log enclosures as before,
+the resulting value $U'$ in bits satisfies
+\begin{equation}\label{eq:priced-value}
+ 1.207581789652<U'<1.207581789653 .
+\end{equation}
+
+\begin{proof}[Proof of~\eqref{eq:third}]
+Monotonicity and convergence hold by Section~\ref{sec:walk}.
+Proposition~\ref{prop:share} and~\eqref{eq:share} give
+\[
+ c_*\ge c_{512}\ge
+ \frac{1066692858174+12537331447}{10^{12}}=1.079230189621 .
+\]
+The upper bound follows from~\eqref{eq:priced-value}.
+The program \texttt{checks/prices.py} verifies both calculations.
+\end{proof}
+
+\subsection{Using the full residual derivative}\label{sec:full-share}
+
+We can improve the lower certificate by using the varying allowance
+left by the parent in Proposition~\ref{prop:share}. Keep
+$w=27/16$, $b=w/2$ and put $u=243/128$, $v=u-1$, $B=u/2$.
+For $v\le x\le1$ set
+\begin{align*}
+ \psi(x)&=\ln(x/v)-f_w(x)+f_w(v)\\
+ &=\ln(x/v)+\frac{w-v}{v}\ln\frac b{w-v}
+              -\frac{w-x}{x}\ln\frac b{w-x}.
+\end{align*}
+Put $K'=u\psi(B)$ and define
+\[
+ g_*(x)=
+ \begin{cases}
+ 0,&0\le x\le v,\\
+ x\psi(x),&v<x\le B,\\
+ K'-g_*(u-x),&B<x\le1 .
+ \end{cases}
+ \qquad f_*(x)=g_*(x)/x\quad(x>0).
+\]
+
+\begin{lemma}\label{lem:full-share}
+For any partition of $u$ into parts $x_i\in[0,1]$,
+$\sum_i g_*(x_i)\le K'$. The logarithmic derivative of
+$f_w+f_*$ is in $[0,1]$ wherever defined on $(0,1)$.
+\end{lemma}
+
+\begin{proof}
+On $[v,1]$, $\psi'(x)=w x^{-2}\ln(b/(w-x))$ is nonnegative and
+increasing. Indeed $x/(w-x)=2b/(w-x)-1\ge 2\ln(b/(w-x))$.
+Consequently $g_*$ is convex on $[0,B]$ and concave above $B$.
+It is continuous at the join. The same filling argument as in
+Lemma~\ref{lem:potential} with $d=1$ proves the partition inequality.
+On the upper branch $xg_*'(x)-g_*(x)$ decreases to
+$v\psi'(v)-K'>0$, since $v\psi'(v)>1/8$ by
+Proposition~\ref{prop:share} and
+$K'\le u\ln(B/v)\le u(B-v)/v<1/8$.
+Thus $f_*$ is nondecreasing and on that branch
+\[
+ 0\le xf_*'(x)\le g_*'(B)-\psi(B)
+       =B\psi'(B)\le x\psi'(x)=1-xf_w'(x).
+\]
+On the middle branch the last allowance is used exactly. Below $v$
+only the parent contributes.
+\end{proof}
+
+Charge $f_*$ at the two descendant prefixes in
+Proposition~\ref{prop:share}, now with coefficient one. The new
+credit there, before multiplying by $9/32$, is bounded below by
+\[
+ \big(\E f_*(\min(1,uV'))-\psi(B)\big)/\ln2 .
+\]
+For the integer calculation of Section~\ref{sec:cert-pot} use the
+same mesh at $u$, including $B$ and $1$. Evaluate each logarithm
+by the rational odd-power sum through degree $79$ and its geometric
+tail bound, taking $\ln 1=0$. Round $10^{15}$ times each lower
+endpoint down and each upper endpoint down plus one, including the
+upper endpoint for $\psi(B)$. Use the upper rational bound for
+$\ln 2$ without rounding. The resulting integer at scale $10^{12}$
+is $2378692045$. The parent gain becomes
+$15542281140+\lfloor9\cdot2378692045/32\rfloor=16211288277$.
+The corresponding restart numerator gives
+\begin{equation}\label{eq:final-restart}
+ \left\lfloor P^{*}_{180}(1)/4^{180}\right\rfloor=12640470341 .
+\end{equation}
+
+\subsection{Simultaneous charges}\label{sec:many-prices}
+
+One test sees the counts of all previous types at once.
+Use $M=1024$ in~\eqref{eq:priced}, replacing the charge for
+generator $i_a$ at stage $j$ by $l_{ja}i_a$. Take $l_{ja}=0$ for
+$a\ge j$. If $B'_j$ denotes the root bound for this reward, then
+\[
+ m_j\le B'_j+\sum_{k<j}\frac{l_{jk}}M(m_{k-1}-m_k).
+\]
+Indeed the normalized reward now subtracts the sum of all leaf
+charges and averaging gives the sum displayed above. The last
+generator remains uncharged, so the same periodicity argument works.
+Use the following nonzero triples $(j,k,l_{jk})$,
+\[
+\begin{gathered}
+ (4,2,1),(4,3,26),(5,3,22),(5,4,98),(6,4,6),(6,5,6),\\
+ (7,6,42),(8,7,96),(9,7,4),(10,9,58),(11,9,30),\\
+ (12,10,2),(12,11,58),(13,10,4),(13,12,6),(14,11,18),(14,13,26),\\
+ (16,15,58),(17,15,24),(18,17,94),(20,16,2),(20,17,1),\\
+ (20,18,1),(20,19,14),(21,17,46),(21,19,40),(21,20,120),\\
+ (22,17,12),(22,19,4),(22,20,2),(22,21,6).
+\end{gathered}
+\]
+Apply the lower and upper coefficient updates of
+Section~\ref{sec:prices} for each charge in reverse stage order.
+The minimum lower bound is $6199/121856>0$. Thus forward evaluation
+of the same substitution, adding all charges for a given stage,
+is justified. The resulting upper estimate satisfies
+\begin{equation}\label{eq:many-value}
+ 1.207113510829<U''<1.207113510830 .
+\end{equation}
+
+\begin{proof}[Proof of~\eqref{eq:fourth}]
+Using monotonicity, the walk bound and~\eqref{eq:final-restart},
+\[
+ c_*\ge c_{512}\ge
+ \frac{1066692858174+12640470341}{10^{12}}=1.079333328515 .
+\]
+Equation~\eqref{eq:many-value} gives the other endpoint.
+The program \texttt{checks/combined.py} evaluates the two
+certificates and checks each charged root by a complementary
+minimum-cost recursion.
+\end{proof}
+
+\subsection{Choosing a second prefix by stopping}\label{sec:nested}
+
+The unused derivative of a potential can be allocated after seeing
+more outputs. Fix a selected state $w=d+\beta$ as in
+Section~\ref{sec:potential}, and retain the same running minimum
+$m$. Write $f_w$ for the potential there and $b=w/(d+1)$. Put
+\[
+ \psi_w(x)=\ln(x/b)-\frac{w-dx}{dx}\ln\frac b{w-dx}
+ \qquad(b\le x\le1).
+\]
+For a descendant reached before the biased product returns to
+or below $m$, let $u$ be the current product divided by $m$,
+$e_u=\lfloor u\rfloor$ and $a=\max(b,u-e_u)$. Use the function
+\[
+ q(x)=
+ \begin{cases}
+ 0,&0\le x\le a,\\
+ \psi_w(x)-\psi_w(a),&a<x\le1 .
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:nested}
+In addition to the parent gain we can credit, at at most one
+such descendant chosen by a stopping rule, the conditional amount
+in bits
+\begin{equation}\label{eq:convex-credit}
+ \frac{1}{\ln2}\left[
+ \E q(\min(1,uV'))-\frac{e_u}u q(1)\right]_+ .
+\end{equation}
+Alternatively one may use~\eqref{eq:convex-credit} alone at the
+parent, setting $u=w$, $b=1/2$ and $\psi_w(x)=\ln(x/b)$.
+\end{lemma}
+
+\begin{proof}
+On $[b,1]$ we have
+\[
+ x\psi_w'(x)=\frac{w}{dx}\ln\frac b{w-dx}=1-x f_w'(x),
+ \qquad (x\psi_w(x))''=\frac1x+\frac d{w-dx}.
+\]
+Thus $q$ is nondecreasing, $xq(x)$ is convex, including at the
+join, and the logarithmic derivative of $f_w+q$ lies in $[0,1]$.
+At the descendant the fair continuation partitions the scaled
+atoms into groups of total $u$. Convexity bounds the sum of
+$xq(x)$ in each group by filling $e_u$ entries to one and putting
+the residue in one entry. The residue contributes zero.
+Hence the conditional mean of $q(r)$ is at most $e_u q(1)/u$.
+The fresh minimum comparison of Section~\ref{sec:prefix} gives
+the other term. We can skip a nonpositive credit.
+
+On a path with a selected descendant, the two differences of
+potentials together use at most the integral on $[m\beta,m]$.
+Both selection events are determined at their respective prefixes.
+Conditional expectation at each prefix and then summation are
+therefore valid even though the descendant choice depends on the
+intervening outputs. No descendant is selected after a return to
+$m$, so the restart at $m\beta$ is unchanged. In the alternative
+calculation $q(x)=(\ln(x/\beta))_+$ for $x>0$ uses the interval
+alone. The same convexity and group argument applies.
+\end{proof}
+
+Use $N,H,A,Q,V'$ from Section~\ref{sec:cert-pot}.
+For~\eqref{eq:convex-credit} put $a,1$ and every
+$u3^i/2^k\in(a,1)$, $0\le i\le k\le112$, on the grid.
+Enclose $Aq(x)$ by $[l_x,u_x]$ using the same integer logarithm
+bounds with rational coefficients, subtracting opposite endpoints
+and taking $q(a)=0$ exactly. All logarithm arguments lie in $[1,2]$.
+The credited integer is
+\[
+ D(u)=\left\lfloor\frac{Q}{U(2)}
+ \left[\sum_{[x,y]}(l_y-u_x)_+\PP(V'\ge y/u)
+             -\frac{e_u}u u_1\right]_+\right\rfloor .
+\]
+It may be set to zero when $\PP(V'\ge a/u)\le e_u/u$.
+
+Start with the $163$ positive $G(w)$ in Section~\ref{sec:cert-pot}.
+For $w=3^j/2^{j+k}$ with $j\le11$, allow one additional credit at
+depths $1$ through $16$ after selection. At relative depth $l$
+after $i$ common outputs, $u=w3^i/2^l$. Kill the recursion at
+$u\le1$. Otherwise maximize the current integer credit and the
+conditional continuation value with probabilities $1/4,3/4$.
+Take zero current credit at depth zero and zero continuation at
+depth $16$. Add the floor of the initial expectation to $G(w)$.
+For $j>11$ omit this addition. The deadline is valid since
+$H+16\le N$. At each parent compare the resulting value with the
+alternative single credit of Lemma~\ref{lem:nested}, retaining
+the larger as $\widetilde G(w)$. This improves $109$ states.
+For instance,
+\[
+ \widetilde G(27/16)=16631671899,\qquad
+ \widetilde G(729/256)=12914588018 .
+\]
+Recomputing the outer restart as in~\eqref{eq:new-floor} gives
+\begin{equation}\label{eq:nested-floor}
+ \left\lfloor\widetilde P_{180}(1)/4^{180}\right\rfloor
+ =12913071957 .
+\end{equation}
+
+\subsection{Restricting weights by the running minimum}\label{sec:caps}
+
+There is a second use for a running minimum, this time under
+uniform counting. Every plan meeting a leaf with normalized
+mass $u$ has normalized weight at most the \emph{smallest}
+normalized mass along its path. Indeed, at any prefix replace
+all subsequent requests by fair ones. The plan still reaches
+that prefix, and its resulting complete leaf has normalized
+mass equal to the prefix value. The original channel probability
+of that complete leaf must contain the plan's weight.
+
+Keep the $24$ generators of Section~\ref{sec:cert-sums} and the
+charges and $M$ of Section~\ref{sec:many-prices}. At stage $j$ let
+$h$ count the indices $a\le j$ with $i_a$ strictly above $D$
+times the path minimum. For $h<j$ use
+\[
+ A_h(p)=\begin{cases}
+ Mp,&p<i_j,\\
+ \displaystyle\max_{h<a\le j,\ i_a\le p}
+       \{A_h(p-i_a)-l_{ja}i_a\},&p\ge i_j .
+ \end{cases}
+\]
+The charged residual at the blocking leaf is at most
+$(A_h(\lfloor Du\rfloor)+M\frpart{Du})/(MD)$. This is the
+argument of Proposition~\ref{prop:prices} with every forbidden
+generator removed. The period test of Section~\ref{sec:prices}
+still applies because $i_j$ remains available without charge.
+
+In the stopping recursion start with $h=0$ and update it on
+arrival at $u$ to
+\[
+ \max\big\{h,\#\{a\le j:i_a>\lfloor Du\rfloor\}\big\}.
+\]
+If it reaches $j$ for the first time, then $u<y_j$. Use the
+value $u$ and stop. This bounds every possible continuation by
+the martingale property and bounds immediate stopping by the
+full mass. Otherwise maximize the charged reward and the mean
+of the two child bounds carrying the updated $h$. At depth
+$T=144$ use $\min(U_T,y_j)$ as before. Fixing the fair stream
+in Lemma~\ref{lem:stop} preserves the running minimum since fair
+requests leave the normalized mass unchanged. Thus the resulting
+root bounds apply to all tests and horizons. Scale the values at
+depth $k$ by $MD2^{2T-k}$ for exact integer evaluation.
+
+The charges averaged over the test are unchanged. Reverse elimination
+therefore retains the positive coefficient bounds from
+Section~\ref{sec:many-prices}. The forward substitution now gives
+$\lfloor10^{12}b_2\rfloor=530141109719$ and
+$\lfloor10^{12}b_4\rfloor=359991531545$. The resulting entropy
+upper estimate in bits satisfies
+\begin{equation}\label{eq:cap-upper}
+ 1.204220943368<U_{\min}<1.204220943369 .
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:excess}]
+Monotonicity, the walk bound and~\eqref{eq:nested-floor} give
+\[
+ c_*\ge c_{512}\ge
+ \frac{1066692858174+12913071957}{10^{12}}=1.079605930131 .
+\]
+Equation~\eqref{eq:cap-upper} bounds $c_*$ from above.
+The program \texttt{checks/barriers.py} evaluates both bounds,
+checks the charged rewards by minimizing the cost at each attainable
+sum, and compares five small stopping problems with full path
+recursions. A separate recomputation in \texttt{checks/final\_audit.py}
+uses direct counts of positive suffixes for the lower estimate
+and a minimum-debit recursion for the upper estimate. The two
+computations use different rational enclosures for logarithms.
+In units of $10^{-12}$ bits, the second certifies an additional
+credit of $12913071969$, twelve units above the conservative
+$12913071957$ used in~\eqref{eq:nested-floor}. Both certify the
+stated lower endpoint.
+\end{proof}
+
+\section{Exponential convergence with several nonuniform rows}\label{sec:multi}
+
+The one exceptional input word in Theorem~\ref{th:extension} becomes
+an entire tree when several rows are nonuniform. Refining the seed
+separately for every word could incur a factor exponential in the
+number of steps. We give a construction whose cost bound is independent
+of the number of input rows.
+
+Assume $W$ contains a row uniform on $s\ge2$ symbols. Write
+$E_n(W)=C_n(W)-n\log s$. Let $\mathcal U$ consist of all rows
+uniform on $s$ symbols, possibly on different supports, and let $b$
+be the largest row support size. Conditioning on the first use of
+a row in $\mathcal U$, as in Section~\ref{sec:walk}, proves that
+$E_n$ is nondecreasing. If all rows belong to $\mathcal U$,
+independent uniform symbols suffice and $E_n=0$.
+
+\begin{theorem}\label{th:multi}
+Suppose the remaining rows are nonempty and each has entropy
+strictly below $\log s$. Choose $0<\alpha<1$ such that
+\begin{equation}\label{eq:contraction}
+ \theta=\max_{x\notin\mathcal U}
+ s^{-\alpha}\sum_y W_x(y)^{1-\alpha}<1 .
+\end{equation}
+For any $\delta>0$ put
+\[
+ d_n=\min\left(1,\delta+
+  \frac{((b-1)/s)^\alpha\theta^n}{1-e^{-\alpha\delta}}\right).
+\]
+Then
+\begin{equation}\label{eq:multi}
+ 0\le E_{n+1}-E_n\le \delta\log e+
+ d_n\left((n+1)\log(b/s)+\log(e/d_n)\right).
+\end{equation}
+In particular the limit $E_\infty$ exists and
+$E_\infty-E_n=O_{s,b,\alpha,\theta}((n+1)\theta^{n/2})$.
+The rows outside $\mathcal U$ may have more than $s$ positive entries.
+\end{theorem}
+
+\begin{proof}
+For each remaining row the expression in~\eqref{eq:contraction}
+equals one at zero and has derivative $(H(W_x)-\log s)\ln 2<0$
+there. Finiteness gives a common $\alpha$.
+
+\smallskip\noindent
+\emph{A family of plans with a partial last step.}
+Start from a finite optimal $n$-step seed and an independent uniform
+symbol on $s$ letters. Each resulting atom has mass at most
+$P=s^{-(n+1)}$ by the all-uniform test. Use the symbol for the
+first request in $\mathcal U$, with a fixed relabeling for its row.
+Pass all other requests, in order, to the $n$-step simulator.
+Only the final output on words avoiding $\mathcal U$ is unspecified.
+The existing outputs are causal. Every complete input word containing
+a uniform request has the correct output law, and on all other words
+the first $n$ responses do.
+
+Round each atom down to the largest $a_j=P e^{-j\delta}$ below
+or equal to it, with $j\ge0$ integral. The lost mass is at most
+$1-e^{-\delta}\le\delta$. There are finitely many occupied classes.
+For one such class of weight $a=a_j$ and count $m$, record the
+integer numbers of its partial plans passing through the tree.
+At a last output node where the response is unspecified, let $l$ be
+the count there. Set the leaf capacities for input $x$ at this node
+to $\lfloor l W_x(y)\rfloor$. Elsewhere use the recorded leaf counts.
+The deficit at this last node is at most $\min(l,b-1)$.
+
+\smallskip\noindent
+\emph{Repacking one weight at a time.}
+These integer capacities need not themselves satisfy the residual
+equalities. The induction of Lemma~\ref{lem:pack} still applies to
+arbitrary integer leaf capacities. Add counts over outputs, take the
+minimum over inputs and join the retained lists across input choices.
+The number of complete plans obtained at the root is the minimum
+total leaf capacity over tests. This step can change which equal-weight
+labels are paired across different input branches.
+
+Before the last rounding, each test counts exactly $m$ plans if
+the unspecified last nodes are treated as terminal. For a fixed test
+the deficit in mass is therefore at most
+\[
+ \sum_{h}\min(q_h,(b-1)a)
+ \le ((b-1)a)^\alpha\sum_h q_h^{1-\alpha},
+\]
+where $h$ ranges over its length-$n$ histories avoiding $\mathcal U$
+whose last request also avoids $\mathcal U$. Here $q_h$ is the
+original path probability, and $la\le q_h$. At every nonuniform
+request, the sum of the $(1-\alpha)$ powers of the child masses
+is at most $s^\alpha\theta$ times the corresponding power at the
+parent. Branches encountering $\mathcal U$ leave this sum. Hence
+$\sum_h q_h^{1-\alpha}\le(s^\alpha\theta)^n$ for every test.
+The minimizing test may differ by class. The lost mass for this
+class is at most $((b-1)/s)^\alpha e^{-j\alpha\delta}\theta^n$.
+Summing the geometric series and the initial rounding loss gives
+a total deficit $r\le d_n$.
+
+Across classes the retained plans fit the original table. At a
+specified leaf this follows from rounding down. At an unspecified
+leaf it follows by summing $a\lfloor lW_x(y)\rfloor\le alW_x(y)$
+over the classes. Nonnegative leaf remainders and the copying and
+summing equalities give a valid residual table throughout.
+
+\smallskip\noindent
+\emph{Paying for the remainder.}
+Measure excess relative to $(n+1)\log s$, so the contribution of an
+atom $p$ is $p\log(P/p)$. It is nonnegative for every original
+atom. Replacing $p$ by $a\le p$ with $p/a\le e^\delta$ increases
+this contribution by at most $p\delta\log e$. Retaining fewer
+atoms per class can only lower the rounded sum. Complete the
+residual of mass $r$ by Lemma~\ref{lem:peel}. Applied to the
+normalized residual, the support argument of Section~\ref{sec:tree}
+bounds its entropy by $(n+1)\log b+\log e$. The additional excess is
+thus at most $r((n+1)\log(b/s)+\log(e/r))$, interpreted as zero
+at $r=0$. This is nondecreasing on $[0,1]$. This proves~\eqref{eq:multi}.
+Taking $\delta=\theta^{n/2}$ gives $d_n=O(\theta^{n/2})$, since
+$1-e^{-u}\ge u/2$ for $0\le u\le1$. Summing the resulting increment
+bounds proves the remainder estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:classification}
+For a finite channel containing a uniform row on $s$ symbols,
+the excess $E_n$ has the following three possibilities.
+\begin{enumerate}
+\item If $h>\log s$, then $E_n=n(h-\log s)+O_W(\sqrt n)$.
+\item If $h=\log s$ and a maximizing row has nonconstant information,
+then $E_n=\Theta_W(\sqrt n)$.
+\item Otherwise $E_n$ has a finite limit with the exponential estimate
+above, or vanishes identically. The limit is zero exactly when every
+entry of $W$ is a multiple of $1/s$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first case follows from the Main Theorem. In the second, use the
+uniform row up to the threshold $n\log s$ in the profile integral and
+the positive-variance maximizing row above it. The positive-part
+argument in Section~\ref{sec:profile} gives the lower order
+$\sqrt n$, and the Main Theorem supplies the upper order.
+In the last case all maximizing rows are uniform on $s$ symbols.
+Theorem~\ref{th:multi} applies when there are other rows.
+For a zero limit, monotonicity forces $C_1=\log s$. A one-use
+optimal seed is then determined by its uniform output, by the
+entropy chain rule. Thus it has $s$ equal masses and every row is
+an image of this law. Conversely such images can be sampled using
+one fresh uniform symbol per step.
+\end{proof}
+
+
+\section{Universal seeds and a transition near uniform rows}\label{sec:phase}
+
+For the rest of this section $s\ge2$ is fixed, every row has at most
+$s$ positive entries and $K=s^n$. We pad rows by zeros and relabel
+their symbols to work on the same $s$ letters. We first allow the
+table to vary while keeping one seed law. We then ask when a table
+of just two rows already requires essentially that law.
+
+\subsection{Which seeds work for every table?}
+
+Say a probability list $p_1\ge p_2\ge\cdots$ is universal at
+$(s,n)$ if the same list admits an exact causal realization for
+every finite table in this class. The response functions may depend
+on the table. For the static coupling of all distributions on $K$
+points, Compton~\cite[Theorem~2 and the proof of Theorem~4, Claims~8--9]{ComptonStatic}
+obtains the same optimal geometric law and entropy as below.
+Here the lists must admit causal responses on shared prefixes.
+We characterize these lists and approach the extremal cost with
+finite channel tables. Write $R_i=\sum_{j\ge i}p_j$.
+
+\begin{theorem}\label{th:universal}
+A list is universal at $(s,n)$ if and only if
+\begin{equation}\label{eq:hazard}
+ p_i\le R_i/K\qquad\text{for every }i.
+\end{equation}
+The unique entropy-minimizing universal list, up to relabeling, is
+\[
+ \gamma_{K,i}=K^{-1}(1-K^{-1})^{i-1},\qquad i\ge1.
+\]
+Its entropy is $\log K+(K-1)\log(K/(K-1))$. This is also
+$\sup_W C_n(W)$ over the finite tables in the class, with no
+fixed bound on their input alphabet sizes.
+\end{theorem}
+
+\begin{proof}
+At residual mass $R_i$, the bounding test in Lemma~\ref{lem:peel}
+has at most $K$ positive leaves. Its largest residual leaf is at
+least $R_i/K$. Thus the root capacity is at least $R_i/K$, and we
+can remove a plan of the prescribed weight $p_i$. The remaining
+root mass tends to zero, so every leaf is exhausted in the limit.
+
+For necessity the uniform row forces $p_i\le1/K$. For any
+$0\le u< p_i$, construct a finite table admitting a test with one
+leaf of probability $1-(K-1)u$ and all $K-1$ others of probability
+$u$. Include a uniform row. While every previous output is zero, at
+step $j$ request a row with probability
+\[
+ \frac{s^{n-j}u}{1-(K-s^{n-j+1})u}
+\]
+at each nonzero letter and assign the rest to zero. The denominator
+is the mass of the all-zero prefix and is at least $s^{n-j+1}u$.
+After leaving this path always request the uniform row. This gives
+the stated leaf law by splitting each departing branch uniformly.
+All of the first $i$ atoms must go to the distinguished leaf.
+Thus $1-R_i+p_i\le1-(K-1)u$. Letting $u$ increase to $p_i$ proves
+\eqref{eq:hazard}.
+
+Write $h_2$ for binary entropy. Revealing successive indicators of
+the first occupied index gives $H(p)=\sum_i R_i h_2(p_i/R_i)$
+over $R_i>0$. The identity holds also for countable lists by
+truncating to a single tail cell and passing to the limit.
+Since $h_2(t)/t$ is strictly decreasing on $(0,1]$, each term is
+at least $p_i K h_2(1/K)$. Equality forces every positive hazard
+$p_i/R_i$ to equal $1/K$, giving the stated geometric law.
+
+For the supremum, one universal law gives the upper bound. For a
+positive integer $m$ divisible by $K$, combine the rows just used for
+$u=0,1/m,\ldots,1/K$ in one finite table. For any positive $p_i$ of
+an optimal seed, use the largest grid point strictly below it.
+The same argument gives $p_i\le R_i/K+(K-1)/(Km)$. Indices with
+$R_i\ge m^{-1/2}$ carry mass at least $1-m^{-1/2}$ and on them
+$p_i/R_i\le 1/K+(K-1)/(K\sqrt m)$. The entropy identity and
+monotonicity above yield the lower bound by taking $m\to\infty$.
+\end{proof}
+
+\subsection{A size distribution and a ranked probability list}
+
+Now require that the table contain the uniform row. For any exact
+seed with ranked law $p$, put $S=Kp_Z(Z)$, so $0<S\le1$ almost
+surely. Write $F(t)=\PP(S\le t)$ and
+$N_p(t)=K^{-1}\#\{i: Kp_i>t\}$. In this section let
+$\mathcal E(p)=(H(p)-\log K)\ln 2$ denote excess in natural units.
+The identities
+\begin{equation}\label{eq:size}
+ \mathcal E(p)=\int_0^1 F(t)\frac{dt}{t},\qquad
+ N_p(t)=\int_{(t,1]}\frac{dF(x)}x
+\end{equation}
+follow from the law of $S$. For the greedy seed of
+Section~\ref{sec:tree}, Lemma~\ref{lem:tail} gives $F(t)\le t$.
+
+\begin{lemma}\label{lem:rank}
+For $A(p)=\int_0^1|F(t)-t|\,dt/t$,
+\begin{align}
+ \int_0^1|N_p(t)+\ln t|\,dt &\le 2A(p),\label{eq:rank}\\
+ \|p-\gamma_K\|_{\rm TV}
+ &\le A(p)+1-(K-1)\ln(K/(K-1)).\label{eq:ranktv}
+\end{align}
+Here total variation compares lists sorted by decreasing mass,
+padding finite lists with zeros.
+\end{lemma}
+
+\begin{proof}
+Subtract the second identity in~\eqref{eq:size} for the uniform
+distribution on $(0,1)$, whose integral is $-\ln t$. Integration
+by parts bounds the absolute difference by
+$|F(t)-t|/t+\int_t^1 |F(x)-x|\,dx/x^2$. Integrating proves
+\eqref{eq:rank}. For two sorted laws the superlevel sets are
+initial segments, so their $\ell^1$ distance is the integral of the
+absolute difference of their $N$ functions. For $\gamma_K$ the
+size distribution satisfies $F(t)\le t$ by the geometric tail
+formula, whence $A(\gamma_K)=1-\mathcal E(\gamma_K)$.
+The triangle inequality and~\eqref{eq:rank} give~\eqref{eq:ranktv}.
+\end{proof}
+
+\subsection{What one additional row forces}\label{sec:one-row}
+
+Fix a full-support row $q$ and put
+$r=s\min_i q_i$ and $\zeta=\sum_i\sqrt{q_i/s}$.
+Under uniform counting of successive outputs let
+$U_j=\prod_{l=1}^j s q_{Y_l}$ with $U_0=1$.
+This is the likelihood ratio of repeated requests for $q$ relative
+to uniform outputs.
+
+\begin{proposition}\label{prop:near}
+For every feasible seed and $0<t<1$,
+\begin{equation}\label{eq:near}
+ F(t)\ge r(t-\zeta^n\sqrt t)_+,\qquad
+ \mathcal E(p)\ge r(1-\zeta^n)^2 .
+\end{equation}
+If also $H(p)\le C_n(W)+\varepsilon$ in bits, then
+\begin{equation}\label{eq:near-tv}
+ A(p)\le 2\big[1-r(1-\zeta^n)^2\big]+\varepsilon\ln 2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Request $q$ until $U_j\le t$ for the first time, then use uniform
+requests. At a crossing the normalized probability of the final test
+leaf is between $rt$ and $t$, and the seed atom lies inside it.
+The probability of crossing under the channel is thus at least
+$rt$ times the probability of crossing under uniform counting.
+Under the latter measure, absence of a crossing implies $U_n>t$
+for the uninterrupted product, whose square root has expectation
+$\zeta^n$. Markov's inequality proves the tail estimate.
+Integration from $\zeta^{2n}$ to one proves the entropy bound.
+The integral of $(t-F(t))_+/t$ is at most $1-r(1-\zeta^n)^2$.
+Use $A(p)=\mathcal E(p)-1+2\int_0^1(t-F(t))_+\,dt/t$
+and the support bound to conclude.
+\end{proof}
+
+
+\subsection{The transition scale}
+
+Consider finite tables $W^{(n)}$ on a fixed alphabet of $s\ge2$
+output letters, each with a uniform row. Write
+\[
+ v_n=\max_x \frac1s\sum_{i=1}^s(s W^{(n)}_x(i)-1)^2,\qquad
+ e_n=E_n(W^{(n)})\ln 2 .
+\]
+Thus $v_n$ is the largest chi-squared divergence of a row from
+uniformity. The number of input rows may vary with $n$.
+
+\begin{theorem}\label{th:transition}
+Suppose $v_n\to0$. Then
+\begin{align}
+ e_n\to0 &\quad\Longleftrightarrow\quad nv_n\to0,\label{eq:flat}\\
+ e_n\to1 &\quad\Longleftrightarrow\quad nv_n\to\infty.\label{eq:geom}
+\end{align}
+For any sequence of exact seeds of entropy $C_n(W^{(n)})+o(1)$
+their ranked laws converge in total variation to the uniform list
+on $K=s^n$ points in~\eqref{eq:flat}, and to $\gamma_K$
+in~\eqref{eq:geom}. In the latter case $Kp_Z(Z)$ converges in law
+to the uniform distribution on $(0,1)$. If $nv_n$ stays in a
+compact subinterval of $(0,\infty)$, then
+$0<\liminf e_n\le\limsup e_n<1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower estimate.}
+Use a row $q$ attaining $v_n$ in Proposition~\ref{prop:near}.
+Eventually it has full support and $r\to1$. Since
+\[
+ 1-\zeta=\frac1{2s}\sum_i
+ \frac{(s q_i-1)^2}{(\sqrt{s q_i}+1)^2},
+\]
+we have $1-\zeta\ge v_n/12$ for all sufficiently large $n$.
+This excludes convergence to zero on any subsequence with $nv_n$
+bounded away from zero. If $nv_n\to\infty$, then $\zeta^n\to0$
+and the support bound gives $e_n\to1$. Equations~\eqref{eq:near-tv}
+and~\eqref{eq:ranktv} prove the ranked assertion. The same bound
+on $A(p)$ gives convergence of the size distribution to uniformity
+by monotonicity of its distribution function.
+
+\smallskip\noindent
+\emph{The small-deviation regime.}
+Under uniform counting in an arbitrary test let $U_j$ be the
+product of the successive factors $sW^{(n)}_{x_l}(Y_l)$. Its
+conditional mean multiplier is one and the conditional second
+moment of the multiplier is at most $1+v_n$. Hence
+$\E_{\rm u}(U_n-1)^2\le(1+v_n)^n-1=:V_n$.
+If $nv_n\to0$ then $V_n\to0$. Take $a=1-V_n^{1/3}$ when
+$0<V_n<1$. By Lemma~\ref{lem:pack}, plans of equal weight $a/K$
+can cover mass
+\[
+ a\min_\sigma\E_{\rm u}\lfloor U_n/a\rfloor
+ \ge a\min_\sigma\PP_{\rm u}(U_n\ge a)\ge a(1-V_n^{1/3}).
+\]
+The residual mass $m$ tends to zero. Completing greedily costs
+at most $-(1-m)\ln a+m(1-\ln m)$ in excess natural units.
+If $V_n=0$ use the uniform seed directly. This proves the
+sufficiency in~\eqref{eq:flat}. For a ranked list with $p_i\le1/K$,
+its total variation distance from the uniform list equals
+$1-\sum_{i\le K}p_i$. This is at most $1-K\sum_i p_i^2$,
+since assigning weights at most one of total $K$ to a decreasing
+list gives a largest sum on its first $K$ entries. Use the weights
+$Kp_i$. Finally $1-K\sum_i p_i^2=\E(1-S)\le\mathcal E(p)$.
+
+\smallskip\noindent
+\emph{A strict gap at bounded $nv_n$.}
+Fix a subsequence with $nv_n\le L<\infty$. We show that even
+the greedy seed has excess uniformly below one in natural units.
+Write $a=1-\eta$, $0<\eta<1/4$, and $b=5/4$.
+For every adaptive test, uniformly along this subsequence,
+\begin{equation}\label{eq:band}
+ \PP_{\rm u}(a\le U_n\le b)\ge 4\eta e^{-2BL}-o(1),
+ \qquad B=b^2(4\pi)^2/2 .
+\end{equation}
+To see this, use $\phi(x)=\sin(\pi(x-a)/(b-a))$ on $[a,b]$
+and zero outside. Inside the band the next displacement $D$ has
+conditional mean zero, second moment at most $b^2v_n$ and
+$|D|\le b\sqrt{s v_n}$. Eventually a single step from the band
+cannot go farther than $b-a$ beyond either endpoint. There the
+untruncated sine is nonpositive. Taylor expansion of that sine
+through second order therefore gives
+\[
+ \E_{\rm u}[\phi(U_{j+1})\mid\mathcal F_j]
+ \ge (1-Bv_n)\phi(U_j)-C_s v_n^{3/2}
+\]
+for a constant depending only on $s$, since $1/(b-a)\le4$.
+Outside the band nonnegativity suffices. Iterate, using
+$nv_n^{3/2}\to0$, $(1-Bv_n)^n\ge e^{-2BL}$ eventually and
+$\phi(1)\ge 2\eta/(b-a)\ge4\eta$. This proves~\eqref{eq:band}.
+
+Let $p$ now be the greedy list. Immediately after removing all
+weights strictly larger than $a/K$, no further such weight fits.
+Choose a bounding test with every residual leaf at most $a/K$.
+At a leaf of normalized original mass $u$, each removal contributes
+at most one in normalized units. Thus the count of earlier removals
+there is at least $\lceil u-a\rceil$. Every removal meets the test
+once, whence
+\[
+ N_p(a)\ge\E_{\rm u}\lceil U_n-a\rceil .
+\]
+The estimate~\eqref{eq:band} holds on the open band $(a,b)$ as
+well, since $\phi$ vanishes at both endpoints. On that open band $\lceil u-a\rceil=1\ge u-a+1/2$. Elsewhere use
+$\lceil u-a\rceil\ge u-a$. Thus
+\[
+ N_p(a)\ge \eta+2\eta e^{-2BL}-o(1).
+\]
+Choose a fixed $\eta$ small enough that
+$-\ln(1-\eta)<\eta+\eta e^{-2BL}$. Then $N_p(a)$ exceeds
+$-\ln a$ by a fixed positive amount for large $n$.
+Since $N_p$ is nonincreasing, the gap persists on a fixed interval
+just to the left of $a$. By~\eqref{eq:rank} this keeps $A(p)$
+bounded away from zero. For the greedy seed $F(t)\le t$, so
+$A(p)=1-\mathcal E(p)$. This proves $\limsup e_n<1$ on every
+such subsequence and finishes the proof.
+\end{proof}
+
+\begin{example}\label{ex:near}
+For one fair row and one row $(1/2-\epsilon,1/2+\epsilon)$,
+$v_n=4\epsilon^2$. For large $n$, bias $n^{-3/4}$ gives vanishing excess,
+whereas $n^{-1/4}$ gives limiting excess $\log e$ bits, although
+both biases vanish. At $\epsilon=1/2048$ and $n=2^{28}$,
+$r=1023/1024$ and
+$\zeta^2=(1+\sqrt{1-2^{-20}})/2\le1-2^{-22}$.
+Hence $\zeta^n\le e^{-32}<2^{-32}$. Equations~\eqref{eq:near}
+and~\eqref{eq:near-tv} imply
+\[
+ 1.44128 < E_n(W) < 1.44270\quad\text{bits},\qquad
+ \|p-\gamma_K\|_{\rm TV}<0.001954
+\]
+for every entropy minimizer $p$, using~\eqref{eq:ranktv} and
+$1-(K-1)\ln(K/(K-1))\le1/K$. These are analytic inequalities
+with finite arithmetic certificates. No tree of this size was built.
+\end{example}
+
+\subsection{The leading term when the excess vanishes}\label{sec:small}
+
+The small-deviation implication of Theorem~\ref{th:transition}
+admits a sharper form. A first-order estimate of the missing mass
+is insufficient by itself. The uniform row forces each deficit to
+be filled by additional atoms in the very same output group.
+
+\begin{theorem}\label{th:small}
+In the setting of Theorem~\ref{th:transition} suppose
+$h_n=\sqrt{nv_n}>0$ and $h_n\to0$ as $n\to\infty$.
+Then
+\begin{equation}\label{eq:sharp-small}
+ E_n(W^{(n)})\sim\sqrt{2/\pi}\,h_n\log(1/h_n).
+\end{equation}
+The greedy seed has the same leading excess.
+\end{theorem}
+
+\begin{proof}
+Fix $n$ and abbreviate $h_n$ to $h$. For the uniform counting
+process of a test define
+\[
+ A_n(t)=\sup_\sigma\PP_{\rm u}\{\min_{0\le j\le n} U_j\le t\},
+ \qquad m_n=\int_0^1 A_n(t)\,dt .
+\]
+We first prove
+\begin{equation}\label{eq:area}
+ m_n/h\longrightarrow\sqrt{2/\pi}.
+\end{equation}
+
+\smallskip\noindent
+\emph{A uniform crossing estimate.}
+Write $D_l=sW_{x_l}^{(n)}(Y_l)-1$ and set
+$X_j=-\sum_{l\le j}D_l/h$, $M_j=(1-U_j)/h$. Under uniform
+counting the $D_l$ have conditional mean zero, conditional second
+moment at most $v_n$ and magnitude at most $\sqrt{s v_n}$.
+By orthogonality,
+\[
+ \E_{\rm u}(M_n-X_n)^2
+ \le \frac1n\sum_{l=1}^n \E_{\rm u}(U_{l-1}-1)^2
+ \le (1+v_n)^n-1=O(h^2).
+\]
+The difference is a martingale, so its maximum absolute value
+converges to zero in probability uniformly over tests, by stopping
+its square at a first crossing.
+
+For $z>0$ the supremum of $\PP_{\rm u}(\max_j X_j\ge z)$
+converges to $2\Phi(-z)$, where $\Phi$ is the standard normal
+distribution function. Here is a direct comparison, including
+the effect of adaptive choices. For $\eta>0$ and $c\ge z$ use
+\[
+ L(u,x)=2\Phi\big((x-c)/\sqrt{1+\eta-u}\big),\qquad 0\le u\le1 .
+\]
+We have $L_u+L_{xx}/2=0$ and $L_{xx}\ge0$ for $x<c$.
+Stop at the first $X_j\ge z$, or at $n$ if no crossing occurs.
+Before stopping, the conditional expected increment of $L(j/n,X_j)$
+is at most $O_{s,\eta}(n^{-3/2})$. Indeed the linear spatial term
+has mean zero, the quadratic term uses variance at most $1/n$,
+and the step has magnitude at most $\sqrt{s/n}$. The required
+derivatives are bounded for fixed $\eta$. If a variance-maximizing
+row is used at every step, the absolute expected increment obeys
+the same bound.
+
+With $c=z$ the stopped value is at least one on crossing and
+nonnegative otherwise. Summing and letting $n\to\infty$ then
+$\eta\downarrow0$ gives the upper limit. For the maximizing row
+take $c=z+\xi$, $\xi>0$. Eventually the overshoot is less than
+$\xi$, so on crossing the stopped value is at most one.
+Without a crossing its terminal value is at most
+$2\Phi(-\xi/\sqrt\eta)$. This gives the lower limit by sending
+$n\to\infty$, $\eta\downarrow0$ and then $\xi\downarrow0$.
+
+The uniform martingale comparison and continuity in $z$ now give
+$A_n(1-hz)\to2\Phi(-z)$. Extend the left side by zero for $hz>1$.
+Stopping $M_j^2$ at the first crossing and using
+$\E_{\rm u}M_n^2\le((1+v_n)^n-1)/h^2\le2$ eventually gives the
+integrable bound $\min(1,2/z^2)$. Integration over $z>0$ proves
+\eqref{eq:area}, since $\int_0^\infty 2\Phi(-z)\,dz=\sqrt{2/\pi}$.
+
+\smallskip\noindent
+\emph{A greedy upper bound.}
+For the greedy seed $p$, a test just after the last removal above
+$t/K$ has residual leaf masses at most $t/K$. Each leaf of
+normalized original mass greater than $t$ has been visited at
+least once. Thus $N_p(t)\ge1-A_n(t)$. The mass $R$ after the
+first $K$ atoms satisfies
+\[
+ R=\int_0^1 (1-N_p(t))_+\,dt\le m_n.
+\]
+The first $K$ atoms contribute at most $R$ in excess natural
+units since $-x\ln x\le1-x$ on $[0,1]$. The remaining greedy
+part contributes at most $R(1-\ln R)$ by the residual support
+bound. Hence $\mathcal E(p)\le m_n(2-\ln m_n)$.
+
+\smallskip\noindent
+\emph{The cost of filling a uniform output group.}
+For any seed, run the test maximizing $A_n(t)$ until the first
+crossing and switch to the uniform row thereafter. The argument
+of Proposition~\ref{prop:near} gives $F(t)\ge r_n t A_n(t)$
+with $r_n=\min_{x,i}sW_x^{(n)}(i)\to1$. Put
+$a=h\ln(1/h)$. For all large $n$ this lies in $(0,1/2)$.
+The integrable bound used in~\eqref{eq:area} gives
+$\int_0^{1-a}A_n(t)\,dt\le2h^2/a=o(h)$. Consequently
+\begin{equation}\label{eq:small-loss}
+ \E\min(1-S,a)=\int_{1-a}^1 F(t)\,dt\ge (1-o(1))m_n .
+\end{equation}
+
+Partition the atoms by their all-uniform output. Each of the $K$
+groups has mass $1/K$. In group $i$ let the largest conditional
+mass be $1-d_i$ and the conditional entropy in natural units be $H_i$.
+Then $H_i\ge-\ln(1-d_i)\ge d_i$ and
+$H_i\ge\ln(1/a)\min(d_i,a)$. For the latter, first distinguish
+the largest atom from the rest and use monotonicity of binary
+entropy up to $1/2$. When $d_i>1/2$, the first inequality gives
+$H_i\ge\ln 2$. Within group $i$, the largest atom contributes at
+most $\min(d_i,a)$ to the conditional mean in~\eqref{eq:small-loss}
+and all others contribute at most $a d_i$ together. Averaging gives
+\[
+ \E\min(1-S,a)\le
+ \big(1/\ln(1/a)+a\big)\mathcal E(p),
+ \qquad \mathcal E(p)=K^{-1}\sum_i H_i .
+\]
+Since $\ln(1/a)\sim\ln(1/h)$, this matches the greedy upper bound
+to first order. Converting natural units back to bits proves
+\eqref{eq:sharp-small}.
+\end{proof}
+
+In particular, for a fair coin and a coin of bias $\epsilon_n$
+with $0<\sqrt n\,|\epsilon_n|\to0$, the leading excess is
+$\sqrt{8/\pi}\,\sqrt n\,|\epsilon_n|\log(1/(2\sqrt n\,|\epsilon_n|))$
+bits. The coefficient does not depend on which sign the bias has.
+
+
+\begin{proposition}\label{prop:halfnormal}
+In Theorem~\ref{th:small} let $p$ be any sequence of feasible
+seed laws whose excess divided by the optimal excess tends to one.
+If $Z$ has this law and $G$ is a standard normal variable, then
+\begin{equation}\label{eq:half}
+ \frac{1-Kp_Z(Z)}{h_n}\ \Longrightarrow\ |G| .
+\end{equation}
+Moreover the smallest possible total variation distance between
+a ranked feasible list and the uniform list on $K$ points is
+asymptotic to $\sqrt{2/\pi}\,h_n$. Greedy removal achieves this
+asymptotic minimum as well.
+\end{proposition}
+
+\begin{proof}
+Put $h=h_n$, $a=h\ln(1/h)$ as above. For $0<z<a/h$,
+\[
+ F(1-hz)\ge r_n(1-hz) A_n(1-hz).
+\]
+Extend both functions of $z$ by zero outside this interval.
+The right side converges in integral and pointwise on $(0,\infty)$
+to $2\Phi(-z)$ by the dominating bound in the proof of
+Theorem~\ref{th:small}. The integral of the left side is
+$\E\min(1-S,a)/h$, which has upper limit $\sqrt{2/\pi}$ by the
+uniform group inequality and the hypothesis on the excess.
+Thus the difference tends to zero in $L^1$. Monotonicity of the
+left side and continuity of the limit give convergence at each
+$z>0$, proving~\eqref{eq:half}.
+
+For the distance assertion take any feasible $p$. Since
+$tN_p(t)\le1-F(t)$, its distance from the uniform list satisfies
+\[
+ \int_0^1(1-N_p(t))_+\,dt
+ \ge \int_{1-a}^1\big(F(t)-(1-t)\big)\,dt
+ \ge (1-o(1))m_n-a^2/2 .
+\]
+The last inequality uses~\eqref{eq:small-loss} for all feasible
+laws. Since $a^2=o(h)$, the greedy upper bound $m_n$ matches.
+\end{proof}
+
+\subsection{Where the limiting cost is discontinuous}
+
+\begin{theorem}\label{th:jump}
+Fix $s\ge2$ output symbols and a finite number of labeled rows,
+one of which is fixed to be uniform. On this space of tables,
+$E_\infty(W)$ is continuous exactly at the tables having no other
+uniform row. Every fixed table has $E_\infty(W)<\log e$ bits.
+At any table with another uniform row, perturbing just that row
+toward it through nonuniform rows gives limiting values tending to
+$\log e$.
+\end{theorem}
+
+\begin{proof}
+First consider a fixed table with at least one nonuniform row.
+Let $d>0$ be the smallest total variation distance of a nonuniform
+row from the uniform row. Under any test, $U_j$ is a martingale.
+At the first nonuniform request the expected value of $(U_j-1)_+$
+conditional on the preceding uniform history is at least $d$.
+By convexity this expectation cannot decrease on continuation.
+On paths never making such a request, $\lfloor U_n\rfloor=1$.
+Partitioning by the first nonuniform request gives
+$\E_{\rm u}\lfloor U_n\rfloor\ge d$, since
+$\lfloor u\rfloor\ge(u-1)_+$.
+Pack weights $1/K$ by Lemma~\ref{lem:pack} and complete greedily.
+This gives
+\begin{equation}\label{eq:fixed-gap}
+ E_\infty(W)\le (1-d)\log(e/(1-d))<\log e .
+\end{equation}
+The all-uniform table has zero excess.
+
+For a fixed horizon the cost is continuous. For the lower limit,
+take a convergent subsequence of optimal distributions on the
+finite set of response trees and use continuity of the prescribed
+path probabilities and of entropy. For the upper limit, at any
+fixed table all its positive leaf probabilities stay at least a
+fraction $1-o(1)$ of their original values under perturbation.
+Scale an optimal distribution by this common fraction. The
+nonnegative residual table can be completed at vanishing extra cost
+by Section~\ref{sec:tree}. This argument also covers zero entries.
+
+If all other rows are nonuniform, the contraction in
+Theorem~\ref{th:multi} can be chosen uniformly in a neighborhood
+by continuity and finiteness. Consequently $E_n$ converges locally
+uniformly and its limit is continuous. The case of just one fixed
+row is immediate. If some other row is uniform, replace it by a
+nearby nonuniform full-support row $q$. At each such table,
+letting $n\to\infty$ in~\eqref{eq:near} gives
+$E_\infty\ge s(\min_i q_i)\log e$, since $\zeta<1$.
+This tends to $\log e$ as $q$ becomes uniform. The strict bound
+at the original table proves discontinuity.
+\end{proof}
+
+In particular, for the two-row example above, writing $W_\epsilon$
+for the table with bias $\epsilon$,
+\[
+ \lim_{\epsilon\downarrow0}\lim_{n\to\infty} E_n(W_\epsilon)=\log e,
+ \qquad
+ \lim_{n\to\infty}\lim_{\epsilon\downarrow0} E_n(W_\epsilon)=0 .
+\]
+Every finite horizon in both limits uses exact sampling.
+The program \texttt{checks/transition.py} tests finite
+instances of the class repacking, universal seed and stopping
+arguments and verifies the numerical inequalities in
+Example~\ref{ex:near}.
+
+
+\section{The critical curve}\label{sec:curve}
+
+We determine the entire transition by a variational formula. Its
+data are packings into a single bin and a scalar differential
+inequality for each supporting direction. The answer is independent
+of the number of output letters, provided that number stays fixed.
+A second formula uses only finite polytope operations and comes with
+an error bound. Neither formula requires evaluating an optimal seed
+entropy as an input.
+
+\subsection{The formula}
+
+Throughout this section excess entropy is in natural units. Write
+\[
+ \phi(r)=r(1-\ln r)\quad(0<r\le1),\qquad
+ \phi(0)=0,\qquad \phi(r)=1\quad(r>1).
+\]
+This function is increasing in the weak sense, concave and
+subadditive. Choose any finite list of sizes
+$A=(a_1,\ldots,a_d)$ with $0<a_i\le1$. For $z\in\mathbb R$ set
+\begin{align}
+ B_A(z)&=\operatorname{conv}\left\{
+ (a_i m_i)_{i=1}^d:\ m_i\in\mathbb Z_{\ge0},\
+                  \sum_i a_i m_i\le e^z\right\},\label{eq:bin}\\
+ J_A(x)&=\sum_i x_i\ln(1/a_i)+\phi\left(1-\sum_i x_i\right)
+ \qquad (x\in B_A(0)).\label{eq:bin-price}
+\end{align}
+Each coordinate $x_i$ measures the mass of one type. At
+the root a size $a_i$ represents an atom of probability $a_i/K$.
+The last term in $J_A$ pays for a greedy completion.
+
+All sets below are nonempty compact convex subsets of the
+nonnegative orthant, closed under coordinatewise decreases within
+that orthant. Write $h_C(p)=\max_{x\in C}p\cdot x$ for the support
+function. It suffices to use $p\ge0$ with $\sum_i p_i=1$, since
+a negative coordinate can be replaced by zero. A weighted sum of
+sets denotes the set of the corresponding weighted sums of points.
+Its support function is the weighted sum of support functions.
+
+For a time horizon $\tau>0$ call a family $H(t,z)$ of such sets
+admissible for $A$ if $H(t,z)\subseteq B_A(z)$ for
+$0\le t\le\tau$, and the support functions $h(t,z,p)$ satisfy
+\begin{equation}\label{eq:heat-set}
+ \partial_t h\le0,\qquad
+ \partial_t h\le\mathcal L h,\qquad
+ \mathcal L h=\tfrac12(\partial_{zz}h-\partial_z h).
+\end{equation}
+Require the pure derivatives $h_t,h_{tt},h_z,h_{zz},h_{zzz}$
+to be continuous and bounded in absolute value by $C e^z$ with
+one finite $C$ for all the indicated directions. No mixed
+derivative bound is required. Derivatives at time
+endpoints are one-sided. We do not impose equality at time zero.
+Define
+\begin{equation}\label{eq:curve}
+ \boxed{\displaystyle
+ \mathcal F(\tau)=
+ \inf_{A,H}\ \min_{x\in H(\tau,0)} J_A(x),\qquad
+ \mathcal F(0)=0 .}
+\end{equation}
+The sets in a family must work for all directions simultaneously.
+Optimizing a separate scalar stopping problem for each direction
+can lose this constraint.
+
+\begin{theorem}\label{th:curve}
+Let $W^{(n)}$ be finite tables on a fixed number $s\ge2$ of
+output letters, each containing the uniform row. For $v_n$ as in
+Theorem~\ref{th:transition}, if $nv_n\to\tau\in[0,\infty)$, then
+\begin{equation}\label{eq:curve-limit}
+ C_n(W^{(n)})-n\log s\ \longrightarrow\
+ \mathcal F(\tau)/\ln 2 .
+\end{equation}
+The function $\mathcal F$ is continuous, nondecreasing and
+subadditive. For $0<\tau<\infty$ it lies strictly between zero and
+one, and
+\[
+ \mathcal F(\tau)\sim\sqrt{2/\pi}\,\sqrt{\tau}\ln(1/\sqrt{\tau})
+ \quad(\tau\downarrow0),\qquad
+ \lim_{\tau\to\infty}\mathcal F(\tau)=1 .
+\]
+In particular a fair coin and a coin of bias
+$\epsilon_n\sim b/\sqrt n$ have limiting excess
+$\mathcal F(4b^2)/\ln 2$ bits for any fixed $b\ne0$.
+\end{theorem}
+
+\subsection{Finite convex recursion and integer implementation}
+
+For a fixed table $W$ close to uniform, write
+$D_{xy}=sW_x(y)-1$, $v_x=s^{-1}\sum_y D_{xy}^2$,
+$v=\max_x v_x$ and $\mu=\sqrt{s v}$. Assume $\mu\le1/2$.
+Let $P_x$ average a function of $z$ over translations by
+$\ln(1+D_{xy})$ with weights $1/s$. Use the same convention for
+sets, with weighted sums. Define
+\begin{equation}\label{eq:poly}
+ F^A_0(z)=B_A(z),\qquad
+ F^A_{j+1}(z)=\bigcap_x P_x F^A_j(z),\qquad
+ Z_A(n,W)=\min_{x\in F^A_n(0)}J_A(x).
+\end{equation}
+The uniform row makes these sets decreasing in $j$. They are
+increasing in $z$. Each has total mass at most $e^z$.
+At a node with $j$ steps remaining, $e^z$ is the path probability
+times $s^{n-j}$. The coordinates describe masses normalized by
+the same factor, or equivalently the sum of sizes divided by $s^j$.
+Copying at an input and partitioning at an output thus give
+exactly the intersection and averaging operations. In particular
+any actual packing of atoms of these sizes belongs to the recursion.
+The converse at a fixed horizon need not follow from convexity.
+
+Write $e(n,W)=(C_n(W)-n\log s)\ln2$. For an integer $L\ge3$ put
+\[
+ q=1-1/L,\qquad a=-\ln q,\qquad
+ A_L=(1,q,\ldots,q^{L^2}),\qquad \eta_L=a+\phi(2/L).
+\]
+
+\begin{lemma}\label{lem:grid}
+For the grid above, $Z_{A_L}(n,W)\le e(n,W)+\eta_L$.
+For any finite list $A$ and any integer $0\le m\le n$,
+\begin{equation}\label{eq:implement}
+ e(n,W)\le Z_A(n,W)+\lambda+
+ \phi\left(1-e^{-\lambda}+d(d+1)s^{-m}\right),
+ \qquad \lambda=-m\ln(1-\mu).
+\end{equation}
+In particular the added cost in~\eqref{eq:implement} tends to
+zero for fixed $d$ when $m\to\infty$ and $m\mu\to0$.
+\end{lemma}
+
+\begin{proof}
+For a finite optimal seed the mass $r$ of the atoms with
+$Kp_i\le u$ satisfies $r\le e u$, where $e$ here is the base of
+natural logarithms. Indeed these atoms pay at least $r\ln(1/u)$
+in excess. Removing them leaves a residual that can be completed
+for at most $\phi(r)$ by the support estimate. Optimality gives
+the claim. Discard sizes below $q^{L^2}$, of mass at most
+$e^{1-L}\le 1/L$, and round each remaining size down to the grid.
+The rounding loses at most $1/L$ further mass and increases the
+retained contribution by at most $a$. The rounded collection is
+an actual partial packing, proving the first assertion.
+
+For the converse choose $x\in F^A_n(0)\subseteq F^A_{n-m}(0)$.
+Using the latter membership, split the vector recursively for each
+requested row over the first $n-m$ steps. At each resulting node
+with state $z$ the vector belongs to $B_A(z)$. Express it as a
+convex combination of at most $d+1$ integer configurations, by
+eliminating affine dependencies among any larger number.
+For each coefficient $w$ put its configuration into
+$\lfloor s^m w\rfloor$ distinct bins among the $s^m$ suffix words.
+Leave unused bins empty. Each bin now specifies a suffix output
+word regardless of future requests. Reduce every size by the
+common factor $e^{-\lambda}$. All complete leaf capacities are
+respected because every suffix multiplier is at least $1-\mu$.
+
+In the original size units, each coordinate has lost at most
+$(d+1)e^z/s^m$ at that node. Propagate integer lists upwards,
+separately for each type, by concatenating at outputs and truncating
+to the shortest common length at inputs. Equal-type labels can be
+matched arbitrarily across input choices. The normalized loss per
+coordinate is bounded by $(d+1)e^z/s^m$ at every earlier node as
+well, since $P_x e^z=e^z$. Thus at the root at most
+$d(d+1)s^{-m}$ mass has been dropped before scaling.
+The retained contribution increases by at most $\lambda$.
+Complete the nonnegative residual greedily and use subadditivity
+of $\phi$. Minimizing over $x$ proves~\eqref{eq:implement}.
+\end{proof}
+
+\begin{example}\label{ex:poly}
+For $n=4$, $A=(7/8,1/2)$ and the two rows
+$(1/2,1/2)$ and $(7/16,9/16)$, the maximal vertices of
+$F^A_4(0)$ are $(0,19/32)$, $(7/16,1/4)$ and $(35/128,7/16)$.
+Including the other vertices in the minimization gives
+$1.309521892<Z_A(4,W)/\ln2<1.309521893$ bits.
+This is a finite two-size objective. Its numerical value alone
+does not estimate the limiting curve. The rational implementation
+in \texttt{checks/packing.py} intersects the downward convex hulls
+by imposing their supporting inequalities.
+\end{example}
+
+\subsection{Comparison with the differential inequalities}
+
+A support comparison with additive error $\xi$ in the normalized
+directions means that every point of the first set belongs to
+the second after replacing its coordinates $x_i$ by
+$(x_i-\xi)_+$. Indeed, separation gives inclusion in the second
+set plus the box $[-\xi,\xi]^d$, using positive parts of directions
+and homogeneity. Downward closure gives the assertion. The same
+trimmed point works in an intersection. This last fact keeps errors
+from being multiplied by the number of input rows.
+
+\begin{lemma}\label{lem:comparison}
+Suppose a smooth family $H$ on $[0,nv]$ satisfies all the admissibility
+conditions with derivative bound $C e^z$, except that the second
+inequality of~\eqref{eq:heat-set} may read
+$\partial_t h\le\mathcal L h+\kappa e^z$ for $\kappa\ge0$.
+For $v>0$,
+\begin{equation}\label{eq:trim}
+ Z_A(n,W)\le\min_{x\in H(nv,0)}J_A(x)
+       +\phi\big(dnv(\kappa+5C\mu)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Taylor expansion gives
+\[
+ |P_xh-h-v_x\mathcal L h|\le 4C e^z v_x\mu .
+\]
+Indeed the function $u\mapsto h(t,z+\ln(1+u),p)$ has third
+derivative $(h_{zzz}-3h_{zz}+2h_z)/(1+u)^3$ evaluated at the
+shifted point, bounded by $24 C e^z$ for $|u|\le1/2$. The linear
+term averages to zero. Since $0\le v_x\le v$ and $h_t\le0$,
+$v h_t\le v_x(\mathcal L h+\kappa e^z)$. A time expansion with
+error at most $C e^z v^2/2$ gives
+\[
+ h(t+v,z,p)\le P_xh(t,z,p)+v(\kappa+5C\mu)e^z .
+\]
+By induction every point of $H(jv,z)$ fits $F^A_j(z)$ after a
+coordinate trim of $jv(\kappa+5C\mu)e^z$. The base case follows
+from the bin constraint. For the step, the previous error averages
+unchanged under $P_x$ and the new bound holds for every row. Apply
+the box comparison before intersecting. At the root trimming
+decreases the linear part of $J_A$ and raises the remaining cost
+by at most the stated amount.
+\end{proof}
+
+\begin{lemma}\label{lem:smoothing}
+Use a source table with largest variance $w>0$ and
+$\nu=\sqrt{s_{\rm src}w}\le1/2$. Fix $0<a\le1$ and denote the
+scaled list $e^{-a}A$ by $A'$. There is a family $H$ for $A'$
+as in Lemma~\ref{lem:comparison} for all nonnegative times, with
+\[
+ C=(12/a)^3,\qquad \kappa=5C\nu,\qquad
+ H(t,0)\supseteq e^{-a} F^A_N(0)\quad\text{if }Nw\ge t+a.
+\]
+The discrete sets on the right are for the source table.
+\end{lemma}
+
+\begin{proof}
+Use $f(t,z,p)=h_{F^A_{\lfloor t/w\rfloor}(z)}(p)$.
+It is measurable directly from
+the locally finite step functions in the recursion. Let $k$ be the
+density of a sum of six independent uniforms on $[0,a/6]$. Define
+\begin{equation}\label{eq:smooth}
+ h(t,z,p)=e^{-a}\iint k(r)k(y) f(t+r,z+y,p)\,dr\,dy .
+\end{equation}
+This is a support function, as follows by averaging support functions
+of the finitely many sets met locally. The sets are downwards closed.
+Since $e^{-a} B_A(z+a)=B_{A'}(z)$, the bin constraint holds.
+Monotonicity proves the root inclusion and $h_t\le0$.
+For $0\le j\le4$, the $L^1$ norm of the $j$th derivative of $k$
+is at most $(12/a)^j$. Differentiate one uniform factor per
+derivative, replacing it by the difference of two point masses
+times $6/a$, and convolve the remaining factors. This gives the
+required regularity and bounds because $f(t,z+y,p)\le e^{z+a}$.
+In particular a derivative of orders $i,j$ in $t,z$ has bound
+$(12/a)^{i+j}e^z$ for $i+j\le4$. This follows by moving both
+derivatives onto the translated kernels. Their translates are
+continuous in $L^1$, using a local extension by zero for negative
+times. Thus $C$ suffices for the pure derivatives through order
+three, and the fourth-order bounds can be used separately for
+compactness.
+
+For a source row attaining $w$, the discrete recursion gives
+$f(t+w,z,p)\le P_x f(t,z,p)$. Translation commutes with smoothing.
+Taylor expansion on the two sides as above gives
+$h_t\le\mathcal L h+5C\nu e^z$.
+\end{proof}
+
+\subsection{Proof of the formula and an effective evaluation}
+
+For a fixed table the excess is nondecreasing in the horizon by
+conditioning on an initial uniform request. It is subadditive by
+using independent seeds for consecutive blocks. A useful continuous
+modulus is
+\[
+ b(t)=\min\{1,2\sqrt{e^t-1}\},\qquad
+ \omega(t)=\min\{1,b(t)+\phi(b(t))\}.
+\]
+For every horizon $j$, $e(j,W)\le\omega(jv)$. Indeed stopping
+$(U_l-1)^2$ at the first crossing in the proof of
+Theorem~\ref{th:small} bounds the crossing probability at level
+$1-x$ by $\min(1,(e^{jv}-1)/x^2)$. Its integral over $0<x<1$
+is at most $b(jv)$. Use the greedy upper bound there and the
+support estimate. In particular changing a horizon by $j$ steps
+changes the excess by at most $\omega(jv)$.
+
+\begin{proof}[Proof of Theorem~\ref{th:curve}]
+The case $\tau=0$ follows from the modulus. Assume $\tau>0$.
+By the same modulus it suffices to take horizons
+$N=\lfloor\tau/v\rfloor$ along any sequence of tables with $v\to0$
+through positive values. Fix an admissible family on $[0,\tau]$.
+By nesting $H(\tau,0)\subseteq H(Nv,0)$. Apply
+Lemma~\ref{lem:comparison} with $\kappa=0$ and then
+Lemma~\ref{lem:grid} with $m=\lfloor v^{-1/4}\rfloor$. The errors
+vanish. Taking the infimum gives $\limsup e(N,W)\le\mathcal F(\tau)$.
+
+For the reverse inequality take a subsequence approaching the
+lower limit. Fix an integer $L\ge3$, set $a=-\ln(1-1/L)$ and extend to
+$N'=\lceil(\tau+a)/v\rceil$ steps. Choose $x$ minimizing
+$J_{A_L}$ in the recursion at this extended horizon.
+Lemma~\ref{lem:smoothing} puts $e^{-a}x$ in $H(\tau,0)$ for the
+scaled list. It costs at most $J_{A_L}(x)+a+\phi(1-e^{-a})$,
+by direct substitution in~\eqref{eq:bin-price}.
+
+Pass to a further subsequence on which the points and the smoothed
+support functions converge, including the derivatives used in
+\eqref{eq:heat-set}. Here are details of the compactness step.
+On compact rectangles the derivative bounds through order four
+from~\eqref{eq:smooth} give equicontinuity in $t,z$. The same
+bounds give uniform Lipschitz constants in $p$ for the derivatives,
+by taking differences of support functions inside the integral
+before differentiating the kernels. A diagonal subsequence over
+compact rectangles and the compact direction simplex gives locally
+uniform convergence. The limit is a support function in each
+fiber, since the sets lie in a fixed compact box locally and the
+support comparisons pass to the limit. Equivalently extend by
+positive homogeneity and positive parts and use separation.
+The limiting family satisfies the bin constraint and both differential
+inequalities since $\nu\to0$. The limiting root point belongs to it.
+
+Using Lemma~\ref{lem:grid} and the modulus now gives
+\[
+ \mathcal F(\tau)\le\liminf e(N,W)
+        +\omega(a)+\eta_L+a+\phi(1-e^{-a}).
+\]
+Let $L\to\infty$. This proves the limit without selecting any
+particular rate at which the rows approach uniformity.
+
+Monotonicity, subadditivity and the modulus pass to the limit by
+using the same two-row tables for any finite set of clock times,
+rounding the horizons with an error of at most one step.
+Theorem~\ref{th:transition} gives strict separation at positive
+finite times. For any sequence of times tending to zero, choose
+two-row tables with $nv=\tau$ exactly and $n$ so large that the
+excess differs from $\mathcal F(\tau)$ by at most $\tau$ and
+$n\to\infty$. Theorem~\ref{th:small} yields the stated equivalent.
+For times tending to infinity choose $n$ large enough that $v\to0$
+and the error tends to zero. Theorem~\ref{th:transition} then gives
+the other endpoint.
+\end{proof}
+
+\begin{proposition}\label{prop:effective}
+Take an integer $L\ge3$, $a=-\ln(1-1/L)$, $C=(12/a)^3$ and
+$\widetilde A_L=(1,q,\ldots,q^{L^2+1})$ with $d=L^2+2$.
+For a table as in~\eqref{eq:poly} with $t=nv>a$ put
+$Z=Z_{\widetilde A_L}(n,W)$. Then
+\begin{equation}\label{eq:critical-error}
+ |Z-\mathcal F(t)|\le
+ \eta_L+\omega(a)+a+\phi(1-e^{-a})+\phi(5dCt\mu).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the given finite table as source in Lemma~\ref{lem:smoothing}
+with list $\widetilde A_L$ and time $t-a$. Transfer the smoothed
+family to two-row target tables of clock time exactly $t-a$ and
+vanishing step variance by Lemma~\ref{lem:comparison}. Apply
+\eqref{eq:implement} with the vanishing error choice of $m$.
+In the limit,
+\[
+ \mathcal F(t-a)\le Z+a+\phi(1-e^{-a})+\phi(5dCt\mu).
+\]
+For the other direction, take two-row sources of clock time exactly
+$t+a$ and vanishing variance. Apply Lemma~\ref{lem:grid} to the
+source with list $A_L$, smooth and transfer to the given finite
+table at time $t$. The scaled source list is contained in
+$\widetilde A_L$, so the extra coordinate can be set to zero.
+This gives $Z\le\mathcal F(t+a)+\eta_L+a+\phi(1-e^{-a})+
+\phi(5dCt\mu)$. The modulus finishes both estimates.
+\end{proof}
+
+For example take a binary row with multipliers $1\pm1/M$ and a
+uniform row, with $M=L^7$. Given a computable $\tau>0$, approximate
+$\tau M^2$ by a rational within $1/4$ and round that rational to a
+nearest integer $n$. Then $|n/M^2-\tau|\le M^{-2}$ and, for all
+sufficiently large $L$, $t=n/M^2>a$. Adding $\omega(M^{-2})$ to
+the right side of~\eqref{eq:critical-error} bounds the error at
+$\tau$. All errors tend to zero as $L\to\infty$.
+Every bin capacity in this
+recursion can be tracked as a rational $e^z$ without logarithms.
+The sets are rational polytopes. Since $J_A$ is concave, evaluation
+at their root vertices with rational logarithm enclosures suffices.
+This supplies an arbitrarily accurate finite evaluation rule. The
+worst-case bounds and the number of vertices make this rule expensive.
+
+
+\subsection{A closed formula for the crossing probabilities}
+
+An explicit scalar calculation gives useful checks on the curve
+without high-dimensional polytope operations. Let $\varphi$ denote
+the standard normal density and $\overline\Phi=1-\Phi$. Put
+\begin{align}
+ G(t,z)&=\Phi\left(\frac{t/2-z}{\sqrt t}\right)
+        +e^z\Phi\left(\frac{-t/2-z}{\sqrt t}\right),\label{eq:hitting}\\
+ m(t)&=1-(2+t/2)\overline\Phi(\sqrt t/2)
+                +\sqrt t\,\varphi(\sqrt t/2).\label{eq:area-closed}
+\end{align}
+
+\begin{proposition}\label{prop:hitting}
+In Theorem~\ref{th:curve} with $\tau>0$, for $z>0$ the maximal
+crossing probability $A_n(e^{-z})$ of Section~\ref{sec:small}
+converges to $G(\tau,z)$. Consequently
+\begin{equation}\label{eq:area-curve}
+ m(\tau)\le\mathcal F(\tau)\le
+ \min\{1,m(\tau)+\phi(m(\tau))\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Direct differentiation gives $G(t,0)=1$ and
+\[
+ G_t=(G_{zz}-G_z)/2
+ = zt^{-3/2}\varphi((t/2-z)/\sqrt t)\ge0
+ \qquad(z>0).
+\]
+For $z>0$ the function tends to zero at $t=0$ and to one as
+$t\to\infty$. It is decreasing in $z$ there, as follows by
+differentiating and using $\overline\Phi(x)\le\varphi(x)/x$ for
+$x>0$, obtained by integrating $u\varphi(u)/x$ over $u\ge x$.
+
+Under uniform counting stop at the first $z+\ln U_j\le0$, or at
+$n$ if there is no crossing. For fixed $\eta>0$ evaluate
+$G(\eta+(n-j)v,z+\ln U_j)$ up to that time. The expected increment
+before stopping is at most $O_{\eta,\tau}(v\mu+v^2)$ for any test,
+by the same expansion as in Lemma~\ref{lem:comparison} and
+$v_x\le v$. The needed derivatives are bounded for time in
+$[\eta,\eta+\tau+1]$ and space in $[-1,\infty)$ by the Gaussian
+formula. With the largest-variance row throughout, the absolute
+expected increment has the same bound. On crossing the overshoot
+in log space is at most $2\mu$, so the stopped value is $1+o(1)$
+there. Nonnegativity gives the upper limit $G(\tau+\eta,z)$.
+For the lower bound use the largest-variance row and shift the
+space argument by a fixed $\xi>0$ while keeping the same stopping
+rule. The stopped value is then at most one on crossing for large
+$n$, and at most $G(\eta,\xi)$ otherwise. Summing the errors,
+letting $n\to\infty$, then $\eta\downarrow0$ and $\xi\downarrow0$,
+proves the limit.
+
+Integrating under $x=e^{-z}$ gives
+$\lim m_n=\int_0^\infty e^{-z}G(\tau,z)\,dz=m(\tau)$.
+For the first term integrate by parts, using
+$e^{-z}\varphi((\tau/2-z)/\sqrt\tau)
+=\varphi((\tau/2+z)/\sqrt\tau)$. The second integral is
+$\sqrt\tau\int_{\sqrt\tau/2}^\infty\overline\Phi(y)\,dy$.
+The bound $F(x)\ge r_n xA_n(x)$ with $r_n\to1$ gives the lower
+estimate in~\eqref{eq:area-curve}. The greedy remainder estimate
+of Theorem~\ref{th:small} gives the upper one.
+\end{proof}
+
+For example,
+\begin{equation}\label{eq:two-points}
+ \mathcal F(1/25)/\ln2<0.843,\qquad
+ \mathcal F(4)/\ln2>1.2253 .
+\end{equation}
+These are one-sided bounds for the curve. They bracket the
+\emph{value} $c_*$ between two different clock times.
+For $\W$ itself $v=1/4$ stays fixed. Substituting $nv$ into the
+critical curve would eventually exceed even the certified upper
+bound for $c_*$. Section~\ref{sec:integer} keeps the discrete steps.
+
+\subsection{An explicit separation from the crossing area}\label{sec:strict}
+
+The closed expression $m(t)$ misses a positive part of the cost
+at \emph{every} finite positive time. The following bounds use
+only elementary functions and the Gaussian distribution.
+
+\begin{theorem}\label{th:strict}
+For $0<t<\infty$ put
+\[
+ a_t=\frac{\sqrt t\,e^{-3t}}{8(1+\sqrt t)},\qquad
+ \Lambda=\frac18+\frac{\pi^2}{2\ln^2 2},\qquad
+ \alpha_t=\frac{\ln 2}{\pi}e^{-\Lambda t}.
+\]
+In natural units,
+\begin{equation}\label{eq:strict-curve}
+ m(t)+\frac{a_t^2}{16}\ \le\ \mathcal F(t)\
+ \le\ \min\left\{m(t)(2-\ln m(t)),\,1-\frac{\alpha_t^3}{6}\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Prices on a uniform group.}
+Let $A(x)=G(t,-\ln x)$ and let $X$ have distribution function
+$xA(x)$ on $[0,1]$, extended by continuity at zero. A bounded
+continuous nonincreasing function $q$ on this interval gives
+\begin{equation}\label{eq:bin-dual}
+ \mathcal F(t)\ge\E q(X)
+ \quad\text{if}\quad
+ \sum_i r_i q(r_i)\le-\sum_i r_i\ln r_i
+ \quad\text{whenever } r_i>0,\ \sum_i r_i=1 .
+\end{equation}
+It suffices to test finite partitions. Indeed apply the condition
+to the conditional probabilities in each all-uniform output group
+of an optimal finite seed. Then $\mathcal E(p)\ge\E q(S)$.
+Integrate $F(x)\ge r_n x A_n(x)$ against $-dq(x)$ and add $q(1)$.
+Proposition~\ref{prop:hitting} and bounded convergence prove
+\eqref{eq:bin-dual}. Also $\E[-\ln X]=m(t)$.
+
+For $0<a\le1/2$ use
+\[
+ q_a(x)=-\ln\max(a,x)+
+ \begin{cases}
+ 0,&0\le x\le1-a,\\
+ \displaystyle\frac{1-x}{x}\ln\frac a{1-x},&1-a<x<1,\\
+ 0,&x=1 .
+ \end{cases}
+\]
+Above $1-a$ its derivative is $-x^{-2}\ln(a/(1-x))\le0$.
+At most one entry can lie above $1-a$. If it equals $x<1$,
+the remaining entries sum to $d=1-x<a$ and contribute slack
+$\sum_{i:r_i\ne x} r_i\ln(a/r_i)\ge d\ln(a/d)$, paying the
+extra term exactly or with room to spare. The singleton is immediate.
+The expected loss from truncating the logarithm below $a$ is
+$\int_0^a A(x)\,dx\le aA(a)$. The density of $X$ is at least $A(x)$,
+so the gain above $1-a$ is at least
+$A(1-a)\int_0^a y\ln(a/y)\,dy=A(1-a)a^2/4$. In particular
+\begin{equation}\label{eq:free-cut}
+ \mathcal F(t)\ge m(t)+A(1-a)a^2/4-aA(a).
+\end{equation}
+Take $a=a_t$. Since $-\ln(1-a)\le\sqrt t/7$,
+$A(1-a)\ge\Phi(-1/7)>2/5$. Completing the square in the normal
+exponential moment gives $\Phi(-u)\le\exp(-ku+k^2/2)$ for $k>0$.
+Use $k=3\sqrt t$ and $4\sqrt t$ in the two respective terms
+of~\eqref{eq:hitting}. This gives
+$A(a)\le2a^3e^{6t}\le a/32$. The lower bound follows since
+$1/10-1/32>1/16$.
+
+\smallskip\noindent
+\emph{Quantifying the upper gap.}
+For $3/4\le x<1$ use the greedy list and its bounding test from
+Theorem~\ref{th:transition}, so that
+$N_p(x)\ge\E_{\rm u}\lceil U_n-x\rceil$.
+Let $\ell=\ln((1+x)/x)\in[\ln2,1]$ and take
+\[
+ f(u)=\sqrt u\sin\!\left(\frac{\pi\ln(u/x)}{\ell}\right)
+ \quad(x\le u\le 1+x),\qquad f(u)=0\quad\text{elsewhere}.
+\]
+For every $u>0$,
+\[
+ \frac{\ln2}{2\pi}f(u)\le\lceil u-x\rceil-(u-x).
+\]
+In the open band this follows from
+$\sin(\pi\ln(u/x)/\ell)\le\pi\ln((1+x)/u)/\ell$,
+$\ln((1+x)/u)\le(1+x-u)/x$ and $\sqrt u\le\sqrt2$.
+Inside the band the uncut sine expression satisfies
+\[
+ \tfrac12 u^2 f''(u)=-\left(\tfrac18+\pi^2/(2\ell^2)\right)f(u).
+\]
+For large $n$ a step from the band landing outside it sees a
+nonpositive value of the uncut expression. Taylor expansion on
+a fixed neighborhood, using conditional mean multiplier one,
+variance at most $v_n$ and displacement of the multiplier at most
+$\sqrt{s v_n}$, gives a conditional lower bound
+$(1-\Lambda v_n)f(U_j)-O_s(v_n^{3/2})$ for the next expected
+value. Outside the band use nonnegativity. Iteration gives
+$\liminf_n\E_{\rm u} f(U_n)\ge e^{-\Lambda t}f(1)$.
+Since $\ln(1/x)/\ell\le1/2$, we have $f(1)\ge2(1-x)$.
+Consequently $\liminf_n N_p(x)\ge(1+\alpha_t)(1-x)$.
+
+Integration by parts in~\eqref{eq:size} gives
+\[
+ N_p(x)+\ln x=\frac{x-F(x)}x-\int_x^1\frac{y-F(y)}{y^2}\,dy .
+\]
+For the greedy list $F(x)\le x$. Thus
+$1-\mathcal E(p)\ge\int_0^1(N_p(x)+\ln x)_+\,dx$.
+Use $x=1-z$ with $0<z<\alpha_t<1/4$ and
+$-\ln(1-z)\le z+z^2$. Fatou's lemma bounds the limiting lower
+gap by at least $\int_0^{\alpha_t}(\alpha_t z-z^2)\,dz
+=\alpha_t^3/6$. Optimality and~\eqref{eq:area-curve} give the result.
+\end{proof}
+
+\subsection{Bounds at the next order near zero}\label{sec:second}
+
+\begin{proposition}\label{prop:second}
+Let $Z$ be standard normal, $c=\sqrt{2/\pi}$ and
+$D(h)=(\mathcal F(h^2)-ch\ln(1/h))/h$. Then
+\begin{equation}\label{eq:second-order}
+ c-\E[|Z|\ln|Z|]\le\liminf_{h\downarrow0}D(h)
+ \le\limsup_{h\downarrow0}D(h)\le c(2-\ln c).
+\end{equation}
+In particular the remainder after the leading term is $O(h)$.
+\end{proposition}
+
+\begin{proof}
+Use $X,A$ at time $t=h^2$ from the preceding proof and let
+$Y=(1-X)/h$. For fixed $y>0$, the tail
+$(1-hy)A(1-hy)$ converges to $2\Phi(-y)$ as $h\downarrow0$.
+For $0\le hy<1$ it is at most $2\exp(-(y-h/2)_+^2/2)$
+by~\eqref{eq:hitting} and $-\ln(1-hy)\ge hy$.
+It vanishes for $hy\ge1$. Thus all positive moments converge
+and $\E[Y\ln Y]\to\E[|Z|\ln|Z|]$.
+By~\eqref{eq:area-closed}, $m(h^2)=ch+O(h^2)$. Moreover
+\[
+ m(h^2)-h\E Y=\int_0^1 (1-x)A(x)\,dx=O(h^2).
+\]
+Indeed on $x\ge1/2$ use $A(x)\le2xA(x)$ and the tail bound,
+and on $x<1/2$ use monotonicity and the bound at $1/2$.
+Hence $\E Y=c+O(h)$.
+
+Write $H_b(x)=-x\ln x-(1-x)\ln(1-x)$ with continuous endpoints.
+For $0<a<1/2$ the following price satisfies~\eqref{eq:bin-dual},
+\[
+ Q_a(x)=
+ \begin{cases}
+ H_b(a),&x\le1-a,\\
+ \big(H_b(x)-(1-x)H_b(a)\big)/x,&x>1-a .
+ \end{cases}
+\]
+The branches agree and the upper derivative is
+$(\ln(1-x)+H_b(a))/x^2\le0$. If all parts are at most $1-a$,
+concentration into $1-a,a$ minimizes entropy by concavity.
+Otherwise the total price is the binary entropy of the largest
+part, a lower bound by merging all others.
+
+Choose $a=\sqrt h$. The event $hY\ge a$ has exponentially small
+probability in $1/h$. On its complement put $d=hY$ and expand
+\[
+ Q_a(1-d)=d(1-\ln d)
+       +O\big(d^2(1+|\ln d|)+dH_b(a)\big).
+\]
+The expected error is $o(h)$ by the moment bounds, and the
+complementary event contributes $o(h)$ to both bounded expressions.
+Thus $\E Q_a(X)=ch\ln(1/h)+h(c-\E[|Z|\ln|Z|])+o(h)$.
+The upper estimate follows by expanding
+$m(h^2)(2-\ln m(h^2))$ from~\eqref{eq:strict-curve}.
+\end{proof}
+
+\section{An integer formula for the fixed binary constant}\label{sec:integer}
+
+The same bin description yields an exact representation at fixed
+bias if we keep the integer lists until the root. We give a formula
+using only counts and a scalar supporting direction. This also
+controls the size of the computation needed for prescribed accuracy.
+
+\subsection{Why the order of convexification matters}
+
+Take two sizes $3/10$ and $4/10$ for one use of $\W$. Multiply
+normalized capacities and sizes by ten. In total count coordinates
+$(i,j)$, the uniform row packs into bins of capacities $10,10$,
+and the biased row into bins of capacities $5,15$.
+The first row permits $(4,2)$ and $(2,3)$, the second permits
+$(5,1)$ and $(1,4)$. Each pair averages to $(3,5/2)$. Yet every
+integer count vector feasible for both rows satisfies
+\[
+ 2i+3j\le13 .
+\]
+Indeed the maximum feasible $i$ for $j=0,1,2,3,4$ is respectively
+$6,5,3,2,0$, by splitting $j$ between the two bins of each row.
+Thus the common convex relaxation includes a point outside even
+the convex hull of the simultaneous integer choices. This example
+concerns feasible partial lists. It does not by itself show a gap
+in the entropy optimum.
+
+\subsection{A hierarchy of finite count sets}
+
+For a fixed list $A$ let $I_0(u)$ consist of all count vectors
+$m\in\mathbb Z_{\ge0}^d$ with $\sum_i a_i m_i\le u$. Define
+\begin{equation}\label{eq:integer-sets}
+ I_{j+1}(u)=
+ \big(I_j(u)+I_j(u)\big)\cap
+ \big(I_j(u/2)+I_j(3u/2)\big).
+\end{equation}
+Addition here means ordinary set addition, with no convex hull.
+Write
+\[
+ P_j^A=\operatorname{conv}\{(a_i m_i/2^j)_i:m\in I_j(1)\},
+ \qquad P_\infty^A=\bigcap_{j\ge0}P_j^A .
+\]
+These are sets of mass vectors. For the rest of this section
+write $\delta_j=\rho^j/(2(1-\rho))$ with $\rho$ as in
+Theorem~\ref{th:extension}.
+
+\begin{lemma}\label{lem:integer}
+The sets $I_j(1)$ give exactly the feasible partial seed counts at
+sizes $a_i/2^j$ for $\W$. The polytopes $P_j^A$ are decreasing and
+every $x\in P_j^A$ has a $y\in P_\infty^A$ with $0\le y\le x$ and
+$\sum_i(x_i-y_i)\le\delta_j$, uniformly over all finite lists.
+\end{lemma}
+
+\begin{proof}
+With $j$ steps left, a child splits off an integer sublist for each
+output. The uniform multipliers are $1,1$ and the biased multipliers
+are $1/2,3/2$. For each request the same parent list must be
+partitioned. Conversely two partitions with the same total counts
+can be joined by matching labels of each type independently. This
+proves~\eqref{eq:integer-sets} by induction. The uniform choice gives
+$P_{j+1}^A\subseteq P_j^A$ by averaging.
+
+Each $P_j^A$ is closed under coordinatewise decreases. Indeed,
+deleting labels preserves feasibility. For a convex combination
+representing $x$, retain each label of type $i$ independently with
+probability $y_i/x_i$ if $x_i>0$ and zero otherwise. For any
+$0\le y\le x$ the resulting mean is $y$ and is a convex combination
+of feasible vectors. The same closure holds for the intersection
+$P_\infty^A$.
+
+For one extension use two copies at half weight and reserve the
+copy bit for the first uniform request as in
+Theorem~\ref{th:extension}. At an all-biased prefix $h$ of length
+$j$, the available mass is at most $q_h$. Pack these copies in any
+order into successive capacities $q_h/4$ and $3q_h/4$. Discard a
+whole copy if its interval straddles the boundary. This removes
+at most $\min(q_h,2^{-j})/2$ in that group. Discard the corresponding
+seed labels globally. All other input words still satisfy their
+capacity constraints. Hence the total mass lost is at most
+$\rho^j/2$ and no coordinate increases. Taking convex combinations
+preserves this estimate. Iteration and compactness give the asserted
+point in the intersection.
+\end{proof}
+
+\begin{theorem}\label{th:integer}
+For integers $L\ge8$ use the quadratic grid
+$Q_L=((i/L)^2)_{i=1}^L$. For a list $A$ and $0<\lambda\le1$ write
+$p_A(\lambda)=((\ln(a_i/\lambda))_+)_i$. Extend support functions
+to all nonnegative directions by homogeneity. Then
+\begin{equation}\label{eq:integer-exact}
+ \boxed{\displaystyle
+ c_*=\frac1{\ln 2}\inf_{\substack{L\ge8\\0<\lambda\le1}}
+ \left[\lambda-\ln\lambda-
+ h_{P_\infty^{Q_L}}\big(p_{Q_L}(\lambda)\big)\right].}
+\end{equation}
+For a finite evaluation let
+$V_{j,L}=\min_{m\in I_j(1)}J_{Q_L}((a_i m_i/2^j)_i)$,
+using the list $Q_L$. Put $\xi_L=8/L+\phi(8/L)$. Then
+\begin{equation}\label{eq:integer-effective}
+ V_{j,L}-\xi_L\le c_*\ln 2\le V_{j,L}+\delta_j\ln2.
+\end{equation}
+All the states in this calculation are integer vectors indexed by
+depth and rational bin capacity. They do not enumerate response
+trees or require an oracle for a finite entropy optimum.
+\end{theorem}
+
+\begin{proof}
+For a grid partial list, greedy completion bounds the actual
+optimum by $V_{j,L}$ in natural excess units. In the other direction
+start from an optimal seed. For $S=2^j p_Z(Z)$ the tail estimate
+in Lemma~\ref{lem:grid} gives
+\[
+ \E S^{-1/2}\le 1+\int_1^\infty e\,t^{-2}\,dt=1+e .
+\]
+Round each size $S$ down to $(\lfloor L\sqrt S\rfloor/L)^2$,
+discarding zeros. The lost fraction of each atom is at most
+$2/(L\sqrt S)$, hence the total loss is at most $8/L$. Decreasing
+a size from $x$ to $y$ in $[0,1]$ increases $-x\ln x$ by at most
+$x-y$ since its derivative is at least $-1$. Division by $2^j$
+and summation give
+$c_j\ln 2\le V_{j,L}\le c_j\ln 2+\xi_L$.
+Now use~\eqref{eq:modulus}.
+
+By concavity the finite minimum is unchanged on taking the convex
+hull at the root. As $j\to\infty$ it increases to the minimum on
+$P_\infty^{Q_L}$ by compactness. Sending $L\to\infty$ gives
+$c_*\ln 2$ as the infimum of these minima. For $0\le r\le1$,
+$\phi(r)=\inf_{0<\lambda\le1}(\lambda-r\ln\lambda)$ by direct
+minimization. Substitute in $J_A$ and interchange the two infima.
+Negative supporting coordinates may be set to zero by downward
+closure. This proves~\eqref{eq:integer-exact}.
+\end{proof}
+
+For completeness, one can take $j=O(\ln(1/\varepsilon))$ and
+$L=O(\ln(1/\varepsilon)/\varepsilon)$ for error $\varepsilon$ in
+bits. Indeed $\xi_L=O((1+\ln L)/L)$ and $\delta_j$ decays
+geometrically. At depth $k$ the bin capacity has form $3^b/2^a$
+with $0\le b\le a\le k$, so only $O((j+1)^3)$ subproblems occur.
+Every count is at most $L^2 3^j$. Enumerating pair sums and
+intersecting by sorting therefore costs at most
+\[
+ \exp\!\left(O\big(\varepsilon^{-1}\ln^2(1/\varepsilon)\big)\right)
+\]
+bit operations even with direct enumeration. The rational capacities
+and counts have $O(j+\ln L)$ bits. For the objective, enclose the
+logarithms of the rational sizes and nonzero remainders to additive
+error $O(\varepsilon)$ by power-of-two reduction and the odd-power
+series. Their weights sum to one, so taking the minimum of the lower
+and upper endpoints controls the error without exact comparisons of
+transcendental numbers. This bound is an existence guarantee and
+remains too large for high precision.
+
+As a small exact example take $A=(1,1/2,1/4)$ and $j=2$.
+The minimal $J_A$ equals $(3/4)\ln 2$ and one optimal count vector
+is $(2,2,4)$. These eight atoms carry all the mass. Their probabilities
+are the greedy two-step list in Section~\ref{sec:finite-witness}.
+The companion program \texttt{checks/critical.py} verifies this
+grid minimum, the fractional obstruction and~\eqref{eq:two-points}.
+
+The grid minimum here is strictly above the unrestricted optimum.
+To check this without an optimality theorem, take seven atoms
+of weights $(4,3,3,2,2,1,1)/16$. The following strings give the
+response to the last request of each input prefix, in atom order,
+with input zero denoting the biased row.
+\[
+ \begin{array}{cc@{\qquad}cc@{\qquad}cc}
+ x_1&Y_1&x_1x_2&Y_2&x_1x_2&Y_2\\ \hline
+ 0&1110100&00&1011101&01&0110011\\
+ 1&0110011&10&1110100&11&0011101
+ \end{array}
+\]
+In output order $00,01,10,11$, summing these weights for inputs
+$00,01,10,11$ gives, respectively, the numerators
+$(1,3,3,9)$, $(2,2,6,6)$, $(2,6,2,6)$ and $(4,4,4,4)$
+over $16$. The first response depends only on $x_1$ and the atom.
+The entropy is $13/4-(3/8)\log 3<11/4$ bits since $3^3>2^4$.
+The strict comparison needs only feasibility of this list.
+The program \texttt{checks/final\_audit.py} replays the sixteen
+equalities and detects every single-bit change in the strings.
+
+
+\subsection{Exact reduction to cumulative counts}\label{sec:frontier}
+
+Order the types by decreasing size $a_1>\cdots>a_L>0$. Replace
+$m$ by its cumulative counts $M_i=\sum_{k\le i}m_k$. These
+nondecreasing integer profiles are ordered coordinatewise. Write
+$\operatorname{Max}$ for the set of undominated profiles and
+$X\wedge Y$ for the coordinatewise minimum of two profiles.
+
+\begin{proposition}\label{prop:frontier}
+At every subproblem it suffices to retain the maximal profiles.
+For each row add the two child frontiers in all pairs and take
+$\operatorname{Max}$, obtaining sets $B,C$. The new frontier is
+\[
+ \operatorname{Max}\{X\wedge Y:X\in B,\ Y\in C\}.
+\]
+At the root the exact minimum of $J_A$ for the given size list
+is attained among the maximal profiles and their truncations
+that delete all types smaller than a cutoff, including the empty
+list.
+\end{proposition}
+
+\begin{proof}
+For two profiles $X\le Y$, the $k$th largest atom of $X$ fits in
+the position of the $k$th largest of $Y$ whenever the former
+exists. Shrinking or deleting atoms preserves every feasibility
+constraint. The same holds for a sum of child sets by inheriting
+the child assignment. Every sum is dominated by one formed from
+maximal profiles, and the common lower profiles of two profiles
+are exactly those below their minimum. This proves the recursion.
+
+The objective need not be monotone for this order. Use the
+scalar representation of $\phi$ in Theorem~\ref{th:integer}.
+For fixed $\lambda$, minimizing the affine objective amounts
+to maximizing the sum with coefficients
+$a_i\ln(a_i/\lambda)/2^j$ on $m_i$. Discarding the nonpositive
+suffix changes this to a maximum with coefficients
+\[
+ d_i=2^{-j}a_i(\ln(a_i/\lambda))_+,\qquad d_{L+1}=0.
+\]
+These are nonincreasing. Summation by parts gives
+$\sum_i d_i m_i=\sum_i(d_i-d_{i+1})M_i$, which is maximized
+on the frontier. A cutoff then attains that score with the
+original signed coefficients. Taking the infimum over $\lambda$
+proves the result, since there are only finitely many truncations.
+\end{proof}
+
+Even for one use, restricting the objective to maximal profiles
+alone can fail. Take $A=(1,1/8)$. At most one unit atom fits
+the biased row. With this atom present, eight small atoms fit
+the remaining space under both rows, and without it sixteen fit.
+Thus the maximal profiles are $(1,9)$ and $(0,16)$, of costs
+$(3/2)\ln2$ and $3\ln2$ respectively. Truncating the first list
+to the unit atom gives
+\[
+ J_A((1/2,0))=(1+\ln2)/2<\min\{1,(3/2)\ln2\},
+\]
+since $1/2<\ln2<1$. This is the minimum for this list of sizes
+by Proposition~\ref{prop:frontier}, including the empty truncation
+of cost one. These costs include the bound for greedy completion.
+
+\subsection{Rounding with an error bound}\label{sec:rounding}
+
+Order the quadratic grid $Q_L$ by decreasing size before forming
+cumulative counts. Fix $0<\theta\le1$. Starting at $b_0=0$ put
+$b_{k+1}=\lfloor(1+\theta)b_k\rfloor+1$. Round each cumulative
+count down to the last $b_k$ it reaches. A nonnegative integer
+$x$ rounds to at least $x/(1+\theta)$. At a leaf enumerate only
+nondecreasing profiles on this grid whose successive differences
+meet the capacity constraint, retaining the maximal ones. At an
+internal node use Proposition~\ref{prop:frontier}, rounding each
+minimum once before pruning. Evaluate the true objective on all
+root truncations as above and denote the smallest result by
+$\widehat V_{j,L}$ for the quadratic size grid.
+
+\begin{theorem}\label{th:rank-rounding}
+For $0<\delta<1$ we have
+\begin{equation}\label{eq:rank-rounding}
+ 0\le\widehat V_{j,L}-V_{j,L}
+ \le\delta+(j+1)\theta\ln(1/\delta)=:\eta .
+\end{equation}
+Thus
+$\widehat V_{j,L}-\xi_L-\eta\le c_*\ln2
+ \le\widehat V_{j,L}+\delta_j\ln2$.
+For additive error $\varepsilon$ in bits the resulting upper
+bound on bit complexity is
+\begin{equation}\label{eq:rank-work}
+ \exp\!\left(O\left(
+ \varepsilon^{-1}\ln(1/\varepsilon)\ln\ln(1/\varepsilon)
+ \right)\right)\quad(\varepsilon\downarrow0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every retained profile is feasible by downward closure.
+Conversely, with $j$ steps left each exact profile has a retained
+representative at least $(1+\theta)^{-(j+1)}$ times as large
+in every cumulative coordinate. At a leaf this follows by
+rounding. At the next level represent the same exact parent
+profile by two child sums, one per row. The inductive factor is
+preserved by each sum and their minimum. Rounding costs one more
+factor, and pruning only improves domination.
+
+Take an optimal exact profile of residual mass $r$. Set
+$\lambda=\max(r,\delta)$ in its affine objective. The increase
+over $J$ is at most $\delta$, since for $r<\delta$ it equals
+$\delta-r+r\ln(r/\delta)$ by continuity at zero. Dropping
+nonpositive terms of the score can only help. By summation by
+parts its positive score on the representative retains at least
+the stated fraction. This score on the exact profile is at most
+$\ln(1/\delta)$ because its total normalized mass is at most one.
+Use $1-(1+\theta)^{-(j+1)}\le(j+1)\theta$ and truncate the
+representative at $\lambda$. Its true objective is at most this
+affine estimate, proving~\eqref{eq:rank-rounding}.
+
+All cumulative counts are at most $B=L^2 3^j$ by the capacity
+bound. The grid up to $B$ has $g=O(\theta^{-1}\ln(B+1))$ entries.
+There are at most $\binom{L+g}{L}$ nondecreasing profiles per
+subproblem. Forming both sets of sums, taking all pairwise minima
+and testing dominance cost a fixed polynomial in this bound,
+$L$, $j$ and the bit lengths, even by direct comparisons.
+For $R=\ln(1/\varepsilon)$ take
+\[
+ j=\Theta(R),\quad L=\Theta(R/\varepsilon),\quad
+ \delta=\Theta(\varepsilon),\quad
+ \theta=\Theta(\varepsilon/R^2)
+\]
+with suitable constants and dyadic rounding of the last two
+parameters. Then $g=O(R^3/\varepsilon)$ and the logarithm of the
+binomial bound is at most $L\ln(e(1+g/L))=O(L\ln R)$.
+The previous logarithm enclosures suffice at the root, proving
+\eqref{eq:rank-work}.
+\end{proof}
+
+For $A=(1,1/2,1/4)$ and $j=3$ there are $625$ feasible count
+vectors and $45$ maximal profiles. Their truncations give $90$
+distinct candidates in total. With $\theta=1/4$ the rounded
+recursion retains six root profiles. The program
+\texttt{checks/ranks.py} checks the coverage and truncations on
+twelve small problems and both uniform-group price inequalities
+on partitions of twenty units. The six profiles illustrate state
+reduction only. The error bound at this coarse resolution is large.
 
 \section{A finite-state extension and further questions}\label{sec:questions}
 
@@ -737,7 +3518,9 @@ The tree argument also applies when both parties know a finite state
 $s$, the requested row is $W_{s,x}$, and the new state is a deterministic
 function $s'=f(s,x,y)$. In~\eqref{eq:exact} the factors now use the
 states along the prescribed path. Denote the cost from initial state
-$s$ by $C_n(s)$. The following sufficient condition gives a common rate.
+$s$ by $C_n(s)$. Both parties know the initial state before the
+seed is drawn, and the seed law may depend on it. The following
+sufficient condition gives a common rate.
 
 \begin{proposition}
 Suppose a number $\gamma$ and a real function $b$ on the states satisfy
@@ -772,17 +3555,40 @@ its proof uses only copying and summing. Integrating gives
 
 \subsection*{Further questions}
 
-The value of $c_*$ for $\W$ remains undetermined by these bounds.
-Can one strengthen the lower bound by requiring the leaves selected
-for different tests to agree on shared prefixes? Can one improve
-the upper bound by allowing seed weights off the dyadic grid?
+Can one evaluate the variational formula~\eqref{eq:curve}
+in closed form beyond the bounds of Theorem~\ref{th:strict}?
+Does $D(h)$ in Proposition~\ref{prop:second} have a limit?
+Can one characterize every possible limiting ranked law at a
+positive finite critical time? Is $\mathcal F$ strictly
+increasing there? The error estimate in Theorem~\ref{th:multi}
+also leaves open the optimal exponent for several nonuniform rows.
+
+Both~\eqref{eq:series} and~\eqref{eq:integer-exact} determine $c_*$
+with an explicit approximation procedure. A closed form and a
+practical high-precision evaluation remain open.
+Can one avoid forming all pair sums even on the reduced
+frontiers of Proposition~\ref{prop:frontier}?
 A separate question is how economically one can represent a simulator
 with near-minimal entropy. The full tree in Section~\ref{sec:tree}
 can grow exponentially with the horizon, even when the excess entropy
 is bounded.
 
-\begin{thebibliography}{9}
+\clearpage
+\begin{thebibliography}{99}
 \raggedright
+
+\bibitem{Celli}
+A. Celli, A. Marchesi, T. Bianchi, and N. Gatti,
+\href{https://papers.nips.cc/paper/2019/file/525b8410cc8612283c9ecaf9a319f8ed-Paper.pdf}{\emph{Learning
+to correlate in multi-player general-sum sequential games}},
+Adv. Neural Inf. Process. Syst. \textbf{32} (2019).
+
+\bibitem{ComptonStatic}
+S. Compton,
+\href{https://doi.org/10.1109/ISIT50566.2022.9834675}{\emph{A tighter
+approximation guarantee for greedy minimum entropy coupling}},
+Proc. IEEE Int. Symp. Inf. Theory (2022), 168--173.
+\href{https://arxiv.org/abs/2203.05108v1}{arXiv:2203.05108v1}.
 
 \bibitem{Compton}
 S. Compton, D. Katz, B. Qi, K. Greenewald, and M. Kocaoglu,

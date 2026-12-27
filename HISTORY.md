@@ -2,6 +2,15 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
+## December 27, 2026 — P01 Version 3.0: Sharp Binary Constant & Uniform-Row Phase Transition (`v2026.12.27-p01-v3`, 21 Papers)
+
+### Updated
+
+- **P01** — **[The asymptotic seed entropy of exact causal channel realizations](papers/exact-causal-channels/)** (`v2.0` 10 pp. → `v3.0` 44 pp., Kevin Cui)
+  - Tightens the limiting excess constant for Maniches's binary channel from $(1.0666928, 1.3656151)$ bits to $1.079605930131 \le c_* < 1.204220943369$ bits via nested credits and multi-stage running-minimum barriers.
+  - Adds Sections 7–10 establishing universal seed-list characterizations and the complete phase transition near uniform rows ($v_n \to 0$): total excess tends to $0$ iff $nv_n \to 0$ and to $\log_2 e$ iff $nv_n \to \infty$ (with uniform/geometric total-variation limits), leading excess $\sqrt{2/\pi}\,h_n\log_2(1/h_n)$ with a half-normal atom-deficit limit for $h_n = \sqrt{nv_n} \to 0^+$, a universal critical variational curve $\mathcal{F}(\tau)/\ln 2$ strictly exceeding the Gaussian crossing area for $nv_n \to \tau \in (0,\infty)$, and an integer count recursion at fixed binary bias.
+  - Expands attribution (Celli et al., Compton), updates `SCOPE.md` and `REVISION.md` (linking to `v2.0` at commit `ff36f37`), and expands the standalone verification suite to **16 checks** (`checks/run.py`, all matching `checks/expected.txt`).
+
 ## December 27, 2026 — P52c Version 2.0: Exact All-Copy-Count Subrank Growth (`v2026.12.27-p52c-v2`, 21 Papers)
 
 ### Updated

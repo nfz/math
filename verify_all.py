@@ -55,8 +55,6 @@ def verify_checksums(paper_dir: Path) -> tuple[bool, str]:
         if p.is_file() and p.name != "SHA256SUMS" and "__pycache__" not in p.parts
     }
     extra = sorted(actual_files - listed)
-    # Allow README.md outside SHA256SUMS only if a pre-existing paper directory omits README.md from SHA256SUMS
-    extra = [e for e in extra if not (paper_dir.name == "exact-causal-channels" and e == "README.md")]
     if extra:
         return False, f"unlisted files in {paper_dir.name}: {extra[:3]}"
     return True, f"{len(listed)} files"
