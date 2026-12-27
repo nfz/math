@@ -1,0 +1,15 @@
+nfz/math — Independent Mathematical Working Papers and Verification Suites
+Copyright 2026 Kevin Cui
+
+Dual licensing:
+- Software and verification code (`papers/**/checks/`) are licensed under the
+  Apache License, Version 2.0 (see `LICENSE`).
+- Manuscript sources, compiled PDFs, and written documentation (`papers/**/main.tex`,
+  `papers/**/output/pdf/*.pdf`, `*.md`) are licensed under Creative Commons
+  Attribution 4.0 International (CC BY 4.0; see `LICENSE-PAPER`).
+
+Attribution and third-party boundary:
+- Third-party works are referenced via standard academic citations and URLs/DOIs;
+  no third-party copyrighted papers or binaries are bundled in this repository.
+- Verification scope and any AI-assisted sanity reviews are explicitly disclosed in
+  each paper's `REVISION.md`.

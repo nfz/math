@@ -1,0 +1,55 @@
+--- verify.py ---
+n = 1: 3 seeds, 4 equations verified
+n = 2: 8 seeds, 16 equations verified
+  Masses = [4, 4, 2, 2, 1, 1, 1, 1] / 16, entropy = 11/4 bits
+n = 3: 20 seeds, 64 equations verified
+n = 4: 46 seeds, 256 equations verified
+n = 5: 107 seeds, 1024 equations verified
+T = 512, B = 28
+Walk lower endpoint    [1.066692858174676415, 1.066692858174676416]
+Walk upper endpoint    [1.066692858174676415, 1.066692858174676416]
+Stopped sum            [1.365614903804021847, 1.365614903804021848]
+Tail allowance         [0.000000088798924519, 0.000000088798924520]
+Final upper bound      [1.365614992602946367, 1.365614992602946368]
+All three 12-place enclosures verified. Rounded upper sum = 1.365614992604
+PASS: 1364 labeled equations, greedy plans and finite arithmetic verified.
+--- crosscheck.py ---
+Verified the printed bounds for T=512, B=28. Outward sum = 1.365614992604.
+Verified 1364 equalities. Plans for n=1 through 5 = [3, 8, 20, 46, 107].
+--- test_feedback.py ---
+n=1: 2 tests, 3 breakpoints, sum R=1/2
+n=2: 8 tests, 6 breakpoints, sum R=3/4
+n=3: 128 tests, 10 breakpoints, sum R=7/8
+n=4: 32768 tests, 15 breakpoints, sum R=1
+PASS: fixed 16/64, adaptive 19/64 at n=3, t=4. One-use example D1=11/2.
+--- test_mutations.py ---
+Baseline passed
+stop rejected: Incompatible lower and upper bounds
+moment rejected: Incompatible lower and upper bounds
+greedy rejected: Incorrect maximum plan mass
+swapped-inputs rejected: Incorrect labeled channel
+tie rejected: Incorrect output or tie choice
+parameters rejected: Incorrect truncation parameters
+packing-unit rejected: Packing cross-check failed
+rounded-tail rejected: Incorrect tail enclosure
+PASS: all 8 mutations rejected for the expected reasons.
+--- test_manuscript.py ---
+Baseline passed, including T=1, B=3
+relabeled path rejected: policy and removed path disagree
+walk cut rejected: expression lower
+reward rejected: expression stopval
+recursion rejected: expression rec
+scaling rejected: expression scale
+coefficient rejected: expression truncated
+input labels rejected: channel input and output labels
+word probability rejected: expression labeled numerator
+feedback rejected: expression adaptive example
+tie choice rejected: expression tie rule
+example tie rejected: expression example tie rule
+plans rejected: plan and equality counts
+seed masses rejected: two-step probabilities
+walk bound rejected: interval $L_{512}$
+partial sum rejected: interval $P_{512,28}$
+tail bound rejected: interval $4(0.966)^{512}+2^{-27}$
+addition rejected: excess inequalities
+PASS: rejected the path error and 16 changes to the manuscript.

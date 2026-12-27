@@ -1,0 +1,834 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The asymptotic seed entropy of exact causal channel realizations},
+  pdfsubject={Information theory. Exact simulation of finite memoryless channels},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\frpart}[1]{\left\{#1\right\}}
+\newcommand{\W}{W_0}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\title[Asymptotic seed entropy of exact causal channel realizations]%
+  {The asymptotic seed entropy of exact causal channel realizations}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Revised working paper, version 2. Code for the finite computations in Section~\ref{sec:checks} accompanies this paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\makeatother
+\begin{document}
+\begin{abstract}
+A simulator draws one seed before seeing the inputs of a finite
+memoryless channel and answers each request as it arrives. We prove
+that the minimum seed entropy per use for exact simulation converges
+to the largest row entropy. For a binary channel studied by Maniches,
+the rate is one bit per use. The excess above $n$ bits converges
+monotonically to a constant between $1.0666928$ and $1.3656151$ bits.
+We bound seed entropy from below by maximizing the information tail
+over adaptive input tests at each threshold, then integrating.
+For each fixed horizon we construct a distribution on deterministic
+response trees that works for every input word and comes within
+$\log_2 e$ bits of this bound.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Asymptotic seed entropy of exact causal channel realizations}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose that at each step a caller requests either a fair coin or a coin
+with probability $1/4$ of heads. The simulator must answer immediately.
+It knows the number of requests in advance, but the entire supply of
+randomness must be drawn before the first request. How much randomness
+does it cost to prepare for all possible sequences of requests?
+
+A string of $n$ fair requests requires at least $n$ bits of entropy.
+For a single request, preparing for both possibilities costs $3/2$ bits.
+The question is whether this extra cost accumulates at a positive rate.
+Maniches~\cite[\S10]{Maniches} gives the interval
+$[1,1.2875313150\ldots]$ for the limiting rate. We show that the total
+extra cost stays bounded, even though the simulator must be exact for
+every finite $n$.
+
+\subsection{The model}
+Let $W$ be a memoryless channel with nonempty finite input and output
+alphabets $\X$ and $\Y$. Write $W_x(y)=W(y\mid x)$. Fix a horizon
+$n\ge 1$. A discrete seed $Z$ has the same prior law for every prescribed input word.
+For each $1\le j\le n$, a deterministic function $f_j$ returns
+$Y_j=f_j(Z,x^j)$, where $x^j=(x_1,\ldots,x_j)$. We require
+\begin{equation}\label{eq:exact}
+ \PP\bigl\{ f_j(Z,x^j)=y_j \text{ for }1\le j\le n\bigr\}
+       =\prod_{j=1}^n W_{x_j}(y_j)
+ \qquad(x^n\in\X^n,\ y^n\in\Y^n).
+\end{equation}
+Only $Z$ is random in~\eqref{eq:exact} \cite[Definition~1]{Maniches}. We write $\log$ for $\log_2$.
+
+Let $C_n(W)$ be the minimum of $H(Z)$ in~\eqref{eq:exact}. The law of
+$Z$ may be nonuniform and may depend on $n$ and $W$. Write
+\[
+ h=\max_{x\in\X} H(W_x),\qquad
+ v=\max_{x\in\X}\Var_{Y\sim W_x}\bigl[-\log W_x(Y)\bigr].
+\]
+We omit zero entries when computing information.
+
+\begin{mainthm}
+For every finite memoryless channel and every $n\ge1$,
+\begin{equation}\label{eq:main}
+ nh\le C_n(W)\le nh+2\sqrt{nv}+\log e .
+\end{equation}
+In particular, $\lim_{n\to\infty}C_n(W)/n=h$.
+If some row is uniform on $s$ symbols and every row has support of
+size at most $s$, then $C_n(W)\le n\log s+\log e$.
+\end{mainthm}
+
+\subsection{The binary case}
+Listing the biased coin first gives
+\begin{equation}\label{eq:W}
+ \W=\begin{pmatrix}1/4&3/4\\[1pt]1/2&1/2\end{pmatrix},
+ \qquad n\le C_n(\W)\le n+\log e .
+\end{equation}
+Thus the asymptotic rate in \cite[\S10]{Maniches} is exactly one bit.
+We also study the \emph{total excess} $c_n=C_n(\W)-n$.
+
+
+\begin{theorem}\label{th:excess}
+The sequence $(c_n)$ is nondecreasing and converges to a limit $c_*$ with
+\begin{equation}\label{eq:constant}
+ 1.0666928<c_*<1.3656151 .
+\end{equation}
+\end{theorem}
+
+\subsection{Seeds and response trees}
+A seed value specifies a deterministic response at every input prefix.
+Identifying values with identical responses can only reduce entropy.
+There are finitely many such response trees. Their distributions
+satisfying~\eqref{eq:exact} form a nonempty compact polytope, since
+independent draws at the input prefixes give a realization. Hence
+the minimum exists. Storage and computation are unrestricted. We charge
+Shannon entropy. Two other requirements would change the problem.
+
+First, a single discrete seed law cannot serve $\W$ for all horizons.
+An atom of mass $p>0$ determines an output word on $n$ fair requests,
+so $p\le 2^{-n}$ for every $n$, an impossibility. Second, a fixed
+budget of independent fair bits for $\W$ would cost exactly $2n$ bits.
+On $n$ biased requests the all-zero event has probability $4^{-n}$,
+which must be a multiple of $2^{-m}$ for a budget of $m$ bits.
+Conversely, two fresh bits per request suffice for either row.
+
+\subsection{Related work}
+In the fixed-length approximation problem of Steinberg and
+Verd\'u~\cite{SV}, the optimal randomness rate for arbitrary inputs is
+also $h$. That model permits the sampling function to use the complete
+input word and requires the worst-case total variation error to tend to
+zero \cite[Definition 66 and Theorem 67]{LiBook}. Here a single draw
+must support all prefixes, and the error in~\eqref{eq:exact} is zero
+at every length.
+
+For one use, the problem reduces to coupling the rows of $W$ with
+minimum joint entropy. Work on this problem includes the approximation
+bounds of Li~\cite{LiCoupling} and Compton et al.~\cite{Compton}, and
+the information spectrum lower bound of Shkel and Yadav~\cite{SY}.
+For several uses, coupling the output laws for complete input words
+alone does not enforce their agreement on shared prefixes. The conversion
+of behavioral strategies into distributions on pure strategies in games
+with perfect recall supplies the relevant tree structure
+\cite[\S4]{KM}. We use it to bound the entropy of an exact realization.
+
+Section~\ref{sec:tree} gives a short proof of~\eqref{eq:W}.
+Section~\ref{sec:profile} proves the general rate.
+Sections~\ref{sec:walk}--\ref{sec:checks} bound $c_*$ using two
+different probability measures on binary trees.
+
+
+\section{Response trees and a short proof for the binary channel}\label{sec:tree}
+
+\subsection{Two ways to traverse the tree}
+Expand a history into a rooted tree of depth $2n$. First the caller
+chooses an input $x$. Then the simulator returns an output $y$.
+These two types of nodes alternate. Give the root mass $1$. At an input
+node copy its mass to \emph{each} child. At an output node split the
+mass according to the row just requested. Denote the resulting masses
+by $q_u$. In particular a leaf $\ell=(x^n,y^n)$ has mass equal to
+the right side of~\eqref{eq:exact}. These masses specify probabilities
+for fixed requests. Summing them over all input words would count the
+same randomness many times.
+
+A \emph{plan} keeps all inputs and chooses one output at each retained
+output node. Its past outputs are determined by the plan and the input
+prefix, as required in~\eqref{eq:exact}. A \emph{test} $\sigma$ keeps
+all outputs and chooses one input at each retained input node. It can
+base that choice on the history. Denote its leaves by $L_\sigma$.
+A plan and a test meet at exactly one leaf.
+
+For every test, $\sum_{\ell\in L_\sigma}q_\ell=1$. Fix a retained
+leaf. The seeds reaching it under the test are exactly those producing
+its output word when we prescribe its input word in advance. Indeed,
+agreement on past outputs forces the test to choose the prescribed next
+input. Induction and~\eqref{eq:exact} thus give probability $q_\ell$
+to this path. This is a joint event, with no conditioning on the
+realized input word. Under feedback the inputs can depend on $Z$.
+For instance, with $\W$ and $X_1=1$, taking $X_2=Y_1$ makes $X_2$
+a fair bit determined by $Z$.
+
+\subsection{Removing a plan of maximum weight}
+Start with $r=q$. A residual table is nonnegative with root mass
+$M\le1$. At input nodes $r_{ux}=r_u$ for each $x$, and at output
+nodes $r_u=\sum_y r_{uy}$. The output proportions may change.
+Compute a capacity from the leaves upward by
+\begin{equation}\label{eq:cap}
+ d_u=
+ \begin{cases}
+ r_u,&u\text{ a leaf},\\
+ \min_x d_{ux},&u\text{ an input node},\\
+ \max_y d_{uy},&u\text{ an output node}.
+ \end{cases}
+\end{equation}
+Here $ux$ and $uy$ denote children. Induction gives $0\le d_u\le r_u$,
+with $d_u>0$ whenever $r_u>0$.
+
+\begin{lemma}\label{lem:peel}
+Suppose $M>0$ and let $g$ be the root capacity. There is a plan whose
+retained nodes all have residual mass at least $g$. There is also a
+test whose retained leaves all have residual mass at most $g$.
+\end{lemma}
+
+\begin{proof}
+For the plan choose a maximizing output whenever an output is due.
+Capacities are nondecreasing along each retained path.
+For the test choose a minimizing input whenever an input is due.
+Capacities are nonincreasing along each of its paths.
+At a leaf the capacity equals the residual mass.
+\end{proof}
+
+Subtract $g$ from the mass of every node of the plan in
+Lemma~\ref{lem:peel}. At each visited input node all children lose
+$g$, and at each visited output node just one child loses $g$. The
+residual rules are preserved. At the unique leaf where the plan meets
+the test, exactly $g$ remains before subtraction. Thus at least one
+positive leaf disappears at each step. The test also certifies that
+no larger weight could have been removed in one plan.
+
+The procedure terminates after at most the initial number of positive
+leaves. The removed weights $g_1,\ldots,g_m$ sum to one and are
+nonincreasing by monotonicity of~\eqref{eq:cap}. Let $G$ select the
+$i$th plan with probability $g_i$. Every leaf has been exhausted
+exactly, so drawing $G$ once gives~\eqref{eq:exact}. All subtractions
+take place before the first request.
+
+\begin{example}\label{ex:one}
+For a single request to $\W$, the two rows have maximum entries
+$3/4$ and $1/2$. The first plan therefore has weight $1/2$.
+With ties resolved in favor of output $0$, the construction gives
+\[
+\begin{array}{c|ccc}
+  \text{Seed value} & 1&2&3\\ \hline
+  \text{Probability} & 1/2&1/4&1/4\\
+  \text{Output for input }0 & 1&0&1\\
+  \text{Output for input }1 & 0&1&1
+\end{array}
+\]
+The two rows give the required laws with a common seed of entropy
+$3/2$ bits, the optimum in \cite[Proposition~3]{Maniches}.
+To see this, let $u$ be the probability that both
+outputs would be zero. The four joint masses are
+$u,1/4-u,1/2-u,1/4+u$ for $0\le u\le1/4$. Entropy is concave in $u$
+and has value $3/2$ at both endpoints.
+\end{example}
+
+\subsection{The small weights}
+For a discrete random variable $A$, set $I_A=-\log p_A(A)$ where
+$p_A$ is its probability mass function. Thus $\E I_A=H(A)$.
+
+\begin{lemma}\label{lem:tail}
+For every $0<u\le1$, the distribution just constructed satisfies
+\begin{equation}\label{eq:tail}
+ \PP\{p_G(G)\le u\}
+ \le \max_\sigma\sum_{\ell\in L_\sigma}\min(q_\ell,u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Just before the first removal of weight at most $u$, the root mass
+equals the entire left side, by the ordering of the weights. Choose
+the test in Lemma~\ref{lem:peel} for this residual table. Its leaf
+masses sum to the root mass and each is bounded by both its original
+mass and $u$. If there is no such removal the left side vanishes.
+\end{proof}
+
+\begin{proof}[Proof of the support bound and of \eqref{eq:W}]
+If every row has at most $s$ positive entries, every test retains at
+most $s^n$ positive leaves. Apply~\eqref{eq:tail} with $u=2^{-t}$ to get
+\[
+ H(G)=\int_0^\infty\PP\{I_G\ge t\}\,dt
+ \le\int_0^\infty\min(1,s^n2^{-t})\,dt=n\log s+\log e .
+\]
+Repeating a uniform row on $s$ symbols forces output entropy $n\log s$.
+The output is a function of the seed for that fixed input, which proves
+the lower bound. For $\W$ take $s=2$.
+\end{proof}
+
+\section{An information bound for arbitrary finite channels}\label{sec:profile}
+
+A count of the leaves can lose information when no row is uniform on
+the largest support. We now use their masses. Under a test $\sigma$,
+let $I_\sigma$ take value $-\log q_\ell$ with probability $q_\ell$ at
+each positive leaf of $L_\sigma$. For $t\ge0$ define
+\begin{equation}\label{eq:profile}
+ F_n(t)=\max_\sigma\PP_\sigma\{I_\sigma\ge t\},\qquad
+ D_n=\int_0^\infty F_n(t)\,dt.
+\end{equation}
+The channel is fixed throughout. There are finitely many tests and
+positive leaves, so $F_n$ is a step function with bounded support.
+The test maximizing the tail may depend on $t$. This freedom will also
+be important in Section~\ref{sec:walk}.
+
+The order matters even for $n=1$. On an alphabet of 65 symbols, let
+one row be uniform on 16 symbols and the other put mass $1/2$ on one
+symbol and $1/128$ on each of the other 64. Both entropies are four
+bits. Yet $F_1$ is one on $[0,4]$, one half on $(4,7]$ and zero
+thereafter. Thus $D_1=11/2>4+\log e$. Replacing $D_n$ by the largest
+mean information of any one test would invalidate the upper bound.
+
+Every response tree specifies a leaf for each test. A random tree
+therefore couples all the test leaf laws. The bound $D_n\le C_n(W)$
+is the Shannon case of the information spectrum bound of Shkel and
+Yadav~\cite[Corollary~1, (20)--(21)]{SY} applied to this family.
+Strict and weak tails differ at only finitely many thresholds here.
+See also the profile bound of Compton et al.~\cite[Theorem~3.4]{Compton}.
+An arbitrary coupling can assign conflicting responses to a shared
+prefix. The upper bound below enforces consistency by construction.
+
+\begin{theorem}\label{th:profile}
+For the seed $G$ constructed in Section~\ref{sec:tree},
+\begin{equation}\label{eq:profilebound}
+ D_n\le C_n(W)\le H(G)\le D_n+\log e .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Under a fixed test, every seed value $z$ of positive probability leads
+to a leaf whose probability is at least $p_Z(z)$. Thus $I_Z\ge I_\sigma$
+under this coupling. Taking the maximum of the tail probabilities at
+each threshold and integrating proves the lower bound.
+
+For the other direction, Lemma~\ref{lem:tail} gives
+\[
+ \PP\{I_G\ge t\}\le
+ \max_\sigma \E_\sigma\min(1,2^{I_\sigma-t}).
+\]
+For $a,t\ge0$ we have the identity
+\[
+ \min(1,2^{a-t})
+ =2^{-t}+(\ln 2)\int_0^t 2^{s-t}\ind_{\{a\ge s\}}\,ds .
+\]
+Insert $I_\sigma$ for $a$ and bound its tail at $s$ by $F_n(s)$.
+The resulting bound holds for every $\sigma$. Integrating over $t$ and
+interchanging the two nonnegative integrals gives
+\[
+ H(G)\le\log e+\int_0^\infty F_n(s)
+ \underbrace{\left((\ln 2)\int_s^\infty 2^{s-t}\,dt\right)}_{=1}\,ds .
+\]
+This proves~\eqref{eq:profilebound}.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+For the lower bound, request a row of entropy $h$ at every step.
+The resulting output word has entropy $nh$.
+
+Fix a test and let $\mathcal F_{j-1}$ record the outputs before
+step $j$. The chosen input $x_j$ is measurable with respect to this
+history. Put $A_j=-\log W_{x_j}(Y_j)$. The path probabilities proved
+in Section~\ref{sec:tree} give
+\[
+ I_\sigma=\sum_{j=1}^n A_j,\quad
+ \E[A_j\mid\mathcal F_{j-1}]=H(W_{x_j})\le h,\quad
+ \Var(A_j\mid\mathcal F_{j-1})\le v .
+\]
+Let $N_n=\sum_{j=1}^n(A_j-\E[A_j\mid\mathcal F_{j-1}])$.
+These martingale differences are orthogonal, so $\E N_n^2\le nv$.
+Since $I_\sigma\le nh+N_n$ almost surely, for $a>0$ we have
+\[
+ F_n(nh+a)\le\min(1,nv/a^2).
+\]
+This estimate is uniform over tests. Its integral over $a>0$ is
+$2\sqrt{nv}$, with zero integral when $v=0$.
+Now use Theorem~\ref{th:profile} and divide by $n$.
+\end{proof}
+
+\subsection{When does a bounded excess suffice?}
+The support bound has a useful extension. Suppose every row of
+entropy $h$ has constant information on its support. For such a row
+$\E 2^{\lambda(A_j-h)}=1$ when it is requested. For every other row
+the derivative of this expectation at $\lambda=0$ is strictly negative.
+Finiteness gives one $\lambda>0$ for which all row expectations are
+at most one. Iterating conditional expectations yields
+$F_n(nh+a)\le2^{-\lambda a}$ for $a>0$. Consequently
+\[
+ 0\le C_n(W)-nh\le \frac{1}{\lambda\ln 2}+\log e .
+\]
+
+In general the order $\sqrt n$ in~\eqref{eq:main} is necessary.
+Take two rows $(1/2,1/2,0)$ and $(p,(1-p)/2,(1-p)/2)$, choosing
+$p\in(1/2,1)$ so that the second row has entropy one.
+Such a $p$ exists by continuity, and the information in the second
+row has variance $\nu^2>0$. The first row alone gives $F_n(t)=1$
+for $0\le t\le n$. Above $n$, use the second row at every step.
+Let $S_n$ denote the sum of its $n$ independent centered information
+values and write $u_+=\max(u,0)$. Then
+\[
+ C_n(W)-n\ge D_n-n\ge\E[(S_n)_+]
+       =\left(\frac{\nu}{\sqrt{2\pi}}+o(1)\right)\sqrt n .
+\]
+The last equality follows from the central limit theorem and uniform
+integrability, since $\E(S_n/\sqrt n)^2=\nu^2$.
+
+
+\section{The binary excess and a random walk}\label{sec:walk}
+
+For $\W$, monotonicity follows from the path bound of
+Maniches~\cite[Proposition~12]{Maniches}. We give the argument.
+Request the fair row first. Conditional
+on either first output, the remaining seed uncertainty must suffice for
+an exact realization of length $n-1$. Indeed, for every fixed suffix of
+inputs, divide~\eqref{eq:exact} by the probability $1/2$ of the first
+output. The conditional seed law is the same for all such suffixes
+because the first output cannot depend on them. Since $Y_1$ is a
+function of $Z$ when the first input is fixed,
+\[
+ H(Z)=1+H(Z\mid Y_1)\ge1+C_{n-1}(\W),
+ \qquad c_0=C_0(\W)=0 .
+\]
+Taking the minimum shows $c_n\ge c_{n-1}$. Equation~\eqref{eq:W}
+bounds $c_n$ by $\log e$, so $c_*=\lim_n c_n$ exists.
+
+\subsection{The lower bound}
+Under the actual output distribution the fair row contributes exactly
+one bit of information. A request for the biased row contributes one
+bit plus an increment $\xi$ with law
+\begin{equation}\label{eq:increments}
+ \PP\{\xi=1\}=\tfrac14,\qquad
+ \PP\{\xi=1-\log 3\}=\tfrac34 .
+\end{equation}
+Let $S_0=0$ and $S_k=\xi_1+\cdots+\xi_k$ for independent copies of
+$\xi$. Put $M_n=\max_{0\le k\le n} S_k$.
+
+\begin{proposition}\label{prop:walk}
+For $\W$, the lower bound in~\eqref{eq:profilebound} satisfies
+\begin{equation}\label{eq:walk}
+ D_n-n=\E M_n=\sum_{k=1}^n\frac{\E[(S_k)_+]}{k}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $0\le t\le n$ the all-fair test gives $F_n(t)=1$. For $a>0$,
+prepare independent sequences of outcomes for the biased requests
+and for the fair requests. Whatever the test does, its excess at
+time $n$ is some $S_k$ with $k\le n$. Thus the probability of excess
+at least $a$ is at most $\PP(M_n\ge a)$. Equality holds by requesting
+the biased row until the first crossing $S_k\ge a$, then requesting
+only the fair row. This proves the first equality by integration.
+
+The second equality is the expected-maximum identity of
+Spitzer~\cite{Spitzer}. We include the short cyclic argument.
+Reversing the first $k$ increments gives
+\[
+ \E(M_k-M_{k-1})
+ =\E\left[\left(\min_{1\le j\le k} S_j\right)_{\!+}\right].
+\]
+Fix a word of $k$ increments with total $s$. The sum over its $k$
+cyclic shifts of the positive parts of their minimum nonempty prefix
+sums is $s_+$. We count each starting position, even for periodic words.
+For $s\le0$, the last prefix suffices to see this.
+For $s>0$, extend the partial sums by $S_{i+k}=S_i+s$ and put
+$m_i=\min_{j\ge i}S_j$. The minimum after index $i$ is attained
+among the next $k$ positions. Hence the summand starting just after
+$i$ is $(m_{i+1}-S_i)_+=m_{i+1}-m_i$. Summing gives $m_k-m_0=s$.
+Cyclic invariance in law now gives $\E(M_k-M_{k-1})=\E[(S_k)_+]/k$.
+Summing over $k$ proves~\eqref{eq:walk}.
+\end{proof}
+
+In particular, for every integer $T\ge1$ we have $c_*\ge c_T\ge L_T$,
+where the binomial expansion of~\eqref{eq:walk} gives
+\begin{equation}\label{eq:lower}
+ L_T=\sum_{k=1}^T\frac{1}{k4^k}
+        \sum_{\substack{0\le j\le k\\3^j<2^k}}
+        \binom{k}{j}3^j(k-j\log 3).
+\end{equation}
+The integer test $3^j<2^k$ decides exactly which terms contribute.
+
+For an illustration of feedback, take $n=3$ and $t=4$. With zero,
+one, two or three biased requests fixed in advance, the respective
+tail probabilities are $0$, $16/64$, $4/64$ and $10/64$. The crossing
+rule instead succeeds if the first biased outcome is rare or if a
+common outcome is followed by two rare ones. This gives
+$F_3(4)=1/4+(3/4)(1/4)^2=19/64$.
+
+\section{A dyadic construction for the upper bound}\label{sec:dyadic}
+
+Throughout this section the level $b$ is a nonnegative integer.
+We restrict the seed probabilities to $a_b=2^{-n-b}$ for $0\le b\le n$. For $\W$ all leaf masses are integer
+multiples of $a_n=4^{-n}$. We use a sequence of integer packing
+problems to obtain a single feasible seed law across these scales.
+
+\subsection{Packing equal weights}
+For a residual table $r$ and a unit $a>0$, let $K_a(r)$ be the largest
+number of plans of weight $a$ that can be removed while preserving
+nonnegative residual masses. Repetitions are permitted.
+
+\begin{lemma}\label{lem:pack}
+The equal-weight capacity satisfies
+\begin{equation}\label{eq:pack}
+ K_a(r)=\min_\sigma \sum_{\ell\in L_\sigma}
+                  \left\lfloor r_\ell/a\right\rfloor .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A leaf admits $\lfloor r_\ell/a\rfloor$ copies. At an output node,
+capacities add because a plan chooses just one child. At an input node
+the minimum of the child capacities is attainable. Keep that many
+plans in each child, number them, and join the plans with the same
+number across all children. A larger collection would exceed the
+capacity of some child. This bottom-up recursion is also the recursion
+for the right side of~\eqref{eq:pack}, since a test chooses one input
+and retains all outputs.
+\end{proof}
+
+Starting at $b=0$, remove as many plans of weight $a_b$ as possible,
+then pass to $b+1$. Write $\{z\}=z-\lfloor z\rfloor$. After level $b$
+the remaining mass is
+\begin{equation}\label{eq:remainder}
+ R_{n,b}=1-a_bK_{a_b}(q)
+     =\max_\sigma\sum_{\ell\in L_\sigma}
+                  a_b\frpart{q_\ell/a_b}.
+\end{equation}
+Indeed, if the previous levels have removed mass $s$, each removed
+weight is a multiple of $a_b$. Thus $r_\ell=q_\ell-a_b m_\ell$ for
+integers $m_\ell\ge0$. Every test meets each removed plan once, so
+$\sum_{\ell\in L_\sigma}m_\ell=s/a_b$ for every $\sigma$. All sums
+in~\eqref{eq:pack} decrease by this same integer, regardless of the
+plans chosen at the earlier levels.
+The total removed through level $b$ is therefore $a_bK_{a_b}(q)$.
+Equation~\eqref{eq:remainder} follows because the original masses sum
+to one on each test. At level $n$ all fractional parts vanish.
+Thus $R_{n,n}=0$ and every residual leaf mass is zero. The collected
+plans realize~\eqref{eq:exact}.
+
+Assign a distinct seed label to each removal, including repetitions
+of a plan. Draw each label with its removed weight. If $B_n$ is its
+level, its information is $n+B_n$. Since
+$\PP(B_n>b)=R_{n,b}$, the entropy of this seed gives
+\begin{equation}\label{eq:upper}
+ c_n\le \E B_n=\sum_{b=0}^{n-1}R_{n,b}.
+\end{equation}
+Merging labels that specify the same plan can only decrease entropy.
+
+\subsection{Uniform counting of output words}
+A change of measure makes~\eqref{eq:remainder} tractable. Each test
+has $2^n$ leaves. We now average over them with weight $2^{-n}$
+while $q_\ell$ still denotes the original channel probability.
+Let $u$ be the node after $j$ steps.
+A fair request preserves the normalized mass $2^jq_u$. A biased one
+multiplies it by $1/2$ or $3/2$, each with probability $1/2$.
+
+Let $U_0=1$, and let $U_k$ be the product of $k$ independent factors
+with this equiprobable law. Write $\E_{\rm u}$ for expectation under
+this counting measure. The process $(U_k)$ is a nonnegative martingale.
+Define $r_b(u)=2^{-b}\{2^bu\}$.
+
+\begin{lemma}\label{lem:stop}
+Set $R_{n,b}=0$ for integers $b\ge n$. For every integer $b\ge0$,
+\begin{equation}\label{eq:stop}
+ R_{n,b}=\max_{\tau\le n}\E_{\rm u}\, r_b(U_\tau),
+\end{equation}
+where $\tau$ takes values in $\{0,\ldots,n\}$ and is a stopping time
+for the filtration $\mathcal G_k$ generated by the first $k$ factors of $U$.
+\end{lemma}
+
+\begin{proof}
+The sum in~\eqref{eq:remainder} is the uniform average of
+$r_b(2^nq_\ell)$. Generate the output of each row from its own
+independent stream of fair bits under uniform counting. Fix the first
+$n$ bits of the stream assigned to fair requests. Let $\tau$ count
+the biased requests. Supply only the first $k$ bits of the other
+stream. The test either finishes or asks for another bit from that
+stream. The latter occurs exactly when $\tau>k$. Thus $\{\tau>k\}\in\mathcal G_k$ for the fixed fair stream.
+The other stream retains its independent fair law and the terminal
+normalized mass is $U_\tau$. Averaging over the fixed bits cannot
+improve the maximum. Conversely, request the biased row until the
+chosen stopping time, then use the fair row. This realizes its payoff.
+For integer $b\ge n$, $2^b U_k$ is integral whenever $k\le n$.
+\end{proof}
+
+\subsection{Controlling both tails}
+Put $R_{\infty,b}=\sup_n R_{n,b}$. By~\eqref{eq:stop} these values are
+limits of nondecreasing sequences, each bounded by $2^{-b}$. For integers
+$T,B\ge1$ define
+\[
+ P_{T,B}=\sum_{b=0}^{B-1} R_{T,b},\qquad
+ \rho=\frac{\sqrt{1/2}+\sqrt{3/2}}{2}<0.966 .
+\]
+\begin{proposition}\label{prop:tails}
+For the binary channel,
+\begin{equation}\label{eq:truncated}
+ c_* \le \sum_{b=0}^{\infty} R_{\infty,b}
+ \le P_{T,B}+4(0.966)^T+2^{1-B}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:upper}, $\sum_b R_{\infty,b}$ bounds every $c_n$ and
+hence their limit. For any bounded stopping time $\tau$, compare
+$\tau$ with $\tau\wedge T$. Bounded optional sampling gives
+$\E_{\rm u}[U_{\tau\vee T}\mid\mathcal G_T]=U_T$. On the event
+$\{\tau>T\}\in\mathcal G_T$ we therefore have
+\[
+ \E_{\rm u}[r_b(U_\tau)-r_b(U_T)\mid\mathcal G_T]
+ \le \min(U_T,2^{-b}),
+\]
+since $0\le r_b(u)\le\min(u,2^{-b})$. Elsewhere truncation changes
+nothing. Taking expectations and then the supremum over bounded
+$\tau$ gives
+\[
+ 0\le R_{\infty,b}-R_{T,b}
+ \le \E_{\rm u}\min(U_T,2^{-b})
+ \le 2^{-b/2}\E_{\rm u}\sqrt{U_T}=2^{-b/2}\rho^T.
+\]
+Now $\sum_{b\ge0}2^{-b/2}<4$, and the tail starting at $B$ contributes
+at most $\sum_{b\ge B}2^{-b}=2^{1-B}$. The estimate $\rho<0.966$ follows
+by squaring twice, since $\rho^2=(2+\sqrt3)/4$.
+\end{proof}
+
+
+\section{Finite computations and the excess interval}\label{sec:checks}
+
+This section gives the arithmetic needed to reproduce
+Theorem~\ref{th:excess}. Only the two finite sums $L_T$ and $P_{T,B}$
+need numerical evaluation. Proposition~\ref{prop:tails} controls every
+larger horizon.
+
+\subsection{Rational bounds for the walk}
+For $x\in\{2,3\}$ put $z=(x-1)/(x+1)$ and set
+\[
+ A(x)=2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1},\qquad
+ E(x)=\frac{2z^{81}}{81(1-z^2)} .
+\]
+Integrating the geometric series for $2/(1-z^2)$ gives
+$A(x)<\ln x<A(x)+E(x)$. Thus
+\begin{equation}\label{eq:log}
+ \frac{A(3)}{A(2)+E(2)}<\log 3<
+ \frac{A(3)+E(3)}{A(2)} .
+\end{equation}
+In~\eqref{eq:lower} each coefficient of $\log 3$ is nonpositive.
+Substitution of the upper endpoint in~\eqref{eq:log} gives the lower
+bound on $L_T$.
+
+\subsection{Integer recursion for the stopping problem}
+After $k$ factors of which $j$ equal $3/2$, the state is $3^j/2^k$.
+For fixed $b,T$, let $V_{k,j}$ be the optimal conditional expected
+payoff from this state with at most $T-k$ more factors.
+The reward depends only on $(k,j)$ and future factors are independent
+of the past, so backward induction covers all stopping rules. Write
+$A_{k,j}=2^{2T-k}V_{k,j}$. The scaled reward for stopping now is
+\begin{equation}\label{eq:stopval}
+ Q_{k,j}=\bigl(3^j\bmod 2^{\max(k-b,0)}\bigr)\,4^{T-k}.
+\end{equation}
+For $k\le b$ this expression vanishes. For $k>b$ it follows from
+$r_b(3^j/2^k)=2^{-k}(3^j\bmod 2^{k-b})$. At $k=T$ set
+$A_{T,j}=Q_{T,j}$. For $k=T-1,\ldots,0$ use
+\begin{equation}\label{eq:rec}
+ A_{k,j}=\max\{Q_{k,j},\,A_{k+1,j}+A_{k+1,j+1}\},
+ \qquad 0\le j\le k .
+\end{equation}
+The factor $1/2$ in the continuation value is absorbed by the change
+of scale. In particular $R_{T,b}=A_{0,0}/4^T$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:excess}]
+Existence and monotonicity were proved in Section~\ref{sec:walk}.
+Taking $T=512$ and $B=28$ in~\eqref{eq:lower} and
+\eqref{eq:stopval}--\eqref{eq:rec} gives the following rational
+enclosures, rounded outwards.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower endpoint & Upper endpoint\\
+\midrule
+$L_{512}$ & $1.066692858174$ & $1.066692858175$\\
+$P_{512,28}$ & $1.365614903804$ & $1.365614903805$\\
+$4(0.966)^{512}+2^{-27}$ & $0.000000088798$ & $0.000000088799$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row gives $c_*>1.0666928$. By~\eqref{eq:truncated}, the sum
+of the upper endpoints in the last two rows gives
+$c_*\le1.365614992604<1.3656151$.
+\end{proof}
+
+\subsection{Finite realizations}
+The program \texttt{checks/verify.py} evaluates the rational bounds
+above. It also implements~\eqref{eq:cap}, choosing output $0$ in a tie.
+For each plan it checks agreement on common prefixes and replays every
+input word. For each of the $1{,}364$ pairs $(x^n,y^n)$ the program
+computes the target separately from the construction. In units of
+$4^{-n}$ the required mass is
+\[
+ 2^{\#\{i:x_i=1\}}3^{\#\{i:x_i=0,\,y_i=1\}} .
+\]
+This comparison preserves the input labels even when a permutation
+of the rows leaves the seed entropy unchanged.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Horizon $n$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Plans removed & 3 & 8 & 20 & 46 & 107\\
+Equalities in \eqref{eq:exact} checked & 4 & 16 & 64 & 256 & 1,024\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=2$ the greedy probabilities are $(4,4,2,2,1,1,1,1)/16$,
+of entropy $11/4$ bits. The exact optimum reported in
+\cite[Theorem~8 and Proposition~9]{Maniches} is $13/4-(3/8)\log 3=2.655639\ldots$ bits.
+The greedy construction therefore incurs a strict penalty at two uses
+even though it attains the optimal asymptotic rate.
+
+\subsection{Independent arithmetic check}
+The program \texttt{checks/crosscheck.py} compares the numerical
+tables with a second calculation. It uses a different logarithm
+series for the walk and computes the stopping values by counting
+whole units in~\eqref{eq:pack}. At horizons one through four,
+\texttt{checks/test\_feedback.py} enumerates all deterministic tests
+and compares the maximum tails at every breakpoint with the law of
+$n+M_n$. These calculations check finite cases. The arguments in
+Sections~\ref{sec:profile}--\ref{sec:dyadic} establish the general bounds.
+
+\section{A finite-state extension and further questions}\label{sec:questions}
+
+The tree argument also applies when both parties know a finite state
+$s$, the requested row is $W_{s,x}$, and the new state is a deterministic
+function $s'=f(s,x,y)$. In~\eqref{eq:exact} the factors now use the
+states along the prescribed path. Denote the cost from initial state
+$s$ by $C_n(s)$. The following sufficient condition gives a common rate.
+
+\begin{proposition}
+Suppose a number $\gamma$ and a real function $b$ on the states satisfy
+\[
+ \gamma+b(s)=\max_x\bigl\{H(W_{s,x})+\E[b(s')\mid s,x]\bigr\}
+ \quad\text{for every }s .
+\]
+Then $C_n(s)=n\gamma+O(\sqrt n)$ uniformly over initial states.
+\end{proposition}
+
+\begin{proof}
+Put $\Delta=\max b-\min b$. For a transition from $s$ under $x$ let
+\[
+ J=-\log W_{s,x}(Y)+b(s')-b(s),\qquad
+ v_b=\max_{s,x}\Var(J\mid s,x).
+\]
+This variance bound is finite on the positive transitions. Under
+any test, the conditional mean of $J_j$ at step $j$ is at most
+$\gamma$, with equality for a maximizing input. Telescoping gives
+$I_\sigma=\sum_{j=1}^n J_j+b(s_1)-b(s_{n+1})$. The maximizing test
+therefore has expected information at least $n\gamma-\Delta$.
+For every test, centering the $J_j$ as in Section~\ref{sec:profile}
+bounds the tail at $n\gamma+\Delta+a$ by $\min(1,nv_b/a^2)$ for
+$a>0$. Here $\gamma\ge0$ by the hypothesis at a minimizer of $b$.
+Theorem~\ref{th:profile} applies to the state-dependent tree since
+its proof uses only copying and summing. Integrating gives
+\[
+ n\gamma-\Delta\le C_n(s)
+ \le n\gamma+\Delta+2\sqrt{nv_b}+\log e .\qedhere
+\]
+\end{proof}
+
+\subsection*{Further questions}
+
+The value of $c_*$ for $\W$ remains undetermined by these bounds.
+Can one strengthen the lower bound by requiring the leaves selected
+for different tests to agree on shared prefixes? Can one improve
+the upper bound by allowing seed weights off the dyadic grid?
+A separate question is how economically one can represent a simulator
+with near-minimal entropy. The full tree in Section~\ref{sec:tree}
+can grow exponentially with the horizon, even when the excess entropy
+is bounded.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Compton}
+S. Compton, D. Katz, B. Qi, K. Greenewald, and M. Kocaoglu,
+\href{https://proceedings.mlr.press/v206/compton23a.html}{\emph{Minimum-entropy
+coupling approximation guarantees beyond the majorization barrier}},
+Proc. Mach. Learn. Res. \textbf{206} (2023), 10445--10469.
+
+\bibitem{KM}
+D. Koller and N. Megiddo,
+\href{https://theory.stanford.edu/~megiddo/pdf/smallsupport.pdf}{\emph{Finding
+mixed strategies with small supports in extensive form games}},
+Int. J. Game Theory \textbf{25} (1996), 73--92.
+
+\bibitem{LiCoupling}
+C. T. Li,
+\href{https://doi.org/10.1109/TIT.2021.3076986}{\emph{Efficient approximate minimum entropy
+coupling of multiple probability distributions}},
+IEEE Trans. Inf. Theory \textbf{67} (2021), no.~8, 5259--5268.
+
+\bibitem{LiBook}
+C. T. Li,
+\href{https://doi.org/10.1561/0100000141}{\emph{Channel simulation:
+theory and applications to lossy compression and differential privacy}},
+Found. Trends Commun. Inf. Theory \textbf{21} (2024), no.~6, 847--1106.
+
+\bibitem{Maniches}
+S. Maniches, \emph{The seed entropy of exact causal channel realizations:
+an exact two-use value and a three-use construction},
+\href{https://arxiv.org/abs/2612.27484v1}{arXiv:2612.27484v1}, 2026.
+
+\bibitem{SY}
+Y. Y. Shkel and A. K. Yadav, \emph{Information spectrum converse for
+minimum entropy couplings and functional representations},
+\href{https://arxiv.org/abs/2305.05745}{arXiv:2305.05745}, 2023.
+
+\bibitem{Spitzer}
+F. Spitzer,
+\href{https://doi.org/10.1090/S0002-9947-1956-0079851-X}{\emph{A combinatorial
+lemma and its application to probability theory}},
+Trans. Amer. Math. Soc. \textbf{82} (1956), 323--339.
+
+\bibitem{SV}
+Y. Steinberg and S. Verd\'u,
+\href{https://doi.org/10.1109/18.335877}{\emph{Channel simulation and
+coding with side information}},
+IEEE Trans. Inf. Theory \textbf{40} (1994), no.~3, 634--646.
+
+\end{thebibliography}
+\end{document}

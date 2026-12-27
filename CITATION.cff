@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use or cite papers or verification code from this repository, please cite using these metadata."
+type: software
+title: "The asymptotic seed entropy of exact causal channel realizations (nfz/math)"
+version: "2026.12.27"
+date-released: "2026-12-27"
+license: Apache-2.0
+authors:
+  - family-names: "Cui"
+    given-names: "Kevin"
+repository-code: "https://github.com/nfz/math"
+keywords:
+  - mathematics
+  - information theory
+  - channel simulation
+  - exact causal realization
+  - seed entropy
+  - minimum-entropy coupling
+  - response trees
+preferred-citation:
+  type: unpublished
+  title: "The asymptotic seed entropy of exact causal channel realizations"
+  authors:
+    - family-names: "Cui"
+      given-names: "Kevin"
+  year: 2026
+  month: 12
+  url: "https://github.com/nfz/math/tree/main/papers/exact-causal-channels"
+  notes: "Working paper, version 2. Companion verification suite included."

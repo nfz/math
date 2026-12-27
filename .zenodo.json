@@ -1,0 +1,28 @@
+{
+  "title": "The asymptotic seed entropy of exact causal channel realizations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Release 2026.12.27 of nfz/math featuring the working paper 'The asymptotic seed entropy of exact causal channel realizations' (v2) by Kevin Cui. Proves that for every finite memoryless channel W, the minimum seed entropy per use under exact causal simulation of every input word converges to the largest row entropy h = max_x H(W_x), resolving the asymptotic rate open problem of Maniches (arXiv:2612.27484v1). For W0 = ((1/4, 3/4), (1/2, 1/2)), proves n <= C_n(W0) <= n + log_2 e and bounds the limiting total excess strictly between 1.0666928 and 1.3656151 bits. Includes exact rational verification and mutation-testing suite.",
+  "creators": [
+    {
+      "name": "Cui, Kevin"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "information theory",
+    "channel simulation",
+    "seed entropy",
+    "minimum-entropy coupling",
+    "response trees",
+    "exact causal channel realization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2612.27484v1",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
