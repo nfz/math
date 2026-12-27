@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nfz/math — Mathematical Working Papers by Kevin Cui</title>
+  <meta name="description" content="23 mathematical working papers (475 pages) and reproducible verification suites by Kevin Cui: tensor subrank under direct sums, slice rank, arithmetic tensor geometry, exact causal channel seed entropy, controlled martingales, lattice quantizer rigidity, matrix multiplication complexity, odd sign sums, and Heisenberg certificates.">
+  <meta name="keywords" content="tensor subrank, direct sums of tensors, slice rank, arithmetic tensor geometry, partition rank, exact causal channel simulation, Maniches, Eto Problem 7.13, lattice quantization, controlled martingales, bilinear matrix multiplication, Boolean analysis, Heisenberg antiferromagnet">
+  <meta name="author" content="Kevin Cui">
+  <link rel="canonical" href="https://nfz.github.io/math/">
+  <link rel="alternate" type="application/atom+xml" title="nfz/math Atom Feed" href="https://nfz.github.io/math/feed.atom">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="nfz/math — Mathematical Working Papers by Kevin Cui">
+  <meta property="og:description" content="23 independent mathematical working papers (475 pages) with standalone LaTeX sources, explicit scope boundaries, and zero-dependency verification suites.">
+  <meta property="og:url" content="https://nfz.github.io/math/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "nfz/math — Independent Mathematical Working Papers by Kevin Cui", "url": "https://nfz.github.io/math/", "author": {"@type": "Person", "name": "Kevin Cui"}, "description": "Curated collection of 23 mathematical working papers (475 pages) with standalone LaTeX sources and zero-dependency reproducible Python verifiers covering tensor subrank under direct sums, slice rank, arithmetic tensor geometry, exact causal channel simulation, controlled martingales, lattice quantization, bilinear matrix multiplication, Boolean analysis, and exact Heisenberg local certificates.", "hasPart": [{"@type": "ScholarlyArticle", "name": "Subrank growth under direct sums of tensors", "url": "https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/"}, {"@type": "ScholarlyArticle", "name": "Trees in arithmetic tensor geometry", "url": "https://nfz.github.io/math/papers/atg-trees/"}, {"@type": "ScholarlyArticle", "name": "Robust partition rank of the diagonal tensor and the cost of a common label", "url": "https://nfz.github.io/math/papers/atg-robust-partition-rank/"}, {"@type": "ScholarlyArticle", "name": "A binary axis in the square test for arithmetic tensor geometry", "url": "https://nfz.github.io/math/papers/atg-binary-axis-square-test/"}, {"@type": "ScholarlyArticle", "name": "Common storage for mutually exclusive paths of linear requests", "url": "https://nfz.github.io/math/papers/etg-common-storage-linear-requests/"}, {"@type": "ScholarlyArticle", "name": "Unbiased joint estimation under an entropy budget", "url": "https://nfz.github.io/math/papers/atg-unbiased-joint-estimation/"}, {"@type": "ScholarlyArticle", "name": "Diagonal restrictions of direct sums of the small Coppersmith-Winograd tensor", "url": "https://nfz.github.io/math/papers/atg-small-cw-direct-sums/"}, {"@type": "ScholarlyArticle", "name": "Heights and position-dependent prices of integral tensor lifts", "url": "https://nfz.github.io/math/papers/atg-integral-tensor-lifts/"}, {"@type": "ScholarlyArticle", "name": "Local filters at the square in arithmetic tensor geometry", "url": "https://nfz.github.io/math/papers/atg-local-filters-square/"}, {"@type": "ScholarlyArticle", "name": "Rank-constrained forests and communication reversals in arithmetic tensor geometry", "url": "https://nfz.github.io/math/papers/atg-rank-constrained-forests/"}, {"@type": "ScholarlyArticle", "name": "Precision and cut costs for one shared bit", "url": "https://nfz.github.io/math/papers/atg-precision-cut-costs-shared-bit/"}, {"@type": "ScholarlyArticle", "name": "Two reflections and odd sign sums", "url": "https://nfz.github.io/math/papers/two-reflections-odd-sign-sums/"}, {"@type": "ScholarlyArticle", "name": "Arithmetic rigidity at saturation in lattice quantizer prediction", "url": "https://nfz.github.io/math/papers/lattice-quantizer-arithmetic-rigidity/"}, {"@type": "ScholarlyArticle", "name": "Minimax prediction for lattice quantizers with revealed dither", "url": "https://nfz.github.io/math/papers/lattice-quantizer-minimax-prediction/"}, {"@type": "ScholarlyArticle", "name": "Powers of overlapping marginals", "url": "https://nfz.github.io/math/papers/powers-of-overlapping-marginals/"}, {"@type": "ScholarlyArticle", "name": "The second-order cost of exact sampling with input preview", "url": "https://nfz.github.io/math/papers/exact-sampling-input-preview/"}, {"@type": "ScholarlyArticle", "name": "Decision times, attainable martingale laws and exact sampling", "url": "https://nfz.github.io/math/papers/timing-laws/"}, {"@type": "ScholarlyArticle", "name": "Two regularity thresholds for Gaussian decisions", "url": "https://nfz.github.io/math/papers/gaussian-decision-regularity/"}, {"@type": "ScholarlyArticle", "name": "The asymptotic seed entropy of exact causal channel realizations", "url": "https://nfz.github.io/math/papers/exact-causal-channels/"}, {"@type": "ScholarlyArticle", "name": "The price of compression in matrix multiplication", "url": "https://nfz.github.io/math/papers/matrix-multiplication-price-of-compression/"}, {"@type": "ScholarlyArticle", "name": "Stability and coefficient mass in matrix multiplication", "url": "https://nfz.github.io/math/papers/matrix-multiplication-stability-mass/"}, {"@type": "ScholarlyArticle", "name": "The exact range of three-vote majority under a quartic penalty", "url": "https://nfz.github.io/math/papers/three-vote-majority-quartic-penalty/"}, {"@type": "ScholarlyArticle", "name": "Exact local certificates for the square-lattice Heisenberg antiferromagnet", "url": "https://nfz.github.io/math/papers/heisenberg-antiferromagnet-local-certificates/"}]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #525d6d;
+  --border: #dfe4ec;
+  --card: #f8fafc;
+  --accent: #1449a8;
+  --accent-soft: #eef4ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
+h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.badge-muted { background: var(--code-bg); color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.controls input {
+  flex: 1 1 280px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.paper-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg);
+}
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
+.paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--card);
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { text-decoration: none; opacity: 0.92; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.kw {
+  display: inline-block;
+  font-size: 0.82rem;
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 6px 6px 0;
+}
+pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>nfz/math</h1>
+      <p class="sub">Independent mathematical working papers and reproducible verification suites by <strong>Kevin Cui</strong> &middot; 23 papers (475 pages)</p>
+      <div class="nav-links">
+        <a href="https://github.com/nfz/math">GitHub Repository</a>
+        <a href="https://doi.org/10.5281/zenodo.25680005">Zenodo Archive (DOI)</a>
+        <a href="papers.json">JSON Index</a>
+        <a href="feed.atom">Atom Feed</a>
+        <a href="references.bib">BibTeX (All 23)</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </header>
+
+    <div class="box" style="margin-top:0;">
+      <p style="margin:0;font-size:0.92rem;">
+        <strong>Core topics &amp; problem anchors:</strong>
+        tensor subrank growth under direct sums and slice-rank partner duality (Derksen–Makam–Zuiddam 2205.15168, Chen–Ye 2506.16132, Ganz 2612.02495),
+        arithmetic tensor geometry and robust partition rank (Eto Problem 7.13 / 2612.04265, OpenAI ATG, Berczi et al. 2307.08555),
+        exact causal channel seed entropy and second-order sampling with input preview (Maniches 2612.27484, Peng–Zhou 1909.03530),
+        controlled Gaussian martingales and regularity thresholds,
+        two-reflection odd sign sums (Yu 2608.29703),
+        lattice quantizer minimax prediction and Diophantine saturation rigidity,
+        bilinear matrix multiplication compression and stability (Dai–Lim 2207.08769),
+        and exact rational local certificates for the 2D square-lattice Heisenberg antiferromagnet.
+      </p>
+    </div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter by keyword, theorem, ID (e.g. P52c, subrank, Maniches, Eto, lattice, Heisenberg)..." aria-label="Search papers">
+      <button type="button" class="active" data-filter="all">All (23)</button>
+      <button type="button" data-filter="atg">Track I: Subrank &amp; ATG (11)</button>
+      <button type="button" data-filter="core">Track II: Core &amp; Certificates (12)</button>
+    </div>
+
+    <section id="sec-atg">
+      <h2>Track I — Tensor Subrank, Arithmetic Tensor Geometry &amp; Asymptotic Spectrum (11 Papers)</h2>
+      <article class="paper-card" data-track="atg" data-search="p52c subrank growth under direct sums of tensors algebraic complexity &amp; tensor theory (math.ac / cs.cc) tensor subrank direct sum of tensors slice rank superadditive growth asymptotic spectrum of tensors polynomial solvability 0-1 tensors derksen-makam-zuiddam (arxiv:2205.15168) chen-ye (arxiv:2506.16132) gowers (arxiv:2105.08394) ganz (hexagon 2612.02495v1) for a tensor y we study the excess of the subrank of n direct summands over n times the subrank of one copy. we realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. more generally every infinite such sequence attaining its maximal excess per copy at a finite index is realized at all copy counts. one binary order-three array works over all fields simultaneously. we characterize field-dependent lists for a single binary array of order four. each threshold must be a boolean combination of polynomial solvability questions, and this condition suffices. the proof gives an exact formula for the largest difference between two subranks after adjoining a common summand. in particular the most a summand can contribute is its slice rank. a separate construction with alternating bilinear maps encodes polynomial solvability by one unit of subrank of a binary order-three tensor. it also separates the limiting average subranks under repeated direct sums.">
+  <div class="paper-meta">
+    <span class="badge">P52c · v2.0</span>
+    <span class="badge badge-muted">44 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Algebraic Complexity &amp; Tensor Theory (math.AC / cs.CC)</span>
+  </div>
+  <h3><a href="papers/subrank-growth-under-direct-sums/">Subrank growth under direct sums of tensors</a></h3>
+  <div class="paper-meta">Anchors: Derksen-Makam-Zuiddam (arXiv:2205.15168) · Chen-Ye (arXiv:2506.16132) · Gowers (arXiv:2105.08394)</div>
+  <p class="paper-abs">For a tensor Y we study the excess of the subrank of n direct summands over n times the subrank of one copy. We realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. More generally every infinite such sequence attaining its maximal excess per copy at a finite index is realized at...</p>
+  <div class="paper-links">
+    <a href="papers/subrank-growth-under-direct-sums/">Landing Page &amp; BibTeX</a>
+    <a href="papers/subrank-growth-under-direct-sums/P52c.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p40 trees in arithmetic tensor geometry arithmetic tensor geometry &amp; asymptotic spectrum (math.co / cs.it) arithmetic tensor geometry metric trees shared-label pricing upper quantum functionals direct-sum capacity zhou (arxiv:2611.38525) vrana-zuiddam (arxiv:2611.34664) openai atg (dec 2026) a tensor direct sum makes the choice of summand visible at every site. we determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. a single metric tree attains the optimum. more generally, the minimal normalized prices of all shared labels in the rational modular spectrum are exactly the subtree lengths in unit trees spanned by the receivers. we prove modular monotonicity of the noncrossing upper quantum functionals by constructing short integer tests and bounding intersections of representation spaces. for m receivers we also find the sharp ratio between the best single euclidean evaluation and the tree optimum. in the plane it is csc (π/m). with unrestricted dimension it first exceeds one hundred at m=797.">
+  <div class="paper-meta">
+    <span class="badge">P40 · v1.0</span>
+    <span class="badge badge-muted">12 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Arithmetic Tensor Geometry &amp; Asymptotic Spectrum (math.CO / cs.IT)</span>
+  </div>
+  <h3><a href="papers/atg-trees/">Trees in arithmetic tensor geometry</a></h3>
+  <div class="paper-meta">Anchors: Zhou (arXiv:2611.38525) · Vrana-Zuiddam (arXiv:2611.34664) · OpenAI ATG (Dec 2026)</div>
+  <p class="paper-abs">A tensor direct sum makes the choice of summand visible at every site. We determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. A single metric tree attains the optimum. More generally, the minimal normalized prices of all shared labels in the rational modular spectrum are...</p>
+  <div class="paper-links">
+    <a href="papers/atg-trees/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-trees/P40.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-trees/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-trees/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-trees/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p03 robust partition rank of the diagonal tensor and the cost of a common label tensor partition rank &amp; quantum information (math.co / quant-ph) partition rank border partition rank robust partition rank diagonal tensor cut entropy gaussian fluctuations arithmetic tensor geometry berczi et al. (arxiv:2307.08555) yan-gan (arxiv:2612.27001) datta-leditzky (arxiv:1403.2543) feng (arxiv:2612.21913) for grouped powers of a fixed complex unit tensor, the logarithm of the partition rank at fixed frobenius tolerance in (0,1) has leading rate equal to the least entropy of a squared schmidt spectrum. a gaussian minimum gives the second order. with one flat minimum, conditional probabilities resolve the jump. a product law at a shared site yields three allocation regimes and a sharp eighth-root law for stability at the merger of two optimal tensors. we also obtain the exact exponent of captured energy below threshold. for weighted diagonals we classify all minimizers by projections with one cut per component and prove sharp stability exponents. we compute exact profiles for orthogonal blocks on different cuts, incidence trees and classes of uniform hypergraphs. four-site examples lose a fixed fraction of border rank under every scalar contraction. with an additional divisible error, we determine the least rank up to constants on dyadic grids at fixed arity and positive tolerance bounded away from one. a walsh construction explains the transition from linear rank below the modulus to order d/log d at the modulus with sufficient precision and fixed parameters. in a fixed network one branch must meet a common threshold on every cut. fractional cut covering determines the leading cost for common labels.">
+  <div class="paper-meta">
+    <span class="badge">P03 · v2.0</span>
+    <span class="badge badge-muted">92 pp.</span>
+    <span class="badge badge-muted">2026-12-28</span>
+    <span>Tensor Partition Rank &amp; Quantum Information (math.CO / quant-ph)</span>
+  </div>
+  <h3><a href="papers/atg-robust-partition-rank/">Robust partition rank of the diagonal tensor and the cost of a common label</a></h3>
+  <div class="paper-meta">Anchors: Berczi et al. (arXiv:2307.08555) · Yan-Gan (arXiv:2612.27001) · Datta-Leditzky (arXiv:1403.2543)</div>
+  <p class="paper-abs">For grouped powers of a fixed complex unit tensor, the logarithm of the partition rank at fixed Frobenius tolerance in (0,1) has leading rate equal to the least entropy of a squared Schmidt spectrum. A Gaussian minimum gives the second order. With one flat minimum, conditional probabilities resolve the jump. A product law at a shared site yields three...</p>
+  <div class="paper-links">
+    <a href="papers/atg-robust-partition-rank/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-robust-partition-rank/P03.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-robust-partition-rank/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-robust-partition-rank/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-robust-partition-rank/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p02 a binary axis in the square test for arithmetic tensor geometry arithmetic tensor geometry (math.nt / cs.cc) arithmetic tensor geometry eto square test problem 7.13 binary axis preflats concave sequences eto (hexagon 2612.04265v1, problem 7.13) eto (arxiv:2612.39031) a horizontal wire with two states crosses a vertical wire with v states. we prove that every rational perturbation of the identity reducing to the identity at a prime retains the full geometric value of the two wires for every translation-invariant preflat. this settles the binary case of eto&#x27;s square test for all four classes in its statement. the proof assigns a value to a long row after deducting the vertical wires. stacking rows gives a product inequality, and copying a common label from the two ends gives a sum inequality for invariant subspaces. symmetric quotients of an ordered sequence of operators then produce a concave sequence. a finite version bounds the loss using the number of defined iterates in each direction.">
+  <div class="paper-meta">
+    <span class="badge">P02 · v1.0</span>
+    <span class="badge badge-muted">7 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Arithmetic Tensor Geometry (math.NT / cs.CC)</span>
+  </div>
+  <h3><a href="papers/atg-binary-axis-square-test/">A binary axis in the square test for arithmetic tensor geometry</a></h3>
+  <div class="paper-meta">Anchors: Eto (Hexagon 2612.04265v1, Problem 7.13) · Eto (arXiv:2612.39031)</div>
+  <p class="paper-abs">A horizontal wire with two states crosses a vertical wire with v states. We prove that every rational perturbation of the identity reducing to the identity at a prime retains the full geometric value of the two wires for every translation-invariant preflat. This settles the binary case of Eto&#x27;s square test for all four classes in its statement. The proof...</p>
+  <div class="paper-links">
+    <a href="papers/atg-binary-axis-square-test/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-binary-axis-square-test/P02.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-binary-axis-square-test/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-binary-axis-square-test/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-binary-axis-square-test/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="x01 common storage for mutually exclusive paths of linear requests information theory &amp; tensor geometry (cs.it / math.co) common storage nonlinear block codes linear requests gray-wyner euclidean tensor geometry openai etg (nov 2026) a receiver stores one description of a finite-field source before learning which of b paths of linear requests it will serve. on each round it receives a bounded message and can retain only a bounded state. we give a finite linear program for the minimum common storage per source copy, allowing nonlinear block codes. its constraints use intersections with the cumulative request spaces. two paths attain the joint prefix cut bound. a fractional covering argument shows that the largest possible ratio of storage to this bound is b/2. two families with identical joint ranks attain opposite ends of the range. for coordinate requests a gaussian width test optimized over all placements gives exactly the cut bound.">
+  <div class="paper-meta">
+    <span class="badge">X01 · v1.1</span>
+    <span class="badge badge-muted">9 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Information Theory &amp; Tensor Geometry (cs.IT / math.CO)</span>
+  </div>
+  <h3><a href="papers/etg-common-storage-linear-requests/">Common storage for mutually exclusive paths of linear requests</a></h3>
+  <div class="paper-meta">Anchors: OpenAI ETG (Nov 2026)</div>
+  <p class="paper-abs">A receiver stores one description of a finite-field source before learning which of b paths of linear requests it will serve. On each round it receives a bounded message and can retain only a bounded state. We give a finite linear program for the minimum common storage per source copy, allowing nonlinear block codes. Its constraints use intersections...</p>
+  <div class="paper-links">
+    <a href="papers/etg-common-storage-linear-requests/">Landing Page &amp; BibTeX</a>
+    <a href="papers/etg-common-storage-linear-requests/X01.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/etg-common-storage-linear-requests/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/etg-common-storage-linear-requests/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/etg-common-storage-linear-requests/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p08 unbiased joint estimation under an entropy budget information theory &amp; estimation (cs.it / math.st) unbiased joint estimation entropy budget gray-wyner variance exponent arithmetic tensor geometry openai atg (dec 2026) we study unbiased estimates of tensor powers when every realization obeys a bound on the weighted entropies of its coordinate projections. we determine the exponential rate of the relative variance, even when the estimate must preserve the total weight of each empirical type. the critical budget is the maximum of a function that adds pointwise under independent products. we show how a binary observation recovers each value of this function from critical budgets. for two positive integer tables the separate thresholds sum to approximately 2.750014, while the joint threshold is approximately 2.665169. a rational certificate gives opposite signs for the variance exponents at a total budget of 2.70. we also give conditions under which the support cost coincides with a tensor spectral functional on a line.">
+  <div class="paper-meta">
+    <span class="badge">P08 · v1.0</span>
+    <span class="badge badge-muted">10 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Information Theory &amp; Estimation (cs.IT / math.ST)</span>
+  </div>
+  <h3><a href="papers/atg-unbiased-joint-estimation/">Unbiased joint estimation under an entropy budget</a></h3>
+  <div class="paper-meta">Anchors: OpenAI ATG (Dec 2026)</div>
+  <p class="paper-abs">We study unbiased estimates of tensor powers when every realization obeys a bound on the weighted entropies of its coordinate projections. We determine the exponential rate of the relative variance, even when the estimate must preserve the total weight of each empirical type. The critical budget is the maximum of a function that adds pointwise under...</p>
+  <div class="paper-links">
+    <a href="papers/atg-unbiased-joint-estimation/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-unbiased-joint-estimation/P08.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-unbiased-joint-estimation/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-unbiased-joint-estimation/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-unbiased-joint-estimation/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p52b diagonal restrictions of direct sums of the small coppersmith-winograd tensor algebraic complexity &amp; tensor subrank (math.ac / cs.cc) coppersmith-winograd tensor diagonal restriction tensor subrank direct sum slice rank derksen-makam-zuiddam (arxiv:2205.15168) we determine the minimum number of independent local linear images of the small coppersmith–winograd tensor whose sum equals the diagonal tensor in the same dimension. over every field the minimum is two in dimensions two and three. in higher dimensions it equals one third of the dimension rounded up. more generally, in those higher dimensions the subrank of a direct sum of several copies equals three times the number of copies. a slice bound and explicit coordinate projections give matching estimates. rank-one contractions account for the small dimensions. at equality in the slice bound, the images of the first basis vector in the three factors span coordinate subspaces that partition the output basis.">
+  <div class="paper-meta">
+    <span class="badge">P52b · v1.0</span>
+    <span class="badge badge-muted">5 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Algebraic Complexity &amp; Tensor Subrank (math.AC / cs.CC)</span>
+  </div>
+  <h3><a href="papers/atg-small-cw-direct-sums/">Diagonal restrictions of direct sums of the small Coppersmith-Winograd tensor</a></h3>
+  <div class="paper-meta">Anchors: Derksen-Makam-Zuiddam (arXiv:2205.15168)</div>
+  <p class="paper-abs">We determine the minimum number of independent local linear images of the small Coppersmith–Winograd tensor whose sum equals the diagonal tensor in the same dimension. Over every field the minimum is two in dimensions two and three. In higher dimensions it equals one third of the dimension rounded up. More generally, in those higher dimensions the...</p>
+  <div class="paper-links">
+    <a href="papers/atg-small-cw-direct-sums/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-small-cw-direct-sums/P52b.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-small-cw-direct-sums/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-small-cw-direct-sums/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-small-cw-direct-sums/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p09 heights and position-dependent prices of integral tensor lifts arithmetic tensor geometry &amp; convex geometry (math.mg / math.nt) integral tensor lifts arithmetic height three-site prices blaschke-santalo inequality arithmetic tensor geometry alman-li-pratt (arxiv:2604.01386) the entries of a matrix tuple are prescribed modulo an integer m. we ask how small an integral lift can be while preserving its three-site price, defined by the rational cut polygon. allowing all finite index sets, we obtain the sharp order m^3sqrt(ab(a+b)) at effective endpoint ranks a,b. a universal tuple realizes the extremum for each polygon. for its single-block case, complete residue sets in three spaces give the lower bound by a volume argument. independent rounding gives the matching order. we also exhibit a family of width-constrained dictionaries for which optimizing the price destroys convexity in the middle position at every radix depth at least four.">
+  <div class="paper-meta">
+    <span class="badge">P09 · v1.0</span>
+    <span class="badge badge-muted">9 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Arithmetic Tensor Geometry &amp; Convex Geometry (math.MG / math.NT)</span>
+  </div>
+  <h3><a href="papers/atg-integral-tensor-lifts/">Heights and position-dependent prices of integral tensor lifts</a></h3>
+  <div class="paper-meta">Anchors: Alman-Li-Pratt (arXiv:2604.01386)</div>
+  <p class="paper-abs">The entries of a matrix tuple are prescribed modulo an integer M. We ask how small an integral lift can be while preserving its three-site price, defined by the rational cut polygon. Allowing all finite index sets, we obtain the sharp order M^3sqrt(ab(a+b)) at effective endpoint ranks a,b. A universal tuple realizes the extremum for each polygon. For its...</p>
+  <div class="paper-links">
+    <a href="papers/atg-integral-tensor-lifts/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-integral-tensor-lifts/P09.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-integral-tensor-lifts/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-integral-tensor-lifts/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-integral-tensor-lifts/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p41 local filters at the square in arithmetic tensor geometry arithmetic tensor geometry (cs.cc / math.co) local filters four-site square precision phase thresholds arithmetic tensor geometry eto (hexagon 2612.04265v1) two binary labels cross a square. we ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. for diagonal maps with a fixed period and fixed relative frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in selector bits. at perturbation 2, period 48 and tolerance 1%, changing the retained grid from six to seven binary fractional places changes the cost from linear to 5log_2 n+o(1). for perturbation 2^a, period 2^cn and maximum entry error 1/2^cn, we determine the cost up to a bounded additive term under separate magnitude and denominator bounds. with dyadic maps of height o(n) the limiting rate is binary entropy at min(c/(2a),1/2). the same rate holds when the local maps mix words within hamming distance o(n). for a=c=1, a positive rate persists through radius 3n/40.">
+  <div class="paper-meta">
+    <span class="badge">P41 · v1.0</span>
+    <span class="badge badge-muted">9 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Arithmetic Tensor Geometry (cs.CC / math.CO)</span>
+  </div>
+  <h3><a href="papers/atg-local-filters-square/">Local filters at the square in arithmetic tensor geometry</a></h3>
+  <div class="paper-meta">Anchors: Eto (Hexagon 2612.04265v1)</div>
+  <p class="paper-abs">Two binary labels cross a square. We ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. For diagonal maps with a fixed period and fixed relative Frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in selector bits. At perturbation 2, period 48 and tolerance 1%,...</p>
+  <div class="paper-links">
+    <a href="papers/atg-local-filters-square/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-local-filters-square/P41.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-local-filters-square/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-local-filters-square/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-local-filters-square/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p43 rank-constrained forests and communication reversals in arithmetic tensor geometry arithmetic tensor geometry &amp; combinatorics (math.co / cs.it) rank-constrained forests communication cost reversal shared binary index arithmetic tensor geometry openai atg (dec 2026) we determine the minimum cost of sharing one binary index on a fixed graph under a rank constraint and two entrywise errors. with sufficient local precision, a finite arithmetic test determines the number of edges to buy. the logarithm of the rank budget limits the number of nontrivial components of the resulting forest. with smaller local budgets, the number of sites per component can matter. we prove a rigidity lemma for dyadic products and use it to compute a second cost curve on a line of 22 sites. two successive thresholds in the output precision lower the optimal cost from 11 to 10 in equal steps. the least rank at optimal cost falls from 2048 to 2 and then rises to 1024. we give explicit local coefficients for both transitions.">
+  <div class="paper-meta">
+    <span class="badge">P43 · v1.0</span>
+    <span class="badge badge-muted">9 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Arithmetic Tensor Geometry &amp; Combinatorics (math.CO / cs.IT)</span>
+  </div>
+  <h3><a href="papers/atg-rank-constrained-forests/">Rank-constrained forests and communication reversals in arithmetic tensor geometry</a></h3>
+  <div class="paper-meta">Anchors: OpenAI ATG (Dec 2026)</div>
+  <p class="paper-abs">We determine the minimum cost of sharing one binary index on a fixed graph under a rank constraint and two entrywise errors. With sufficient local precision, a finite arithmetic test determines the number of edges to buy. The logarithm of the rank budget limits the number of nontrivial components of the resulting forest. With smaller local budgets, the...</p>
+  <div class="paper-links">
+    <a href="papers/atg-rank-constrained-forests/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-rank-constrained-forests/P43.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-rank-constrained-forests/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-rank-constrained-forests/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-rank-constrained-forests/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="atg" data-search="p42 precision and cut costs for one shared bit arithmetic tensor geometry &amp; cuts (math.co / cs.it) precision gap cut costs shared bit dyadic precision arithmetic tensor geometry openai atg (dec 2026) three sites share a binary index. at modulus 256, eight fractional bits suffice to give rank one across any prescribed cut, while sixteen are necessary to do so across all cuts at once. we study this distinction for one copy of the diagonal tensor, allowing an arbitrary multiple of the modulus in each entry and a small real residual. for independent groups and modulus 2^q, the required precision is within a bounded additive term of q bits per group after the first when the group count is fixed. this count is exact for two, three, and four groups. the maximum feasible group count determines two geometric minima, one over convex hulls and one over spanning forests. a finite integer calculation on the triangle also gives sharp bounds on local coefficients under either entrywise or relative frobenius error.">
+  <div class="paper-meta">
+    <span class="badge">P42 · v1.0</span>
+    <span class="badge badge-muted">9 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Arithmetic Tensor Geometry &amp; Cuts (math.CO / cs.IT)</span>
+  </div>
+  <h3><a href="papers/atg-precision-cut-costs-shared-bit/">Precision and cut costs for one shared bit</a></h3>
+  <div class="paper-meta">Anchors: OpenAI ATG (Dec 2026)</div>
+  <p class="paper-abs">Three sites share a binary index. At modulus 256, eight fractional bits suffice to give rank one across any prescribed cut, while sixteen are necessary to do so across all cuts at once. We study this distinction for one copy of the diagonal tensor, allowing an arbitrary multiple of the modulus in each entry and a small real residual. For independent...</p>
+  <div class="paper-links">
+    <a href="papers/atg-precision-cut-costs-shared-bit/">Landing Page &amp; BibTeX</a>
+    <a href="papers/atg-precision-cut-costs-shared-bit/P42.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-precision-cut-costs-shared-bit/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-precision-cut-costs-shared-bit/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/atg-precision-cut-costs-shared-bit/checks/verify.py">Verifier</a>
+  </div>
+</article>
+    </section>
+
+    <section id="sec-core">
+      <h2>Track II — Core Self-Contained Mathematics &amp; Exact Certificates (12 Papers)</h2>
+      <article class="paper-card" data-track="core" data-search="p36 two reflections and odd sign sums probability &amp; boolean analysis (math.pr / math.co) heat equation reflection odd sign sums khintchine inequality first fourier level majority function boolean analysis yu (arxiv:2608.29703) among sums of independent symmetric random variables bounded in absolute value by one, with total variance an odd integer n, the sum of n fair signs minimizes the gaussian transform at every positive time. the comparison survives cosine modulation up to frequency π/2, including the equality characterization at the endpoints. at each frequency outside this interval the comparison can fail. we obtain the boundary sign by reflecting a heat solution on a larger interval. a signed power of the cosine extends the comparison to real variance. integration gives moment inequalities, sharp constants for the first absolute moment of weighted signs, and exact bounds for the first fourier level at every odd majority threshold.">
+  <div class="paper-meta">
+    <span class="badge">P36 · v1.0</span>
+    <span class="badge badge-muted">10 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Probability &amp; Boolean Analysis (math.PR / math.CO)</span>
+  </div>
+  <h3><a href="papers/two-reflections-odd-sign-sums/">Two reflections and odd sign sums</a></h3>
+  <div class="paper-meta">Anchors: Yu (arXiv:2608.29703)</div>
+  <p class="paper-abs">Among sums of independent symmetric random variables bounded in absolute value by one, with total variance an odd integer n, the sum of n fair signs minimizes the Gaussian transform at every positive time. The comparison survives cosine modulation up to frequency π/2, including the equality characterization at the endpoints. At each frequency outside...</p>
+  <div class="paper-links">
+    <a href="papers/two-reflections-odd-sign-sums/">Landing Page &amp; BibTeX</a>
+    <a href="papers/two-reflections-odd-sign-sums/P36.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/two-reflections-odd-sign-sums/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/two-reflections-odd-sign-sums/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/two-reflections-odd-sign-sums/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p05 arithmetic rigidity at saturation in lattice quantizer prediction harmonic analysis &amp; lattice quantization (math.ca / math.mg / cs.it) lattice quantizer arithmetic rigidity voronoi cell diophantine approximation badly approximable numbers fourier analysis on tori  a nearest-lattice quantizer is driven by a revealed uniform dither and an independent displacement of unknown law. we predict its output under a second moment constraint. the minimax gain from knowing the dither vanishes when the budget reaches the total voronoi second moment. just below this threshold the quadratic coefficient of the gain is positive precisely for lattices with an orthogonal basis. in the plane all other lattices exhibit a logarithmic correction. after normalization the limit is π for almost every shape, 3π/2 for the regular hexagonal cell, and 5π/4 for a class with one wall of rational direction and badly approximable relative length. on a dense g_δ set of shapes the normalized gain has every value in [π,5π/4] as a cluster point.">
+  <div class="paper-meta">
+    <span class="badge">P05 · v1.0</span>
+    <span class="badge badge-muted">15 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Harmonic Analysis &amp; Lattice Quantization (math.CA / math.MG / cs.IT)</span>
+  </div>
+  <h3><a href="papers/lattice-quantizer-arithmetic-rigidity/">Arithmetic rigidity at saturation in lattice quantizer prediction</a></h3>
+  
+  <p class="paper-abs">A nearest-lattice quantizer is driven by a revealed uniform dither and an independent displacement of unknown law. We predict its output under a second moment constraint. The minimax gain from knowing the dither vanishes when the budget reaches the total Voronoi second moment. Just below this threshold the quadratic coefficient of the gain is positive...</p>
+  <div class="paper-links">
+    <a href="papers/lattice-quantizer-arithmetic-rigidity/">Landing Page &amp; BibTeX</a>
+    <a href="papers/lattice-quantizer-arithmetic-rigidity/P05.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/lattice-quantizer-arithmetic-rigidity/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/lattice-quantizer-arithmetic-rigidity/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/lattice-quantizer-arithmetic-rigidity/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p04 minimax prediction for lattice quantizers with revealed dither lattice quantization &amp; information theory (cs.it / math.mg) lattice quantizer minimax prediction revealed dither cubic lattice optimality square vs triangular lattice  we predict the output of a nearest-lattice quantizer given its uniform subtractive dither. an independent displacement has unknown distribution and bounded total second moment. a projection in the space of periodic error fields yields the exact minimax risk and a least favorable law. for each fixed dimension the cubic lattice uniquely minimizes risk, up to isometry, on a common interval of small positive budgets at fixed covolume. the proof combines a coupling of uniform ranks, an entropy estimate and a local bound on simultaneous coordinate jumps. we solve the rectangular case explicitly. at unit area the square and triangular lattices exchange rank exactly once at a positive budget. an integer certificate places the crossing strictly between 0.0781110412 and 0.0781128461.">
+  <div class="paper-meta">
+    <span class="badge">P04 · v1.1</span>
+    <span class="badge badge-muted">13 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Lattice Quantization &amp; Information Theory (cs.IT / math.MG)</span>
+  </div>
+  <h3><a href="papers/lattice-quantizer-minimax-prediction/">Minimax prediction for lattice quantizers with revealed dither</a></h3>
+  
+  <p class="paper-abs">We predict the output of a nearest-lattice quantizer given its uniform subtractive dither. An independent displacement has unknown distribution and bounded total second moment. A projection in the space of periodic error fields yields the exact minimax risk and a least favorable law. For each fixed dimension the cubic lattice uniquely minimizes risk, up...</p>
+  <div class="paper-links">
+    <a href="papers/lattice-quantizer-minimax-prediction/">Landing Page &amp; BibTeX</a>
+    <a href="papers/lattice-quantizer-minimax-prediction/P04.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/lattice-quantizer-minimax-prediction/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/lattice-quantizer-minimax-prediction/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/lattice-quantizer-minimax-prediction/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p35 powers of overlapping marginals matrix analysis &amp; quantum information (math.fa / quant-ph) overlapping marginals non-commutative trace inequalities schatten norm partial eigenvalue sums quantum information  on three tensor factors, trace out one of the first two factors, take a power α between zero and one, then trace out the other factor. the two orders give positive matrices on the last factor. we bound the trace of their product from below in terms of the common linear marginal and the second moment of the original matrix. we characterize equality and show that 2/(2-α) is the largest admissible schatten exponent in a dimension-independent comparison for pure states. a version for partial sums of eigenvalues yields a regularized square-root bound whose error term scales with the number of eigenvalues retained. we apply this bound to compressions by random sign vectors.">
+  <div class="paper-meta">
+    <span class="badge">P35 · v1.0</span>
+    <span class="badge badge-muted">8 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Matrix Analysis &amp; Quantum Information (math.FA / quant-ph)</span>
+  </div>
+  <h3><a href="papers/powers-of-overlapping-marginals/">Powers of overlapping marginals</a></h3>
+  
+  <p class="paper-abs">On three tensor factors, trace out one of the first two factors, take a power α between zero and one, then trace out the other factor. The two orders give positive matrices on the last factor. We bound the trace of their product from below in terms of the common linear marginal and the second moment of the original matrix. We characterize equality and...</p>
+  <div class="paper-links">
+    <a href="papers/powers-of-overlapping-marginals/">Landing Page &amp; BibTeX</a>
+    <a href="papers/powers-of-overlapping-marginals/P35.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/powers-of-overlapping-marginals/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/powers-of-overlapping-marginals/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/powers-of-overlapping-marginals/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p38 the second-order cost of exact sampling with input preview information theory &amp; exact sampling (cs.it / math.pr) exact sampling causal simulation input preview second-order asymptotics seed entropy peng-zhou (arxiv:1909.03530) maniches (arxiv:2612.27484v1) a sampler receives row indices from a fixed finite probability table. one independent discrete seed must realize the product law for every input word. write h for the largest row entropy and a,b for the least and greatest standard deviations of self-information among the maximizing rows. with sequential announcements the minimum seed entropy exceeds nh by (b-a)sqrt(2n/π)+κln n+o(1) bits. we express κ in terms of the ranges of third central moments at the two variance endpoints. it vanishes when a=0. full preview gives an excess of (b-a)sqrt(n/(2π))+o(1). thus for a&lt;b it halves the square-root coefficient. when a=b&gt;0, the sequential excess grows logarithmically exactly when the maximizing rows differ in their third moments. sublinear maximum lookahead preserves the sequential square-root coefficient. for a&lt;b we give strict intermediate bounds for sliding windows of fixed fractional length in (0,1). the proof integrates optimized tails and uses discrete comparison with a nonlinear heat equation. for rational tables a game without feedback realizes the same excesses up to a bounded error after accounting for uniform copy labels. its optimal probability of winning all rounds is one half when the action sets grow with n as specified in the construction.">
+  <div class="paper-meta">
+    <span class="badge">P38 · v2.0</span>
+    <span class="badge badge-muted">20 pp.</span>
+    <span class="badge badge-muted">2026-12-28</span>
+    <span>Information Theory &amp; Exact Sampling (cs.IT / math.PR)</span>
+  </div>
+  <h3><a href="papers/exact-sampling-input-preview/">The second-order cost of exact sampling with input preview</a></h3>
+  <div class="paper-meta">Anchors: Peng-Zhou (arXiv:1909.03530) · Maniches (arXiv:2612.27484v1)</div>
+  <p class="paper-abs">A sampler receives row indices from a fixed finite probability table. One independent discrete seed must realize the product law for every input word. Write h for the largest row entropy and a,b for the least and greatest standard deviations of self-information among the maximizing rows. With sequential announcements the minimum seed entropy exceeds nh...</p>
+  <div class="paper-links">
+    <a href="papers/exact-sampling-input-preview/">Landing Page &amp; BibTeX</a>
+    <a href="papers/exact-sampling-input-preview/P38.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/exact-sampling-input-preview/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/exact-sampling-input-preview/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/exact-sampling-input-preview/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p38b decision times, attainable martingale laws and exact sampling probability, optimal control &amp; information theory (math.pr / math.oc / cs.it) decision times controlled martingales attainable martingale laws wasserstein distance exact sampling peng-zhou (arxiv:1909.03530) a decision selects the law of a future centered increment using a prescribed prefix of the observations. we ask what the set of attainable distributions reveals about those prefixes. we prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws. optimal mixed third moments on two intervals recover the joint distribution of decision and output times. terminal sums retain exactly the joint distribution of two counts, the fraction of observations seen and the fraction of decisions able to use each output. four actions and cubic terminal scores suffice to identify this distribution. a weighted matching gives the exact worst directed w_2 distance between closed terminal families over all finite dimensions and finite lists with covariance traces at most one. from instantaneous feedback to any sliding delay δ&gt;0 this supremum is sqrt(2). with dimension and action budgets d,r, r≥2, the worst distance has order min{1,sqrt(kδ)} for k=min(d,r) and approaches sqrt(2) exactly when kδ→∞. for finite sums, with a bound on outcomes per action and unrestricted list size, a permutation formula gives the worst total variation and relative entropy losses. with r actions, the worst relative entropy loss over lists and schedules is (r-1)log_2 n+o_r(1), witnessed by one fixed list from full feedback to none. for exact sampling with a fixed table we obtain the second-order seed cost for arbitrary limiting schedules. for unequal extreme standard deviations of the information in maximum-entropy rows, delaying decisions at fixed output times on positive mass, with none moved earlier, strictly increases this cost even if the minimum is zero. recovery uses multiple prices with position-specific restrictions on two rows and, in the limit, an additional fixed smoothing block of the original length.">
+  <div class="paper-meta">
+    <span class="badge">P38b · v1.0</span>
+    <span class="badge badge-muted">59 pp.</span>
+    <span class="badge badge-muted">2026-12-28</span>
+    <span>Probability, Optimal Control &amp; Information Theory (math.PR / math.OC / cs.IT)</span>
+  </div>
+  <h3><a href="papers/timing-laws/">Decision times, attainable martingale laws and exact sampling</a></h3>
+  <div class="paper-meta">Anchors: Peng-Zhou (arXiv:1909.03530)</div>
+  <p class="paper-abs">A decision selects the law of a future centered increment using a prescribed prefix of the observations. We ask what the set of attainable distributions reveals about those prefixes. We prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws. Optimal mixed third moments on two intervals recover the joint...</p>
+  <div class="paper-links">
+    <a href="papers/timing-laws/">Landing Page &amp; BibTeX</a>
+    <a href="papers/timing-laws/Timing-Laws.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/timing-laws/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/timing-laws/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/timing-laws/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p38c two regularity thresholds for gaussian decisions probability &amp; parabolic regularity (math.pr / math.ap) gaussian decisions regularity thresholds controlled martingales absolute continuity normal numbers singular measures  a controller chooses variance rates in a fixed interval [a^2,b^2], 0&lt;a&lt;b&lt;∞, for a gaussian sum. for a prescribed schedule let r_j be the fraction of the last 2^-j units of output decided strictly after 1-2^-j. we prove two thresholds for the weak closure of the attainable terminal laws. every law has a bounded density precisely when ∑ r_j&lt;∞. all laws are absolutely continuous precisely when ∑ r_j^2&lt;∞. in the latter case they are equivalent to lebesgue measure with uniform density bounds in each finite l^p. when ∑ r_j^2=∞ we construct a singular continuous law. this can happen even with uniform fourier decay and full hausdorff dimension. the two series converge precisely when the corresponding powers of the maximal characteristic modulus are integrable over logarithmic frequencies. the thresholds extend to nonsingleton compact convex sets of uniformly positive definite covariance matrices in fixed dimension, without commutativity. partial sums control smoothed density growth and dimension loss. one deterministic policy attains the growth estimates at every dyadic resolution. against each coarser dyadic delay, the sum of r_j^2 between the two scales, plus one, is comparable to both 1+kl and 1+log (1/(1-tv)), each minimized over delayed laws after smoothing. fourier samples of this same law recover both summability criteria. for an explicit singular law, after skipping the first l binary digits of a rescaled sum, blocks of length o(l) approach fair bits in relative entropy. blocks of length growing faster than l have total variation distance tending to one. each single digit is exactly fair. for this policy five is the shortest block length giving matching orders uniformly in the starting position, and the normalized bias of adjacent pairs oscillates. at the square-summability threshold a walk on two probability rows converges to a singular law from a separate construction. its lattice entropy is 1/2 log_2 n-θ(log log n) bits.">
+  <div class="paper-meta">
+    <span class="badge">P38c · v1.0</span>
+    <span class="badge badge-muted">41 pp.</span>
+    <span class="badge badge-muted">2026-12-28</span>
+    <span>Probability &amp; Parabolic Regularity (math.PR / math.AP)</span>
+  </div>
+  <h3><a href="papers/gaussian-decision-regularity/">Two regularity thresholds for Gaussian decisions</a></h3>
+  
+  <p class="paper-abs">A controller chooses variance rates in a fixed interval [a^2,b^2], 0&lt;a&lt;b&lt;∞, for a Gaussian sum. For a prescribed schedule let r_j be the fraction of the last 2^-j units of output decided strictly after 1-2^-j. We prove two thresholds for the weak closure of the attainable terminal laws. Every law has a bounded density precisely when ∑ r_j&lt;∞. All laws are...</p>
+  <div class="paper-links">
+    <a href="papers/gaussian-decision-regularity/">Landing Page &amp; BibTeX</a>
+    <a href="papers/gaussian-decision-regularity/Regularity.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/gaussian-decision-regularity/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/gaussian-decision-regularity/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/gaussian-decision-regularity/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p01 the asymptotic seed entropy of exact causal channel realizations information theory &amp; exact causal simulation (cs.it / math.pr) exact causal channel realization seed entropy channel simulation maniches open problem phase transition minimum entropy coupling maniches (arxiv:2612.27484v1, section 10) p01 v2.0 zenodo archive (doi:10.5281/zenodo.25680006) a simulator draws a single random seed before the first input to a finite memoryless channel. it sees each input in turn and must produce the corresponding output immediately and exactly. we prove that the minimum seed entropy per use converges to the largest row entropy. for the binary channel studied by maniches the rate is one bit per use. the excess above n bits converges to c_* bits, where 1.079605930131≤ c_*&lt;1.204220943369. we then study channels with a uniform row on a fixed alphabet of s≥2 outputs. let v_n be the largest chi-squared divergence of a row from uniformity and suppose v_n→0. the total excess above nlog_2 s bits tends to zero exactly when nv_n→0, and to log_2 e exactly when nv_n→∞. in these two regimes the ranked laws of exact seeds within o(1) bits of the minimum approach the uniform and geometric lists, respectively, in total variation. if h_n=sqrt(nv_n) tends to zero through positive values, the leading excess is sqrt(2/π) h_nlog_2(1/h_n). for seeds whose excess divided by the optimal excess tends to one, the scaled deficit of a sampled atom has a half-normal limit. when nv_n tends to a positive finite value, a universal variational formula determines the limiting excess. we give a finite evaluation rule with an error bound and prove that the curve strictly exceeds the gaussian crossing area. a separate integer recursion treats fixed binary bias.">
+  <div class="paper-meta">
+    <span class="badge">P01 · v3.0</span>
+    <span class="badge badge-muted">44 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Information Theory &amp; Exact Causal Simulation (cs.IT / math.PR)</span>
+  </div>
+  <h3><a href="papers/exact-causal-channels/">The asymptotic seed entropy of exact causal channel realizations</a></h3>
+  <div class="paper-meta">Anchors: Maniches (arXiv:2612.27484v1, Section 10) · P01 v2.0 Zenodo archive (DOI:10.5281/zenodo.25680006)</div>
+  <p class="paper-abs">A simulator draws a single random seed before the first input to a finite memoryless channel. It sees each input in turn and must produce the corresponding output immediately and exactly. We prove that the minimum seed entropy per use converges to the largest row entropy. For the binary channel studied by Maniches the rate is one bit per use. The excess...</p>
+  <div class="paper-links">
+    <a href="papers/exact-causal-channels/">Landing Page &amp; BibTeX</a>
+    <a href="papers/exact-causal-channels/Exact-Causal-Channels-v3.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/exact-causal-channels/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/exact-causal-channels/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/exact-causal-channels/checks/run.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p32 the price of compression in matrix multiplication bilinear complexity &amp; numerical linear algebra (cs.cc / math.na) matrix multiplication complexity bilinear algorithms coefficient mass compression lower bound numerical stability dai-lim (arxiv:2207.08769) for a matrix product computed with a fraction of the classical number of scalar products, we bound the cost in coefficient mass. write g for the ratio of the classical count to the number used, and d=log g/log log g. for exact real or complex decompositions the sum of products of entrywise one-norms divided by the classical count has asymptotic lower bound 9gd^2 to leading order. for bounded real encoders on separate inputs and a fixed linear decoder the corresponding span cost has leading lower bound π g^1/2d^3/2/2^5/2. both constants are sharp with fractional product counts subject to exact reconstruction and common isometric compressions of every finite amplification. we also give a finite linear bound with a rational certificate and an error estimate.">
+  <div class="paper-meta">
+    <span class="badge">P32 · v1.0</span>
+    <span class="badge badge-muted">15 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Bilinear Complexity &amp; Numerical Linear Algebra (cs.CC / math.NA)</span>
+  </div>
+  <h3><a href="papers/matrix-multiplication-price-of-compression/">The price of compression in matrix multiplication</a></h3>
+  <div class="paper-meta">Anchors: Dai-Lim (arXiv:2207.08769)</div>
+  <p class="paper-abs">For a matrix product computed with a fraction of the classical number of scalar products, we bound the cost in coefficient mass. Write G for the ratio of the classical count to the number used, and D=log G/log log G. For exact real or complex decompositions the sum of products of entrywise one-norms divided by the classical count has asymptotic lower...</p>
+  <div class="paper-links">
+    <a href="papers/matrix-multiplication-price-of-compression/">Landing Page &amp; BibTeX</a>
+    <a href="papers/matrix-multiplication-price-of-compression/P32.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/matrix-multiplication-price-of-compression/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/matrix-multiplication-price-of-compression/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/matrix-multiplication-price-of-compression/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p33 stability and coefficient mass in matrix multiplication bilinear complexity &amp; numerical linear algebra (cs.cc / math.na) matrix multiplication stability frobenius growth coefficient mass tradeoff bilinear complexity dai-lim (arxiv:2207.08769) let g denote the ratio of the classical product count to the number of terms in a bilinear matrix multiplication formula. let γ and μ be the sums of the products of the three coefficient norms, divided by the classical count, using respectively frobenius norms and entrywise absolute sums. we prove three finite inequalities including 2γ+(μ/g^3)^1/4≥3, and an integrated version for inexact formulas. at the opposite extreme, μ=o(gd_g^2) forces γ≥(6-o(1))d_g, where d_g=log g/log log g. we give matching constructions in a fractional counting model that preserves the full tensor identity and every common isometric compression of every finite amplification in three orientations.">
+  <div class="paper-meta">
+    <span class="badge">P33 · v1.0</span>
+    <span class="badge badge-muted">18 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Bilinear Complexity &amp; Numerical Linear Algebra (cs.CC / math.NA)</span>
+  </div>
+  <h3><a href="papers/matrix-multiplication-stability-mass/">Stability and coefficient mass in matrix multiplication</a></h3>
+  <div class="paper-meta">Anchors: Dai-Lim (arXiv:2207.08769)</div>
+  <p class="paper-abs">Let G denote the ratio of the classical product count to the number of terms in a bilinear matrix multiplication formula. Let Γ and μ be the sums of the products of the three coefficient norms, divided by the classical count, using respectively Frobenius norms and entrywise absolute sums. We prove three finite inequalities including 2Γ+(μ/G^3)^1/4≥3, and...</p>
+  <div class="paper-links">
+    <a href="papers/matrix-multiplication-stability-mass/">Landing Page &amp; BibTeX</a>
+    <a href="papers/matrix-multiplication-stability-mass/P33.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/matrix-multiplication-stability-mass/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/matrix-multiplication-stability-mass/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/matrix-multiplication-stability-mass/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p31 the exact range of three-vote majority under a quartic penalty boolean analysis &amp; extremal combinatorics (math.co / cs.cc) three-vote majority quartic penalty first fourier level boolean functions rational polynomial certificates  for a function on independent fair signs with values in [-1,1], let s and v denote the sums of the squares and the fourth powers of its first fourier coefficients. we prove the sharp supporting inequalities 13s-4v≤ 9 and 484s-256v≤315. consequently three-vote majority maximizes s-bv over all dimensions exactly when 4/13≤ b≤64/121. at the two endpoints the other optimizers are one-vote and five-vote majorities, respectively, with arbitrary choices of input signs. we also determine the sharp first-order relation between score loss and distance to the optimizers. the proof combines a comparison for absolute moments of sign sums with a finite rational calculation indexed by integer partitions.">
+  <div class="paper-meta">
+    <span class="badge">P31 · v1.0</span>
+    <span class="badge badge-muted">10 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Boolean Analysis &amp; Extremal Combinatorics (math.CO / cs.CC)</span>
+  </div>
+  <h3><a href="papers/three-vote-majority-quartic-penalty/">The exact range of three-vote majority under a quartic penalty</a></h3>
+  
+  <p class="paper-abs">For a function on independent fair signs with values in [-1,1], let S and V denote the sums of the squares and the fourth powers of its first Fourier coefficients. We prove the sharp supporting inequalities 13S-4V≤ 9 and 484S-256V≤315. Consequently three-vote majority maximizes S-bV over all dimensions exactly when 4/13≤ b≤64/121. At the two endpoints...</p>
+  <div class="paper-links">
+    <a href="papers/three-vote-majority-quartic-penalty/">Landing Page &amp; BibTeX</a>
+    <a href="papers/three-vote-majority-quartic-penalty/P31.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/three-vote-majority-quartic-penalty/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/three-vote-majority-quartic-penalty/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/three-vote-majority-quartic-penalty/checks/verify.py">Verifier</a>
+  </div>
+</article>
+<article class="paper-card" data-track="core" data-search="p28 exact local certificates for the square-lattice heisenberg antiferromagnet mathematical physics &amp; quantum many-body certificates (math-ph / quant-ph) square-lattice heisenberg antiferromagnet exact local certificates sum-of-squares exact rational sdp lower bound thermodynamic limit  we certify a lower bound on the energy per site of the spin-one-half heisenberg antiferromagnet on every square torus of side at least eleven. a local polynomial on a diamond of 61 sites has twenty positive gram blocks. on averaging the polynomial, only the constant and three nearest-neighbor pauli coefficients survive. integer arithmetic gives a lower bound of approximately -0.6819001663, with an explicit positive correction from one row of the gram decomposition. we also give a direct sector reduction for bipartite clusters and explain why an upper estimate on a cluster ground energy can fail after averaging. the two methods use the same normalization of bonds.">
+  <div class="paper-meta">
+    <span class="badge">P28 · v1.1</span>
+    <span class="badge badge-muted">7 pp.</span>
+    <span class="badge badge-muted">2026-12-27</span>
+    <span>Mathematical Physics &amp; Quantum Many-Body Certificates (math-ph / quant-ph)</span>
+  </div>
+  <h3><a href="papers/heisenberg-antiferromagnet-local-certificates/">Exact local certificates for the square-lattice Heisenberg antiferromagnet</a></h3>
+  
+  <p class="paper-abs">We certify a lower bound on the energy per site of the spin-one-half Heisenberg antiferromagnet on every square torus of side at least eleven. A local polynomial on a diamond of 61 sites has twenty positive Gram blocks. On averaging the polynomial, only the constant and three nearest-neighbor Pauli coefficients survive. Integer arithmetic gives a lower...</p>
+  <div class="paper-links">
+    <a href="papers/heisenberg-antiferromagnet-local-certificates/">Landing Page &amp; BibTeX</a>
+    <a href="papers/heisenberg-antiferromagnet-local-certificates/P28.pdf">PDF</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/heisenberg-antiferromagnet-local-certificates/main.tex">LaTeX</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/heisenberg-antiferromagnet-local-certificates/SCOPE.md">Scope</a>
+    <a href="https://github.com/nfz/math/blob/main/papers/heisenberg-antiferromagnet-local-certificates/checks/run_all.py">Verifier</a>
+  </div>
+</article>
+    </section>
+
+    <footer>
+      <p><strong>Transparency notice:</strong> All manuscripts are working papers that have not undergone external journal peer review, with AI-assisted exploration, drafting, and finite verification under author supervision. Each paper provides explicit scope boundaries (<code>SCOPE.md</code>) and zero-dependency Python verification suites (<code>python3 -I -B verify_all.py</code>).</p>
+    </footer>
+  </div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const btns = Array.from(document.querySelectorAll('.controls button'));
+      const cards = Array.from(document.querySelectorAll('.paper-card'));
+      let track = 'all';
+      function apply() {
+        const needle = q.value.trim().toLowerCase();
+        cards.forEach(c => {
+          const okTrack = track === 'all' || c.dataset.track === track;
+          const okText = !needle || c.dataset.search.includes(needle);
+          c.style.display = (okTrack && okText) ? '' : 'none';
+        });
+        ['atg', 'core'].forEach(t => {
+          const sec = document.getElementById('sec-' + t);
+          const any = Array.from(sec.querySelectorAll('.paper-card')).some(c => c.style.display !== 'none');
+          sec.style.display = any ? '' : 'none';
+        });
+      }
+      q.addEventListener('input', apply);
+      btns.forEach(b => b.addEventListener('click', () => {
+        track = b.dataset.filter;
+        btns.forEach(x => x.classList.toggle('active', x === b));
+        apply();
+      }));
+    })();
+  </script>
+</body>
+</html>

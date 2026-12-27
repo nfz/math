@@ -1,8 +1,13 @@
 # math
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25680005.svg)](https://doi.org/10.5281/zenodo.25680005)
+[![Web Catalog](https://img.shields.io/badge/catalog-nfz.github.io%2Fmath-1449a8)](https://nfz.github.io/math/)
 
 Independent mathematical working papers and reproducible verification suites by **Kevin Cui**.
+
+**[Web Catalog & Per-Paper Landing Pages](https://nfz.github.io/math/)** · **[Machine-Readable JSON Index](https://nfz.github.io/math/papers.json)** · **[Atom Feed](https://nfz.github.io/math/feed.atom)** · **[All BibTeX](https://nfz.github.io/math/references.bib)**
+
+**Indexed topics & open-problem anchors:** tensor subrank growth under direct sums and slice-rank partner duality (Derksen–Makam–Zuiddam `arXiv:2205.15168`, Chen–Ye `arXiv:2506.16132`, Gowers `arXiv:2105.08394`, Ganz `Hexagon 2612.02495`), arithmetic tensor geometry and robust partition rank (Eto `Hexagon 2612.04265` Problem 7.13, OpenAI ATG, Bérczi et al. `arXiv:2307.08555`, Yan–Gan `arXiv:2612.27001`, Datta–Leditzky `arXiv:1403.2543`), exact causal channel seed entropy and second-order exact sampling with input preview (Maniches `arXiv:2612.27484`, Peng–Zhou `arXiv:1909.03530`), controlled Gaussian martingales and regularity thresholds, two-reflection odd sign sums and Boolean analysis (Yu `arXiv:2608.29703`), lattice quantizer minimax prediction and Diophantine saturation rigidity, bilinear matrix multiplication compression and stability (Dai–Lim `arXiv:2207.08769`), and exact rational local certificates for the 2D square-lattice Heisenberg antiferromagnet.
 
 Each paper directory under `papers/` is self-contained: standalone LaTeX source (`main.tex`), compiled PDF (`output/pdf/*.pdf`), explicit scope/boundary documentation (`SCOPE.md` / `REVISION.md`), SHA-256 manifest (`SHA256SUMS`), and zero-dependency Python standard-library verification suites (`checks/`).
 

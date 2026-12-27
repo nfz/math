@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local filters at the square in arithmetic tensor geometry — Kevin Cui (nfz/math)</title>
+  <meta name="description" content="Two binary labels cross a square. We ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. For diagonal maps with a fixed period and fixed relative Frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in...">
+  <meta name="keywords" content="local filters, four-site square, precision phase thresholds, arithmetic tensor geometry">
+  <meta name="author" content="Kevin Cui">
+  <link rel="canonical" href="https://nfz.github.io/math/papers/atg-local-filters-square/">
+  <meta name="citation_title" content="Local filters at the square in arithmetic tensor geometry">
+  <meta name="citation_author" content="Cui, Kevin">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_online_date" content="2026/12/27">
+  <meta name="citation_pdf_url" content="https://nfz.github.io/math/papers/atg-local-filters-square/P41.pdf">
+  <meta name="citation_abstract_html_url" content="https://nfz.github.io/math/papers/atg-local-filters-square/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent working paper (nfz/math)">
+  <meta name="citation_technical_report_number" content="P41 v1.0">
+  <meta name="citation_keywords" content="local filters; four-site square; precision phase thresholds; arithmetic tensor geometry">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Local filters at the square in arithmetic tensor geometry">
+  <meta property="og:description" content="Two binary labels cross a square. We ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. For diagonal maps with a fixed period and fixed relative Frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in...">
+  <meta property="og:url" content="https://nfz.github.io/math/papers/atg-local-filters-square/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Local filters at the square in arithmetic tensor geometry">
+  <meta name="twitter:description" content="Two binary labels cross a square. We ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. For diagonal maps with a fixed period and fixed relative Frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in...">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Local filters at the square in arithmetic tensor geometry", "name": "Local filters at the square in arithmetic tensor geometry", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "description": "Two binary labels cross a square. We ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. For diagonal maps with a fixed period and fixed relative Frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in selector bits. At perturbation 2, period 48 and tolerance 1%, changing the retained grid from six to seven binary fractional places changes the cost from linear to 5log_2 n+O(1). For perturbation 2^a, period 2^cn and maximum entry error 1/2^cn, we determine the cost up to a bounded additive term under separate magnitude and denominator bounds. With dyadic maps of height O(n) the limiting rate is binary entropy at min(c/(2a),1/2). The same rate holds when the local maps mix words within Hamming distance o(n). For a=c=1, a positive rate persists through radius 3n/40.", "keywords": "local filters, four-site square, precision phase thresholds, arithmetic tensor geometry", "url": "https://nfz.github.io/math/papers/atg-local-filters-square/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/papers/atg-local-filters-square/P41.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Independent Mathematical Working Papers", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "citation": ["https://hexagonmath.org/pdf/2612.04265v1"]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #525d6d;
+  --border: #dfe4ec;
+  --card: #f8fafc;
+  --accent: #1449a8;
+  --accent-soft: #eef4ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
+h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.badge-muted { background: var(--code-bg); color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.controls input {
+  flex: 1 1 280px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.paper-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg);
+}
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
+.paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--card);
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { text-decoration: none; opacity: 0.92; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.kw {
+  display: inline-block;
+  font-size: 0.82rem;
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 6px 6px 0;
+}
+pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav-links" style="margin-bottom:12px;">
+        <a href="../../">&larr; All 23 Papers (nfz/math)</a>
+        <a href="https://github.com/nfz/math/tree/main/papers/atg-local-filters-square">GitHub Directory</a>
+        <a href="../../papers.json">papers.json</a>
+      </div>
+      <div>
+        <span class="badge">P41 · v1.0</span>
+        <span class="badge badge-muted">9 pages</span>
+        <span class="badge badge-muted">2026-12-27</span>
+        <span class="badge badge-muted">Track I · Tensor Subrank &amp; ATG</span>
+      </div>
+      <h1 style="margin-top:10px;">Local filters at the square in arithmetic tensor geometry</h1>
+      <p class="sub"><strong>Kevin Cui</strong> &middot; Arithmetic Tensor Geometry (cs.CC / math.CO)</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="P41.pdf">Download PDF (P41.pdf)</a>
+        
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/atg-local-filters-square/main.tex">LaTeX Source</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/atg-local-filters-square/SCOPE.md">Scope &amp; Limits</a>
+        
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/atg-local-filters-square/checks/verify.py">Verification Suite</a>
+      </div>
+    </header>
+
+    <main>
+      <h2>Abstract</h2>
+      <p>Two binary labels cross a square. We ask how many direct copies of a perturbed tensor suffice to recover the crossing by restricted local maps. For diagonal maps with a fixed period and fixed relative Frobenius tolerance, a divisibility test distinguishes logarithmic from linear cost in selector bits. At perturbation 2, period 48 and tolerance 1%, changing the retained grid from six to seven binary fractional places changes the cost from linear to 5log_2 n+O(1). For perturbation 2^a, period 2^cn and maximum entry error 1/2^cn, we determine the cost up to a bounded additive term under separate magnitude and denominator bounds. With dyadic maps of height O(n) the limiting rate is binary entropy at min(c/(2a),1/2). The same rate holds when the local maps mix words within Hamming distance o(n). For a=c=1, a positive rate persists through radius 3n/40.</p>
+
+      <div style="margin: 14px 0 20px;"><span class="kw">local filters</span><span class="kw">four-site square</span><span class="kw">precision phase thresholds</span><span class="kw">arithmetic tensor geometry</span></div>
+
+      <h2>Related Work &amp; Open Problem Anchors</h2><ul><li><a href="https://hexagonmath.org/pdf/2612.04265v1" rel="noopener">Eto (Hexagon 2612.04265v1)</a></li></ul>
+
+      <h2>Scope &amp; Verification Status</h2>
+      <div class="box">
+        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and finite verification scripts were produced with AI assistance under author supervision.</p>
+        <p>All proofs in main.tex are self-contained for the stated diagonal-selector, two-budget growth, and radius-bounded mixing models at the four-site square. Example 2.4 explains why the fixed-period positive-tolerance theorem retains a grid when magnitudes are unbounded.</p>
+        <p style="margin-bottom:0;"><strong>Reproduce finite checks (Python 3.9+, stdlib only):</strong></p>
+        <pre><code>git clone https://github.com/nfz/math.git
+cd math
+python3 -I -B verify_all.py --paper P41</code></pre>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0;">
+          PDF SHA-256: <code>63478cf4891ba9595f8edd31fe4e3333c12850e93f8e7dbff549542961831015</code><br>
+          TeX SHA-256: <code>f34b5d8fab165bd74b4c8b3cddc6440bdbfb1f56c5a9cad7d4753e11d2f47f0c</code>
+        </p>
+      </div>
+
+      <h2>BibTeX</h2>
+      <pre><code>@misc{Cui2026P41,
+  author = {Kevin Cui},
+  title  = {{Local filters at the square in arithmetic tensor geometry}},
+  year   = {2026},
+  month  = {dec},
+  note   = {Working paper, P41 v1.0 (9 pp.), nfz/math},
+  url    = {https://nfz.github.io/math/papers/atg-local-filters-square/}
+}</code></pre>
+    </main>
+
+    <footer>
+      <p>Paper text &amp; PDF: <a href="https://github.com/nfz/math/blob/main/LICENSE-PAPER">CC BY 4.0</a> &middot; Verification code: <a href="https://github.com/nfz/math/blob/main/LICENSE">Apache 2.0</a> &middot; Archive DOI: <a href="https://doi.org/10.5281/zenodo.25680005">10.5281/zenodo.25680005</a></p>
+    </footer>
+  </div>
+</body>
+</html>

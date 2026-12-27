@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subrank growth under direct sums of tensors — Kevin Cui (nfz/math)</title>
+  <meta name="description" content="For a tensor Y we study the excess of the subrank of n direct summands over n times the subrank of one copy. We realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. More generally every infinite such sequence...">
+  <meta name="keywords" content="tensor subrank, direct sum of tensors, slice rank, superadditive growth, asymptotic spectrum of tensors, polynomial solvability, 0-1 tensors">
+  <meta name="author" content="Kevin Cui">
+  <link rel="canonical" href="https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/">
+  <meta name="citation_title" content="Subrank growth under direct sums of tensors">
+  <meta name="citation_author" content="Cui, Kevin">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_online_date" content="2026/12/27">
+  <meta name="citation_pdf_url" content="https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/P52c.pdf">
+  <meta name="citation_abstract_html_url" content="https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent working paper (nfz/math)">
+  <meta name="citation_technical_report_number" content="P52c v2.0">
+  <meta name="citation_keywords" content="tensor subrank; direct sum of tensors; slice rank; superadditive growth; asymptotic spectrum of tensors; polynomial solvability; 0-1 tensors">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Subrank growth under direct sums of tensors">
+  <meta property="og:description" content="For a tensor Y we study the excess of the subrank of n direct summands over n times the subrank of one copy. We realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. More generally every infinite such sequence...">
+  <meta property="og:url" content="https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Subrank growth under direct sums of tensors">
+  <meta name="twitter:description" content="For a tensor Y we study the excess of the subrank of n direct summands over n times the subrank of one copy. We realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. More generally every infinite such sequence...">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Subrank growth under direct sums of tensors", "name": "Subrank growth under direct sums of tensors", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "description": "For a tensor Y we study the excess of the subrank of n direct summands over n times the subrank of one copy. We realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. More generally every infinite such sequence attaining its maximal excess per copy at a finite index is realized at all copy counts. One binary order-three array works over all fields simultaneously. We characterize field-dependent lists for a single binary array of order four. Each threshold must be a Boolean combination of polynomial solvability questions, and this condition suffices. The proof gives an exact formula for the largest difference between two subranks after adjoining a common summand. In particular the most a summand can contribute is its slice rank. A separate construction with alternating bilinear maps encodes polynomial solvability by one unit of subrank of a binary order-three tensor. It also separates the limiting average subranks under repeated direct sums.", "keywords": "tensor subrank, direct sum of tensors, slice rank, superadditive growth, asymptotic spectrum of tensors, polynomial solvability, 0-1 tensors", "url": "https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/P52c.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Independent Mathematical Working Papers", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "citation": ["https://arxiv.org/abs/2205.15168", "https://arxiv.org/abs/2506.16132", "https://arxiv.org/abs/2105.08394", "https://hexagonmath.org/pdf/2612.02495v1"]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #525d6d;
+  --border: #dfe4ec;
+  --card: #f8fafc;
+  --accent: #1449a8;
+  --accent-soft: #eef4ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
+h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.badge-muted { background: var(--code-bg); color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.controls input {
+  flex: 1 1 280px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.paper-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg);
+}
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
+.paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--card);
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { text-decoration: none; opacity: 0.92; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.kw {
+  display: inline-block;
+  font-size: 0.82rem;
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 6px 6px 0;
+}
+pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav-links" style="margin-bottom:12px;">
+        <a href="../../">&larr; All 23 Papers (nfz/math)</a>
+        <a href="https://github.com/nfz/math/tree/main/papers/subrank-growth-under-direct-sums">GitHub Directory</a>
+        <a href="../../papers.json">papers.json</a>
+      </div>
+      <div>
+        <span class="badge">P52c · v2.0</span>
+        <span class="badge badge-muted">44 pages</span>
+        <span class="badge badge-muted">2026-12-27</span>
+        <span class="badge badge-muted">Track I · Tensor Subrank &amp; ATG</span>
+      </div>
+      <h1 style="margin-top:10px;">Subrank growth under direct sums of tensors</h1>
+      <p class="sub"><strong>Kevin Cui</strong> &middot; Algebraic Complexity &amp; Tensor Theory (math.AC / cs.CC)</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="P52c.pdf">Download PDF (P52c.pdf)</a>
+        
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/main.tex">LaTeX Source</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/SCOPE.md">Scope &amp; Limits</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/REVISION.md">Revision Notes</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/checks/verify.py">Verification Suite</a>
+      </div>
+    </header>
+
+    <main>
+      <h2>Abstract</h2>
+      <p>For a tensor Y we study the excess of the subrank of n direct summands over n times the subrank of one copy. We realize every finite superadditive list of nonnegative integers starting at zero, with any compatible rational limiting excess. More generally every infinite such sequence attaining its maximal excess per copy at a finite index is realized at all copy counts. One binary order-three array works over all fields simultaneously. We characterize field-dependent lists for a single binary array of order four. Each threshold must be a Boolean combination of polynomial solvability questions, and this condition suffices. The proof gives an exact formula for the largest difference between two subranks after adjoining a common summand. In particular the most a summand can contribute is its slice rank. A separate construction with alternating bilinear maps encodes polynomial solvability by one unit of subrank of a binary order-three tensor. It also separates the limiting average subranks under repeated direct sums.</p>
+
+      <div style="margin: 14px 0 20px;"><span class="kw">tensor subrank</span><span class="kw">direct sum of tensors</span><span class="kw">slice rank</span><span class="kw">superadditive growth</span><span class="kw">asymptotic spectrum of tensors</span><span class="kw">polynomial solvability</span><span class="kw">0-1 tensors</span></div>
+
+      <h2>Related Work &amp; Open Problem Anchors</h2><ul><li><a href="https://arxiv.org/abs/2205.15168" rel="noopener">Derksen-Makam-Zuiddam (arXiv:2205.15168)</a></li><li><a href="https://arxiv.org/abs/2506.16132" rel="noopener">Chen-Ye (arXiv:2506.16132)</a></li><li><a href="https://arxiv.org/abs/2105.08394" rel="noopener">Gowers (arXiv:2105.08394)</a></li><li><a href="https://hexagonmath.org/pdf/2612.02495v1" rel="noopener">Ganz (Hexagon 2612.02495v1)</a></li></ul>
+
+      <h2>Scope &amp; Verification Status</h2>
+      <div class="box">
+        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and finite verification scripts were produced with AI assistance under author supervision.</p>
+        <p>All vector spaces are finite dimensional over a common field. Each restriction uses one independent linear map per factor. The maps may mix the summands. The tensor order is at least two. Theorem A requires at least three factors. **Finite and infinite profiles (all copy counts).** Choose an admissible finite list, order $p \ge 3$, and any compatible rational limiting excess $\rho \ge \max_{n \le L} g_n/n$ before constructing the array. Sections 9–10 provide smaller-dimension finite-prefix constructions; Sections 11–12 prove exact packing reali</p>
+        <p style="margin-bottom:0;"><strong>Reproduce finite checks (Python 3.9+, stdlib only):</strong></p>
+        <pre><code>git clone https://github.com/nfz/math.git
+cd math
+python3 -I -B verify_all.py --paper P52c</code></pre>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0;">
+          PDF SHA-256: <code>185117babf646e8f336b088a8d6bc7c2f36ada07b639e633ad98e0adb1eef21f</code><br>
+          TeX SHA-256: <code>f7d465f3a12c6a1e55d5fe8bce4eca0310d9d2f998ca1aef4380ebe9583117d4</code>
+        </p>
+      </div>
+
+      <h2>BibTeX</h2>
+      <pre><code>@misc{Cui2026P52c,
+  author = {Kevin Cui},
+  title  = {{Subrank growth under direct sums of tensors}},
+  year   = {2026},
+  month  = {dec},
+  note   = {Working paper, P52c v2.0 (44 pp.), nfz/math},
+  url    = {https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/}
+}</code></pre>
+    </main>
+
+    <footer>
+      <p>Paper text &amp; PDF: <a href="https://github.com/nfz/math/blob/main/LICENSE-PAPER">CC BY 4.0</a> &middot; Verification code: <a href="https://github.com/nfz/math/blob/main/LICENSE">Apache 2.0</a> &middot; Archive DOI: <a href="https://doi.org/10.5281/zenodo.25680005">10.5281/zenodo.25680005</a></p>
+    </footer>
+  </div>
+</body>
+</html>

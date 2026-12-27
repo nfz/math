@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision times, attainable martingale laws and exact sampling — Kevin Cui (nfz/math)</title>
+  <meta name="description" content="A decision selects the law of a future centered increment using a prescribed prefix of the observations. We ask what the set of attainable distributions reveals about those prefixes. We prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws....">
+  <meta name="keywords" content="decision times, controlled martingales, attainable martingale laws, Wasserstein distance, exact sampling">
+  <meta name="author" content="Kevin Cui">
+  <link rel="canonical" href="https://nfz.github.io/math/papers/timing-laws/">
+  <meta name="citation_title" content="Decision times, attainable martingale laws and exact sampling">
+  <meta name="citation_author" content="Cui, Kevin">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_online_date" content="2026/12/28">
+  <meta name="citation_pdf_url" content="https://nfz.github.io/math/papers/timing-laws/Timing-Laws.pdf">
+  <meta name="citation_abstract_html_url" content="https://nfz.github.io/math/papers/timing-laws/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent working paper (nfz/math)">
+  <meta name="citation_technical_report_number" content="P38b v1.0">
+  <meta name="citation_keywords" content="decision times; controlled martingales; attainable martingale laws; Wasserstein distance; exact sampling">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Decision times, attainable martingale laws and exact sampling">
+  <meta property="og:description" content="A decision selects the law of a future centered increment using a prescribed prefix of the observations. We ask what the set of attainable distributions reveals about those prefixes. We prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws....">
+  <meta property="og:url" content="https://nfz.github.io/math/papers/timing-laws/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Decision times, attainable martingale laws and exact sampling">
+  <meta name="twitter:description" content="A decision selects the law of a future centered increment using a prescribed prefix of the observations. We ask what the set of attainable distributions reveals about those prefixes. We prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws....">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Decision times, attainable martingale laws and exact sampling", "name": "Decision times, attainable martingale laws and exact sampling", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en", "description": "A decision selects the law of a future centered increment using a prescribed prefix of the observations. We ask what the set of attainable distributions reveals about those prefixes. We prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws. Optimal mixed third moments on two intervals recover the joint distribution of decision and output times. Terminal sums retain exactly the joint distribution of two counts, the fraction of observations seen and the fraction of decisions able to use each output. Four actions and cubic terminal scores suffice to identify this distribution. A weighted matching gives the exact worst directed W_2 distance between closed terminal families over all finite dimensions and finite lists with covariance traces at most one. From instantaneous feedback to any sliding delay δ>0 this supremum is sqrt(2). With dimension and action budgets d,r, r≥2, the worst distance has order min{1,sqrt(kδ)} for k=min(d,r) and approaches sqrt(2) exactly when kδ→∞. For finite sums, with a bound on outcomes per action and unrestricted list size, a permutation formula gives the worst total variation and relative entropy losses. With r actions, the worst relative entropy loss over lists and schedules is (r-1)log_2 n+O_r(1), witnessed by one fixed list from full feedback to none. For exact sampling with a fixed table we obtain the second-order seed cost for arbitrary limiting schedules. For unequal extreme standard deviations of the information in maximum-entropy rows, delaying decisions at fixed output times on positive mass, with none moved earlier, strictly increases this cost even if the minimum is zero. Recovery uses multiple prices with position-specific restrictions on two rows and, in the limit, an additional fixed smoothing block of the original length.", "keywords": "decision times, controlled martingales, attainable martingale laws, Wasserstein distance, exact sampling", "url": "https://nfz.github.io/math/papers/timing-laws/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/papers/timing-laws/Timing-Laws.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Independent Mathematical Working Papers", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "citation": ["https://arxiv.org/abs/1909.03530"]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #525d6d;
+  --border: #dfe4ec;
+  --card: #f8fafc;
+  --accent: #1449a8;
+  --accent-soft: #eef4ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
+h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.badge-muted { background: var(--code-bg); color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.controls input {
+  flex: 1 1 280px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.paper-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg);
+}
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
+.paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--card);
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { text-decoration: none; opacity: 0.92; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.kw {
+  display: inline-block;
+  font-size: 0.82rem;
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 6px 6px 0;
+}
+pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav-links" style="margin-bottom:12px;">
+        <a href="../../">&larr; All 23 Papers (nfz/math)</a>
+        <a href="https://github.com/nfz/math/tree/main/papers/timing-laws">GitHub Directory</a>
+        <a href="../../papers.json">papers.json</a>
+      </div>
+      <div>
+        <span class="badge">P38b · v1.0</span>
+        <span class="badge badge-muted">59 pages</span>
+        <span class="badge badge-muted">2026-12-28</span>
+        <span class="badge badge-muted">Track II · Core Mathematics &amp; Certificates</span>
+      </div>
+      <h1 style="margin-top:10px;">Decision times, attainable martingale laws and exact sampling</h1>
+      <p class="sub"><strong>Kevin Cui</strong> &middot; Probability, Optimal Control &amp; Information Theory (math.PR / math.OC / cs.IT)</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="Timing-Laws.pdf">Download PDF (Timing-Laws.pdf)</a>
+        
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/timing-laws/main.tex">LaTeX Source</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/timing-laws/SCOPE.md">Scope &amp; Limits</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/timing-laws/REVISION.md">Revision Notes</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/timing-laws/checks/run_all.py">Verification Suite</a>
+      </div>
+    </header>
+
+    <main>
+      <h2>Abstract</h2>
+      <p>A decision selects the law of a future centered increment using a prescribed prefix of the observations. We ask what the set of attainable distributions reveals about those prefixes. We prove convergence of the entire normalized path family for a fixed finite list of bounded vector laws. Optimal mixed third moments on two intervals recover the joint distribution of decision and output times. Terminal sums retain exactly the joint distribution of two counts, the fraction of observations seen and the fraction of decisions able to use each output. Four actions and cubic terminal scores suffice to identify this distribution. A weighted matching gives the exact worst directed W_2 distance between closed terminal families over all finite dimensions and finite lists with covariance traces at most one. From instantaneous feedback to any sliding delay δ&gt;0 this supremum is sqrt(2). With dimension and action budgets d,r, r≥2, the worst distance has order min{1,sqrt(kδ)} for k=min(d,r) and approaches sqrt(2) exactly when kδ→∞. For finite sums, with a bound on outcomes per action and unrestricted list size, a permutation formula gives the worst total variation and relative entropy losses. With r actions, the worst relative entropy loss over lists and schedules is (r-1)log_2 n+O_r(1), witnessed by one fixed list from full feedback to none. For exact sampling with a fixed table we obtain the second-order seed cost for arbitrary limiting schedules. For unequal extreme standard deviations of the information in maximum-entropy rows, delaying decisions at fixed output times on positive mass, with none moved earlier, strictly increases this cost even if the minimum is zero. Recovery uses multiple prices with position-specific restrictions on two rows and, in the limit, an additional fixed smoothing block of the original length.</p>
+
+      <div style="margin: 14px 0 20px;"><span class="kw">decision times</span><span class="kw">controlled martingales</span><span class="kw">attainable martingale laws</span><span class="kw">Wasserstein distance</span><span class="kw">exact sampling</span></div>
+
+      <h2>Related Work &amp; Open Problem Anchors</h2><ul><li><a href="https://arxiv.org/abs/1909.03530" rel="noopener">Peng-Zhou (arXiv:1909.03530)</a></li></ul>
+
+      <h2>Scope &amp; Verification Status</h2>
+      <div class="box">
+        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and finite verification scripts were produced with AI assistance under author supervision.</p>
+        <p>Each output has a deterministic decision time and a later or concurrent output time. At the decision time the controller knows only outputs strictly earlier than that time, the previous decisions and independent private randomness. A fresh draw at output time follows the chosen conditional kernel. The finite action list consists of bounded centered vector laws. The path limit is for a fixed list and dimension. Singular covariance matrices are permitted. Reconstructing a Gaussian innovation on a kernel requires independent noise. **Sections 1–5.</p>
+        <p style="margin-bottom:0;"><strong>Reproduce finite checks (Python 3.9+, stdlib only):</strong></p>
+        <pre><code>git clone https://github.com/nfz/math.git
+cd math
+python3 -I -B verify_all.py --paper P38b</code></pre>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0;">
+          PDF SHA-256: <code>f56e27aed24bd4ea71978d343f898706e943ae71651921567aa8c6d53b6a21c7</code><br>
+          TeX SHA-256: <code>ce501e15660ffeb2198142b31ea119abb6d0149fe6a89fb87758de6aecbc8d82</code>
+        </p>
+      </div>
+
+      <h2>BibTeX</h2>
+      <pre><code>@misc{Cui2026P38b,
+  author = {Kevin Cui},
+  title  = {{Decision times, attainable martingale laws and exact sampling}},
+  year   = {2026},
+  month  = {dec},
+  note   = {Working paper, P38b v1.0 (59 pp.), nfz/math},
+  url    = {https://nfz.github.io/math/papers/timing-laws/}
+}</code></pre>
+    </main>
+
+    <footer>
+      <p>Paper text &amp; PDF: <a href="https://github.com/nfz/math/blob/main/LICENSE-PAPER">CC BY 4.0</a> &middot; Verification code: <a href="https://github.com/nfz/math/blob/main/LICENSE">Apache 2.0</a> &middot; Archive DOI: <a href="https://doi.org/10.5281/zenodo.25680005">10.5281/zenodo.25680005</a></p>
+    </footer>
+  </div>
+</body>
+</html>

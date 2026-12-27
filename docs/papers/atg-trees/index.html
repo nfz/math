@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trees in arithmetic tensor geometry — Kevin Cui (nfz/math)</title>
+  <meta name="description" content="A tensor direct sum makes the choice of summand visible at every site. We determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. A single metric tree attains the optimum. More generally, the minimal...">
+  <meta name="keywords" content="arithmetic tensor geometry, metric trees, shared-label pricing, upper quantum functionals, direct-sum capacity">
+  <meta name="author" content="Kevin Cui">
+  <link rel="canonical" href="https://nfz.github.io/math/papers/atg-trees/">
+  <meta name="citation_title" content="Trees in arithmetic tensor geometry">
+  <meta name="citation_author" content="Cui, Kevin">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_online_date" content="2026/12/27">
+  <meta name="citation_pdf_url" content="https://nfz.github.io/math/papers/atg-trees/P40.pdf">
+  <meta name="citation_abstract_html_url" content="https://nfz.github.io/math/papers/atg-trees/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent working paper (nfz/math)">
+  <meta name="citation_technical_report_number" content="P40 v1.0">
+  <meta name="citation_keywords" content="arithmetic tensor geometry; metric trees; shared-label pricing; upper quantum functionals; direct-sum capacity">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Trees in arithmetic tensor geometry">
+  <meta property="og:description" content="A tensor direct sum makes the choice of summand visible at every site. We determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. A single metric tree attains the optimum. More generally, the minimal...">
+  <meta property="og:url" content="https://nfz.github.io/math/papers/atg-trees/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Trees in arithmetic tensor geometry">
+  <meta name="twitter:description" content="A tensor direct sum makes the choice of summand visible at every site. We determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. A single metric tree attains the optimum. More generally, the minimal...">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Trees in arithmetic tensor geometry", "name": "Trees in arithmetic tensor geometry", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "description": "A tensor direct sum makes the choice of summand visible at every site. We determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. A single metric tree attains the optimum. More generally, the minimal normalized prices of all shared labels in the rational modular spectrum are exactly the subtree lengths in unit trees spanned by the receivers. We prove modular monotonicity of the noncrossing upper quantum functionals by constructing short integer tests and bounding intersections of representation spaces. For m receivers we also find the sharp ratio between the best single Euclidean evaluation and the tree optimum. In the plane it is csc (π/m). With unrestricted dimension it first exceeds one hundred at m=797.", "keywords": "arithmetic tensor geometry, metric trees, shared-label pricing, upper quantum functionals, direct-sum capacity", "url": "https://nfz.github.io/math/papers/atg-trees/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/papers/atg-trees/P40.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Independent Mathematical Working Papers", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "citation": ["https://arxiv.org/abs/2611.38525", "https://arxiv.org/abs/2611.34664", "https://github.com/openai/math"]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #525d6d;
+  --border: #dfe4ec;
+  --card: #f8fafc;
+  --accent: #1449a8;
+  --accent-soft: #eef4ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
+h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.badge-muted { background: var(--code-bg); color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.controls input {
+  flex: 1 1 280px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.paper-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg);
+}
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
+.paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--card);
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { text-decoration: none; opacity: 0.92; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.kw {
+  display: inline-block;
+  font-size: 0.82rem;
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 6px 6px 0;
+}
+pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav-links" style="margin-bottom:12px;">
+        <a href="../../">&larr; All 23 Papers (nfz/math)</a>
+        <a href="https://github.com/nfz/math/tree/main/papers/atg-trees">GitHub Directory</a>
+        <a href="../../papers.json">papers.json</a>
+      </div>
+      <div>
+        <span class="badge">P40 · v1.0</span>
+        <span class="badge badge-muted">12 pages</span>
+        <span class="badge badge-muted">2026-12-27</span>
+        <span class="badge badge-muted">Track I · Tensor Subrank &amp; ATG</span>
+      </div>
+      <h1 style="margin-top:10px;">Trees in arithmetic tensor geometry</h1>
+      <p class="sub"><strong>Kevin Cui</strong> &middot; Arithmetic Tensor Geometry &amp; Asymptotic Spectrum (math.CO / cs.IT)</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="P40.pdf">Download PDF (P40.pdf)</a>
+        
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/atg-trees/main.tex">LaTeX Source</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/atg-trees/SCOPE.md">Scope &amp; Limits</a>
+        
+        <a class="btn" href="https://github.com/nfz/math/blob/main/papers/atg-trees/checks/verify.py">Verification Suite</a>
+      </div>
+    </header>
+
+    <main>
+      <h2>Abstract</h2>
+      <p>A tensor direct sum makes the choice of summand visible at every site. We determine the asymptotic size of a label that a prescribed set of receivers can extract from a direct sum of products of shared labels. A single metric tree attains the optimum. More generally, the minimal normalized prices of all shared labels in the rational modular spectrum are exactly the subtree lengths in unit trees spanned by the receivers. We prove modular monotonicity of the noncrossing upper quantum functionals by constructing short integer tests and bounding intersections of representation spaces. For m receivers we also find the sharp ratio between the best single Euclidean evaluation and the tree optimum. In the plane it is csc (π/m). With unrestricted dimension it first exceeds one hundred at m=797.</p>
+
+      <div style="margin: 14px 0 20px;"><span class="kw">arithmetic tensor geometry</span><span class="kw">metric trees</span><span class="kw">shared-label pricing</span><span class="kw">upper quantum functionals</span><span class="kw">direct-sum capacity</span></div>
+
+      <h2>Related Work &amp; Open Problem Anchors</h2><ul><li><a href="https://arxiv.org/abs/2611.38525" rel="noopener">Zhou (arXiv:2611.38525)</a></li><li><a href="https://arxiv.org/abs/2611.34664" rel="noopener">Vrana-Zuiddam (arXiv:2611.34664)</a></li><li><a href="https://github.com/openai/math" rel="noopener">OpenAI ATG (Dec 2026)</a></li></ul>
+
+      <h2>Scope &amp; Verification Status</h2>
+      <div class="box">
+        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and finite verification scripts were produced with AI assistance under author supervision.</p>
+        <p>The direct-sum index is present at every site. The number of sites and alphabet sizes are fixed before taking powers. Normalized minimal profiles require positive price on the receiver label.</p>
+        <p style="margin-bottom:0;"><strong>Reproduce finite checks (Python 3.9+, stdlib only):</strong></p>
+        <pre><code>git clone https://github.com/nfz/math.git
+cd math
+python3 -I -B verify_all.py --paper P40</code></pre>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0;">
+          PDF SHA-256: <code>86633c11cf1689f386cbc4a17a6aa5abce6cba5644a361f6b8165086209408e8</code><br>
+          TeX SHA-256: <code>b81c491a7e9d38d590ac351a49391b886f9f1f2e71839ea9a3fe7aad8000d68c</code>
+        </p>
+      </div>
+
+      <h2>BibTeX</h2>
+      <pre><code>@misc{Cui2026P40,
+  author = {Kevin Cui},
+  title  = {{Trees in arithmetic tensor geometry}},
+  year   = {2026},
+  month  = {dec},
+  note   = {Working paper, P40 v1.0 (12 pp.), nfz/math},
+  url    = {https://nfz.github.io/math/papers/atg-trees/}
+}</code></pre>
+    </main>
+
+    <footer>
+      <p>Paper text &amp; PDF: <a href="https://github.com/nfz/math/blob/main/LICENSE-PAPER">CC BY 4.0</a> &middot; Verification code: <a href="https://github.com/nfz/math/blob/main/LICENSE">Apache 2.0</a> &middot; Archive DOI: <a href="https://doi.org/10.5281/zenodo.25680005">10.5281/zenodo.25680005</a></p>
+    </footer>
+  </div>
+</body>
+</html>
