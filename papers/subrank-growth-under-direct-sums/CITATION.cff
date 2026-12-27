@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the working paper when using these results or the accompanying examples."
 type: software
 title: "Subrank growth under direct sums of tensors — verification suite"
-version: "1.0"
+version: "2.0"
 authors:
   - family-names: "Cui"
     given-names: "Kevin"
@@ -14,6 +14,6 @@ preferred-citation:
     - family-names: "Cui"
       given-names: "Kevin"
   year: 2026
-  version: "1.0"
-  notes: "Working paper P52c, December 27, 2026."
+  version: "2.0"
+  notes: "Working paper P52c, version 2.0, December 27, 2026."
   license: CC-BY-4.0

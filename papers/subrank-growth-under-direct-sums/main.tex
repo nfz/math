@@ -1,4 +1,4 @@
-% Compile main.tex with its ten companion TeX files in this directory.
+% Compile main.tex with its thirteen companion TeX files in this directory.
 \documentclass[11pt]{amsart}
 \usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
 \usepackage{iftex}
@@ -36,7 +36,7 @@ pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true}
 \title[Subrank growth under direct sums]{Subrank growth under direct sums of tensors}
 \author{Kevin Cui}
 \date{December 27, 2026}
-\thanks{Working paper, version 1.0. This manuscript has not undergone external peer review.}
+\thanks{Working paper, version 2.0. This manuscript has not undergone external peer review.}
 \makeatletter
 \renewcommand{\@settitle}{\begingroup\centering\large\bfseries\@title\par\endgroup}
 \g@addto@macro\@maketitle{\vskip-12pt}
@@ -57,81 +57,90 @@ pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true}
 \newcommand{\lift}{L}
 \begin{document}
 \begin{abstract}
-Let \(\Q\) denote tensor subrank. We ask which sequences
-\(\Q(Y^{\oplus n})-n\Q(Y)\) can occur as the number of
-summands varies. Every finite superadditive list of nonnegative
-integers with first term zero occurs as an initial segment.
-For any prescribed order at least three, a single concise
-zero-one array realizes the list over all fields simultaneously.
-The limiting excess per copy can approximate any value allowed
-by the list, from above.
-
-In order four and higher we also characterize uniformly bounded
-finite lists that vary with the field. Subject to the same
-numerical conditions, they occur exactly when each threshold
-is a Boolean combination of solvability conditions for integer
-polynomial systems. We prove an exact formula for the maximum
-difference of two subranks after adjoining a common summand.
-In particular, the largest increase obtained by adding a fixed
-tensor equals its slice rank. A construction using alternating
-bilinear maps separates solvability from nonsolvability by a
-positive gap in average subrank at every copy count.
+For a tensor \(Y\) we study the excess of the subrank of \(n\)
+direct summands over \(n\) times the subrank of one copy.
+We realize every finite superadditive list of nonnegative
+integers starting at zero, with any compatible rational limiting
+excess. More generally every infinite such sequence attaining
+its maximal excess per copy at a finite index is realized at
+all copy counts. One binary order-three array works over all
+fields simultaneously.
+We characterize field-dependent lists for a single binary array
+of order four. Each threshold must be a Boolean combination
+of polynomial solvability questions, and this condition suffices.
+The proof gives an exact formula for the largest difference
+between two subranks after adjoining a common summand.
+In particular the most a summand can contribute is its slice
+rank. A separate construction with alternating bilinear maps
+encodes polynomial solvability by one unit of subrank of a
+binary order-three tensor. It also separates the limiting
+average subranks under repeated direct sums.
 \end{abstract}
 \maketitle
 \markboth{Kevin Cui}{Subrank growth under direct sums}
 
 \section{Questions about diagonal extraction}
 
-Work over a field \(\F\) in finite dimensions with tensors of
-order \(p\ge2\). Write \(T\restr S\) if independent linear maps
-on the factors send \(S\) to \(T\). The maps may be singular.
-Direct sum uses disjoint blocks in every factor. Thus restrictions
-of \(S\oplus X\) are sums of arbitrary restrictions of \(S\)
-and \(X\) into common output spaces. Put
+Fix a field \(\F\). All vector spaces are finite dimensional.
+Write \(T\restr S\) if \(T\) is obtained from \(S\) by a product
+of linear maps, one per factor. These maps are independent and may
+be singular. The direct sum places the inputs in disjoint blocks in
+every factor. A restriction of \(S\oplus X\) is therefore a sum
+of arbitrary restrictions of \(S\) and \(X\) in common output
+spaces. Put
 \[
  \D{m}{p}=\sum_{j=1}^m e_j^{\otimes p},\qquad
- \Q(T)=\max\{m:\D{m}{p}\restr T\}.
+ \Q(T)=\max\{m:\D{m}{p}\restr T\}
 \]
-We allow \(m=0\) and write \(D_m\) when the order is clear.
+for an order-\(p\) tensor \(T\), with the zero diagonal allowed.
+We omit the order on \(D_m\) when it is clear. The slice rank
+\(\s(T)\) is the minimum number of summands needed to express
+\(T\) as a sum of tensors each factoring off one vector in some
+factor, which may vary among summands. The ordinary tensor
+rank \(\R(T)\) counts the minimum number of fully decomposable
+summands, equivalently the smallest \(r\) with \(T\restr D_r\).
+We use \(\Q(T)\le\s(T)\le\R(T)\), with the first inequality
+also following from Lemma~\ref{lem:delete}.
 
-\subsection*{Which finite growth patterns occur?}
+\subsection*{Which growth patterns occur?}
 Write \(Y^{[n]}=Y^{\oplus n}\), with arbitrary linear maps
 allowed to mix the copies. Put
 \[
  g_Y(n)=\Q(Y^{[n]})-n\Q(Y),\qquad
  \Q_+(Y)=\lim_{n\to\infty}\Q(Y^{[n]})/n .
 \]
-The limit exists by superadditivity and the linear upper bound
-given by any one factor dimension. The sequence \(g_Y\) is
+The limit exists by superadditivity. The sequence \(g_Y\) is
 nonnegative and superadditive with \(g_Y(1)=0\).
-Call an array binary when all its entries are zero or one,
-and a tensor concise when each flattening has full row rank.
+Call an array binary when all its entries are zero or one.
 
 \begin{mainthm}
-Let \(g_1,\ldots,g_L\) be nonnegative integers with \(g_1=0\)
-and \(g_{i+j}\ge g_i+g_j\) for \(i+j\le L\).
-For any prescribed order \(p\ge3\), any
-\(\rho\ge\max_{n\le L} g_n/n\) and any \(\varepsilon>0\),
-there is one concise binary tensor \(Y\) of order \(p\) satisfying
-over all fields simultaneously
+Fix \(L\ge1\). Every list of nonnegative integers
+\(g_1,\ldots,g_L\) satisfying
 \[
- g_Y(n)=g_n\quad(1\le n\le L),\qquad
- \rho\le\Q_+(Y)-\Q(Y)<\rho+\varepsilon.
+ g_1=0,\qquad g_{i+j}\ge g_i+g_j\quad(i+j\le L)
 \]
+is \(g_Y(1),\ldots,g_Y(L)\) for a single concise binary tensor
+of any prescribed order at least three, over all fields
+simultaneously. One can prescribe any rational limiting excess
+\[
+ \Q_+(Y)-\Q(Y)=\rho,\qquad \rho\ge\max_{n\le L}g_n/n .
+\]
+More generally, an infinite nonnegative superadditive integer
+sequence with first term zero can be realized at every copy
+count whenever the supremum of \(g_n/n\) is attained at a
+finite index.
 \end{mainthm}
 
-Order three is minimal for any list with a positive entry.
-In order two, subrank equals matrix rank and direct sums are
-additive. The lower bound on \(\rho\) is necessary
-for an exact limiting excess, since a block of any fixed size
-may be repeated. The theorem approximates this excess while
-realizing the finite list exactly.
+The lower bound on \(\rho\) is necessary since a block of any
+given size can be repeated. Order three is minimal for nonzero
+excess, since matrix rank is additive.
 For example \(0,0,2,3,3,4,5,6\) can be produced by allowing
 a gain of two at cost three copies and a gain of three at
 cost four. At each \(n\) take the largest total gain of
 items whose total cost is at most \(n\). This integer
 optimization is implemented by tensor restrictions in
-Sections~\ref{sec:packing} and~\ref{sec:wdelay}.
+Sections~\ref{sec:packing} and~\ref{sec:wdelay} for any finite prefix,
+and in Sections~\ref{sec:exact} and~\ref{sec:exactthree} for all copy counts.
 
 A field-dependent classification is Theorem~\ref{thm:classification}.
 For example, a single binary order-four tensor can have
@@ -141,15 +150,6 @@ conditions. A field-independent single-copy subrank leads
 to the more restrictive criterion in that theorem.
 
 \subsection*{What can a tensor contribute to a direct sum?}
-The slice rank
-\(\s(T)\) is the minimum number of summands needed to express
-\(T\) as a sum of tensors each factoring off one vector in some
-factor, which may vary among summands. The ordinary tensor
-rank \(\R(T)\) counts the minimum number of fully decomposable
-summands, equivalently the smallest \(r\) with \(T\restr D_r\).
-We use \(\Q(T)\le\s(T)\le\R(T)\), with the first inequality
-also following from Lemma~\ref{lem:delete}.
-
 Subrank can be strictly superadditive under direct sum. Even a
 tensor additive on all its own direct sums can exhibit this effect. To measure what happens with arbitrary partners,
 consider the signed integer
@@ -230,7 +230,8 @@ factors in \eqref{eq:lift} prevent a spare diagonal from compensating for
 an arbitrary deletion in the target.
 
 \subsection*{What can one unit of subrank encode?}
-In the next two polynomial tests the same binary
+A tensor is \emph{concise} if its flattening in each factor has
+full row rank. In the next two polynomial tests the same binary
 array is used over each field, and solvability is evaluated in
 that field. The growth construction in Section~\ref{sec:wdelay}
 also uses a single binary array over every field.
@@ -253,7 +254,7 @@ circuit for the system using constants \(0,1,-1\).
 
 \subsection*{What survives joint processing of many copies?}
 Section~\ref{sec:stable} gives an analogue of Theorem A
-for the limiting average \(\Q_+\). Theorem~\ref{thm:floor} recovers
+for this quantity. Theorem~\ref{thm:floor} recovers
 \(\loss(S,T)\) by rounding down the average subrank of one
 modified test at any number of copies, including the limit.
 For the polynomial application we obtain the following result.
@@ -293,30 +294,33 @@ It suffices to consider arrays concise over every field.
 An exact finite profile is possible even with identical summands.
 
 \begin{theoremf}
-For any integers \(k\ge2,\ h\ge1,\ L\ge k\) and any
-\(\varepsilon>0\), there is a single concise binary tensor \(Y\)
-of order five such that over every field
-\begin{align*}
- \Q(Y^{[n]})&=n\Q(Y)+h\lfloor n/k\rfloor\quad(1\le n\le L),\\
- h/k&\le\Q_+(Y)-\Q(Y)<h/k+\varepsilon.
-\end{align*}
-One can also make the first \(k-1\) counts additive and the
-gain at \(k\) equal the solvability indicator of any given
-polynomial system.
+For any integers \(k\ge2,\ h\ge1\), one concise binary
+tensor \(Y\) of any prescribed order at least three can
+satisfy, over every field,
+\[
+ \Q(Y^{[n]})=n\Q(Y)+h\lfloor n/k\rfloor\quad(n\ge1),\qquad
+ \Q_+(Y)-\Q(Y)=h/k .
+\]
+In any fixed order at least four, the gain term can also be
+multiplied by the indicator of solvability of a specified
+polynomial system over the field, with the single-copy
+subrank independent of the field.
 \end{theoremf}
 
-Section~\ref{sec:delay} proves Theorem F.
-For the field-independent floor profile, the constructions
-in Sections~\ref{sec:delay} and~\ref{sec:wdelay} also work in
-orders four and three, respectively.
-The polynomial indicator in order four follows separately from
-Theorem~\ref{thm:classification}, with horizon \(k\).
-Example~\ref{ex:three} gives a three-factor binary
-array with nonintegral \(\Q_+\) over every field.
+Sections~\ref{sec:delay}--\ref{sec:wdelay} provide finite
+tests with smaller dimensions. Theorems~\ref{thm:exacthigh}
+and~\ref{thm:exactthree} give the all-count constructions,
+with the consequences for infinite sequences in
+Corollary~\ref{cor:attained}. The proof repeatedly finds
+an item with enough intact coordinates to recover it,
+measuring errors against the number of items still to recover.
 Theorems~\ref{thm:binary3} and~\ref{thm:fields} prove
 Theorems D and E. In order five,
 Corollary~\ref{cor:stablefive} gives an alternative with
-a half-unit gap per copy.
+a half-unit gap per copy. We use exact restrictions throughout.
+All reductions are proved below so the field hypotheses are
+explicit. Sections~\ref{sec:W} and~\ref{sec:scope} return to
+the motivating example and the scope of the paper.
 
 \subsection*{Relation to earlier work}
 Derksen, Makam and Zuiddam~\cite[Theorems~5.1--5.2]{DMZ}
@@ -325,8 +329,9 @@ In order three over algebraically closed fields, Chen and
 Ye~\cite[Corollary~1.8 and Remark~1.9]{CY} bound
 \(\Q(S\oplus T)\) by a constant times \(\Q(S)^2+\Q(T)^2\)
 and discuss the sharpness of this order of growth.
-Here we prescribe the excess at every count through a chosen
-horizon for repeated copies of the \emph{same} tensor.
+Here we prescribe the excess at every count for repeated
+copies of the \emph{same} tensor, with exact rational
+limiting excess.
 Theorem A instead optimizes over a common summand, with the
 two tensors being compared held fixed.
 
@@ -338,8 +343,6 @@ the restriction equations. We give a separate construction using
 alternating maps. Its quantitative estimate in Theorem D is
 uniform in the number of summands, so the separation persists
 after division by that number and passage to the limit.
-We use exact restrictions throughout and include the proofs
-needed for our field conventions.
 
 \section{Deleting a coordinate and keeping a diagonal}\label{sec:removal}
 
@@ -952,6 +955,9 @@ gives both single-copy claims. The same embedding as in
 \input{delay}
 \input{packing}
 \input{wdelay}
+\input{exact}
+\input{exactthree}
+\input{rates}
 \input{exterior}
 \input{binary}
 
@@ -1028,26 +1034,27 @@ The estimates on omitted columns are sufficient for the
 constructions. Their optimal constants are open here. It would
 also be useful to know how far one can reduce the number of
 additional factors in Theorem B while retaining a uniform
-construction. Theorems C and D transfer solvability to a subrank test.
-The dimensions are large and the reductions supply no efficient
-algorithm for evaluating that test. The repeated tests distinguish
-the two cases by explicit bounds. They do not generally determine
-the exact limiting average within either case. In particular,
-the exact finite profiles in Sections~\ref{sec:delay}--\ref{sec:wdelay}
-hold through a prescribed horizon. The
-associated net costs have formulas at every copy count.
-Whether one finite array can achieve each of those profiles
-for all copy counts remains open here. The unconditional lists
-already admit uniform binary realizations in order three.
-Whether the full field-dependent classification of
-Theorem~\ref{thm:classification} holds in that order is a
-separate question.
+construction. Theorems C and D transfer solvability to a subrank
+test. The dimensions are large and the reductions supply no
+efficient algorithm for evaluating that test. The limiting rates
+of the packing constructions in Sections~\ref{sec:exact}
+and~\ref{sec:exactthree} are rational and attained at finite
+indices. We have not proved that every tensor has this property.
+In particular we leave open here the possibility of irrational
+rates or rational rates approached strictly from below. The
+smaller tensor in Example~\ref{ex:three} has an interval
+estimate, even though a different three-factor array realizes the
+exact half-unit rate. We also leave open whether the full
+field-dependent classification of Theorem~\ref{thm:classification}
+holds in order three.
 
 \subsection*{Verification and disclosure}
-The accompanying \texttt{checks/verify.py} reproduces the
-finite calculations, including the exhaustive enumeration in
-Proposition~\ref{prop:small}. The general theorems rely on
-the proofs above. AI tools assisted with exploration, drafting,
+The accompanying \texttt{checks/verify.py} reproduces the finite
+calculations across eleven standalone standard-library scripts,
+including the exhaustive enumeration in Proposition~\ref{prop:small}
+and the exact all-count checks for Sections~\ref{sec:exact}
+and~\ref{sec:exactthree}. The general theorems rely on the
+proofs above. AI tools assisted with exploration, drafting,
 programming and internal review. The proofs have not been
 formally verified. We make no claim of exhaustive priority review.
 
@@ -1070,7 +1077,7 @@ generic tensors}, \href{https://arxiv.org/abs/2205.15168v2}{arXiv:2205.15168v2} 
 \bibitem{Gowers} W.~T.~Gowers, \emph{The slice rank of a direct sum},
 \href{https://arxiv.org/abs/2105.08394v2}{arXiv:2105.08394v2} (2021).
 \bibitem{ST} W.~Sawin and T.~Tao,
-\href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{Notes on the \textquotedblleft slice rank\textquotedblright\ of tensors},
+\emph{Notes on the ``slice rank'' of tensors},
 \emph{What's New}, August 24, 2016.
 \bibitem{Shitov} Y.~Shitov, \emph{How hard is the tensor rank?},
 \href{https://arxiv.org/abs/1611.01559v1}{arXiv:1611.01559v1} (2016).

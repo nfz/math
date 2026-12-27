@@ -1,13 +1,17 @@
-# Version 1.0 · December 27, 2026
+# Revision notes — P52c
 
-This working paper develops the direct-sum question beyond the small Coppersmith–Winograd family studied in P52b. The two papers have separate titles, statements and files.
+## Version 2.0 · December 27, 2026 (44 pages)
 
-## Changes from the research draft
+Upgrades the finite-prefix realization of version 1.0 to **exact all-copy-count realization** and **exact rational limiting excess**, while retaining all editorial, mathematical, and verification refinements from version 1.0:
 
-- The opening page states the finite realization theorem and the separate error bound for the limiting excess. The text distinguishes field-independent order-three profiles from the field-dependent classification in order four and above.
-- The tensor order and the spaces used in the small examples are explicit. The proofs distinguish rank computations over rational function fields from restrictions defined over the original field.
-- In Corollary 8.3 and Example 8.4 the numerator is $18(3-1)+40=76$. Taking $R>152$ suffices. At $R=153$ the upper bound for the limiting excess is $1/2+76/153=305/306<1$.
-- The discussion of prior work identifies the earlier single-copy encoding, the matrix-completion identity and direct-sum results. Section 13 specifies the circuit constants.
-- The verification suite includes separate extension-field and four-factor controls. [shift.py](checks/shift.py) checks the current shifted-row construction. [wdelay.py](checks/wdelay.py) preserves an earlier Hermite example and runs only in the extended suite.
+- **New Section 11 (`exact.tex`)**: Removes the growing $nB/R$ error of Lemma 6.1 in orders $p \ge 4$ via one-item-at-a-time recovery (Lemma 11.1) and one-sided cut matching (Lemma 11.2), proving the exact all-copy-count packing formula $Q_F(Y^{[n]}) = n(N - A + s) + P_F(n)$ for every $n \ge 1$ (Theorem 11.3) and sharpening Example 8.4 to exact equality $Q(Y^{[n]}) = 2752n + \lfloor n/2 \rfloor$ and $Q_+(Y) = 2752 + 1/2$ (Example 11.4).
+- **New Section 12 (`exactthree.tex` & `rates.tex`)**: Extends exact all-copy-count packing to order three over all fields (Theorem 12.1), characterizes all infinite superadditive sequences attaining $\sup_n g(n)/n$ at a finite index (Corollary 12.4), proves the upgraded Main Theorem (exact rational limiting excess $Q_+(Y)-Q(Y) = \rho$ and order $p \ge 3$ all-count Theorem F), and upgrades Theorem 9.12 to exact limiting excess $\gamma_{Y,F} = \max_{n \le L} g_F(n)/n$ (Corollary 12.6).
+- **Retained v1.0 fixes & bibliography**: Keeps the corrected numerator $18(3-1)+40 = 76$ ($R > 152$, upper bound $76/153$) in Corollary 8.3 and Example 8.4, all 8 references (including Chen–Ye, Derksen, Ganz, Gowers, and Shitov), the prior-work attribution for Ganz Theorem 2.1, the explicit rational-function-field rank distinctions, and the verification/AI-assistance disclosure.
+- **Expanded verification suite (11 default / 13 extended checks)**: Adds [exact.py](checks/exact.py) (26,976 weight choices, 3,297 higher-order checks, 2,825 binary mixed subspaces, and 216 residue recurrences through 240 copies), upgrades [delay.py](checks/delay.py) with the four-factor $R = 79$ witness, updates [profile.html](profile.html) / [profile.js](checks/profile.js) for exact all-copy-count profiles, and retains both [completion_controls.py](checks/completion_controls.py) and [extension_fields.py](checks/extension_fields.py) from v1.0.
+
+## Version 1.0 · December 27, 2026 (36 pages)
+
+- Established the finite-prefix realization theorem with $\varepsilon$-approximation of the limiting excess, Theorem A ($\max_X\{Q(T\oplus X)-Q(X)\} = \mathrm{sr}(T)$), Theorem B, Theorems C–F, field-dependent classification (Theorem 9.12), alternating-bilinear-map multi-copy separation, and minimal examples.
+- Corrected Corollary 8.3 / Example 8.4 to numerator $76$ ($R > 152$) and added the prior-work citations and 10-check verification suite.
 
 See [SCOPE.md](SCOPE.md) for review status and the limits of the computational checks.

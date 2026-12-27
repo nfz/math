@@ -1,0 +1,101 @@
+\subsection{Which infinite profiles does this cover?}
+
+\begin{corollary}\label{cor:attained}
+For a nonnegative superadditive integer sequence \(g\) with
+\(g(1)=0\), the following are equivalent.
+\begin{enumerate}
+\item The supremum of \(g(n)/n\) is attained at a positive integer.
+\item The entire sequence is the packing function of a finite
+list of unconditional items of weights at least two.
+\end{enumerate}
+Every such sequence is realized at every copy count by one
+concise binary tensor of any prescribed order at least three,
+uniformly over all fields.
+\end{corollary}
+\begin{proof}
+The empty list gives the zero sequence, realized by \(D_1\).
+For a nonempty list an item of best ratio attains the supremum.
+Conversely suppose \(k\) attains the supremum, with \(g(k)>0\).
+The integers \(n g(k)-k g(n)\) are nonnegative and nonincreasing
+along each residue class modulo \(k\), by superadditivity.
+They eventually stabilize there. Thus \(g(n+k)=g(n)+g(k)\)
+for all sufficiently large \(n\). Include an item \((j,g(j))\)
+for every positive value through a finite cutoff that includes
+\(k\) and one full period of this recurrence. The items
+attain \(g(n)\) also beyond the cutoff by repeating the item
+at \(k\), with an empty initial selection if needed. No
+selection can exceed \(g(n)\), by superadditivity and
+nonnegativity. Apply Theorems~\ref{thm:exacthigh}
+and~\ref{thm:exactthree}.
+\end{proof}
+
+\begin{remark}[Evaluating a large copy count]\label{rem:large}
+If \((k,h)\) is an item of best ratio and \(b\) is the
+largest weight, then
+\[
+ P(n)=P(n-k)+h\qquad(n\ge(k-1)b+k).
+\]
+In an optimal selection maximize the count of that particular
+item. There are at most \(k-1\) other items. Otherwise, among
+the first \(k+1\) partial weights of a list of \(k\) others,
+including zero, two are congruent modulo \(k\). Replace the
+intervening group by items of weight \(k\), increasing the
+count without decreasing profit. At the displayed capacity
+at least one best item must therefore be present, which gives
+the formula by deletion and reinsertion. For the introductory
+two items it gives a recurrence of step four and gain three.
+With \(R=223\) in Theorem~\ref{thm:exacthigh} one gets
+\(N=17840\), \(\Q(Y)=17829\), and, for instance,
+\[
+ \Q(Y^{[10^{12}]})=17829750000000000 .
+\]
+\end{remark}
+
+\begin{proof}[Proof of the Main Theorem]
+To realize a finite list, include \((i,g_i)\) for every
+positive \(g_i\) as in Theorem~\ref{thm:prefix}.
+If a positive rational rate \(\rho\) at least the largest
+prefix ratio is prescribed, include one more item with
+weight greater than \(L\) and profit-to-weight ratio exactly
+\(\rho\), by multiplying a numerator and denominator by
+a common integer. This leaves the prefix unchanged and sets
+the best ratio to \(\rho\). Rate zero requires the zero list,
+realized by \(D_1\). The preceding corollary proves the
+assertions. Taking just one item \((k,h)\) gives Theorem F
+for an unconditional delay. Its conditional version follows
+from case (2) of Theorem~\ref{thm:exacthigh}, with the given
+system enabling the single item.
+\end{proof}
+
+\begin{corollary}\label{cor:fieldrate}
+In both versions of Theorem~\ref{thm:classification} one can
+impose the exact identity
+\[
+ \gamma_{Y,F}=\max_{n\le L}g_F(n)/n
+\]
+over all fields simultaneously. For every \(n>L\) the
+excess can be prescribed as the maximum total profit of
+items \((j,g_F(j))\) with \(j\le L\) at capacity \(n\).
+In particular the field properties described by strict
+self-superadditivity for two copies are also precisely those
+described by \(\Q_{+,F}(Y)>\Q_F(Y)\) among arrays for which
+the maximum excess ratio is attained within a common finite
+bound over all fields.
+\end{corollary}
+\begin{proof}
+Use the conditional items of Theorem~\ref{thm:classification},
+now with Theorem~\ref{thm:exacthigh}. In the variable baseline
+case put \(c_F=(H+1)|I_F|\). The enabled profits at weight
+\(j\le L\) have maximum \(jc_F+g_F(j)\), allowing zero
+when no item is enabled. The best packing earns the linear
+part on the whole capacity since a weight-one item of
+profit \(c_F\) fills any unused capacity if \(c_F>0\).
+Subtracting the one-copy contribution removes that linear
+part for every \(n\). The constant baseline case uses
+\(c_F=0\). The best ratio gives the limiting identity.
+For the last statement, a uniformly bounded witness reduces
+strict positivity to a finite disjunction of excess thresholds.
+Conversely realize the two-term list of
+Corollary~\ref{cor:boolean} by this construction. Its best
+ratio is attained by copy two.
+\end{proof}

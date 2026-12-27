@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 CURRENT = (
-    "delay.py", "exterior.py", "field_witness.py", "four.py",
+    "delay.py", "exact.py", "exterior.py", "field_witness.py", "four.py",
     "extension_fields.py", "completion_controls.py",
     "packing.py", "partial.py", "shift.py", "small_partner.py",
 )

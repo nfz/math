@@ -1,0 +1,263 @@
+\section{Exact growth at every copy count}\label{sec:exact}
+
+The error in Lemma~\ref{lem:partialrecovery} grows with the number
+of copies. In this section we remove it for the constructions with
+at least four factors. The next section gives a different three-factor
+construction with the same conclusion for unconditional items.
+In particular a single finite array can implement an integer packing
+problem at \emph{all} capacities.
+
+\subsection{Recovering one item at a time}
+
+Write \(T=\bigoplus_i T_i\), with one tensor per item type.
+Use the partner \eqref{eq:X} with \(R\) repetitions. It decomposes
+as \(\bigoplus_i X_i\), where \(X_i\) uses \(N_i\) diagonal
+labels, \(N_i\) being \(R\) times the sum of the factor dimensions
+of \(T_i\). Put \(N=\sum_i N_i\) and \(Y=S\oplus\bigoplus_i X_i\).
+Each of the \(n\) copies has one item of every type.
+
+Partition the individual items into two sets \(J,I\), called
+processed and pending. Subscripts \(J,I\) on tensors denote
+direct sums over these sets. A state consists of a restriction
+\begin{equation}\label{eq:state}
+ D_b\oplus(T_J/P)\ \restr\ S^{[n]}\oplus X_I,\qquad
+ c=M+|P|-b,\qquad M=\sum_{i\in I}N_i ,
+\end{equation}
+where the sum uses multiplicity and \(c\) is its cost.
+Initially \(I\) contains all items, \(P=0\), and
+\(b=\Q(Y^{[n]})\). At the end \(I\) is empty and \(c\)
+is a feasible cost for \(C(S^{[n]},T^{[n]})\).
+The diagonal in the left side of \eqref{eq:state} will be
+called the output diagonal. Matching refers to the \(M\)
+diagonal columns of the pending partners and these \(b\)
+output labels only.
+
+\begin{lemma}\label{lem:step}
+Suppose \(I\ne\varnothing\). If fewer than \(R|I|\) pending
+diagonal columns are omitted from a matching, one can move
+one item to \(J\) without increasing \(c\).
+\end{lemma}
+\begin{proof}
+Choose an item \(i\) with fewer than \(R\) omissions. Use
+only its matched columns \(H\). In the equation of
+\eqref{eq:state}, cancel their exact images from the output
+diagonal and move this item's embedded \(T_i\) to the left.
+As in Lemma~\ref{lem:extract}, cover the omitted columns of
+this item by their vectors in the respective repetition
+factors. The same spaces cover the error of replacing its
+embedded maps by their parts on \(H\). Those parts are
+injective into the cancelled output coordinates. Take their
+left inverses there and fix all other output coordinates,
+including the processed quotient. The result, up to at most
+\(N_i-|H|\) slices, is a restriction to
+\[
+ D_{b-|H|}\oplus(T_J/P)\oplus T_i
+\]
+from \(S^{[n]}\) and the other pending partners.
+
+As in Lemma~\ref{lem:net}, pivot on the remaining output
+diagonal whenever a covering space has a nonzero component
+there. If this takes \(j\) pivots, quotient the enlarged
+processed part by the residual cover of cost at most
+\(N_i-|H|-j\). Composing with the previous quotients adds
+at most this amount to \(|P|\). The new values of \(M,b\)
+are \(M-N_i,b-|H|-j\), so the cost does not increase.
+\end{proof}
+
+In applications it suffices to rule out an initial cost below
+the prescribed minimum. At each stage the same strict inequality
+holds. Thus a matching estimate proportional to the number
+of \emph{pending} items suffices, even if it gives no useful
+estimate relative to the original number of copies.
+
+\subsection{An estimate from one side of a cut}
+
+Split the factors into an old group and a second group, each
+of size at least two. Expand a restriction in \eqref{eq:state}
+as a sum of products across this cut, using one term
+\(p_j\otimes q_j\) per pending diagonal column and arbitrary
+cut decompositions for the other terms. The \(p_j,q_j\)
+in the designated \(M\) terms are products across their
+individual factors. Let \(B\) have \emph{all} old-side vectors
+as columns, let \(\Delta=\dim\ker B\), and let \(\mathcal D\)
+be the span of the \(b\) old diagonal vectors. Set
+\[
+ z=\dim\bigl((\spn\{p_j:1\le j\le M\}+\mathcal D)/\mathcal D\bigr).
+\]
+Contracting at the output diagonal in the second group shows
+\(\mathcal D\subseteq\im B\). In particular
+\begin{equation}\label{eq:bmass}
+ b\ge M-\Delta-z .
+\end{equation}
+
+\begin{lemma}\label{lem:onecut}
+One can match all but at most \(10\Delta+3z\) of the \(M\)
+designated columns.
+\end{lemma}
+\begin{proof}
+The span of the \(p_j\) contains at least \(M-\Delta-z\)
+independent old diagonals. Their collective support has at
+least that size. Contracting in the other old factors at
+each supported label shows that each individual old list
+of \(M\) vectors has nullity at most \(\Delta+z\).
+Keep an independent list in the second old factor and
+discard any remaining zero products, losing at most
+\(2\Delta+z\) columns. The rows of the \(p_j\) outside
+the old diagonal coordinates have rank at most \(z\).
+Choose a basis of those rows and project the first old factor
+to their first indices. Every remaining column outside
+\(\mathcal D\) stays nonzero, and they are independent by
+the second factor. Their projected rank is at most \(2z\),
+by counting at most \(z\) diagonal rows and rank at most
+\(z\) elsewhere. Discard these columns. We now have distinct
+old diagonal labels \(\ell_j\), and can transfer scalar
+coefficients into the \(q_j\) to make the \(p_j\) exactly
+the corresponding old diagonal vectors.
+
+Let \(L\) be these labels. Restrict just the first factor of
+the second group to \(L\). This kills the processed part of
+the left side of \eqref{eq:state}. Subtract the remaining
+output diagonal using the designated old vectors just found.
+The resulting coefficient matrix on the second side is
+annihilated by \(B\). In particular the differences
+\[
+ q_j\big|_{\text{first index in }L}-e_{\ell_j}^{\otimes t}
+\]
+span a space of dimension at most \(\Delta\), where \(t\)
+is the size of the second group. Choose a basis from these
+differences. In either of the first two factors, the sum of
+the flattening images of this basis has dimension at most
+\(2\Delta\), since each difference is a difference of products.
+For all but \(4\Delta\) labels, \(e_{\ell_j}\) is outside
+both respective images. Projecting the difference modulo
+the first image shows that all the other factors of the
+restricted product are nonzero multiples of \(e_{\ell_j}\).
+The second projection does the same for the first factor.
+The coefficient must then be one by either projection.
+Repeat with just the second factor restricted to \(L\),
+losing at most \(4\Delta\) more labels. Together the two
+restricted identities force the full product identity.
+The total number lost is at most \(10\Delta+3z\).
+\end{proof}
+
+\subsection{The exact packing formula in four or more factors}
+
+\begin{theorem}\label{thm:exacthigh}
+Use either of the following constructions with \(w=\max_i h_i\),
+\(k_{\max}=\max_i k_i\), and \(a=\max_i a_i\).
+\begin{enumerate}
+\item For unconditional items of weights at least two, use
+Proposition~\ref{prop:packing}, with \(s=1\). It suffices to take
+\[
+ R>12\bigl(a+(1+w/2)k_{\max}+w/2\bigr).
+\]
+\item For arbitrary conditional items of positive weights, use
+Theorem~\ref{thm:four} or Remark~\ref{rem:allorders}. It suffices
+to take \(R>60a\).
+\end{enumerate}
+The same concise binary \(Y\) works over all fields and satisfies
+\begin{equation}\label{eq:exacthigh}
+ \boxed{\displaystyle
+ \Q_F(Y^{[n]})=n(N-A+s)+P_F(n)\quad(n\ge1),\qquad
+ \Q_{+,F}(Y)=N-A+s+\rho_F .}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The lower bound follows from the cost formula in the indicated
+construction and Lemma~\ref{lem:net}, since \(T^{[n]}\oplus
+X^{[n]}\) gives \(D_{nN}\). Assume there is a state of cost
+\begin{equation}\label{eq:violate}
+ c<(A-s)n-P_F(n).
+\end{equation}
+We show that whenever \(d=|I|>0\) a step in
+Lemma~\ref{lem:step} is possible.
+
+Use the indicated cut in each construction. Let the two quotient
+costs on the processed part be \(x,y\). Put \(E=\sum_{i\in I}a_i\).
+The source contributes \(sn\) old columns of ordinary rank at
+most \(r\). Besides the \(M\) designated products we have the
+columns from the embedded pending tensors, with signs absorbed.
+For each such old column of rank \(r_j\), charge
+\(\max(1,r_j/r)\) to a sum \(\Lambda\). In case (1) a pending
+item has a single old column of rank at most \(rk_i\), so
+\(\Lambda\le k_{\max}d\). In case (2) it has \(sk_i\) columns
+of rank at most \(r-1+D\le2r\) by \eqref{eq:padded}.
+Thus \(\Lambda\le2ad\).
+
+Apply the second-group selection of Lemma~\ref{lem:tagdiscard}
+or Theorem~\ref{thm:four} to the processed items. Write \(K\)
+for the total weight of the retained items and \(H_1,H_0\)
+for their enabled and disabled profits, with \(H_0=0\) in
+case (1). We have
+\begin{align}
+ y&\ge nA-E-sK-H_1-H_0,\label{eq:proc1}\\
+ r(sK+H_0)-r\theta x
+   &\le r(sn+M-b-\Delta+\Lambda)-(r-1)z .\label{eq:proc2}
+\end{align}
+Here \(\theta=1/r\) in case (1), and
+\(\theta=(m_*+D)/r\le1/2\) in case (2).
+
+To verify \eqref{eq:proc2}, pass first to the old product
+space modulo \(\mathcal D\). Choose \(z\) designated columns
+independent there and extend them to a basis of the full
+column span there from the given columns. Deleting the
+output diagonal coordinates in the old factors factors through
+this quotient, so their projected representatives still span
+the old vectors needed. If there are \(t\) pending correction
+columns, the chosen basis has \(sn+M+t-\Delta-b\) vectors.
+Count rank \(r\) per vector, saving \(r-1\) on the first
+\(z\) and adding at most \(r(\Lambda-t)\) on the others.
+This gives the right side of \eqref{eq:proc2}. In case (1)
+the selecting functional on the second group gives the old
+quotient of a diagonal of size \(rK\), requiring rank at
+least \(rK-x\). In case (2) the selecting linear map gives
+the three-factor tensor in Theorem~\ref{thm:four}, requiring
+the stated lower bound by Lemma~\ref{lem:guard}. A spanning
+list of old matrices bounds its ordinary rank by the sum
+of their ranks, by collecting the third vectors for each
+matrix. All selections take place over the original field.
+
+Equations \eqref{eq:proc1}--\eqref{eq:proc2} and
+\eqref{eq:bmass} give
+\begin{align*}
+ c&\ge(A-s)n-H_1-E-\Lambda+\Delta+(1-1/r)z+(1-\theta)x,\\
+ s(K-n)&\le\Lambda+z/r+\theta x .
+\end{align*}
+In case (1) one can restore feasibility by removing at most
+\(\lceil(K-n)_+/2\rceil\) items. Hence
+\(H_1\le P_F(n)+(w/2)(K-n)_++w/2\).
+In case (2) use \(H_1\le P_F(n)+s(K-n)_+\).
+Write \((\mu,\beta)=(w/2,w/2)\) or \((1,0)\), respectively.
+Then \eqref{eq:violate} implies
+\[
+ \Delta+\bigl(1-(1+\mu)/r\bigr)z
+        +\bigl(1-(1+\mu)\theta\bigr)x
+ < E+(1+\mu)\Lambda+\beta .
+\]
+The coefficient of \(z\) is at least \(1/4\) in both cases,
+using \(r=1+w\) in case (1) and \(r\ge4\) in case (2).
+The coefficient of \(x\) is nonnegative. Therefore
+\[
+ 10\Delta+3z\le12(\Delta+z/4)
+       <12\bigl(E+(1+\mu)\Lambda+\beta\bigr)\le Rd .
+\]
+This proves the required step by Lemma~\ref{lem:onecut}.
+Starting from a violation by the initial state, iterate until
+\(I\) is empty. The final state contradicts the exact cost
+formula. This proves the single-array assertion for every \(n\).
+The sign and conciseness follow as in \eqref{eq:X}, and
+\(P_F(n)/n\to\rho_F\) gives the limiting assertion.
+\end{proof}
+
+\begin{example}\label{ex:exacthalf}
+The order-five array with \(R=153\) in Example~\ref{ex:half}
+satisfies the stronger identity
+\[
+ \Q(Y^{[n]})=2752n+\lfloor n/2\rfloor\quad(n\ge1),\qquad
+ \Q_+(Y)=2752+\tfrac12 .
+\]
+Indeed the lower threshold on \(R\) is \(78\). For the two
+items of Remark~\ref{rem:twoitem} the threshold is \(222\), so the array
+with \(R=2065\) realizes that packing at every copy count,
+with limiting average \(165189+3/4\).
+\end{example}

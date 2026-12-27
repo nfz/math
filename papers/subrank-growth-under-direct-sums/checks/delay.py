@@ -52,24 +52,25 @@ def scalar_tests():
             "gate_profiles": gate_cases}
 
 
-def witness(k, h, n, R, mutation=False):
-    """Apply the five maps on each copy of S and D_N+phi T.
+def witness(k, h, n, R, mutation=False, old=3):
+    """Apply the old+2 maps on each copy of S and D_N+phi T.
 
     Output on each surviving rectangle is a product of sums of basis
     vectors. Equal keys cancel exactly, including all their entries.
-    Each inactive target block is killed by the fourth factor. The
+    Each inactive target block is killed by the first tag factor. The
     diagonal is checked one input label at a time, including all pivots.
     """
     r = h+1
     q, a = k*r, k+h
-    target = (q, q, q, a, a)
-    starts = tuple(R*sum(target[:i]) for i in range(5))
+    require(old >= 2 and R >= 2, "invalid order or repetition")
+    target = (q,)*old + (a, a)
+    starts = tuple(R*sum(target[:i]) for i in range(old+2))
     N = R*sum(target)
     groups, remainder = divmod(n, k)
     dead = n-groups
     cost = a*dead-remainder
     m = n*N-cost
-    pivots = {b*N+starts[3]+j*R for b in range(groups, n) for j in range(a)}
+    pivots = {b*N+starts[old]+j*R for b in range(groups, n) for j in range(a)}
     keep = {label: i for i, label in enumerate(z for z in range(n*N) if z not in pivots)}
     expected = (a-1)*n-h*(n//k)
     require(m == n*N-expected, "target size")
@@ -80,7 +81,7 @@ def witness(k, h, n, R, mutation=False):
     def column(mode, label):
         if label not in pivots:
             return ((keep[label], 1),)
-        if mode == 3:
+        if mode == old:
             return tuple((keep[label+s], -1) for s in range(1, R))
         return ()
 
@@ -93,7 +94,7 @@ def witness(k, h, n, R, mutation=False):
         return tuple(sorted((key, value) for key, value in out.items() if value))
 
     for label in range(n*N):
-        cols = [column(i, label) for i in range(5)]
+        cols = [column(i, label) for i in range(old+2)]
         if any(not col for col in cols):
             require(label in pivots, "lost other diagonal")
             continue
@@ -106,7 +107,7 @@ def witness(k, h, n, R, mutation=False):
         words = [[codeword(b, i, j) for j in range(size)]
                  for i, size in enumerate(target)]
         for t, j in product(range(q), range(a)):
-            box = tuple(words[i][idx] for i, idx in enumerate((t, t, t, j, j)))
+            box = tuple(words[i][idx] for i, idx in enumerate((t,)*old + (j, j)))
             checked += 1
             if all(box):
                 require(b < groups, "tag erasure failed")
@@ -118,7 +119,7 @@ def witness(k, h, n, R, mutation=False):
         target_block, offset = divmod(b, k)
         for x, y in product(range(r), range(a)):
             t = r*offset+x
-            positions = (t, t, t, y, y)
+            positions = (t,)*old + (y, y)
             box = []
             for i, pos in enumerate(positions):
                 lo = target_block*N + R*(sum(target[:i])+pos)
@@ -134,9 +135,9 @@ def witness(k, h, n, R, mutation=False):
     nonzero = sum(v != 0 for v in rectangles.values())
     require(nonzero == a*int(mutation and groups > 0), "residual rectangle")
     return {"k": k, "h": h, "n": n, "R": R, "N": N,
-            "source": (r, r, r, a, a), "target": target,
+            "source": (r,)*old + (a, a), "target": target,
             "input_diagonal_terms": n*N, "input_rectangles": checked,
-            "entries_per_input_rectangle": R**5, "diagonal_terms": m,
+            "entries_per_input_rectangle": R**(old+2), "diagonal_terms": m,
             "extracted_diagonal": m if not nonzero else None,
             "residual_rectangles": nonzero, "mutated": mutation}
 
@@ -147,7 +148,12 @@ def main():
                 witness(3, 2, 3, 337), witness(3, 2, 2, 337)]
     require([z["extracted_diagonal"] for z in examples[:2]] == [2752, 5505],
             "half-unit example")
-    print(json.dumps({"scalar": scalar_tests(), "witnesses": examples}, indent=2))
+    four = [witness(2, 1, n, 79, old=2) for n in range(1, 5)]
+    require([z["extracted_diagonal"] for z in four] == [1104, 2209, 3313, 4418],
+            "four-factor example in README")
+    four.append(witness(2, 1, 2, 79, mutation=True, old=2))
+    print(json.dumps({"scalar": scalar_tests(), "witnesses": examples,
+                      "four_factor": four}, indent=2))
 
 
 if __name__ == "__main__":

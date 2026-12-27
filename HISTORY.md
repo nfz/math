@@ -2,6 +2,15 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
+## December 27, 2026 — P52c Version 2.0: Exact All-Copy-Count Subrank Growth (`v2026.12.27-p52c-v2`, 21 Papers)
+
+### Updated
+
+- **P52c** — **[Subrank growth under direct sums of tensors](papers/subrank-growth-under-direct-sums/)** (`v1.0` 36 pp. → `v2.0` 44 pp., Kevin Cui)
+  - Adds **Section 11** (one-item-at-a-time recovery and one-sided cut matching in orders $p \ge 4$, Theorem 11.3 & Example 11.4) and **Section 12** (exact three-factor construction for all copy counts $n \ge 1$, Theorem 12.1, infinite-sequence characterization Corollary 12.4, upgraded Main Theorem & Theorem F with exact rational limiting excess $Q_+(Y)-Q(Y)=\rho$, and Corollary 12.6).
+  - Retains all `v1.0` fixes (Corollary 8.3 / Example 8.4 numerator $76$ and $R > 152$, full 8-item bibliography, Ganz prior-work attribution, and AI-assistance disclosure).
+  - Expands verification suite to **11 default / 13 extended** standalone checks (`checks/exact.py`, upgraded `checks/delay.py`, updated `profile.html` / `checks/profile.js`, all passing and matching archived JSONs), rebuilt cleanly with Tectonic `0.17.0`.
+
 ## December 27, 2026 — Subrank Growth Under Direct Sums (`v2026.12.27-p52c`, 21 Papers)
 
 ### Added

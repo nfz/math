@@ -1,0 +1,356 @@
+\section{An exact construction in three factors}\label{sec:exactthree}
+
+There is no cut with two factors on each side in order three.
+We replace the cut argument by two full flattenings and a
+condition on the ranks of the matrices in one of them.
+
+\begin{theorem}\label{thm:exactthree}
+For any nonempty finite list of unconditional items of weights
+\(k_i\ge2\) and positive profits \(h_i\), there is a single
+concise binary three-factor tensor \(Y\) with, over every field,
+\[
+ \boxed{\displaystyle
+ \Q(Y^{[n]})=n\Q(Y)+P(n)\quad(n\ge1),\qquad
+ \Q_+(Y)=\Q(Y)+\max_i h_i/k_i .}
+\]
+\end{theorem}
+
+We specify the construction first, then prove the bounds.
+Add an item of weight \(1\) and profit \(0\). Write
+\(u_i=k_i+h_i\), including this additional type. Packing with
+the new profits \(u_i\) gives exactly \(n+P(n)\), since any
+unused weight can be filled. Write \(h=\max_i h_i\) and
+\(k=\max_i k_i\). For any selection of total weight \(K\)
+and total new profit \(U\), even if overweight, we have
+\begin{equation}\label{eq:offset}
+ n+P(n)-U\ \ge\ (n-K)_+-(h+1)(K-n)_+ .
+\end{equation}
+For \(K>n\) remove at most \(K-n\) items and bound the lost
+original profit by \(h(K-n)\).
+
+\subsection{A block with two ways to project}
+
+Choose integers
+\[
+ \begin{gathered}
+ w=\max\{2h+4,\max_i u_i\},\quad m=2w-1,\quad s=2m,\\
+ r=m+w,\quad p=s+w=m+r,\quad q=s+rs .
+ \end{gathered}
+\]
+Here \(p,q\) are dimensions. For \(x=(x',x'')\in\F^{2m}\)
+and \(y\in\F^w\) define a tensor \(S\) of shape \((p,p,q)\)
+by the first contraction
+\begin{equation}\label{eq:robust}
+ \begin{pmatrix}
+ H_r(y)&G(x)\\
+ B(x)&0
+ \end{pmatrix},\qquad
+ B(x)=\bigl[\operatorname{diag}(x')\ \operatorname{diag}(x'')\bigr],
+ \qquad G(x)=I_r\otimes x^\top .
+\end{equation}
+The last matrix uses \(r\) disjoint strings of \(s\) columns,
+one per row. The shifted matrix of Section~\ref{sec:wdelay}
+has \(r+w-1=s\) columns. We refer to the second and third
+factors as rows and columns.
+
+The tensor \(T_i\) of type \(i\) uses \(k_i\) copies of this
+block with independent \(x\)'s and a common \(y\) of \(u_i\)
+variables padded by zeros to length \(w\). Its dimensions are
+\[
+ (a_i,pk_i,qk_i),\qquad a_i=sk_i+u_i .
+\]
+Put \(T=\bigoplus_i T_i\), \(A=\sum_i a_i\). The array is
+binary. Both \(S\) and each \(T_i\) are concise. Injectivity
+is immediate in the first factor. With all \(x\) coordinates
+one there is full row rank. A vector in the common right
+kernel has zero first \(s\) coordinates by \(B(x)\), and
+the other coordinates vanish by the private strings in \(G(x)\).
+
+\begin{lemma}\label{lem:robust}
+The following properties hold.
+\begin{enumerate}
+\item \(\Q(S^{[n]})=sn\) for all \(n\).
+\item A direct sum of complete \(T_i\)'s containing \(v\)
+elementary blocks, after row and column quotients of total
+dimensions \(y',z'\) respectively, has subrank at least
+\(sv-(1-1/p)y'-z'\), and its generic first contraction has
+rank at least \(pv-y'-z'/2\).
+\item No nonzero matrix obtained by contracting a single \(T_i\)
+in the row factor has rank one.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+With \(y=0\) take the first \(m\) columns of \(B(x)\) and
+use \(m\) distinct top rows of \(G(x)\), selecting one private
+column per row for the \(m\) remaining \(x\)'s. This gives
+a diagonal of size \(s\). For the upper bound in (1) use
+the proof of Lemma~\ref{lem:single}. Annihilate all \(sn\)
+source \(x\) coordinates. Each active \(y\) gives \(r\)
+independent shifted rows in the first \(s\) columns.
+If \(j\) blocks are active and the output covector has
+support \(l\), the combined projected spans have dimension
+at most \(rj-l\). Add the images of \(s-r\) more column
+vectors in each active block. All its terms are covered,
+so the total cost is at most \(sj-l\). Induction gives (1).
+
+For (2), for any one of the \(p\) row labels we can obtain
+the diagonal of size \(s\) while avoiding that row. For a
+top row choose \(m\) of the others. To avoid a bottom row,
+omit its first-half column and take the missing \(x\)
+in one more private top row. There are at least \(m+1\)
+top rows. After setting \(y=0\) and selecting the columns,
+only the chosen rows occur, before any row map. Use the
+same choice on every block. The resulting \(p\) coordinate
+subspaces of the row factor have zero intersection. Their
+intersections with a fixed kernel of dimension \(y'\) have
+codimensions in that kernel summing to at least \(y'\).
+Choose a subspace with intersection dimension at most
+\((1-1/p)y'\), apply Lemma~\ref{lem:delete} to this loss,
+then allow the column loss \(z'\).
+
+For the matrix bound set every \(y=0\) and in every block
+take \(x'\) all ones, \(x''=0\), or take the reverse in
+every block. The two matrices have rank \(pv\) and disjoint
+row spaces, by the two halves of \(B(x)\) and of every
+private string. One loses at most \(z'/2\) in the column
+quotient. The row quotient costs at most \(y'\). A nonzero
+minor at this specialization remains nonzero generically.
+Finally for (3), any nonzero top-row coefficient gives rank
+at least \(s\) on its private string, and with bottom rows
+alone any nonzero coefficient gives a two-by-two diagonal
+minor on the two corresponding \(x\)'s. These checks take
+place within a single block even for a shared \(y\).
+\end{proof}
+
+\subsection{The cost and the surviving blocks}
+
+Use the states of \eqref{eq:state}. Put \(D=qk\), an upper
+bound on every dimension of every item, and define constants
+\begin{align}
+ I_0&=(2+4wk)D, & J_0&=(2p+2s+1)D,\nonumber\\
+ L_0&=(p+2)(J_0+D+pI_0),&
+ F_0&=J_0+D+q(I_0+kL_0),\nonumber\\
+ G_0&=F_0+D\bigl(1+(4w+2)D+L_0\bigr) .\label{eq:constants}
+\end{align}
+We will take \(R>(2D+4)G_0\). These bounds are deliberately
+loose and independent of \(n\). Write \(d=|I|\) and
+\(E=\sum_{i\in I}a_i\le Dd\).
+
+\begin{lemma}\label{lem:cleanstates}
+Suppose a state has cost
+\begin{equation}\label{eq:bad3}
+ c=M+x'+y'+z'-b<(A-s)n-(n+P(n)),
+\end{equation}
+with quotient dimensions \(x',y',z'\) in the three factors.
+Then \(d>0\). By further output restrictions fixing \(D_b\)
+one can obtain on the left a direct sum of \(D_b\) and
+complete items with \(v\) elementary blocks, where
+\[
+ b\ge M-J_0d,\qquad v\ge n-(I_0+kL_0)d .
+\]
+Moreover in the original output spaces the images of these
+retained items already form a direct sum of complete items,
+disjoint from \(D_b\). At most \(((4w+2)D+L_0)d\) other processed
+items have nonzero image.
+\end{lemma}
+\begin{proof}
+The first contraction space surviving the first quotient
+is a subspace \(L\) of dimension \(nA-E-x'\).
+Call a processed item active when its \(y\) is nonzero
+somewhere on \(L\). Write \(K,U\) for the total weight
+and new profit of the active items. Write \(X\) for the
+dimension of the projection onto all \(x\)'s and put
+\(f=X+U-\dim L\ge0\). The subspace of \(L\) with all
+\(y\)'s zero has dimension at least \(\dim L-U\).
+The diagonal selection in Lemma~\ref{lem:robust} on this
+subspace gives at least that much subrank, by retaining
+independent coordinate functionals.
+
+Before the row and column quotients, write the generic
+contraction rank on \(L\) as
+\[
+ X+wK+t .
+\]
+Here \(t\ge0\). To check this and quantify the surplus, let
+\(l_j\) be the dimension of the projection of \(L\) onto
+the \(x\) of an elementary block \(j\). In an active item,
+the generic rank on this block is \(r+e_j\), where \(e_j\)
+counts pairs \((x'_a,x''_a)\) not identically zero.
+Indeed the top rows are independent modulo the bottom rows
+by \(G(x)\) if \(x\) is nonzero, and otherwise by \(H_r(y)\).
+Since \(l_j\le2e_j\),
+\[
+ r+e_j\ge l_j+w+(s-l_j)/2 .
+\]
+In an inactive item the same estimate holds if \(l_j>0\),
+and rank zero suffices otherwise. Thus \(t\) bounds from above
+the sum of the three nonnegative quantities
+\[
+ \sum_j l_j-X,\qquad
+ \tfrac12\sum_{j\ {\rm active}}(s-l_j),\qquad
+ w\cdot\#\{j\ {\rm inactive}:l_j>0\}.
+\]
+In particular the projection of \(L\) onto the active items
+has codimension at most \(2t+f\) in their full input space.
+Indeed the active \(x\) projection loses at most the sum of
+the active deficits and \(\sum_j l_j-X\). The kernel of
+the full \(x\) projection contributes \(U-f\) independent
+active \(y\) directions. Also
+\begin{equation}\label{eq:Lsize}
+ \dim L\le sK+(s/w)t+U .
+\end{equation}
+
+On the source side of the state the subrank is at most
+\(sn+M+Dd\), by (1) of Lemma~\ref{lem:robust} and slice
+removal for the pending diagonals and corrections. Its first
+contraction rank is at most \(pn+M+Dd\). Each correction
+comes from one \(T_i\) of dimensions at most \(D\).
+On the other side add \(b\) to the preceding lower bounds
+and allow losses \(y'+z'\). This gives
+\begin{align*}
+ c&\ge(A-s)n-U-2Dd,\\
+ c&\ge(A-s)n-U-2Dd+f+t+w(K-n).
+\end{align*}
+If \(K\ge n\), average these inequalities. By \eqref{eq:bad3},
+\eqref{eq:offset}, and \(w/2\ge h+2\),
+\(K-n+(f+t)/2<2Dd\).
+For \(K<n\) use the first inequality alone to get \(n-K<2Dd\).
+The second then yields \(f+t<2Dd+(w-1)(n-K)\le2wDd\).
+Together the cases give
+\begin{equation}\label{eq:surplus}
+ |K-n|<2Dd,\qquad f+t<2wDd .
+\end{equation}
+In particular \(d>0\). By \eqref{eq:Lsize} and the definition
+of \(c\),
+\[
+ b>M+y'+z'-E-s(K-n)-(s/w)t+n+P(n)-U
+       \ \ge\ M+y'+z'-J_0d .
+\]
+The last bound uses \eqref{eq:offset}, \eqref{eq:surplus},
+\(s+h+1\le p\) and \((s/w)t\le 2sDd\).
+
+Project to the active items. On rows and columns this means
+projecting to their spaces modulo the projections of the two
+kernels, at no greater cost. On first inputs take a linear
+section of the projection of \(L\) onto the active items.
+Their first quotient cost is at most \(2t+f\). Pivot away
+at most \(2t+f\) whole items to obtain full first inputs,
+as in Lemma~\ref{lem:blankadd}, still allowing the two other
+quotients. More explicitly, a pivot in the first kernel
+discards its item in the other two factors by projecting
+their kernels onto the remaining items. Projecting the first
+kernel off that item after eliminating the pivot reduces its
+dimension by at least one. Iterate. There remain \(v_0\)
+elementary blocks with
+\(v_0\ge K-k(2t+f)\ge n-I_0d\).
+
+Apply (2) of Lemma~\ref{lem:robust} to these items. Comparing
+with the same two source bounds gives
+\begin{align*}
+ b+sv_0-(1-1/p)y'-z'&\le sn+M+Dd,\\
+ b+pv_0-y'-z'/2&\le pn+M+Dd .
+\end{align*}
+Inserting the preceding bounds on \(b,v_0\) gives
+\[
+ y'/p\le(J_0+D+sI_0)d,\qquad z'/2\le(J_0+D+pI_0)d .
+\]
+Hence \(y'+z'\le L_0d\). Pivot away at most this many more items
+to remove both remaining quotients. This leaves at least
+\(n-(I_0+kL_0)d\) complete elementary blocks.
+
+The original quotient maps are injective on the direct sum
+of the retained item spaces in each factor, since the further
+maps recover these spaces. The same conclusion follows by
+choosing all eliminated pivot coordinates outside those items.
+Thus the retained images are already a direct sum, before
+the further maps. Among the discarded items at most \(t/w\)
+inactive ones have a nonzero first image. We discarded at
+most \(2t+f+y'+z'\) active items. The stated bound follows
+from \eqref{eq:surplus}.
+\end{proof}
+
+\subsection{Matching against complete items}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exactthree}]
+Using \(k_i\) sources to make a selected item, deleting other
+items through their first factors and taking \(s\) diagonal
+labels per unused source shows
+\[
+ C(S^{[n]},T^{[n]})\le (A-s)n-(n+P(n)).
+\]
+This gives \(\Q(Y^{[n]})\ge n(N-A+s+1)+P(n)\) by
+Lemma~\ref{lem:net}. Suppose the initial state satisfies
+\eqref{eq:bad3}. In any such state apply
+Lemma~\ref{lem:cleanstates}. Work throughout the matching
+argument in the \emph{original} output spaces of the state.
+Choose bases there exhibiting the retained direct sum, fixing
+the output diagonal. The target is the sum of this direct sum,
+\(D_b\), and a residual tensor supported in the processed
+spaces of row flattening rank at most \(D((4w+2)D+L_0)d\).
+
+Write \(a_j\otimes b_j\otimes c_j\) for the \(M\) pending
+diagonal images in these original spaces. The second
+and third maps on \(S^{[n]}\oplus X_I\) have nullity at
+most \(F_0 d\) each. Indeed the further restriction gives
+flattening ranks \(b+pv,b+qv\) by conciseness, while the input dimensions
+are \(pn+M,qn+M\). The list of \(a_j\) alone has nullity
+at most \(F_0d\) as well. A nullity \(\delta\) gives an
+upper bound \(sn+M-\delta+Dd\) on subrank by covering these
+products in the first factor. The target gives at least
+\(b+sv\), proving the bound by \eqref{eq:constants}.
+
+Let \(\mathcal V\) be the space of matrices from contracting
+just \(D_b\) and the retained direct sum in the row factor.
+Modulo \(\mathcal V\), the
+\(a_jc_j^\top\) span dimension at most \(G_0d\). Indeed,
+write the image using all columns of the second map and
+the corresponding matrices from the other two factors.
+Modulo \(\mathcal V\), multiplying this coefficient matrix by
+the second map gives only the residual tensor, of matrix
+rank at most \(D((4w+2)D+L_0)d\) in this flattening. The nullity
+of the map costs at most \(F_0d\) additional dimensions.
+Removing the pending corrections changes this span by at
+most \(Dd\) further dimensions, by their row flattenings.
+
+The space \(\mathcal V\) is block diagonal, with singleton
+blocks for the \(b\) labels and a block per complete item.
+Treat all positions using unused coordinates as off-block.
+Keep independent sublists of both \(a_j\) and \(c_j\)
+simultaneously, losing at most \(2F_0d\) indices. The
+off-block rows of the list \(a_jc_j^\top\) have rank at
+most \(G_0d\). As in Lemma~\ref{lem:onecut}, project onto
+the first indices of a basis of these rows. All off-block
+products stay nonzero and independent, but there are at most
+\(DG_0d\) potentially nonzero within-block rows after this
+projection. Hence discard at most \((D+1)G_0d\) off-block
+products. A remaining product supported on a nonsingleton
+block is nonzero modulo \(\mathcal V\) by (3) of
+Lemma~\ref{lem:robust}. Products from different such blocks
+are independent modulo \(\mathcal V\). At most \(G_0d\)
+blocks can occur, each with at most \(D\) indices by
+independence of the first vectors. Discard those as well.
+
+After rescaling into the middle factor we now have
+\(a_j=c_j=e_{\ell_j}\) at distinct output diagonal labels.
+Project the first factor onto these labels and subtract
+the corresponding diagonal from the equation using these
+third vectors. By the third map's nullity, allowing another
+\(Dd\) for the pending corrections, the matrices
+\(e_{\ell_j}(b_j-e_{\ell_j})^\top\) span dimension at most
+\(G_0d\). Their nonzero members are independent. Thus we
+have matched all but at most
+\[
+ 2F_0d+(2D+2)G_0d\le(2D+4)G_0d<Rd
+\]
+pending columns in the original state.
+
+Lemma~\ref{lem:step} now gives a state with strictly fewer
+pending items and still satisfying \eqref{eq:bad3}. This
+contradicts Lemma~\ref{lem:cleanstates} after finitely many
+steps. Thus the lower bound is exact. At \(n=1\) it yields
+\(\Q(Y)=N-A+s+1\), since the original items have weights
+at least two. Divide by \(n\) and pass to the limit.
+The source is concise as verified after \eqref{eq:robust},
+and the partner is concise and can use the plus sign as in
+\eqref{eq:X}. The choices are uniform over all fields.
+\end{proof}
