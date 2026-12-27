@@ -1,0 +1,14 @@
+Interval cross-checks 14661
+Pointwise 2 (0, 0, 0, 0)
+Pointwise 3 (1, 0, 0, 0)
+Pointwise 4 (1, 2, 0, 0)
+Pointwise 5 (7, 7, 0, 0)
+Pointwise 6 (53, 92, 0, 0)
+Pointwise 7 (263, 837, 0, 0)
+Pointwise 8 (1068, 6635, 0, 0)
+Relative (3911, 97530, 12, 184) (13910, 8999, 12865, 55) diagonals 937
+Partitions and cuts (1154, 62446) both mutations detected
+Integrated costs [1.4999999999999998, 0.9999999999999998, 0.0]
+Integrated costs [2.0, 1.7071067811865475, 1.0, 0.0]
+Rectangle costs [2.1999999999999997, 1.8810249675906654, 0.9999999999999999, 0.0]
+PASS

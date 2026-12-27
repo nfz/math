@@ -1,0 +1,4 @@
+Heat and moment comparisons {'configurations': 401, 'equal': 16, 'strict interior': 2310, 'strict endpoint': 146, 'infinite negative': 598, 'strict finite moments': 1712}
+Negative controls passed (four reversals and one corrupted input)
+Fourier comparison on the four-dimensional cube {'functions': 65536, 1: 8, 3: 32}
+PASS P36

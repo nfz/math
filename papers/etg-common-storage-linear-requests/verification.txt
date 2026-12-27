@@ -1,0 +1,6 @@
+two rounds: 585 feasible paths, 90 infeasible, 170820 distinct pairs of feasible paths
+fractional merges: 35, strict savings in 7
+joint-rank subsets per field: {2: 498, 3: 498}, all 12 corrupted families detected
+plane triples by maximal successes out of eight: {8: 56, 4: 28}
+PASS
+X01 OK | exact 3 bits vs enlarged 2 bits, F5 linear and cubic controls

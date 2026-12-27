@@ -1,0 +1,10 @@
+Labeled tree thresholds 112 preview enumerations 7, reflection horizons 50
+Two pairs, 24 schedules each, 92 one-position timing comparisons
+Allowed-set matrix 580 by 12, rank 12, deleted-pair control rank 11
+4 0.593750 0.562500
+16 0.685070 0.517918
+64 0.738483 0.467726
+256 0.767413 0.435668
+1024 0.782454 0.417889
+Limit 0.797885 0.398942
+PASS

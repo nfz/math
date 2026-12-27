@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use or cite papers or verification code from this repository, please cite using these metadata."
+message: "If you use or cite papers or verification code from this repository, please cite using these metadata (and specify the individual paper title/ID and release tag or Zenodo DOI)."
 type: software
-title: "The asymptotic seed entropy of exact causal channel realizations (nfz/math)"
-version: "2026.12.27"
-doi: "10.5281/zenodo.25680006"
+title: "nfz/math: Arithmetic Tensor Geometry and Selected Mathematical Working Papers"
+version: "2026.12.27-curated"
+doi: "10.5281/zenodo.25680005"
 date-released: "2026-12-27"
 license: Apache-2.0
 authors:
@@ -12,20 +12,11 @@ authors:
 repository-code: "https://github.com/nfz/math"
 keywords:
   - mathematics
+  - arithmetic tensor geometry
+  - asymptotic spectrum of tensors
+  - partition rank
   - information theory
-  - channel simulation
-  - exact causal realization
-  - seed entropy
-  - minimum-entropy coupling
-  - response trees
-preferred-citation:
-  type: unpublished
-  title: "The asymptotic seed entropy of exact causal channel realizations"
-  authors:
-    - family-names: "Cui"
-      given-names: "Kevin"
-  year: 2026
-  month: 12
-  doi: "10.5281/zenodo.25680006"
-  url: "https://zenodo.org/records/25680006"
-  notes: "Working paper, version 2. Companion verification suite included."
+  - lattice quantization
+  - boolean analysis
+  - matrix multiplication complexity
+  - exact certificates

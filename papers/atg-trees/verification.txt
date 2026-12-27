@@ -1,0 +1,10 @@
+Unsaturated parent test excluded
+Five marks, differences and intersection cases 66 264
+Four marks, laminar support and subset tests 945
+Triangle equation words, exact diagonal, leakage after deletion 144 2 30
+Spoke word sums for n = 1 through 7 3 9 69 333 1293 9549 50109
+m = 2 outward width bounds in millionths 1999991 2000009
+m = 3 outward width bounds in millionths 2598069 2598084
+m = 796 outward width bounds in millionths 7964360 7964372
+m = 797 outward width bounds in millionths 7965274 7965287
+m = 1024 outward width bounds in millionths 8146102 8146114

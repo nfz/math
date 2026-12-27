@@ -1,0 +1,753 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Rank-constrained forests and communication reversals},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Rank-constrained forests and communication reversals]%
+  {Rank-constrained forests and communication reversals\\ in arithmetic tensor geometry}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CP}{\operatorname{rank}_{\mathrm{CP}}}
+\newcommand{\e}{\varnothing}
+\newcommand{\all}{[t]}
+\ifPDFTeX\else
+  \DeclareFontShape{OMS}{cmsy}{m}{n}{<-10>cmsy8 <10->cmsy10}{}
+  \DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\fi
+\begin{document}
+\begin{abstract}
+We determine the minimum cost of sharing one binary index on a fixed
+graph under a rank constraint and two entrywise errors. With sufficient
+local precision, a finite arithmetic test determines the number of edges
+to buy. The logarithm of the rank budget limits the number of
+nontrivial components of the resulting forest. With smaller local budgets,
+the number of sites per component can matter. We prove a
+rigidity lemma for dyadic products and use it to compute a second
+cost curve on a line of 22 sites. Two successive thresholds in the
+output precision lower the optimal cost from 11 to 10 in equal steps.
+The least rank at optimal cost falls from 2048 to 2 and then rises to
+1024. We give explicit local coefficients for both transitions.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Rank-constrained forests and communication reversals}
+
+\section{A binary index on a fixed graph}
+
+Place $N\ge2$ sites at the vertices of a finite connected simple
+graph $\Gamma$. Edge $e$ has price $\ell_e>0$ per bit. The sites
+want to produce the tensor
+\[
+ D_N(x)=\mathbf 1\{x_1=\cdots=x_N\},\qquad x\in\{0,1\}^N.
+\]
+A binary index shared along the edges of a spanning tree suffices.
+Each site checks that every incident label agrees with its output.
+If we allow a multiple of a large integer to be discarded, much
+cheaper solutions can appear. For example, for $Q=2^q$, the two
+vectors $(1,Q)$ and $(1,1/Q)$ have outer product with diagonal
+entries 1 and off-diagonal entries $Q,1/Q$. They use no edge.
+
+The error model and the price of a wire come from arithmetic
+tensor geometry \cite{atg}. We study a finite problem with one copy
+of $D_N$, one contraction and an explicit bound on each local
+coefficient. A graph comes with its full list of sites. Extra relays,
+sums of networks and external scaling factors are excluded.
+
+\subsection{The optimization problem}
+All logarithms are to base two. Edge $e$ has an integer alphabet size
+$D_e\ge1$ shared by its endpoints. Take integers $q\ge2$, $b\ge0$ and
+$H_v\ge0$. A local array $A_v$ has entries in
+$2^{-H_v}\ZZ\cap[-2^{H_v},2^{H_v}]$. We write
+\[
+ Z(x)=\sum_{(i_e)\in\prod_e [D_e]}
+       \prod_v A_v\bigl(x_v,(i_e)_{e\ni v}\bigr),\qquad
+ C=\sum_e\ell_e\log D_e ,
+\]
+where $[d]=\{1,\ldots,d\}$. A value $D_e=1$ makes the edge inactive.
+Let $p(Z)$ be the least nonnegative integer $p$ for which $2^p Z$
+is integral. Acceptance means
+\begin{equation}\label{eq:accept}
+ p(Z)\le b,\qquad F-Z\in Q\ZZ,\qquad |F-D_N|\le Q^{-1}
+ \quad\text{entrywise for some }F.
+\end{equation}
+In particular both constant-output entries of $Z$ are nonzero.
+The real CP rank $\CP Z$ is the fewest outer products of real
+vectors summing to $Z$ \cite{kb}. We measure it on the contraction
+itself, before any entrywise corrections. Write $r_U(Z)$ for the
+matrix rank with row indices in $U$ and column indices in its
+complement. Every outer product flattens to a matrix of rank at most
+one, so $r_U(Z)\le\CP Z$.
+
+Let $C_*(K)$ be the minimum price under $\CP Z\le K$, for integer
+$K\ge1$, with value $+\infty$ for infeasibility. A bounded price
+allows only finitely many alphabet choices, so any finite infimum
+is attained. Write $C_*$ for the unrestricted minimum and $R_*$
+for the least rank at that minimum.
+
+\subsection{A forest with a bound on its support}
+For $t\ge2$ let $b_t(q)$ be the least $p$ permitting a real outer
+product on $t$ binary axes satisfying \eqref{eq:accept} for $D_t$
+with $b=p$. Set $b_1(q)=0$. The vectors $(1,Q)$ on $t-1$ axes and
+$(1,Q^{1-t})$ on the last give $b_t(q)\le(t-1)q$.
+Merging two axes and retaining the entries $00,11$ shows that $b_t$
+is nondecreasing in $t$. Define
+\begin{equation}\label{eq:T}
+ T=\max\{1\le t\le N:b_t(q)\le b\},\qquad
+ m=N-T,\qquad k=\lfloor\log K\rfloor .
+\end{equation}
+Write $V(L)$ for the vertices incident with edges of $L$.
+
+\begin{theorem}[Forest formula]\label{thm:forest}
+If $T\ge2$, suppose every site has
+\begin{equation}\label{eq:height}
+ H_v\ge b+q-1-\lfloor b/T\rfloor .
+\end{equation}
+For $T=1$ no extra height is needed. Then
+\begin{equation}\label{eq:forest}
+ C_*(K)=\min_L\left\{\sum_{e\in L}\ell_e:
+ L\subseteq E(\Gamma)\text{ acyclic},\quad
+ |L|=m,\quad |V(L)|\le m+k\right\}.
+\end{equation}
+The minimum of the empty family is $+\infty$. For any such forest,
+one contraction using binary edges attains
+\begin{equation}\label{eq:ranks}
+ \CP Z=2^{|V(L)|-m},\qquad
+ r_U(Z)=2^{\#\{\text{components of }L\text{ split by }U\}} .
+\end{equation}
+The lower bound in \eqref{eq:forest} holds for arbitrary heights.
+\end{theorem}
+
+The number $T$ can be found by a finite test in Section~\ref{sec:test}.
+Section~\ref{sec:forest} proves the theorem. Sections~\ref{sec:rigid}
+and~\ref{sec:line} treat a smaller local budget, where two partitions
+with the same number of components can have different feasibility.
+
+\section{A finite test for independent factors}\label{sec:test}
+
+For $t\ge2$ an accepted outer product has no zero entry, since both
+constant corners are nonzero. If $p<q$, all errors $F-D_t$ must
+vanish by the grid spacing. Both diagonal entries of $Z$ are then
+odd integers, and each off-diagonal entry is a multiple of $Q$.
+This contradicts equality of the products over all complementary
+pairs of corners. Hence $p\ge q$.
+
+\begin{proposition}\label{prop:test}
+For $q\le p\le b$, set $P=2^p$, $M=PQ$, $L=P/Q$ and
+$\langle y\rangle=\min_{j\in\ZZ}|y-jM|$. An accepted outer product of
+least precision $p$ exists precisely when the following test succeeds.
+Choose a subset $H\subseteq\all$ of size at most $t/2$, an odd
+$x\in[1,M/2]$, and integers $r_i\in[1,M/2]$. All $r_i$ on $H$ and
+at least $|H|$ on $H^c$ must be even. Require, for every $S\subseteq\all$,
+\begin{equation}\label{eq:test}
+ \left\langle x\prod_{i\in S}r_i\right\rangle\in
+ \begin{cases}
+ [P-L,P+L]& S=H\text{ or }H^c,\\
+ [0,L]&\text{otherwise}.
+ \end{cases}
+\end{equation}
+A successful test gives dyadic local vectors of height at most
+$p+q-1-\lfloor p/t\rfloor$.
+\end{proposition}
+
+\begin{proof}
+The integer array $PZ$ has an odd entry by minimality of $p$.
+The ratio of the second coordinate to the first on each axis is
+rational, being a quotient of adjacent entries. Let $d_i$ be the
+exponent of 2 in that ratio. The exponent at a corner of $PZ$ is the
+exponent at the origin plus the sum of the selected $d_i$. Swap
+the two symbols globally if necessary so there are at most as many
+negative as positive $d_i$. Reverse just the axes with negative
+$d_i$, forming $H$. The new origin has minimal exponent zero, and
+all new ratios have odd reduced denominator. Hence those ratios can
+be read modulo $M$ using inverses of the denominators. A zero
+residue would force one of the two distinguished corners to vanish
+modulo $M$. The signs can be ignored in \eqref{eq:test}. Taking
+absolute least residues gives the stated $x$ and $r_i$.
+
+Conversely, the distinguished products can independently be given
+residues in $[P-L,P+L]$ by changing the sign of a factor on each
+nonempty arm $H,H^c$ as needed. For $H=\e$, the positive representative
+$x$ is already in that interval. Signs do not affect acceptance at
+the other corners. Use vectors $(1,\pm r_i)$, multiply the first
+vector by $x$ and replace each integer coordinate by a signed least
+residue. Divide the vectors by powers $2^{d'_i}$ with $\sum d'_i=p$
+and exponents differing by at most one. Undo the reversals on $H$.
+The product has exact precision $p$ by the odd origin. Its local
+numerators have absolute value at most $M/2$, and
+$\lceil p/t\rceil\le p+q-1-\lfloor p/t\rfloor$. These control
+both size and denominator.
+\end{proof}
+
+\begin{corollary}\label{cor:prefix}
+For $t\ge3$ one has $b_t(q)\ge q+\lceil\log(2t-4)\rceil$.
+\end{corollary}
+\begin{proof}
+On each nonempty arm multiply the ratios in order, starting with
+an even one if possible. Record the absolute residues of nonempty
+proper prefixes, including the initial factor $x$ in every product.
+None is zero. Two prefixes on the same arm cannot give the same
+residue up to sign. Multiplying both by the suffix completing the
+longer prefix would put one in the diagonal interval and the other
+in the disjoint off-diagonal interval. The same argument works
+across arms since the other completed product then uses both arms.
+If both arms are nonempty, these are $t-2$ distinct positive even
+integers at most $L$. If one arm is empty there are $t-1$ distinct
+positive integers of a common parity at most $L$. Thus $L\ne1$,
+and as a power of two it is even. Both cases give $L\ge2t-4$.
+\end{proof}
+
+\section{From a contraction to a forest}\label{sec:forest}
+
+\begin{lemma}\label{lem:blocks}
+Let $\pi$ be the connected components of the active graph, including
+singletons. There is a refinement $\rho$ of $\pi$ with $|\rho|\le T$
+such that, for every $U$, $r_U(Z)$ is at least $2$ raised to the
+number of blocks of $\rho$ split by $U$. In particular, if $a$ blocks
+of $\rho$ have size at least two, then $\CP Z\ge2^a$.
+\end{lemma}
+\begin{proof}
+Summing independently in the physical components factors $Z$ as
+an outer product of arrays indexed by those components. Split a
+factor whenever it is an outer product across some nontrivial cut
+of its sites. Continue to exhaustion and call the resulting
+partition $\rho$. On each block retain just the all-zero and all-one
+coordinates. The resulting subarray is an accepted pure product on
+$|\rho|$ axes, so $|\rho|\le T$. A split of an indecomposable block
+has matrix rank at least two, since a rank-one flattening factors
+the block. Ranks of matrices multiply under Kronecker product,
+as seen by reducing each to an identity block with zero padding.
+Choose one site from each nonsingleton block to split them all.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forest}]
+For each physical component containing at least one nonsingleton
+block of $\rho$, take a spanning tree of its active edges. Discard
+the edges of all other components. The resulting forest has at most
+$k$ nonsingleton components by Lemma~\ref{lem:blocks}. It still
+coarsens $\rho$, hence has at most $T$ components and at least $m$
+edges. Its price does not exceed the original price since every
+active edge carried at least one bit. Delete leaf edges until only
+$m$ remain. No deletion increases the number of nonsingleton
+components, which now equals $|V(L)|-m$. This proves the lower bound,
+including infeasibility when $m>0$ and $K=1$.
+
+For the reverse direction, include the isolated sites of $L$ to get
+$T$ groups. Choose one root per group. When $T\ge2$, install the
+vectors of Proposition~\ref{prop:test} at the roots, using
+monotonicity of $p+q-1-\lfloor p/T\rfloor$ in $p$. For $T=1$ use
+$(1,1)$. At every other site use $(1,1)$. All sites impose the
+binary equality checks along their tree edges. A nonconstant output
+in any group gives zero, and all remaining outputs satisfy
+\eqref{eq:accept} by construction. Each split group contributes
+rank exactly two, since both constant weights are nonzero. An
+unsplit group contributes rank one. Splitting all nonsingletons gives
+the CP lower bound in \eqref{eq:ranks}, and expanding each such group
+into its two terms gives the matching upper bound. For $m=0$ this
+gives rank one and zero price.
+\end{proof}
+
+\subsection{Computing the minimum}
+Without a rank cap the answer is the price of the first $m$ edges
+of Kruskal's algorithm \cite{kruskal}. Indeed, enforce the greedy
+prefix successively in an optimal $m$-edge forest. If the next
+greedy edge is missing, insert it and delete a nonprefix edge on
+the resulting cycle, or any old nonprefix edge if no cycle forms.
+The deleted edge was eligible at the greedy step and costs at least
+as much as the inserted one. For $m>0$ and $K=2$ the answer
+requires a cheapest tree on $m+1$ vertices.
+
+On a complete line metric with successive gaps $w_1,\ldots,w_{N-1}$,
+\eqref{eq:forest} amounts to choosing $m$ gaps in at most $k$ runs.
+Replace each nonsingleton tree by all gaps in its span and take the
+union. Cost cannot increase, and the union covers at least as many
+vertices in no more runs than there were trees. Thus it has at least
+$m$ gaps. Trim excess gaps at run endpoints. The converse uses the
+chosen gaps directly. This also works on the path graph. A dynamic
+program records the chosen count, run count and whether the last
+gap was chosen. Skipping sets the last flag to zero. Taking a gap
+pays its length and starts a run exactly when the flag was zero.
+For $m,k\ge1$ this costs $O(Nmk)$ operations and $O(mk)$ storage.
+
+\section{Rigidity near the precision threshold}\label{sec:rigid}
+
+For smaller local heights, a product feasible on $T$ abstract axes
+might require many sites in one group. We give a criterion forcing
+this concentration. In this section $Z$ is a pure product on $t\ge3$
+binary axes and $F$ is as in \eqref{eq:accept}. Subscript $J$ denotes
+the corner with ones on $J\subseteq[t]$. Write the coordinate pairs
+up to scale as coprime nonzero integers $(a_i,b_i)$ and put
+$M_i=\max(|a_i|,|b_i|)$.
+
+\begin{theorem}\label{thm:rigidity}
+Let $c,d$ be nonnegative integers. Suppose
+\begin{equation}\label{eq:slack}
+ p=p(Z)\le(t-1)q+c,\qquad
+ \|Z\|_\infty\le2^{(t-1)q+d},\qquad
+ q\ge 2t+c+d+\left\lceil\frac c{t-2}\right\rceil.
+\end{equation}
+Then $p\ge(t-1)q$. If $F_J/Z_J$ varies among the off-diagonal
+corners, exactly one axis admits a change along an edge joining two
+such corners. For this axis $j$,
+\begin{equation}\label{eq:big}
+ M_j\ge Q^2(Q-1)^{t-3}/2 .
+\end{equation}
+If the ratio is constant on those corners, $t$ is even and
+$p\ge(t-1)(q+t)$.
+\end{theorem}
+
+\subsection{Changing ratios}
+Shrink $c$ to $\max(0,p-(t-1)q)$, which preserves \eqref{eq:slack}.
+Within this proof put
+\[
+ C=2^c,\quad D=2^d,\quad P=CQ^{t-1},\quad K_0=QP,\quad L=P/Q .
+\]
+In particular $Q\ge4^t CD C^{1/(t-2)}$. The products of one entry
+from each primitive pair have greatest common divisor one by
+multiplying B\'ezout identities. After absorbing a possible sign into
+one pair we therefore have
+\begin{equation}\label{eq:primitive}
+ y_J=PZ_J=g\prod_{i\notin J}a_i\prod_{i\in J}b_i,\qquad
+ g\in\ZZ_{>0},\qquad g\prod_i M_i\le CD Q^{2t-2}.
+\end{equation}
+For $i\notin J$ the quantity $b_i F_J-a_i F_{J\cup\{i\}}$ is in
+$Q\ZZ$. Taking the two columns with all other bits equal gives a
+matrix within $1/Q$ of the identity entrywise. It is strictly
+diagonally dominant, so at least one combination is nonzero. Hence
+$M_i(1+2/Q)\ge Q$, which implies $M_i\ge Q-1$ by integrality.
+
+Call an edge internal if both ends are off the diagonal. The internal
+graph is connected since each nonempty proper subset can shrink to
+a singleton and any two singletons are joined through their union.
+Call an axis changing if the ratio changes across an internal edge
+in that direction. On such an edge the combination above is nonzero
+and has magnitude at most $2M_i/Q$.
+
+Suppose there are $h\ge1$ changing axes and $l=t-h$ others. Fix a
+witness edge for a changing axis $j$ and vary the $l$ unchanged bits.
+On each side the remaining off-diagonal face is connected, since a
+cube with at most one corner removed is connected whenever nonempty.
+Thus the two ratios stay fixed and distinct wherever both endpoints
+are off the diagonal. If $h\ge2$ and $l\ge1$, fix one unchanged
+bit opposite to another fixed changing bit. If $h=1$, fix two
+unchanged bits to opposite values. In either case the entire
+remaining family is internal. The nonzero combinations in this
+family are a common scalar times the products of the free primitive
+pairs, by \eqref{eq:primitive} and constancy on each side. The scalar
+belongs to $Q\ZZ$ by coprimality. Taking the largest product gives
+\[
+ M_j\ge\frac{Q^2}{2}
+ \begin{cases}
+ (Q-1)^{l-1}&h\ge2,\ l\ge1,\\
+ (Q-1)^{t-3}&h=1,\\
+ 1&l=0 .
+ \end{cases}
+\]
+The last case follows from the witness edge alone. If $h\ge2$ and
+$l\ge1$, the resulting total exponent of $Q-1$ is at least
+$t+hl\ge2t-1$. For $l=0$ it is at least $2t$. In either case
+\[
+ \prod_i M_i\ge 2^{-t}(Q-1)^{2t-1}
+ >2^{-t-1}Q^{2t-1}>CDQ^{2t-2},
+\]
+using $(1-1/Q)^{2t-1}\ge1-(2t-1)/Q>1/2$. This contradicts
+\eqref{eq:primitive}. Thus $h\le1$, with \eqref{eq:big} when $h=1$.
+
+Some off-diagonal $F_J$ is nonzero. Otherwise a complementary pair
+of off-diagonal $Z$ entries would have product divisible by $Q^2$.
+The diagonal $F$ entries are dyadic numbers strictly between zero
+and two, so their exponents of 2 are nonpositive, unchanged by
+adding multiples of $Q$. The diagonal product would then have a
+different exponent. If $h=1$, keep the changing bit of a nonzero
+off-diagonal $F_J$ fixed, and fix one opposite bit as well. The
+ratio on the remaining $(t-2)$-cube is constant and nonzero.
+Now $2^p F$ on this cube is integral. Coprimality again gives
+$2^p/Q\ge(Q-1)^{t-2}>Q^{t-2}/2$, whence $p\ge(t-1)q$.
+
+\subsection{A constant ratio and two denominators}
+It remains to treat $h=0$. Denote the common nonzero ratio by
+$\rho$. Complementary products and the lower bound $1-1/Q$ on
+both diagonal magnitudes of $Z$ give $|\rho|\le1/(Q-1)$. Set
+\[
+ n=\gcd_i|b_i|,\quad n'=\gcd_i|a_i|,\qquad
+ a_i=n'A_i,\quad b_i=nB_i,\quad A=\prod_i A_i,\quad B=\prod_i B_i.
+\]
+Then $\gcd(n,n')=1$. The off-diagonal $y_J$ have greatest common
+divisor $W=gnn'$. Indeed, at a prime dividing every $b_i$, the
+minimum exponent in the products occurs at a singleton. For a prime
+dividing every $a_i$ use a complementary singleton. In all other
+cases a mixed choice avoiding the prime exists, since each pair has
+an available coordinate and neither symbol is forced at every site.
+
+For off-diagonal $J$ we have $\rho y_J\in\ZZ$ and
+$(1-\rho)y_J\in K_0\ZZ$. Consequently
+\[
+ k_0=\rho W\in\ZZ\setminus\{0\},\qquad
+ W=m_0 K_0+k_0,\qquad m_0\in\ZZ_{\ge1}.
+\]
+Put $z=|k_0|$, $\delta=W/K_0$ and $u_J=y_J/W$ off the diagonal.
+Then $z|u_J|\le L$, so $\delta\ge m_0-1/Q^2\ge15m_0/16$.
+Using also the magnitude bound gives
+\begin{equation}\label{eq:uv}
+ |u_J|\le Q^{t-2}/U,\qquad
+ U=\max(z/C,\delta/D),\qquad V=U^{-1/(t-2)}\le C^{1/(t-2)} .
+\end{equation}
+For the diagonal entries write
+\[
+ y_{\e}/W=h_0/n,\quad y_{\all}/W=h_1/n',\qquad
+ h_0=(n')^{t-1}A,\quad h_1=n^{t-1}B .
+\]
+A complementary singleton $u_J$ is divisible by $n^{t-2}$ and a
+singleton by $(n')^{t-2}$. Thus $x=n/Q$ and $x'=n'/Q$ are at most
+$V$. Let $T_0=z|h_0|/P$ and $T_1=z|h_1|/P$. Multiplying the
+singleton entries yields $\prod_i u_{\{i\}}=h_0^{t-1}B/n'$, so
+\[
+ T_0^{t-1}\le (z/(CU))^{t-1}x'/U\le V^{t-1}.
+\]
+The magnitude bound for $y_{\e}$ gives $T_0\le zxD/(C\delta)$.
+The same bounds hold for $T_1$ with primed and unprimed variables
+interchanged.
+
+Choose an integer $j$ with $|y_{\e}-jK_0-P|\le L$. Set
+$r=m_0h_0-jn$ and $e=n-Qr$. Multiplying the error bound by $n/P$
+and using $ny_{\e}=Wh_0$ gives
+\begin{equation}\label{eq:e}
+ |e|\le x+T_0\le2V,\qquad
+ |e|\le 2UDx/\delta,\qquad
+ \frac{|e|}{n}\le\frac{1+zD/(C\delta)}{Q}.
+\end{equation}
+Define $j',r',e'$ analogously at the other corner. Complementary
+products give $|\rho^2y_{\e}y_{\all}|\le L^2$, or
+$T_0 T_1\le xx'$. Exchanging corners if necessary, $T_0\le x$.
+Then $|n-Qr|\le2n/Q$, so $r\ge1$ and $n\ge Q-1$ by integrality.
+Since $zn^{t-2}\le L$, we get $z<2C$. Now \eqref{eq:e} yields
+$|e|/n<1/2$ on both sides, using $Q\ge4^t D$. In particular
+$0<r<n$ and $r\le3x/2$, with the analogous bounds on $r'$.
+
+\subsection{Two divisibilities}
+As $n\mid W=m_0CQ^t+k_0$ and $Qr\equiv-e\pmod n$,
+\[
+ n\mid m_0C(-e)^t+k_0r^t.
+\]
+Use the second bound in \eqref{eq:e} for one factor of $|e|$ and
+the first for the others. Since $UV^{t-1}=V$,
+\[
+ \frac{m_0C|e|^t+zr^t}{x}
+ \le 2^t(m_0/\delta)CDV+2(3/2)^t CV
+ <2^{t+1}CDV\le Q .
+\]
+Here $16/15+2(3/4)^t<2$ for $t\ge3$. The multiple of $n$ vanishes,
+and the same holds on the other side. Hence
+\[
+ m_0 C(-e/r)^t=-k_0=m_0 C(-e'/r')^t.
+\]
+Equal ratios would imply $nr'=n'r$, forcing $n\mid r$, impossible.
+Thus $t$ is even and the ratios are opposite. Orient the axes so
+$e/r=a/d_0>0$ in lowest terms. Then
+\[
+ n=\lambda(d_0Q+a),\quad n'=\lambda'(d_0Q-a),\qquad
+ r=\lambda d_0,\quad r'=\lambda'd_0,
+ \qquad a/d_0=(z/(m_0C))^{1/t}<2^{1/t}
+\]
+for coprime positive integers $\lambda,\lambda'$.
+Reducing $m_0h_0-r=jn$ modulo $d_0Q+a$ now gives
+\[
+ d_0Q+a\mid m_0(-2a\lambda')^{t-1}A-\lambda d_0.
+\]
+At the other corner the divisor is $d_0Q-a$ and the dividend is
+$m_0(2a\lambda)^{t-1}B-\lambda'd_0$. Both dividends vanish.
+Indeed $m_0|h_0|\le(16/15)D Q^{t-2} n$ by the magnitude bound,
+$2a/(d_0Q-a)\le3/Q$ as $t\ge4$, and
+$\lambda\le r\le3V/2$. The absolute ratio in the first divisibility
+is bounded by
+\begin{equation}\label{eq:correct}
+ \frac{\lambda}{Q}\left(\frac{16}{15}D\,3^{t-1}+\frac32\right)
+ \le\frac{(8/5)3^{t-1}+9/4}{4^t}<1.
+\end{equation}
+The bound uses $\lambda d_0/(d_0Q+a)=\lambda r/n$ and also holds
+on the primed side with $\lambda'$.
+
+Therefore $m_0(2a)^{t-1}$ divides both $\lambda d_0$ and
+$\lambda'd_0$, hence divides $d_0$. Coprimality forces $a=1$.
+Now $d_0\ge m_0 2^{t-1}$ and $C=z d_0^t/m_0\ge2^{t(t-1)}$.
+By our initial choice of $c$ this gives $p\ge(t-1)(q+t)$ and
+completes the proof of Theorem~\ref{thm:rigidity}.\hfill$\square$
+
+\section{Two reversals on a line}\label{sec:line}
+
+Take $2r$ sites on a complete line metric, where $r=2s+1\ge3$.
+Successive gaps alternate between 1 and $1+\eta$, starting and
+ending with 1, where $0<\eta<1/s$. Fix an integer $e\ge1$ with
+$H=(q+e)/2$ integral, and give all sites height $H$. Set
+\[
+ b_M=(r-1)(q+r+1),\qquad b_S=rq,\qquad b_F=r(q+r+1).
+\]
+We require the numerical condition
+\begin{equation}\label{eq:window}
+ c=r(r+1)-1,\quad d=r(e+1)+1,\quad
+ q\ge2(r+1)+c+d+\left\lceil c/(r-1)\right\rceil .
+\end{equation}
+For a partition, say that its coefficients fit at budget $b$ if
+each site can carry a local two-vector of height $H$ so that the
+coordinatewise products in the groups form an accepted outer
+product on the group axes. Binary equality checks implement these
+products on any trees inside the groups.
+
+\begin{theorem}\label{thm:switch}
+Assume \eqref{eq:window}. Suppose all partitions into $r$ groups fit
+at $b_M$ and all partitions into $r+1$ groups fit at $b_F$. For
+$K\ge2$, put $k=\lfloor\log K\rfloor$ and
+\[
+ A_j(k)=j+\eta\max\{0,\lceil(j-k)/2\rceil\},\qquad
+ W=r-1+s\eta .
+\]
+The exact prices and least ranks at unrestricted minimum price are
+\begin{equation}\label{eq:prices}
+\begin{array}{c|ccc}
+ & b_M\le b<b_S & b_S\le b<b_F & b_F\le b\\ \hline
+ C_*(K)& A_r(k)& W&A_{r-1}(k)\\
+ C_* &r&W&r-1\\
+ R_* &2^r&2&2^{r-1}
+\end{array}
+\end{equation}
+Rank one is infeasible at every budget.
+\end{theorem}
+
+\subsection{Counting without a magnitude bound}
+We first record a precision bound to exclude too many factors at
+any wire cost. Every accepted product on $t\ge2$ axes satisfies
+\begin{equation}\label{eq:count}
+ p\ge (t-1)\log\left\lceil Q/(t-1)\right\rceil .
+\end{equation}
+To see this, let $v$ denote the exponent of 2 in a nonzero rational.
+Orient the corners so $v(Z_\e)\ge v(Z_{\all})$. Sort the axes by
+increasing change in this exponent and let $I_j$ denote the prefix
+of size $j$. The total change is nonpositive, so each prefix change
+is nonpositive. For $M=\lfloor(Q-1)/(t-1)\rfloor$, form the integers
+\[
+ 2^p\sum_{j=1}^{t-1} c_j F_{I_j},\qquad c_j\in\{0,\ldots,M\}.
+\]
+Their interval has length at most $2^p(t-1)M/Q<2^p$. If two
+coincide, let $a_j$ be the coefficient differences and $l$ the
+first nonzero index. Then $\sum_{j\ge l} a_j Z_{I_j}$ is in
+$Q\ZZ$. Multiply by $Z_\e/Z_{I_l}$, a rational of nonnegative
+exponent. The result lies in $Q\ZZ$ since it is dyadic, being
+$\sum_{j\ge l} a_j Z_{I_j\setminus I_l}$ by the product identity.
+This also holds when the sum vanishes. Replacing $Z$ by $F$
+gives a multiple of $Q$ within distance strictly less than one of
+$a_l$, impossible as $0<|a_l|<Q$. Counting distinct integers proves
+\eqref{eq:count}.
+
+\subsection{Proof of the price formula}
+Write $S=2rH=r(q+e)$ and $J=\sum_{f\in E(\Gamma)}\log D_f$. Clearing denominators and counting summands
+gives
+\[
+ p(Z)\le\min(b,S),\qquad \|Z\|_\infty\le2^{S+J},\qquad J\le C .
+\]
+If $Z$ factors on at least $r+2$ blocks, merge down to $r+2$ and
+restrict to constant coordinates on each block. By \eqref{eq:count},
+\[
+ p(Z)\ge(r+1)(q-\log(r+1))>S
+\]
+since \eqref{eq:window} implies $q>re+(r+1)\log(r+1)$. This
+contradiction also rules out rank one, even for arbitrarily large
+$J$.
+
+First consider costs at most $r+1$ and $b<b_F$. If there are
+$r+1$ algebraic blocks, restrict them as above. The resulting pure
+product satisfies \eqref{eq:slack} with $t=r+1$ and the $c,d$
+in \eqref{eq:window}. Thus $b\ge b_S$, and the constant ratio
+case is impossible because it requires $p\ge b_F$.
+If there are $r+1$ physical components, one of them, say $B$, must
+therefore have
+\begin{equation}\label{eq:force}
+ M_B\ge Q^2(Q-1)^{r-2}/2>Q^r/4.
+\end{equation}
+The two constant entries of its contraction, multiplied by
+$2^{|B|H}$, are integers of magnitude at most
+$2^{2|B|H+J}$. Reducing the pair to primitive form cannot increase
+this bound. If $|B|\le r-1$, \eqref{eq:window} gives
+$2|B|H+J\le(r-1)(q+e)+r+1\le rq-2$, contradicting
+\eqref{eq:force}. The $2r$ sites therefore consist of one group
+of size $r$ and $r$ singletons.
+
+The cheapest tree on $r$ sites has price $W$ because any $r$
+sites span at least $2s$ successive gaps and equality is attained
+on consecutive sites. To realize this group at $b_S$, pair each
+member with a distinct singleton for the purpose of assigning
+coefficients. Install
+\[
+ (2^{-u},2^{q-u})\quad\text{on each singleton},\qquad
+ (2^u,2^{u-q})\quad\text{on each group member},
+ \qquad u=\lfloor q/2\rfloor .
+\]
+All fit at height $H$. Check equality only inside the large group.
+With $j$ singleton ones the two possible nonzero outputs are
+$Q^j$ and $Q^{j-r}$, giving \eqref{eq:accept} and rank two.
+Any solution with at most $r$ physical components needs at least
+$r$ active edges. This proves the middle column because $W<r$.
+
+For the first and third columns take $j=r$ and $j=r-1$ respectively.
+A forest of $j$ edges with $a$ nonsingleton groups contains at
+least $\max(0,\lceil(j-a)/2\rceil)$ edges of length at least
+$1+\eta$. Indeed a tree with $u$ edges can contain at most
+$\lceil u/2\rceil$ unit edges, since these form a matching.
+For $a=\min(k,j)$ equality is realized by $a-1$ consecutive
+disjoint unit pairs followed by a group of $j-a+2$ consecutive
+sites starting at a left endpoint of a pair. This takes $j+a\le2r$
+sites. The fitting assumptions and the rank calculation in
+\eqref{eq:ranks} give the upper bounds $A_j(k)$.
+
+In both cases $A_j(k)<j+1$. Thus any optimizer has at least
+$2r-j$ physical components. In the first column the precision
+bound $b<b_S$ excludes $r+1$ algebraic blocks at such cost. In the
+third column we already excluded $r+2$. The physical components
+therefore coincide with the indecomposable blocks in
+Lemma~\ref{lem:blocks}, and at most $k$ are nonsingletons. Their
+spanning trees have $j$ edges and give the matching lower bound.
+At unrestricted minimum price $j$, equality requires $j$ unit edges
+carrying binary labels. Each pair has rank two by indecomposability,
+so the rank is exactly $2^j$. This proves
+Theorem~\ref{thm:switch}.\hfill$\square$
+
+\section{An explicit realization at 22 sites}\label{sec:example}
+Take $r=11$, $q=334$, $H=173$ and $\eta=1/10$. Then $e=12$,
+$c=131$, $d=144$ and the right side of \eqref{eq:window} is $313$.
+We supply a common set of integers proving both fitting assumptions.
+
+\subsection{A product for eleven or twelve groups}
+Put $X=2^{345}$, $G=(X^{12}-1)/(X^2-1)$, and let $t=11$ or $12$.
+Write $B=2^{t-1}$, $P=BX^{t-1}$ and $Q'=X/B$. Thus $Q\mid Q'$
+and $PQ'=X^t$. We will realize the group products with numerators
+\begin{equation}\label{eq:constants}
+ Y_J=G\prod_{i\notin J}\sigma_i(X-1)\prod_{i\in J}(X+1),
+ \qquad \sigma_1=-1,\quad \sigma_i=1\ (i>1)
+\end{equation}
+and denominator $P$. The target precisions are $\log P=3460$
+and $3806$ respectively. For $0<|J|=j<t$, cancelling $X^2-1$
+leaves, up to sign, the residue
+$(X-1)^{t-j-1}(X+1)^{j-1}$ modulo $X^t$. Its magnitude is at
+most $(X+1)^{t-2}\le B^2 X^{t-2}=P/Q'$. For the zero and one
+corners take respectively
+\[
+ Y'_0=\frac{BX^t+(X-1)^{t-1}}{X+1},\qquad
+ Y'_1=\frac{BX^t-(X+1)^{t-1}}{X-1}.
+\]
+The quotients are integral by evaluating the numerator polynomials
+at $-1$ and $1$. Multiplication by the respective denominators,
+which are units modulo $X^t$, proves congruence to the corresponding
+$Y_J$. Dividing by $P$ gives numbers within $1/(X-1)\le1/Q'$ of
+one, since $0<(1\pm1/X)^{t-1}/B<1$. This proves acceptance.
+Every numerator in \eqref{eq:constants} is odd, so both stated
+precisions are exact for these products.
+
+\subsection{Local heights}
+The following hexadecimal integers, in order $f_1,\ldots,f_{11}$,
+give a short certificate. Each line gives one integer.
+{\scriptsize
+\makeatletter
+\def\verbatim@font{\normalfont\scriptsize}
+\makeatother
+\begin{verbatim}
+1229ca38e0e5e3231dfc3330006afeb7d92ef6c4311986faf6d5faeff6000aa47f48c74b39584630954a7c9
+1c8e3a42cac691e8edfa7fff10d4a579f6c63acc470687647489c517f9edc1868cade14bed7482122256c5d
+3e2aa56db767776f113f8264a3fa8bb60b37f6c1ac221e378bd7d9d6de7762d92a4d1befd512b5e76bfdceb
+2a667f845242ca2e4d7c9a179001717847ab070665070a95c7091094ee960351ddeacd7acc04afdaa41fe8d
+2d26e3c573cdd4df150e44fcc892b71cae55d782be5d0f3a9e248c00700f375f415dd3736b2269706beba0d
+1ee19a3da19095e08c6d2ca5341aeab3765def5f957619b883882888a5f93fb267340c4b9a5109399e1cd77
+3253d3de5f3655fc09301e89d8d4f950a9d278a6202a148997ae06a7d1b7b1e6c6eeda67e25c92a30ddb029
+18f9c5c38409b9f1ba617a69c566c98760fbdb6c715691682aab59b35e27621fa621344ee9093724a03cc91
+15f5ce8e9f4266133d5d4b1a9cc91b4acf0ae28a2c59d1129d693f81f6651aa6e1e5dcc88e15a55bd0924db
+fe4ef847e20ae99b2c1fb982ed259b10f50d173ed55
+158a262604c183270f8777cf8c518c60687dc44750d7
+\end{verbatim}
+}
+Direct multiplication gives
+\[
+  \prod_{i=1}^{11} f_i=\sum_{j=0}^5 2^{690j}=G,\qquad
+  f_1,\ldots,f_9,\ f_{10}f_{11}<2^{346},\qquad f_{10},f_{11}<2^{173}.
+\]
+For any prescribed partition choose one root in each group. At
+root $i$ install $2^{-173}(\sigma_i(X-1),X+1)$. Each remaining
+site receives the same scalar on both coordinates. Nine of them
+receive $2^{-173}f_i$ for $1\le i\le9$. With eleven groups, give
+the two remaining sites $f_{10}$ and $f_{11}$ without scaling.
+With twelve groups, give the last site $2^{-173}f_{10}f_{11}$.
+These assignments satisfy the height bounds and supply denominator
+exponents $20\cdot173$ and $22\cdot173$. Their group products
+therefore give exactly \eqref{eq:constants} divided by $P$.
+
+\subsection{Reading the two transitions}
+Theorem~\ref{thm:switch} now yields
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Output budget $b$ & $C_*$ & $R_*$ & Sizes of the nontrivial groups\\
+\midrule
+$3460$ through $3673$ & $11$ & $2048$ & Eleven pairs\\
+$3674$ through $3805$ & $10.5$ & $2$ & One group of eleven\\
+$3806$ and above & $10$ & $1024$ & Ten pairs\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the first transition one large component can carry the exceptional
+ratio of \eqref{eq:big}. At the second transition the even product
+permits ten disjoint unit edges, saving another half unit of cost.
+The earlier rank-two network remains feasible at price $10.5$.
+For every fixed rank cap the price is nonincreasing in $b$ by
+inclusion of feasible sets. The reversals concern rank after
+minimizing price. They already occur on a fixed line with a fixed
+target of rank two. No assertion is made here about the onset of
+the first interval or the optimum below $3460$.
+
+\begin{thebibliography}{9}
+\bibitem{kb}
+T.~G. Kolda and B.~W. Bader,
+\href{https://doi.org/10.1137/07070111X}{Tensor decompositions and applications},
+\emph{SIAM Rev.} \textbf{51} (2009), 455--500.
+\bibitem{kruskal}
+J.~B. Kruskal, Jr.,
+\href{https://doi.org/10.1090/S0002-9939-1956-0078686-7}{On the shortest spanning
+subtree of a graph and the traveling salesman problem},
+\emph{Proc. Amer. Math. Soc.} \textbf{7} (1956), 48--50.
+\bibitem{atg}
+OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry},
+preprint, December 9, 2026.
+\end{thebibliography}
+\end{document}

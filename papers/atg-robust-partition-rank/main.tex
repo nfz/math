@@ -1,0 +1,1177 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Robust partition rank and common labels},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\bpr}{\underline{\pr}}
+\ifXeTeX
+  \DeclareFontShape{OMS}{cmsy}{m}{n}{<-9>cmsy8<9->cmsy10}{}
+  \DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\fi
+\title[Robust partition rank and the cost of a common label]%
+  {Robust partition rank of the diagonal tensor and the cost of a common label}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\hypersetup{pdfsubject={Revised manuscript, version 1.1}}
+\begin{document}
+\begin{abstract}
+A diagonal tensor represents one label shared by several sites. We allow
+two simultaneous errors, one small in Frobenius norm and one divisible
+entrywise by an integer. For dyadic grids and moduli we determine the
+least partition rank up to constant factors at fixed arity, uniformly
+in the positive tolerance bounded away from one. The lower bounds
+extend to border partition rank. A Walsh matrix construction explains
+a transition at the modulus. With enough fractional bits, a fixed
+entry bound equal to the modulus permits rank of order $d/\log d$,
+whereas each fixed smaller bound forces linear rank. In a fixed
+network, a single branch in any admissible sum must meet a common
+capacity threshold on every cut. We derive the leading cost from
+the fractional cut covering problem.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Robust partition rank and the cost of a common label}
+
+\section{One label and two errors}\label{sec:intro}
+
+Suppose $a=s+1\ge2$ sites each have a coordinate space $\mathbb C^d$
+with its standard orthonormal basis, where $d\ge1$. The tensor
+\[
+ D_d=\sum_{i=1}^d e_i^{\otimes a}
+\]
+records a shared choice of $i$. Its \emph{partition rank} is the least
+number of summands needed to express it as a sum of tensors that factor
+across nontrivial bipartitions of the sites. Each summand chooses its own
+bipartition. Write $\pr(T)$ for this rank over $\mathbb C$ and $\bpr(T)$
+for the least $r$ such that $T$ belongs to the Euclidean closure of
+$\{\pr\le r\}$. A matrix has the same rank in both senses. Naslund
+\cite[Lemma~11]{Naslund} proved $\pr(D_d)=d$ over any field.
+
+We ask how far the rank can drop in
+\begin{equation}\label{eq:model}
+ D_d=Z+G+L,\qquad
+ G\in M\mathbb Z^{d\times\cdots\times d},\qquad
+ e=\frac{\|L\|_F}{\sqrt d}\le\varepsilon<1 .
+\end{equation}
+Here $M\ge2$ is an integer, $\iota$ denotes a multi-index in $\{1,\ldots,d\}^a$, and $Z,L$ may be complex. The errors can
+overlap and $G$ has no separate size limit. A grid of denominator
+$A\in\mathbb Z_{\ge1}$ requires $AZ$ to be integral entrywise.
+Any grid and size constraints apply to the sum $Z$ alone. All logarithms
+are binary except $\ln$. Put $q=\log M$, $b=\log A$,
+$h=\|Z\|_F/\sqrt d$, $[x]_+=\max(x,0)$ and $\log_+x=[\log x]_+$
+for $x>0$. Omitted budgets have value $+\infty$.
+
+\begin{mainthm}
+Fix $s$ and $\bar e<1$ with $0\le\varepsilon\le\bar e$. Take $M=2^q$
+and, when imposed, $A=2^b$ with integral bit counts.
+At positive tolerance put $p=\log(1/\varepsilon)$, $Q=q+p$.
+For each row of the table, let $\pi$ and
+$\underline\pi$ be the least partition and border partition ranks, respectively, under \eqref{eq:model},
+the grid and the indicated constraint. Then
+\begin{equation}\label{eq:summary}
+  \underline\pi \asymp_{s,\bar e} \pi \asymp_{s,\bar e}\ \max\left\{1,\frac{d}{1+U/Q}\right\}.
+\end{equation}
+At zero tolerance take $U/Q=0$, even for infinite budgets.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Constraint & Effective budget $U$\\
+\midrule
+$h\le 2^B$, $B\ge0$ & $\min(b,B)$\\
+$\max_\iota |Z_{\iota}|\le 2^{B_\infty}$, $B_\infty\ge q$
+ & $\min(b,B_\infty+\log d)$\\
+$\max_\iota |Z_{\iota}|\le R$, $1\le R<M$
+ & $\min(b,\log d,\log_+(1/(M-R)))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{mainthm}
+
+The comparison constants are uniform in $d$ and all displayed budgets.
+Theorems~\ref{thm:uniform} and~\ref{thm:entry} and
+Corollary~\ref{cor:gap} prove the three rows. For instance, with
+$M=2$, fixed positive tolerance and $b\ge\log d$, the caps $1$ and
+$2$ give orders $d$ and $d/\log d$ as $d\to\infty$. The cap
+$2-2^{-b}$ already gives the second order. The distinction between a
+fixed and a shrinking gap is essential.
+
+\subsection{Background and method}
+The mixed errors in \eqref{eq:model} come from arithmetic tensor
+geometry \cite{ATG}, where products of labels on different subsets
+are priced by geometric functionals. Feng \cite{Feng} studies recovery
+for two prescribed crossed pairings, and Peng \cite{Peng} studies
+restricted partition rank for products of diagonals. We treat one
+diagonal and allow arbitrary cuts. A rank estimate at each cut
+separately leaves a quantifier problem. Each cut could single out a
+different expensive branch. The partition-rank estimate instead gives
+one branch that meets a lower bound at all cuts
+(Theorem~\ref{thm:branch}). We combine this with the exact
+hypergraph construction of Vrana and Christandl \cite{VC} to obtain
+the network law in Theorem~\ref{thm:phase}.
+
+Our lower bound measures the dimensions of powers of an ideal of
+polynomial slices. A short decomposition makes these dimensions small.
+A volume filtration forces diagonal monomial shifts to move between
+levels, giving a lower bound on the same dimensions. For high accuracy
+or large moduli we count products of \emph{distinct} slices so that a
+single weight on a torus controls every product. The upper bounds use
+exponential coefficients on small blocks and, at the entry threshold,
+a layered Walsh factorization.
+
+\section{A finite robust partition-rank inequality}\label{sec:main}
+
+Define
+\begin{align}
+ c_s(z)&=\frac{1-z}{z}\int_0^z\frac{t^{s-1}}{1-t}\,dt,\quad
+ c_s=\sup_{0<z<1}c_s(z),                                                \label{eq:cs}\\
+ \eta(q,e)&=\sup_{0<\delta<q}
+ \delta\left(1-e^2\max\left\{1,(2^{q-\delta}-1)^{-2}\right\}\right).
+                                                                            \label{eq:eta}
+\end{align}
+These are dimension-free at fixed arity. Bounding $1/(1-t)$ by $1/(1-z)$ gives $c_s\le1$, and $c_1(z)\to1$ as $z\downarrow0$. For general $s$ we have
+\[
+ c_s\ge\frac{\ln(3/2)}{\mathrm e^2s}.
+\]
+Indeed put $z=s/(s+1)$ and integrate only over $[z^2,z]$. There $t^{s-1}\ge z^{2s}\ge\mathrm e^{-2}$
+and $\int_{z^2}^z(1-t)^{-1}dt=\ln(1+z)\ge\ln(3/2)$. For $q\ge1$, $0\le e<1$,
+\begin{equation}
+ \eta(q,e)\ \ge\ (1-e)\big(q-\log(1+\sqrt e)\big)>0.                       \label{eq:eta-explicit}
+\end{equation}
+Use $\delta=q-\log(1+\sqrt e)$ if $e>0$, and a limit if $e=0$. If $q>1$ one can also use $(q-1)(1-e^2)$.
+
+\begin{theorem}[Two errors and arbitrary bipartitions]\label{thm:main}
+In \eqref{eq:model} impose the grid $AZ\in\mathbb Z^{d\times\cdots\times d}$
+with any positive integer $A$ and allow any integer $M\ge2$.
+Then
+\begin{equation}
+ \boxed{\displaystyle \pr(Z)\ \ge\ c_s\,\frac{\eta(q,e)}{b+q}\,d.}          \label{eq:pr}
+\end{equation}
+No size bound is imposed on $G$ or on the complex factors of a partition-rank decomposition. The same conclusion holds for border partition rank.
+\end{theorem}
+
+Only the sum $Z$ is required to lie on the specified grid. The result permits a fixed relative norm error bounded away from one and arbitrary denominator growth. For fixed error, the factor lost to the grid is of order $1+b/q$. For a single cut a related determinant estimate appears in \cite{ATG}. The new issue here is that the cuts may vary.
+
+\begin{theorem}[Ordinary norm version]\label{thm:ordinary}
+For arbitrary complex $Z$ with $\|D_d-Z\|_F=e\sqrt d$ and $e<1$,
+\[
+ \pr(Z)\ge c_s(1-e^2)d.
+\]
+This also holds for border partition rank.
+\end{theorem}
+
+The proof monitors the multiplication of polynomials in two ways. A partition-rank decomposition bounds how many products can occupy each degree. A volume filtration bounds how far multiplication by a diagonal monomial must move up the filtration. An integral over thresholds converts perturbation energy into a bound on the lost displacement.
+
+\section{Powers of the slice ideal}\label{sec:powers}
+
+Use the ordinary polynomial ring
+$R=\mathbb C[x_{h,i}:1\le h\le s,\ 1\le i\le d]$.
+Its monomials are orthonormal within each total degree. Let $R_m$ be its degree $m$ piece and $K=sd$ the number of variables. For a tensor $T$, fix the last index $i$ and form
+\[
+ T_i(x)=\sum_{j_1,\ldots,j_s} T_{j_1,\ldots,j_s,i}
+                    x_{1,j_1}\cdots x_{s,j_s}.
+\]
+The corresponding slice of $D_d$ is $a_i=\prod_{h=1}^s x_{h,i}$. Multiplication by a monomial is an isometry from one degree to another. For a homogeneous polynomial $v$, write $m_v$ for multiplication by $v$. In degree $m$,
+\begin{equation}
+  \|m_v\|_{\mathrm{HS}}^2=(\dim R_m)\|v\|_2^2.                             \label{eq:hs}
+\end{equation}
+Each input monomial gives a column with the same coefficient norm, regardless of overlaps between different columns.
+
+Let $J=(Z_1,\ldots,Z_d)$ and let $(J^t)_m$ denote the degree $m$ part of its $t$th power. For $0<z<1$, put
+\[
+ U_J(z)=(1-z)^K\sum_{m\ge0}z^m\sum_{t\ge1}\dim (J^t)_m .
+\]
+All series below converge, since $\dim R_m$ grows polynomially at fixed $K$ and the inner sum is bounded by $m\dim R_m$.
+
+\begin{lemma}[Weighted ideal powers]\label{lem:upper}
+If $Z$ has a partition-rank decomposition of length $r$, then
+$U_J(z)\le r z/(1-z)$.
+If the factor away from the last site in term $h$ has $u_h$ sites, the stronger bound is $\sum_{h=1}^r z^{u_h}/(1-z^{u_h})$.
+\end{lemma}
+\begin{proof}
+Orient each bipartition away from the last site. Its factor on that side gives a polynomial $f_h$ of positive degree $u_h$. Hence $J\subset I=(f_1,\ldots,f_r)$. In each degree order the spanning list
+\[
+ (f^\alpha x^\nu)_{\alpha,\nu},\qquad
+ \sum_h u_h\alpha_h+|\nu|=m,
+\]
+by decreasing $|\alpha|$, with ties broken by a fixed lexicographic order on $(\alpha,\nu)$. Keep a column if it is independent of its predecessors. Among the retained columns exactly $\dim (I^t)_m$ have $|\alpha|\ge t$, since these form an initial segment of the original list before elimination.
+
+If $(\alpha,\nu)$ is retained and $\alpha_h>0$, then $(\alpha-e_h,\nu)$ was retained in its own degree. Otherwise multiplication of the earlier dependence by $f_h$ gives a dependence on predecessors, since the order is preserved by adding $e_h$ to every first component. Give each retained column in degree $m$ weight $(1-z)^K z^m$. Their weights sum to one by the Hilbert series of $R$. The map subtracting $j e_h$ from a retained exponent is injective on $\alpha_h\ge j$. Thus the weight of this event is at most $z^{j u_h}$. Summing the tail probabilities gives
+$U_J(z)\le U_I(z)=\mathbb E|\alpha|\le\sum_h z^{u_h}/(1-z^{u_h})$.
+\end{proof}
+
+For fixed $m,t$, the columns spanning $(J^t)_m$ are polynomial in the entries of $Z$. Matrix rank cannot increase at a limit of matrices of bounded rank. For any finite truncation in $m$, this extends the first bound in Lemma~\ref{lem:upper} to the closure of the partition-rank-$\le r$ locus. Equivalently, a bound on a finite weighted sum of ranks is a finite union of intersections of closed rank conditions. Taking increasing truncations gives the same statement for border partition rank.
+
+\section{The volume filtration}\label{sec:volume}
+
+We give the finite-dimensional facts we need from the slope method for Euclidean lattices, closely related to Harder--Narasimhan filtrations in Arakelov geometry \cite{BC}. Everything here uses covolumes and orthogonal projection.
+
+Let $V$ be a finite-dimensional real inner product space with a full lattice $\Lambda$. Rational subspaces are taken relative to this lattice. Define
+\[
+  \deg U=-\log\operatorname{covol}(U\cap\Lambda),\qquad \deg 0=0 .
+\]
+A quotient by a rational subspace carries the orthogonal quotient norm and the projected lattice. Degrees add in such a subspace--quotient sequence by the base times height formula. For rational $U,W$,
+\[
+ \deg(U+W)+\deg(U\cap W)\ge\deg U+\deg W .
+\]
+Indeed, projecting the complementary basis vectors of $W$ off $U$ can only decrease their volume compared with projecting off $U\cap W$. Saturating the sum of the two sublattices can only decrease its covolume further.
+
+For $t\in\mathbb R$ let $F_t$ be the largest rational subspace maximizing $\deg U-t\dim U$. At fixed dimension a least covolume exists, since the nonzero exterior products of lattice vectors form a subset of a discrete exterior lattice. Supermodularity makes the sum of maximizers another maximizer. Compare $F_v$ to $F_v\cap F_t$ at $v$ and $F_t$ to $F_v+F_t$ at $t$.
+Adding the two optimality inequalities and using supermodularity yields
+\[
+ (v-t)\big(\dim F_v-\dim(F_v\cap F_t)\big)\le0.
+\]
+Thus $F_v\subseteq F_t$ whenever $v>t$. A nonzero quotient of $F_t$ by a rational subspace has degree at least $t$ times its dimension. Every nonzero rational subspace of $V/F_t$ has degree strictly less than $t$ times its dimension. Both statements follow by comparing the maximizer with a smaller or larger subspace, respectively.
+
+There are finitely many jumps, since the objective is the maximum of one affine function per possible dimension. Define a self-adjoint operator $H$ by assigning each jump value to its orthogonal layer. Then $F_t$ is the sum of layers with eigenvalues at least $t$. Telescoping degrees at these ties gives
+\begin{equation}
+ \Tr H=\deg V.                                                           \label{eq:trace}
+\end{equation}
+If the lattice contains a spanning set of vectors of norm at most one,
+so does every rational quotient. Selecting independent projected vectors
+and applying Hadamard's inequality shows that each such quotient has
+nonnegative degree. In particular $F_0=V$ and $H\ge0$.
+
+\begin{lemma}[Compressed volume]\label{lem:volume}
+If $C:V\to V'$ maps $\Lambda$ to $\Lambda'$, the product of the nonzero singular values of
+$B=P'_{<v}\,C\,P_{\ge t}$, when its rank is $r>0$, is strictly greater than $2^{(t-v)r}$. The projections are those of the respective filtrations.
+In particular, a lattice map of norm at most one takes $F_t$ into $F'_t$.
+\end{lemma}
+\begin{proof}
+Consider the map from $F_t$ to $V'/F'_v$ and quotient its domain by the kernel. These are rational operations, with the orthogonal quotient metrics. The domain quotient has covolume at most $2^{-tr}$. The image of its lattice is a sublattice of the lattice on the rational image space. The latter has covolume strictly greater than $2^{-vr}$. The volume ratio is the product of the nonzero singular values of the compressed operator. For $v=t$ the inequality is strict for positive rank, which proves the contraction assertion.
+\end{proof}
+
+\subsection{An integral form for the slice maps}
+
+Write $R_{m,\mathbb Z}$ for the integer span of monomials of degree $m$. Work in the real form of the polynomial ring in the arithmetic case. Define $\Lambda_m$ to be the degree $m$ component of the graded subring of $\mathbb Q[x]$ generated over $\mathbb Z[x]$ by the $Z_i/M$. Equivalently, it is generated by
+\[
+ M^{-j}Z_{i_1}\cdots Z_{i_j} x^\nu,\qquad sj+|\nu|=m,\quad j\ge0.
+\]
+This is a lattice between $R_{m,\mathbb Z}$ and $(AM)^{-\lfloor m/s\rfloor}R_{m,\mathbb Z}$. Each variable acts by an isometric lattice map. Since $G_i/M$ is integral, $m_{(Z_i+G_i)/M}$ is a lattice map as well. No bound on its real norm is needed.
+
+Let $H_m$ denote the slope operator of $\Lambda_m$. For every $m$,
+\begin{equation}
+ 0\le\Tr H_m=\log[\Lambda_m:R_{m,\mathbb Z}]
+       \le (q+b)\sum_{j\ge1}\dim(J^j)_m.                                  \label{eq:index}
+\end{equation}
+To prove the second inequality, choose any independent full set of the displayed lattice generators. If their depths are $j_1,\ldots,j_{\dim R_m}$, those of depth at least $t$ lie in $(J^t)_m$. Thus $\sum_\ell j_\ell\le\sum_t\dim(J^t)_m$. Each corresponding determinant is an integer multiple of $(AM)^{-\sum_t\dim(J^t)_m}$. Expressing a lattice basis as integral combinations of the generators gives the same divisibility for its determinant. More explicitly, if $C$ collects all generators as columns and $U$
+is an integral matrix expressing a basis in them, Cauchy--Binet expands
+$\det(CU)$ as an integer linear combination of maximal minors of $C$.
+This argument uses all maximal minors and works for composite $A,M$ without a coprimality hypothesis.
+
+\section{From compressed volumes to displacement}\label{sec:displacement}
+
+For a map $C:R_m\to R_{m+s}$ define its displacement relative to nonnegative self-adjoint operators $H_m,H_{m+s}$ by
+\begin{equation}
+ \mathcal E_m(C)=\Tr(C^*H_{m+s} C)-\Tr(H_m C^* C)
+    =\sum_{\lambda,\mu}(\mu-\lambda)
+                 \|\Pi'_{\mu} C\Pi_{\lambda}\|_{\mathrm{HS}}^2,              \label{eq:displacement}
+\end{equation}
+where the projections are onto the eigenspaces of the two operators, with a prime for the output. For the operators of Section~\ref{sec:volume}, every monomial multiplier preserves the filtration by Lemma~\ref{lem:volume}. The same is true of every homogeneous polynomial multiplier by linearity, even if it has very large norm. For such maps only $\mu\ge\lambda$ can contribute.
+
+Fix $m$ and a slice $i$. Abbreviate
+\[
+ X=m_{a_i},\qquad B=m_{Z_i+G_i},\qquad E=m_{L_i},\qquad X=B+E.
+\]
+For a number $0<\delta<q$ and any real $u$ write
+$C[u]=P'_{<u+\delta} C P_{\ge u}$. Let $r$ be the rank of $B[u]$. Since $B/M$ is a lattice map, Lemma~\ref{lem:volume} and the geometric--arithmetic mean inequality give
+\[
+  \|B[u]\|_{\mathrm{HS}}\ge 2^{q-\delta}\sqrt r .
+\]
+Let $Q$ project orthogonally onto the range of $B[u]$. Since $X$ is an isometry,
+$\|Q X[u]\|_{\mathrm{HS}}\le\sqrt r$.
+The triangle inequality gives
+$\|Q E[u]\|_{\mathrm{HS}}\ge (2^{q-\delta}-1)\sqrt r$.
+On the orthogonal complement $(1-Q)X[u]=(1-Q)E[u]$. Consequently
+\begin{equation}
+  \|X[u]\|_{\mathrm{HS}}^2\le
+  C_\delta\|E[u]\|_{\mathrm{HS}}^2,\quad
+  C_\delta=\max\{1,(2^{q-\delta}-1)^{-2}\}.                               \label{eq:point}
+\end{equation}
+This includes the case $r=0$.
+
+Integrate over all $u\in\mathbb R$. By orthogonality, each squared block norm for $C$ has multiplier
+$(\delta-(\mu-\lambda))_+$, the length of $\{u:\mu-\delta<u\le\lambda\}$. For $X$ this multiplier is at least $\delta-(\mu-\lambda)$. For $E$ it is at most $\delta$ on every nonzero block, since $E$ preserves the filtration. Thus
+\[
+  \delta\dim R_m-\mathcal E_m(X)
+                  \le C_\delta\delta\|E\|_{\mathrm{HS}}^2 .
+\]
+Summing over slices, using \eqref{eq:hs} and optimizing $\delta$, proves
+\begin{equation}
+ \sum_{i=1}^d\mathcal E_m(m_{a_i})\ \ge\ \gamma d\dim R_m,\qquad
+ \gamma=\eta(q,e).                                                        \label{eq:movement}
+\end{equation}
+
+\subsubsection*{The purely complex case}
+For Theorem~\ref{thm:ordinary} use
+$H_m=\sum_{j\ge1}P_{(J^j)_m}$, a sum of orthogonal projectors onto nested spaces. Its trace is exactly $\sum_j\dim (J^j)_m$. Monomials preserve this filtration and $B=m_{Z_i}$ raises its integer levels by at least one, including level zero. Thus $B[u]=0$ at $\delta=1$ for every $u$, and $X[u]=E[u]$. The same integration proves \eqref{eq:movement} with $\gamma=1-e^2$.
+
+\section{A geometric average of the displacement}\label{sec:average}
+
+We now convert a displacement lower bound for each degree into a lower bound for the trace series. This step prevents a loss exponential in the number of sites.
+
+For each exponent vector $\nu\in\mathbb N^K$ put
+$f(\nu)=\langle x^\nu,H_{|\nu|}x^\nu\rangle$.
+This is nonnegative and nondecreasing in each coordinate. Indeed, if $T$ denotes multiplication by a variable, then $T$ is an isometry with $TP_{\ge u}T^*\le P'_{\ge u}$ for all $u$. Integrating from $0$ to $\infty$ gives $T^*H_{m+1}T\ge H_m$. Also $f(0)=0$ and $f$ grows at most polynomially by the trace estimates above.
+
+Let the coordinates of $\nu$ be independent with
+$\Pr(\nu_j=k)=(1-z)z^k$, $k\ge0$. Write $\mathbb E_z$ for expectation and put
+\[
+ F(z)=\mathbb E_z f(\nu)=(1-z)^K\sum_{m\ge0} z^m\Tr H_m
+ \ \le\ B_0 U_J(z),\qquad
+ B_0=\begin{cases} b+q & \text{arithmetic case},\\
+                    1 & \text{ordinary case} .
+     \end{cases}
+\]
+For each $i$ the exponent vector of $a_i$ is the indicator $\mathbf 1_{S_i}$ of a block of $s$ coordinates. These $d$ blocks partition the $K$ coordinates. Evaluate \eqref{eq:displacement} on monomial basis vectors for $m_{a_i}$, which is an isometry. Multiplying \eqref{eq:movement} by $(1-z)^K z^m$ and summing in $m$ gives
+\begin{equation}
+ \sum_i\mathbb E_z[f(\nu+\mathbf 1_{S_i})-f(\nu)]\ \ge\ \gamma d.          \label{eq:block}
+\end{equation}
+
+Write $\Delta_j f(\nu)=f(\nu+e_j)-f(\nu)\ge0$. For any nonnegative function $h$ and nonnegative integer shift $v$,
+\[
+ \mathbb E_z h(\nu+v)=z^{-|v|}\mathbb E_z[\mathbf 1_{\nu\ge v}h(\nu)]
+                      \le z^{-|v|}\mathbb E_z h(\nu).
+\]
+Telescope each block increment in \eqref{eq:block} one coordinate at a time. Each increment is a $\Delta_j f$ evaluated after at most $s-1$ shifts. Hence
+$\sum_j\mathbb E_z\Delta_j f(\nu)\ge z^{s-1}\gamma d$.
+Geometric summation by parts, or differentiating the product distribution, gives
+\begin{equation}
+ F'(z)=\frac{1}{1-z}\sum_{j=1}^K
+        \mathbb E_z[(\nu_j+1)\Delta_j f(\nu)]
+       \ \ge\ \frac{z^{s-1}}{1-z}\gamma d.                              \label{eq:derivative}
+\end{equation}
+For instance, in coordinate $j$ the difference inside the expectation gives
+$\mathbb E_z[(\nu_j/z-\nu_j-1)f(\nu)]$ after shifting the first summand. All operations are justified by polynomial growth on compact subintervals of $0<z<1$.
+
+Integrate from $0$ to $z$ and apply Lemma~\ref{lem:upper}. For ordinary or border partition rank $r$ this gives
+\begin{equation}
+ \gamma d\int_0^z\frac{t^{s-1}}{1-t}\,dt
+          \le F(z)\le B_0 r\frac{z}{1-z}.                                \label{eq:squeeze}
+\end{equation}
+Optimizing in $z$ proves Theorems~\ref{thm:main} and~\ref{thm:ordinary}.
+\hfill\qedsymbol
+
+\section{A second obstruction from coefficient size}\label{sec:range}
+
+Could one use unlimited fractional precision while bounding coefficient size? We prove a complementary inequality. It uses no rationality of $Z$. The challenge is that a norm adapted to the ideal of $Z$ and the volume filtration of an integer lattice need not be simultaneously diagonalizable.
+
+\begin{theorem}[Size without a denominator bound]\label{thm:range}
+Suppose $D_d=Z+G+L$ with $Z$ complex, $G$ entrywise in $M\mathbb Z$, $M\ge2$ an integer, $q=\log M$, $e=\|L\|_F/\sqrt d<1$, and $h=\|Z\|_F/\sqrt d$. For $t,\tau>0$ and $0<\delta<q$ set
+\begin{align*}
+ \rho&=2^{-2\tau\delta},&
+ R&=\rho+(1-\rho)C_\delta(e+2^{-t}h)^2,\qquad
+ C_\delta=\max\{1,(2^{q-\delta}-1)^{-2}\}.
+\end{align*}
+Then, also for border partition rank,
+\begin{equation}
+ \boxed{\displaystyle \pr(Z)\ \ge\
+       c_s d\,\frac{[-\tfrac12\log R]_+}{(1+\tau)t}.}                     \label{eq:height}
+\end{equation}
+In particular, for every $\bar e<1$ there is $c(\bar e)>0$, independent of the modulus and arity, such that for $e\le\bar e$,
+\begin{equation}
+ \pr(Z)\ \ge\ \frac{c(\bar e)c_s d}{1+\log_+ h},
+ \qquad \log_+ h=\max(0,\log h).                                         \label{eq:height-simple}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The condition $e<1$ forces $Z\ne0$, since every diagonal entry
+of $D_d-G$ has magnitude at least one. Let $J$ be as in Section~\ref{sec:powers}, and put
+\[
+ N_m=\sum_{j\ge1}P_{(J^j)_m},\qquad W_m=2^{-tN_m}.
+\]
+For a homogeneous multiplier $C:R_m\to R_{m+k}$ put $\widetilde C=W_{m+k}CW_m^{-1}$. A multiplier never decreases the levels of $N$. Hence its Hilbert--Schmidt norm does not increase after this transformation, by summing its squared norms blockwise. For $C=m_{Z_i}$ the norm decreases by a factor of at least $2^t$ as each level rises by at least one.
+
+We will use the following elementary fact twice. If a contraction $B$ maps all upper level spaces of a nonnegative operator $K$ into the corresponding spaces of $K'$, then $2^{-vK'}B2^{vK}$ is a contraction for $v>0$. Indeed,
+\[
+  \|P'_{<u}B y\|\le\|P_{<u}y\|
+\]
+by eliminating the component in the upper level space. Integrate the squares against $2v\ln(2)\,2^{-2vu}\,du$ on $[0,\infty)$ and substitute $y=2^{vK}x$. In particular $\widetilde X$ is a contraction for every monomial shift $X$.
+
+Use the volume filtration $K_m$ of the lattice $W_m R_{m,\mathbb Z}$ when the data are real. For complex $Z$ use $W_m\mathbb Z[\mathrm i]^{\dim R_m}$ in the underlying real Euclidean space. Its upper level spaces are invariant under multiplication by $\mathrm i$ by uniqueness of the largest maximizer. Thus $K_m$ is complex linear. Each complex singular value occurs twice on realification, so Lemma~\ref{lem:volume} holds in complex ranks and products by taking square roots. Use the complex trace, equal to half the real trace in this latter case. The lattice has a spanning set of norm at most one, giving
+\[
+ K_m\ge0,\qquad \Tr K_m=t\Tr N_m.
+\]
+Each $\widetilde X$ is a lattice map, hence preserves upper levels of $K_m$. Therefore $Y_X=2^{-\tau K_{m+k}}\widetilde X\,2^{\tau K_m}$ is also a contraction.
+
+Fix a diagonal shift $X=m_{a_i}$ and put $B=m_{G_i}$, $E=m_{Z_i+L_i}$. Now $\widetilde X=\widetilde B+\widetilde E$ and $\widetilde B/M$ is a lattice map. In the $K_m$ filtrations $\widetilde E$ preserves upper levels, since it is a linear combination of transformed monomial shifts. Repeat \eqref{eq:point} with $\widetilde X,\widetilde B,\widetilde E$ and integrate. Only contractivity was used for $\widetilde X$. For $w\ge0$ the chord bound
+\[
+ 2^{-2\tau w}\le \rho+(1-\rho)(1-w/\delta)_+
+\]
+then gives
+\[
+ \|Y_X\|_{\mathrm{HS}}^2
+    \le \rho\|\widetilde X\|_{\mathrm{HS}}^2
+          +(1-\rho)C_\delta\|\widetilde E\|_{\mathrm{HS}}^2 .
+\]
+Applying the triangle inequality to the direct sum of the $d$ error maps and using \eqref{eq:hs} gives
+\begin{equation}
+ \frac1{d\dim R_m}\sum_i \|Y_{m_{a_i}}\|_{\mathrm{HS}}^2\le R.            \label{eq:meanhs}
+\end{equation}
+
+It remains to express the loss in this new metric as a displacement in the \emph{original} monomial basis. Put
+\[
+ V_m=2^{-\tau K_m}W_m,\qquad S_m=V_m^*V_m,\qquad
+ H_m=-\tfrac12\log S_m.
+\]
+Then $0<S_m\le I$, $H_m\ge0$, and, by determinants,
+$\Tr H_m=(1+\tau)t\Tr N_m$. Indeed $|\det V_m|=2^{-\tau\Tr K_m-t\Tr N_m}$,
+including when $K_m$ and $W_m$ fail to commute. For every monomial shift $X:R_m\to R_{m+k}$ we have
+$Y_X=V_{m+k}XV_m^{-1}$. Contractivity gives $X^*S_{m+k}X\le S_m$. Since $X$ in the original norm is isometric,
+\begin{equation}
+ X^*H_{m+k}X\ \ge\ -\tfrac12\log(X^*S_{m+k}X)\ \ge\ H_m.                \label{eq:metric}
+\end{equation}
+For completeness, $X^*(B+uI)^{-1}X\ge(X^*BX+uI)^{-1}$ for $B>0$, $u\ge0$ by a Schur complement, and inversion reverses order. Integrate these inequalities using
+$-\ln B=\int_0^\infty ((B+uI)^{-1}-(1+u)^{-1}I)\,du$ to obtain both comparisons.
+
+Taking traces of the first inequality in \eqref{eq:metric} and subtracting $\Tr H_m$ gives
+\[
+ \mathcal E_m(X)\ge-\tfrac12\log\det(Y_X^*Y_X).
+\]
+Here $\det(Y_X^*Y_X)=\det(X^*S_{m+s}X)/\det S_m$.
+The isometries $X$ have full column rank, so this determinant is positive. The geometric--arithmetic mean inequality on all squared singular values in \eqref{eq:meanhs}, across all $i$, proves \eqref{eq:movement} with $\gamma=[-\tfrac12\log R]_+$, using nonnegativity if $R\ge1$. Section~\ref{sec:average} now applies verbatim with $B_0=(1+\tau)t$. Coordinatewise monotonicity follows from \eqref{eq:metric}. This proves \eqref{eq:height}.
+
+Finally, choose a sufficiently small fixed $\delta\in(0,1)$ so that $2^{1-\delta}-1>(1+\bar e)/2$. Take $\tau=1$ and $t=1+\log_+ h+\log(1/(1-\bar e))$. Then $e+2^{-t}h\le(1+\bar e)/2$ and $R$ is bounded away from one in terms of $\bar e$ alone. This gives \eqref{eq:height-simple}.
+\end{proof}
+
+\section{Large moduli and very small errors}\label{sec:extremes}
+
+The preceding arguments work at fixed nonzero error. Three further inequalities keep track of the modulus and the requested accuracy when either is arbitrarily large on a logarithmic scale. In this section write
+\[
+ I_T=(T_1,\ldots,T_d),\quad S_T(m)=\sum_{j\ge1}\dim(I_T^j)_m,\quad
+ U_T=U_{I_T}(z),\quad w=\tfrac a2\log d,\quad H=\log_+ h.
+\]
+For an ideal $I$ write $S_I(m)$ with the same convention. Set $P=D_d-G=Z+L$.
+
+\begin{lemma}[Two ideals]\label{lem:sum}
+For homogeneous ideals $I,J$ generated in positive degree,
+$S_{I+J}(m)\le S_I(m)+S_J(m)$ for each $m$.
+Also $S_P(m)\ge S_{D_d}(m)$ and $U_{D_d}=d z^s/(1-z^s)$.
+\end{lemma}
+\begin{proof}
+Two finite flags in a vector space admit a common adapted basis, with no orthogonality required. For the descending flags $F^i=(I^i)_m$, $G^j=(J^j)_m$, choose bases of complements of $(F^{i+1}\cap G^j)+(F^i\cap G^{j+1})$ inside $F^i\cap G^j$. Downward induction gives spanning in each intersection and telescoping dimensions gives independence. Each basis vector has two depths, the largest $i,j$ in the respective flags. Now
+\[
+ ((I+J)^t)_m\subseteq\sum_{i+j=t}(F^i\cap G^j).
+\]
+The right side counts exactly those basis vectors whose two depths sum to at least $t$. Sum over $t$.
+
+Choose a prime dividing $M$. Modulo that prime the integer columns of products spanning $(I_P^j)_m$ reduce to those for $D_d$. The latter are monomials, with the same rank over every field. An independent minor modulo the prime remains nonzero in characteristic zero. Finally the $I_{D_d}$-depth of a monomial is $\sum_{i=1}^d\min_{1\le h\le s}\nu_{h,i}$. Under the geometric distribution of Section~\ref{sec:average} its expectation is $d\sum_{j\ge1}z^{sj}$.
+\end{proof}
+
+For any tensor $T$, select a basis of $R_m$ from monomials times products of slices $T_i$, in descending product depth, keeping independent columns. The sum of their depths is exactly $S_T(m)$, since the columns of depth at least $j$ span $(I_T^j)_m$. We will use both divisibility and Hadamard's inequality on such a basis.
+
+\begin{theorem}[Three determinant estimates]\label{thm:extremes}
+Use a positive tolerance $0<\varepsilon<1$ with $e\le\varepsilon$ and set $p=\log(1/\varepsilon)$. For the first estimate assume $AZ$ integral. There is no grid hypothesis in the other two. Write $r$ for ordinary or border partition rank of $Z$. Then
+\begin{align}
+ p>w:\qquad r &\ge \frac d s\,\frac{p-w}{b+p-w},                        \label{eq:grid-p}\\
+ p>w+1:\qquad r &\ge \frac d s\,\frac{p-w-1}{H+p},                        \label{eq:range-p}\\
+ q>w+2:\qquad r &\ge c_s(1-e^2)d\,\frac{q-w-2}{H+q-w-2}.                \label{eq:range-q}
+\end{align}
+\end{theorem}
+\begin{proof}
+For any slice, $\|m_{T_i}\|_{\mathrm{op}}\le\|T_i\|_1\le d^{s/2}\|T\|_F$ by the triangle inequality for monomial shifts. In particular $\|m_{L_i}\|_{\mathrm{op}}\le 2^{w-p}$.
+
+\subsubsection*{Small errors and a grid}
+Use the lattice generated as in Section~\ref{sec:volume} by the $Z_i$ themselves and integer monomials, omitting division by $M$. Its covolume is at least $2^{-b S_Z(m)}$ by the maximal-minor argument in \eqref{eq:index}. Products of the $L_i=P_i-Z_i$ belong to this lattice since $P_i$ is integral. A basis selected from their products as above has determinant magnitude at most $2^{-(p-w)S_L(m)}$ by the column norm bound. It spans a sublattice, so
+\[
+ (p-w) S_L(m)\le b S_Z(m).
+\]
+Now $S_{D_d}(m)\le S_P(m)\le S_Z(m)+S_L(m)$ by Lemma~\ref{lem:sum}. Pass to the weighted series, use $U_Z\le r z/(1-z)$ and let $z$ tend to one after multiplication by $(1-z)/z$. This gives \eqref{eq:grid-p}.
+
+\subsubsection*{Small errors and bounded size}
+Use $W_m=2^{-tN_m}$ from Section~\ref{sec:range} with $t=H+p$. Conjugating multipliers by $W$ does not increase their operator norms, by the elementary contraction fact proved there. For $m_{Z_i}$ it reduces the operator norm by at least $2^t$, by applying the same fact on the range of levels at least one with output levels decreased by one. Hence
+\[
+ \|\widetilde m_{P_i}\|_{\mathrm{op}}
+  \le 2^{w-p}+2^{-t}2^w h\le 2^{1+w-p}.
+\]
+Select a product basis for $P$ and apply $W_m$ to its columns. The transformed determinant has magnitude at least $2^{-t S_Z(m)}$ because the original is a nonzero integer. Its magnitude is at most $2^{-(p-w-1)S_P(m)}$ by Hadamard, telescoping the conjugations along each product starting with a monomial of transformed norm at most one. Thus $(p-w-1)S_{D_d}(m)\le t S_Z(m)$. The same series argument proves \eqref{eq:range-p}.
+
+\subsubsection*{Large modulus and bounded size}
+Instead take $t=H$ (the identity transformation if $H=0$). Since $G_i=a_i-L_i-Z_i$,
+\[
+ \|\widetilde m_{G_i}\|_{\mathrm{op}}
+ \le 1+2^w e+2^{-t}2^w h\le 2^{w+2}.
+\]
+The untransformed determinant of a product basis for $G$ is a nonzero multiple of $M^{S_G(m)}$. Applying $W_m$ and bounding the columns as before gives
+\[
+ (q-w-2) S_G(m)\le H S_Z(m).
+\]
+Here use $I_{Z+G}\subseteq I_Z+I_G$ and Lemma~\ref{lem:sum}. The ordinary norm displacement argument, specifically the first inequality of \eqref{eq:squeeze} for $Z+G=D_d-L$, gives
+\[
+ (1-e^2)d\int_0^z\frac{u^{s-1}}{1-u}\,du
+ \le U_{Z+G}\le U_Z+U_G
+ \le \left(1+\frac H{q-w-2}\right)U_Z.
+\]
+Use the rank upper bound on $U_Z$ and optimize in $z$ to conclude \eqref{eq:range-q}.
+\end{proof}
+
+At $e=0$ one has $Z=P$. By Lemma~\ref{lem:sum} and Lemma~\ref{lem:upper},
+\[
+ d\,\frac{z^s}{1-z^s}\le U_Z\le r\frac z{1-z}.
+\]
+Multiplying by $(1-z)/z$ and letting $z\uparrow1$ gives $r\ge d/s$
+without either budget.
+
+\section{Removing the logarithmic dimension loss}\label{sec:square}
+
+There is a way to avoid the factor $d^{a/2}$ in Section~\ref{sec:extremes}. We shall use each slice at most once in any product, and put a weight on a torus to control all such products at once. This leads to a sharp order estimate for the minimum partition rank, uniformly in both precisions.
+
+\subsection{Products of distinct slices}
+For $j\ge0$ let $D_T^j(m)$ denote the subspace of $R_m$ spanned by
+\[
+ x^\nu\prod_{i\in A}T_i,\qquad A\subseteq\{1,\ldots,d\},
+ \quad |A|=j,\qquad |\nu|+sj=m.
+\]
+The set $A$ has no repetitions. These spaces are nested in $j$ since one can expand a factor into monomials. In this section put
+\[
+ S_T^\circ(m)=\sum_{j\ge1}\dim D_T^j(m),\qquad
+ U_T^\circ=(1-z)^K\sum_{m\ge0}z^m S_T^\circ(m),\qquad D_m=\dim R_m.
+\]
+We have $0\le S_T^\circ(m)\le d D_m$. Expanding a product of $j$ distinct slices of $T+T'$ gives terms
+in $D_T^k(m)\cap D_{T'}^{j-k}(m)$, since the remaining factors in
+each description can be expanded into monomials. Thus the two-flag
+proof of Lemma~\ref{lem:sum} gives
+\begin{equation}
+ S_{T+T'}^\circ(m)\le S_T^\circ(m)+S_{T'}^\circ(m).
+                                                                            \label{eq:sqsum}
+\end{equation}
+Also $S_T^\circ(m)\le S_T(m)$, and reduction modulo a prime divisor of $M$ still gives $S_P^\circ(m)\ge S_{D_d}^\circ(m)$. A monomial now has diagonal depth equal to the number of complete blocks it contains. Consequently $U_{D_d}^\circ=d z^s$.
+
+\begin{lemma}[Displacement with no repeats]\label{lem:norepeat}
+For any complex tensor $T$ with $\|D_d-T\|_F=e\sqrt d$, $e<1$,
+\begin{equation}
+ U_T^\circ\ \ge\ (1-e^2)d
+ \left(1-\exp\left[-\int_0^z\frac{u^{s-1}}{1-u}\,du\right]\right).         \label{eq:sqmovement}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $H_m=\sum_{j\ge1}P_{D_T^j(m)}$. As before, monomial shifts preserve levels. Choose an adapted basis from the displayed products by decreasing depth. A basis vector of depth $j$ comes with a selected set $A$ of size $j$. Multiplication by $T_i$ raises it to depth at least $j+1$ unless $i\in A$. It always preserves depth, even when $i\in A$.
+
+For $X=m_{a_i}$, $B=m_{T_i}$ and $E=X-B$ take the compressions of Section~\ref{sec:displacement} with $\delta=1$. If $j-1<u\le j$ for an integer $j\ge0$, $B[u]$ maps from levels at least $j$ to levels at most $j$. All basis vectors of depth above $j$ project to zero, as do all vectors of depth $j$ with $i\notin A$. Thus the rank is bounded by the number of selected depth-$j$ vectors with $i\in A$. For $u\le-1$ the output projection is zero. It follows that
+\[
+ \sum_i\int_{\mathbb R}\operatorname{rank}B[u]\,du\le S_T^\circ(m).
+\]
+The counting basis need not be orthogonal. Projecting orthogonally onto the range of $B[u]$ as in \eqref{eq:point} yields
+$\|X[u]\|_{\mathrm{HS}}^2\le\operatorname{rank}B[u]+\|E[u]\|_{\mathrm{HS}}^2$.
+Integrate the blocks as before. The result is
+\[
+ \sum_i \mathcal E_m(m_{a_i})\ge(1-e^2)d D_m-S_T^\circ(m).
+\]
+In Section~\ref{sec:average}, $F=U_T^\circ$ now satisfies
+$F'(z)\ge z^{s-1}((1-e^2)d-F(z))/(1-z)$ and $F(0)=0$. The integrating factor gives \eqref{eq:sqmovement}.
+\end{proof}
+
+\subsection{A volume bound on the torus}
+
+Evaluate the variables on the unit torus of dimension $K$ with its Haar probability measure $\mu$. The monomials are still orthonormal. For a finite list of positive scales $\sigma_j$ and tensors $T^{(j)}$ satisfying $\|T^{(j)}\|_F\le\sigma_j\sqrt d$, put
+\[
+ \omega(x)=\prod_{j=1}^l\prod_{i=1}^d
+       \left(1+|T_i^{(j)}(x)|^2/\sigma_j^2\right)^{-1}.
+\]
+Give $R_m$ the inner product of $L^2(\omega\,d\mu)$. Its volume relative to the original monomial norm is at least
+\begin{equation}
+                 2^{-ldD_m/2}.                                           \label{eq:weightvolume}
+\end{equation}
+Indeed, let $v_k$ be an orthonormal eigenbasis of the Gram matrix in the original norm. Its eigenvalues are $\int \omega |v_k|^2\,d\mu$. By Jensen, their log sum is at least
+$\int \log\omega\sum_k|v_k|^2\,d\mu=D_m\int\log\omega\,d\mu$.
+Another application of Jensen over the $d$ slices and torus gives
+$\int \log\omega\,d\mu\ge-ld$. Take half the log determinant to obtain \eqref{eq:weightvolume}.
+
+The volume factor here is the square root of the Hermitian Gram
+determinant, so it multiplies absolute complex determinants.
+
+A product using a slice from list $j$ at distinct indices, with $m_j$ factors of that list, times any monomial, has weighted norm at most $\prod_j\sigma_j^{m_j}$. This follows pointwise by canceling one factor of the weight per selected index. Repeated occurrences in the same list would invalidate this argument.
+
+\begin{proposition}[Estimates with absolute thresholds]\label{prop:absolute}
+Let $H=\log_+ h$, $p=\log(1/\varepsilon)$ and $e\le\varepsilon<1$, $\varepsilon>0$. For all $0<z<1$,
+\begin{align}
+ p d z^s &\le (b+p)U_Z+d/2,                                               \label{eq:sqa}\\
+ (p-1)d z^s &\le (H+p) U_Z+d\qquad(p>1),                                 \label{eq:sqb}\\
+ (q-\log 3)U_{Z+G}^\circ &\le (H+q-\log 3)U_Z+d\qquad(q>\log 3).          \label{eq:sqc}
+\end{align}
+Only the first inequality requires the grid.
+\end{proposition}
+\begin{proof}
+Use product bases selected in descending order of distinct-slice depth, with depth sum $S_T^\circ(m)$ for the selected tensor $T$.
+
+For \eqref{eq:sqa}, use the single list $L$ at scale $\varepsilon$. The product basis for $L$ lies in the lattice generated by products of the $Z_i$ and integer monomials in the proof of \eqref{eq:grid-p}. Its weighted volume lies between $2^{-bS_Z(m)-dD_m/2}$ and $2^{-pS_L^\circ(m)}$. Hence $pS_L^\circ(m)\le bS_Z(m)+dD_m/2$. Use
+$S_{D_d}^\circ(m)\le S_P^\circ(m)\le S_Z(m)+S_L^\circ(m)$
+by \eqref{eq:sqsum} and sum with the geometric weights.
+
+For the two remaining estimates use the lists $Z,L$ at scales $2^H,\varepsilon$. In the weighted inner product put
+$N=\sum_{j\ge1}P_{(I_Z^j)_m}$ and apply the additional operator $2^{-tN}$. This incurs a further volume factor $2^{-tS_Z(m)}$ and contracts every vector of $(I_Z^j)_m$ by at least the factor $2^{tj}$. There is no change of inner product between individual factors of a product in this argument.
+
+For \eqref{eq:sqb}, use $t=H+p$ and a product basis for $P=Z+L$. A column of depth $j$ expands into $2^j$ terms. A term with $k$ factors of $Z$ has transformed norm at most
+$2^{-tk}2^{Hk}\varepsilon^{j-k}=2^{-pj}$. The original determinant has magnitude at least one. Thus $(p-1)S_P^\circ(m)\le t S_Z(m)+dD_m$. Use the reduction bound and sum in $m$.
+
+For \eqref{eq:sqc}, take $t=H$ and use a product basis for $G=D_d-Z-L$. There are $3^j$ terms per column of depth $j$, each of transformed norm at most one. The original determinant has magnitude at least $2^{q S_G^\circ(m)}$. Therefore $(q-\log 3)S_G^\circ(m)\le H S_Z(m)+dD_m$. Apply \eqref{eq:sqsum} to $Z+G$ and sum.
+\end{proof}
+
+\section{The minimum partition rank up to constants}\label{sec:sharp}
+
+Let $Q=q+\log(1/\varepsilon)$ at positive tolerance. In this section $B$ bounds \emph{normalized Frobenius size}, $h=\|Z\|_F/\sqrt d\le2^B$. A missing budget has value infinity.
+
+\begin{theorem}[Uniform tradeoff]\label{thm:uniform}
+Fix $\bar e<1$. For $0<\varepsilon\le\bar e$, any $A,M$ as in Theorem~\ref{thm:main}, and any $B\ge0$, one has
+\begin{equation}
+ \pr(Z)\ge
+ \max\left\{1,\ \frac{c(\bar e)}{s}\,
+       \frac{d}{1+\min(b,B)/Q}\right\}                                    \label{eq:uniform}
+\end{equation}
+whenever $e\le\varepsilon$ and both specified budgets hold. The constant is positive and independent of $a,d,b,B,q,\varepsilon$. Either budget may be absent. At zero tolerance take the fraction $\min(b,B)/Q$ to be zero. The bound holds for border partition rank.
+
+For dyadic grids and moduli $A=2^b,M=2^q$ with integral bit counts, a feasible tensor exists with
+\begin{equation}
+ \pr(Z)\le 8\max\left\{1,\frac{d}{1+\min(b,B)/Q}\right\}.                 \label{eq:uniformupper}
+\end{equation}
+Thus the order of the minimum is determined at fixed arity, uniformly even when the demanded precision varies with $d$.
+\end{theorem}
+\begin{proof}
+For $e<1$, $Z$ cannot vanish, since $D_d-G$ has modulus at least one on the $d$ diagonal entries. At zero tolerance use $S_Z(m)\ge S_{D_d}(m)$ as in Section~\ref{sec:extremes}. At positive tolerance put $p=\log(1/\varepsilon)$ and $z=s/(s+1)$. By Lemma~\ref{lem:upper}, $U_Z\le s\,\bpr(Z)$, $z^s\ge\mathrm e^{-1}$ and
+\[
+ U_{Z+G}^\circ\ge \omega_0 d,\qquad
+ \omega_0=(1-\bar e^2)\big(1-\exp(-\mathrm e^{-2}\ln(3/2))\big)>0
+\]
+by Lemma~\ref{lem:norepeat} and the integral estimate after \eqref{eq:cs}.
+
+It suffices to prove the lower bound separately with $b$ and $B$ in place of their minimum. When $p\ge q$ and $p\ge 8$, \eqref{eq:sqa} and \eqref{eq:sqb} imply
+$U_Z\ge dp/(8(b+p))$ and $U_Z\ge dp/(8(B+p))$. Here $Q\le2p$.
+When $q\ge p$ and $q\ge 4+4/\omega_0$, \eqref{eq:sqc} implies
+$U_Z\ge \omega_0 d q/(4(B+q))$, while Theorem~\ref{thm:main} gives the grid bound using $\eta/q\ge(1-\bar e)^2/(4\ln2)$ from \eqref{eq:eta-explicit} and $-\ln(1-x)\ge x$ at $x=(1-\sqrt e)/2$. Here $Q\le2q$.
+In the remaining cases $Q$ is bounded in terms of $\bar e$ alone. For each finite budget apply Theorems~\ref{thm:main} and~\ref{thm:range}, recalling $c_s\ge\ln(3/2)/(\mathrm e^2s)$. This proves \eqref{eq:uniform}.
+
+For the upper bound at positive tolerance put $U=\min(b,B)$. Use blocks of $t$ labels, shortening only the last block. Take $t=d$ if $U=\infty$ and otherwise put
+\[
+ t=\min\{d,1+\lfloor U/(2K)\rfloor\},\qquad
+ K=\max(q,\lceil p\rceil+1).
+\]
+Choose any nontrivial cut for each block. On each side of that cut require all indices to agree within the block. On the resulting pair of labels $i,j$ in the block use $2^{K(i-j)}$, numbered consecutively. This costs one partition-rank term per block. The diagonal is correct, positive exponents give multiples of $2^q$, and negative exponents contribute relative squared error at most
+$\sum_{k\ge1}2^{-2Kk}=1/(2^{2K}-1)\le\varepsilon^2$.
+The denominator uses at most $K(t-1)$ bits. Normalized size is at most $\sqrt t\,2^{K(t-1)}\le 2^{2K(t-1)}$. These bounds survive summing the disjoint blocks. If $t=d$ the rank is one.
+For $t<d$ we have $K\le2Q$ and $U<2Kt$, whence $1+U/Q<1+4t$.
+Put $c=\lceil d/t\rceil\ge2$. Then
+$2d\ge2(c-1)t+2=c(t+1)+(c-2)(t-1)$, so
+\[
+ c\le\frac{2d}{t+1}\le \frac{8d}{1+U/Q}.
+\]
+This proves \eqref{eq:uniformupper}. At zero tolerance simply use $D_d$.
+\end{proof}
+
+\subsubsection*{Why a fixed flattening can miss the effect}
+For $a\ge3$ choose $2\le m\le 2^{a-1}-1$ distinct unordered cuts, assign a disjoint $t$-label block to each, and use the last construction. The partition rank is exactly $m$. Restricting every site to one representative label per block recovers $D_m$, so Naslund's bound applies. Across a cut matching a block's chosen cut, that block has matrix rank one. Across a different cut at least one side group is split. Each split group contributes a factor $t$ to the rank of that block, so splitting both contributes $t^2$. Block ranks add on disjoint supports. Hence the minimum flattening rank of the sum is at least $1+(m-1)t$, with equality if a chosen cut isolates a single site. It can grow arbitrarily while the partition rank stays fixed. The bit budgets grow with $t$, as required by the theorem.
+
+\section{An entrywise threshold and a Walsh construction}\label{sec:walsh}
+
+Bounding individual coefficients has a different effect from bounding normalized Frobenius size. Even for matrices, coefficients can all be bounded by the modulus while the rank drops by a logarithmic factor. The distinction is sharp up to constant factors.
+
+\begin{theorem}[Entrywise magnitude]\label{thm:entry}
+Let $M=2^q$ with integer $q\ge1$, and permit a grid $2^{-b}\mathbb Z$ and an entrywise bound $|Z_{\iota}|\le2^{B_\infty}$, with $b$ a nonnegative integer or infinity, and $B_\infty$ a nonnegative real number or infinity. Let $\pi$ be the minimum partition rank under these constraints and $e\le\varepsilon\le\bar e<1$. For $0<\varepsilon$ set $Q=q+\log(1/\varepsilon)$. At positive tolerance, uniformly in the indicated budget ranges at fixed $s,\bar e$,
+\begin{equation}
+ \pi\ \asymp_{s,\bar e}\
+ \begin{cases}
+ d, & 0\le B_\infty\le q-1,\\[2mm]
+ \displaystyle\max\left\{1,\frac{d}{1+\min(b,B_\infty+\log d)/Q}\right\},&B_\infty\ge q .
+ \end{cases}                                                              \label{eq:entry}
+\end{equation}
+At zero tolerance $\pi\asymp_s d$. The result holds also with border partition rank in place of partition rank. For $q-1<B_\infty<q$ use Corollary~\ref{cor:gap} below.
+\end{theorem}
+
+\begin{proof}
+At zero tolerance use the exact case of Theorem~\ref{thm:uniform}. When $0\le B_\infty\le q-1$, each entry has modulus at most $M/2$. Off the diagonal, $|Z_{\iota}|\le|Z_{\iota}+G_{\iota}|$ since zero is a closest multiple of $M$. On the diagonal put $c_i=1-G_{i,\ldots,i}$, so $|c_i|\ge1$. Multiply the first tensor factor by the diagonal map with entries $1/c_i$. On the diagonal the resulting tensor differs from $D_d$ by $-L_{i,\ldots,i}/c_i$, and off the diagonal its entries have magnitude at most $|L_{\iota}|$. Hence Theorem~\ref{thm:ordinary} yields the lower bound, and $D_d$ gives the upper bound. This argument also works without a grid.
+
+For $B_\infty\ge q$ the lower bound follows from Theorem~\ref{thm:uniform} since $h\le 2^{B_\infty+(s/2)\log d}$. The factor $s/2$ here affects the comparison constant by at most $\max(1,s/2)$. We give a construction for the upper bound. It will use a matrix with all entries bounded by $M$. To lift any such matrix to $a$ sites, keep one index on the first side of a cut and force all copies of the other index to be equal on the other side. This preserves the target, both errors and the coefficient budgets. It costs at most the matrix rank in partition rank.
+
+\subsubsection*{A dense set with an isolating subspace for every point}
+Let $p=\log(1/\varepsilon)$, $u=q+\lceil p\rceil+4$, $\ell=16u$, $N=2^\ell$, $V=\mathbb F_2^\ell$. There is a set $S\subset V$ of size $t\ge N/4$ such that for each $v\in S$ some $q$-dimensional subspace $C_v$ satisfies
+\begin{equation}
+ (v+C_v)\cap S=\{v\}.                                                      \label{eq:private}
+\end{equation}
+Indeed take the words of Hamming weight from $7u$ to $8u$, inclusive. Under the uniform law the weight has mean $8u$ and variance $4u$. By symmetry and Chebyshev, the density is at least $1/2-2u/(u+1)^2\ge1/4$ since $u\ge6$. For each such word there are at least $8u$ zero positions. Sample $q$ uniform words independently with replacement from those supported in these positions. Each nontrivial binary linear combination is uniform there. If its weight is $W$, then
+\[
+ \Pr(W\le u)\le 2^u\mathbb E[2^{-W}]\le 2^u(3/4)^{8u}.
+\]
+The union bound over all $2^q-1$ nonzero coefficient vectors succeeds since $2^{q+u}(3/4)^{8u}<1$. Thus one can choose a linearly independent tuple with all nonzero combinations of weight above $u$. Their span works, since adding any of them increases the weight beyond $8u$.
+
+\subsubsection*{The matrix}
+Let $h_v(x)=(-1)^{v\cdot x}$ on $V$, let $e_v$ be a coordinate vector, and define
+\[
+ g_v(x)=M h_v(x)\mathbf 1_{C_v^\perp}(x)\quad(v\in S).
+\]
+Character orthogonality gives the two identities
+\[
+ \left\langle h_{\alpha}/N,h_{\beta}\right\rangle=\mathbf 1_{\alpha=\beta},\qquad
+ \left\langle h_{\alpha}/N,g_v\right\rangle=\mathbf 1_{\alpha\in v+C_v}.
+\]
+Fix an integer $k\ge1$. Row and column labels are pairs $(i,\alpha)$ with $1\le i\le k$ and $\alpha\in V^k$ satisfying $\alpha_i\in S$. There are $D=ktN^{k-1}$ labels. Form two vectors in dimension $N^k$ for each label,
+\begin{align*}
+ u_{i,\alpha}&=\bigotimes_{l\le i}(h_{\alpha_l}/N)\ \otimes\
+                       \bigotimes_{l>i} e_{\alpha_l},\\
+ v_{j,\beta}&=\bigotimes_{l<j} h_{\beta_l}\ \otimes\ g_{\beta_j}\ \otimes\
+                       \bigotimes_{l>j}e_{\beta_l}.
+\end{align*}
+Let $Z_{(i,\alpha),(j,\beta)}=\langle u_{i,\alpha},v_{j,\beta}\rangle$. Its rank is at most $N^k$. Three cases follow by taking the product of the local inner products.
+\begin{itemize}
+\item If $i=j$, the entry equals $\mathbf 1_{\alpha=\beta}$ by \eqref{eq:private}.
+\item If $i<j$, every entry is $0$ or $\pm M$, since the pivot at $j$ is evaluated on a coordinate vector. Put $G=-Z$ there.
+\item If $i>j$, every entry is $0$ or $\pm N^{-(i-j)}$. Put $L=-Z$ there. Prefix coordinates before $j$ and suffix coordinates after $i$ must match. For a fixed row the number of possible columns at level $j$ is
+\[
+ N^{i-j}\,\#\{v\in S:\alpha_j\in v+C_v\}.
+\]
+Averaged over rows at level $i$, the count in braces is $tM/N\le M$, since $\alpha_j$ is uniform on $V$.
+\end{itemize}
+All other error entries are zero. More precisely, before truncation,
+\begin{equation}
+  e^2=\frac{tM}{N}\sum_{r=1}^{k-1}\frac{k-r}{kN^r}
+       \le \frac{M}{N-1}\le\varepsilon^2/8.
+                                                                    \label{eq:walsh-error}
+\end{equation}
+Here $N\ge1+8M/\varepsilon^2$ since $\ell=16(q+\lceil p\rceil+4)$. The grid uses at most $(k-1)\ell$ bits. The entry cap is $M$. The error identity uses the full matrix before any truncation.
+
+\subsubsection*{Exact matrix rank}
+The two vector families give
+\begin{equation}
+ \operatorname{rank}Z=N^k-(N-t)^k.                                      \label{eq:walsh-rank}
+\end{equation}
+Indeed write $A_0=\operatorname{span}\{h_v:v\in S\}$ and $B_0=\operatorname{span}\{g_v:v\in S\}$. They pair nondegenerately by \eqref{eq:private}. As the character and coordinate systems each span $\mathbb R^N$, the full left span is the sum over positions of the subspaces having $A_0$ in that position and the full space elsewhere. The corresponding right span uses $B_0$. Decompose the ambient space on the left as $A_0\oplus B_0^\perp$ and on the right as $B_0\oplus A_0^\perp$. In the tensor powers each nonempty subset of positions carrying the first summand pairs perfectly with the same subset on the opposite side and is orthogonal to all other subsets. Only the empty subset is absent on each side. The absent summand has dimension $(N-t)^k$, proving \eqref{eq:walsh-rank}.
+
+\subsubsection*{Parameter choice}
+Write $W=\min(b,\log d)$. If $W\ge2\ell$, take $k=\lfloor W/(2\ell)\rfloor$. Then $D\le kN^k\le N^{2k}\le d$. Repeat the matrix on disjoint diagonal blocks to dimension $D\lceil d/D\rceil$, then take a principal $d$ by $d$ submatrix. Since $D\lceil d/D\rceil<2d$ and restriction only drops entries from the error, the squared relative error increases by at most a factor two. The rank is at most
+\[
+ \lceil d/D\rceil N^k\le 8d/k .
+\]
+Since $\ell=O(Q)$, this is $O(d/(1+W/Q))$. For $W<2\ell$ the exact diagonal already satisfies that asymptotic bound. This proves the upper estimate with $\min(b,\log d)$ replacing $\min(b,B_\infty+\log d)$. The exponential blocks in the proof of Theorem~\ref{thm:uniform} have individual entries bounded by $2^{K(t-1)}$ for their block length $t$ and step $K$, giving the estimate with $\min(b,B_\infty)$. Use the better of these two, since
+\[
+ \min(b,B_\infty+\log d)\le 2\max\{\min(b,B_\infty),\min(b,\log d)\}.
+\]
+This proves \eqref{eq:entry}.
+\end{proof}
+
+At fixed $q,\varepsilon>0$ and $b\gtrsim\log d$, raising the integer magnitude budget from $q-1$ to $q$ changes the order from $d$ to $d/\log d$. For matrices this is a $\log\log d+O(1)$ reduction in the \emph{logarithm} of the rank. The saved fraction of the log dimension tends to zero.
+
+\begin{corollary}[Approaching the modulus from below]\label{cor:gap}
+Retain the hypotheses of Theorem~\ref{thm:entry} at positive tolerance, except that the entry cap is now any real $R$ with $1\le R<M$. Let
+\[
+ \Delta=M-R,\qquad W=\min\{b,\log d,\log_+(1/\Delta)\}.
+\]
+Then $\pi\asymp_{s,\bar e} d/(1+W/Q)$.
+\end{corollary}
+\begin{proof}
+On the off-diagonal entries where $G\ne0$ one has $|L|\ge\Delta$, so $|Z|\le (M/\Delta)|L|$ there. Where $G=0$ the two magnitudes agree off the diagonal. The diagonal entries are bounded by $M$. Hence
+\[
+ h\le M+(M/\Delta)\varepsilon,\qquad
+ h\le M d^{s/2}.
+\]
+Put $J=\log_+(1/\Delta)$. The two estimates imply
+$\log_+ h\le q+\min(1+J,(s/2)\log d)$ and hence
+$\min(b,\log_+h)\le q+1+\max(1,s/2)W$. Apply
+Theorem~\ref{thm:uniform} and use $q\le Q$ for the lower bound.
+
+Use the notation of the Walsh construction. If $W<8\ell$ the exact diagonal suffices. Otherwise take $k=\lfloor W/(8\ell)\rfloor$ so that $D\le N^{2k}\le2^{W/4}$. Build the block matrix $Z_0$ and its truncation as before. The normalized error is at most $\sqrt{2M/(N-1)}\le\varepsilon/2$ with the stated choice $\ell=16u$. Here $N=2^\ell\ge1+8M/\varepsilon^2$. Keep its divisible error $G$ unchanged and instead use
+\[
+ Z=(1-2^{-v})Z_0,\qquad v=\lfloor W/2\rfloor.
+\]
+Then $M2^{-v}\ge\Delta$ and the grid uses at most $(k-1)\ell+v\le b$ bits. Every row of $Z_0$ has at most $D$ entries, each of magnitude at most $M$. The additional relative error is at most
+$2^{-v}M\sqrt D\le2^{1+q-3W/8}\le\varepsilon/2$.
+Scaling preserves rank, and $W\ge8\ell$ gives $k\ge W/(16\ell)$.
+The block rank bound $8d/k$ and $\ell=O(Q)$ prove the upper bound.
+\end{proof}
+
+For instance, the symmetric magnitude ceiling $M-2^{-b}$ has $W=\min(b,\log d)$. This observation concerns the absolute-value cap in the stated signed tensor model. A machine format with one-sided range, saturation or a different convention for its residues would require its own model.
+
+\subsection{Rank savings and bit savings on the same input}\label{sec:hundred}
+
+Here is an explicit family in which the rank falls by a factor exceeding $100$ with less than one percent relative error and entry cap exactly $M$. The gain in \emph{bits} is much smaller. No hardware measurement is involved.
+
+Choose $N=2^{qj}$, split the $qj$ bits into $q$ groups of $j$ bits each and take the set $S$ of words with every group nonzero. Then $t=(2^j-1)^q$. For $v\in S$ take the span of the $q$ words obtained by keeping one group of $v$ at a time and setting all others to zero. A nonzero vector in this span zeroes at least one group when added to $v$. Thus \eqref{eq:private} holds. This explicit choice can replace the existence argument for the following examples.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$M$ & $j$ & $k$ & grid bits & $e$ & $D/r$ & $\log D$ & $\log r$\\
+\midrule
+2   & 15 & 101 & 1500 & 0.007774 & 100.997 & 1521.658 & 1515.000\\
+16  &  5 & 114 & 2260 & 0.003650 & 100.404 & 2286.650 & 2280.000\\
+256 &  3 & 292 & 6984 & 0.002286 & 100.334 & 7014.649 & 7008.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $D=ktN^{k-1}$ and $r=N^k-(N-t)^k$ are exact, the grid uses $(k-1)qj$ bits and $e$ is given by \eqref{eq:walsh-error}. The table rounds log sizes and ratios. For the first row $r=2^{1515}-1$ and $D=101(2^{15}-1)2^{1500}$. It saves about $6.66$ bits of a $1521.66$-bit label, a ratio of about $1.0044$ in continuous log dimension. Rounding each log dimension up to a whole bit gives $1522$ versus $1515$ bits. The formulas are evaluated with integers and rational numbers. These astronomical matrices are never materialized.
+
+For a directly enumerable example, $M=2$, $j=2$, $k=3$ gives $D=144$, $r=63$, $e^2=9/32$ and four fractional bits. One can verify the small instance by forming all $144^2$ scalar products after clearing denominators and eliminating over the rationals. Its much larger error is important when interpreting the finite construction.
+
+\subsection{Rounding a matrix-vector product}\label{sec:codec}
+
+A second accounting is useful for the matrix-vector interpretation. Write the Walsh factors as matrices $Z=UV$, with rows of $U$ and columns of $V$ as in Section~\ref{sec:walsh}. For an integer vector $x$, the sender could transmit $y=(V/M)x$, a vector of $N^k$ signed sums since each entry of $V/M$ is $0$ or $\pm 1$. The receiver forms $MUy$, rounds each coordinate to the nearest integer and reduces modulo $M$.
+
+Each entry of $L$ has magnitude at most $1/N$. Therefore
+$\|Lx\|_\infty\le\|x\|_1/N$. As $Gx$ is divisible by $M$, the output equals $x\bmod M$ whenever $\|x\|_1<N/2$. If $\|x\|_1\le R$ then a simple fixed-width encoding of $y$ costs $N^k\lceil\log(2R+1)\rceil$ bits.
+
+For $M=2$, $S=V_{\mathrm{bin}}\setminus\{0\}$ with $V_{\mathrm{bin}}=\mathbb F_2^\ell$ and $C_v=\{0,v\}$, a binary input of weight $N/2+1$ can already break the guarantee for $N\ge4$, $k\ge2$. Choose a row at level 2 with first component zero and second component nonzero. Among level 1 columns with matching suffix, each nonzero first component gives $N/2$ second components with entry $+1/N$. Put ones in any $N/2+1$ of those positions and zero elsewhere. The selected row should be zero but rounds to one, with no tie.
+
+At $N=8,k=2$ there are $112$ binary coordinates. Weight at most three is guaranteed. The $64$ signed sums cost $192$ bits, while enumerating just the allowed binary inputs takes $18$ bits at fixed length. A weight-five input produces $5/8$ at a true zero. For the $M=2$ row of Section~\ref{sec:hundred}, $R=16383$ requires $15$ bits per signed sum. The dense binary length divided by that stream length is about $6.73$, solely on this sparse domain. A list of the nonzero positions is enormously smaller. No lossless compression of arbitrary dense binary inputs follows from the rank reduction.
+
+\section{One branch must pay across every cut}\label{sec:net}
+
+Let $V$ be the fixed set of $a$ recipients. A finite connected family $\mathcal H$ of permitted undirected edges, possibly hyperedges, has positive prices $\ell_E$. Every edge $E$ has at least two vertices. An edge with capacity $x_E=\log D_E$, $D_E$ a positive integer, supplies a common $D_E$-valued label at its incident vertices. An unused edge has $D_E=1$. An ordinary wire has just two endpoints.
+
+One branch is the tensor product of these edge tensors followed by arbitrary linear maps at the individual vertices. The target is a single label common to \emph{all} vertices. A representation may sum $m$ branches with different capacities and different local maps. Write
+\begin{align*}
+ h_U(x)&=\sum_{E:\ E\cap U\ne\varnothing,\ E\setminus U\ne\varnothing}x_E,
+ &\kappa(x)&=\min_{\varnothing\ne U\subsetneq V}h_U(x),\\
+ C(x)&=\sum_E \ell_E x_E,
+ &\Gamma&=\min_{x\ge0:\ \kappa(x)\ge1}C(x).
+\end{align*}
+The minimum defining $\Gamma$ uses real capacities. It is finite and positive. The branch cost is the price-weighted sum of its edge capacities and the cost of a representation is the \emph{maximum} branch cost. There are no free additional vertices in this definition.
+
+\begin{theorem}[Simultaneous cuts and a strong converse]\label{thm:branch}
+In \eqref{eq:model} with $AZ$ integral and $e<1$, if $Z$ is represented using $m$ branches of capacities $x^{(j)}$, then
+\begin{equation}
+ \sum_{j=1}^m 2^{\kappa(x^{(j)})}
+         \ \ge\ \frac{c_s\eta(q,e)}{b+q}\,d.                               \label{eq:sumcuts}
+\end{equation}
+In particular, one and the same branch has capacity across \emph{every} nontrivial cut at least
+\begin{equation}
+ T=\left[\log d-\log m-\log(1+b/q)
+                    +\log(c_s\eta(q,e)/q)\right]_+.                       \label{eq:threshold}
+\end{equation}
+Hence $C_{\max}\ge\Gamma T$. Allowing arbitrary $e\ge0$ in the decomposition, one has
+\begin{equation}
+ (1-e)_+ \le \left[
+       \frac{4\ln 2}{c_s}\,(1+b/q)\frac{m\,2^{C_{\max}/\Gamma}}{d}
+                \right]^{1/2}.                                            \label{eq:strong}
+\end{equation}
+In the ordinary norm setting of Theorem~\ref{thm:ordinary}, replace $\eta(q,e)/(b+q)$ in \eqref{eq:sumcuts} by $1-e^2$.
+\end{theorem}
+\begin{proof}
+Before the local maps, a cut flattening of a branch has rank $2^{h_U(x)}$. This follows by multiplying the ranks of the crossing edge diagonals, as all internal factors have rank one across the cut. Local maps cannot increase this rank. Expand each branch separately across its own minimizing cut. This is a partition-rank decomposition with at most the left side of \eqref{eq:sumcuts} terms. Apply Theorem~\ref{thm:main} or~\ref{thm:ordinary}. Taking a largest summand gives \eqref{eq:threshold}, since the summands already use the minimum over cuts. Homogeneity gives $C(x)\ge\Gamma\kappa(x)$.
+
+For $e<1$ and $q\ge1$, \eqref{eq:eta-explicit} implies
+\[
+ \frac{\eta(q,e)}{q}
+ \ge (1-e)\big(1-\log(1+\sqrt e)\big)
+ \ge \frac{(1-e)^2}{4\ln 2}.
+\]
+Use $-\ln(1-u)\ge u$ with $u=(1-\sqrt e)/2$. Insert this into \eqref{eq:sumcuts}. The case $e\ge1$ in \eqref{eq:strong} is immediate.
+\end{proof}
+
+For $q\ge2$ we have $\eta/q\ge(1-e^2)/2$ when $e<1$. This gives
+\[
+ (1-e^2)_+\le 2(1+b/q)m\,2^{C_{\max}/\Gamma}/(c_s d).
+\] In exact congruence ($L=0$), $Z=D_d-G$ is integral and one may take $b=0$ whatever the permitted budget. The branch lower bounds also apply to limits with fixed branch dimensions by the border statement.
+
+\subsection{A two-terminal formula with a bounded remainder}
+
+With just two recipients and an unrestricted price-free choice of local maps, partition rank is matrix rank. Let $r_*$ denote the smallest feasible rank. If a direct wire has unit price, the least possible maximum cost using at most $m$ branches is exactly
+\begin{equation}
+                 C^*=\log\left\lceil r_*/m\right\rceil .                 \label{eq:twosite}
+\end{equation}
+In fact, a branch of cost $C$ has rank at most $\lfloor 2^C\rfloor$, and any rank decomposition of a minimizing matrix can be divided into at most $m$ nonempty groups of at most $\lceil r_*/m\rceil$ rank-one terms. A group of $t$ terms is realized by a wire of dimension $t$. Only the total matrix is subject to grid and entry bounds. A different positive unit price multiplies the right side.
+
+For $0<\varepsilon\le\bar e<1$, $M=2^q$ with integer $q\ge1$, and an optional dyadic grid, set
+\[
+ U=\begin{cases}
+ \min(b,B) & \text{normalized size cap }2^B,\\
+ \min(b,B_\infty+\log d)& \text{entry cap }2^{B_\infty}\ge M,\\
+ \min(b,\log d,\log_+(1/(M-R))) & \text{entry cap }1\le R<M .
+ \end{cases}
+\]
+Theorems~\ref{thm:uniform} and~\ref{thm:entry} and Corollary~\ref{cor:gap} give
+\[
+ C^*=\big[\log d-\log m-\log(1+U/Q)\big]_++O_{\bar e}(1).
+\]
+At zero tolerance take $U/Q=0$. In particular an unbounded grid at fixed positive tolerance and fixed integer entry budget $B_\infty=q$ buys only $\log\log d+O(1)$ bits of saving for a single two-terminal branch. The formula charges a wire by the log of its dimension. A matrix-vector kernel moving a stream of fixed-width numbers would require an independent accounting of representation width and operations.
+
+\section{Exact wires and a precision construction}\label{sec:upper}
+
+We give two constructions. The first records the known exact asymptotic conversion of Vrana and Christandl \cite[Theorem 1]{VC}. We spell out an implementation using coordinate selections so that there is no hidden coefficient precision in this step. The second converts a large denominator into a rank-one approximation under the two error conventions.
+
+\begin{lemma}[Exact common label from wires]\label{lem:exact}
+Fix a connected resource family. For every nonnegative integer $k$, a common $2^k$-valued label can be made exactly with one branch costing
+$\Gamma k+O_{\mathcal H,\ell}(\sqrt k+1)$. Local maps may be taken to be coordinate selections and relabellings.
+\end{lemma}
+\begin{proof}
+Take a rational optimal vertex of the cut linear program. Such a vertex exists even for real prices because the constraints are rational and positive prices bound each variable on an optimal level set. Clear denominators with $p\ge1$ to get a fixed multihypergraph with $l$ edge copies, minimum cut $p$ and total unit-capacity price $p\Gamma$. The minimum cut is tight by scaling.
+
+Use the integer general-position orthogonal representation of the line graph from \cite[Theorem 3]{VC}. It gives vectors $c_e\in\mathbb Z^{l-p}$, orthogonal for disjoint edges, with any $l-p$ of them independent. At each vertex at least $p$ copies are incident by the singleton
+cut inequality. The missing copies therefore have independent vectors. When $l=p$ every copy is incident with every vertex. One such edge has price $\Gamma$ and can carry the label directly.
+
+Give each edge an index $i_e\in\{0,\ldots,N-1\}$. The vector $\sum_e c_e i_e$ takes only $O(N^{l-p})$ values, since
+the coordinates are integral and $O(N)$. Thus a fiber with right hand side $g$ has at least $cN^p$ points for a fixed $c>0$. Each point in that fiber is determined by its indices at any one vertex. Expand
+\[
+ P(i)=\left\|\sum_e c_e i_e-g\right\|_2^2=\sum_{v\in V}P_v(i_{E(v)}).
+\]
+Every nonzero cross term involves intersecting edges, so assign it to a common vertex, and assign all remaining terms locally as well. Each $P_v$ has integral values of absolute size $O(N^2)$.
+
+Take $t$ independent coordinates per edge and retain a most frequent tuple of the $a$ local sums $\sum_{\tau=1}^t P_v(i^{(\tau)}_{E(v)})$ amongst the $t$-fold fiber. Each vertex keeps precisely that local sum. Their total is zero. Hence every surviving edge assignment satisfies $P(i^{(\tau)})=0$ in \emph{every} coordinate by nonnegativity. Each vertex can identify the full assignment locally, since every
+coordinate belongs to the chosen fiber and the missing vectors are
+independent. Assignments with different full labels therefore have
+distinct local tuples at every vertex. This is a diagonal restriction of size at least
+\[
+ (cN^p)^t/(C tN^2)^a
+\]
+for a fixed $C$. Take $t=\lceil\sqrt{k}\rceil$ for $k\ge1$ and $N=2^u$ with $u=\lceil k/(pt)\rceil+A_0$ for a fixed
+positive integer $A_0$. The logarithm of the displayed bound is
+$ptu+t\log c-a\log(Ct)-2au$. Since $u\le t/p+1+A_0$,
+this exceeds $k$ for large $k$ if $pA_0+\log c>2a/p$. Trim to $2^k$ labels. Cost is $p\Gamma t u=\Gamma k+O(\sqrt k+1)$. Finitely many small $k$ can use a connected family with equal labels forced locally. For $k=0$ no wires are needed.
+\end{proof}
+
+\begin{lemma}[Rank-one construction]\label{lem:precision}
+For fixed $s$, let $r\ge1$ be an integer and $0<\varepsilon<1$. There is a set of $2^r$ distinct integers $v_i\in[0,H]$, with $\log H\le r+O_s(\sqrt r+1)$, such that
+\[
+ v_{i_1}+\cdots+v_{i_s}=s\,v_{i_{s+1}}
+       \quad\Longleftrightarrow\quad i_1=\cdots=i_{s+1}.
+\]
+Let $q\ge1$ and $K$ be integers with $K\ge\max(q,sr/2+\log(1/\varepsilon))$. Then a single rank-one tensor $Z$ realizes \eqref{eq:model} for $D_{2^r}$ with $M=2^q$ and $2^bZ$ integral for every integer $b\ge KsH$.
+\end{lemma}
+\begin{proof}
+For $s=1$ take $v_i=i-1$ for $1\le i\le 2^r$. Otherwise use the sphere construction of Behrend \cite{Behrend}. Set $j=\lceil\sqrt r\rceil+3$ and $D=\lceil(2^r(j+1))^{1/(j-2)}\rceil$.
+By counting the possible squared norms, some sphere in
+$\{0,\ldots,D-1\}^j$ contains at least
+\[
+ \frac{D^j}{j(D-1)^2+1}\ \ge\ \frac{D^{j-2}}{j+1}\ \ge\ 2^r
+\]
+points. Select $2^r$ of them and encode their coordinates as digits
+of integers in base $sD$. There are no carries in the equation. The average of vectors on the same sphere lies on that sphere only when all vectors agree. The range satisfies $\log H\le j\log(sD)=r+O_s(\sqrt r+1)$.
+
+Now put
+\[
+ Z_{i_1,\ldots,i_a}=2^{K w},\qquad
+ w=v_{i_1}+\cdots+v_{i_s}-s v_{i_a}.
+\]
+The exponent is a sum of local terms, so $Z$ has rank one. For $w=0$ it matches the target. Put $G=-Z$ on $w>0$ and $L=-Z$ on $w<0$, with zero elsewhere. Positive exponents give multiples of $2^q$, and all negative exponents give magnitudes at most $2^{-K}$. Thus $\|L\|_F/\sqrt{2^r}\le2^{sr/2-K}$. The most negative exponent is at least $-KsH$.
+\end{proof}
+
+This extends the two-site exponential example in \cite[example following the high-precision lower bound]{ATG} to any fixed arity. Both the fractional precision and the log of the largest coefficient can be exponential in the number of hidden bits.
+
+\section{The cost with two precision budgets}\label{sec:phase}
+
+Fix the recipients and resource family. Let $n\ge1$ be an integer counting label bits. The target $D_{2^n}$ is one common $n$-bit index. Impose at most $m_n\ge1$ branches, congruence modulus $2^{q_n}$ with integer $q_n\ge1$, a grid of step $2^{-b_n}$, and a cap of $2^{B_n}$. Here $B_n$ denotes the bit budget for whichever size constraint is specified. The default constraint is $\max_{\iota}|Z_{\iota}|\le2^{B_n}$. Both bit budgets $b_n,B_n$ are nonnegative integers and either may be infinite, meaning that constraint is absent. All constraints hold on the final $Z$. The norm tolerance is $0\le\varepsilon_n\le\bar e<1$. Let $C_n^*$ be the infimum, over feasible representations, of the maximum branch cost.
+On a fixed finite network this infimum is a minimum.
+Indeed, take one branch with every edge dimension equal to $2^n$.
+At each vertex retain only equal incident labels and output that common label.
+Connectivity forces all labels to agree.
+Below any fixed cost bound, positive prices bound the integer edge dimensions.
+With at most $m_n$ branches only finitely many costs are then possible. Counts $m_n$ are integers. Define
+\begin{align}
+ \lambda_n&=\log\left(1+\frac{\min(b_n,B_n)}{q_n+\log(1/\varepsilon_n)}\right)
+      \quad(\varepsilon_n>0),\qquad
+ \lambda_n=0\quad(\varepsilon_n=0),\nonumber\\
+ k_n&=[n-\log m_n-\lambda_n]_+.                                        \label{eq:kb}
+\end{align}
+An infinite saving allowance gives $k_n=0$. There is no growth hypothesis on any of the numerical parameters.
+
+\begin{theorem}[Precision, range and branch count]\label{thm:phase}
+Uniformly in the budgets, moduli, branch counts and tolerances above,
+\begin{equation}
+ \boxed{\displaystyle
+ \Gamma k_n-O(\log(n+1))\ \le\ C_n^*\ \le\ \Gamma k_n+O(\sqrt n).}        \label{eq:law}
+\end{equation}
+The constants may depend on the fixed network and $\bar e$. With the alternative cap $\|Z\|_F/\sqrt{2^n}\le 2^{B_n}$ the same formula holds, with lower-bound remainder $O(1)$. If the divisible error is forbidden, use $\lambda_n=0$ throughout.
+\end{theorem}
+
+\begin{proof}
+Suppress subscripts. At positive tolerance put $p=\log(1/\varepsilon)$ and $Q=q+p$. An entry bound $2^B$ implies $h\le 2^{B+sn/2}$. Thus Theorem~\ref{thm:uniform} applies with $B+sn/2$ in place of $B$. This can increase $\lambda_n$ by at most $\log(1+sn/2)$ since $Q\ge1$. For the alternative cap no adjustment is necessary. At zero tolerance apply the zero-error conclusion directly. With $G=0$ use Theorem~\ref{thm:ordinary}. In each case take logs and use the branch argument of Section~\ref{sec:net}.
+
+For the upper bound use $h_0=\min(n,\lfloor\log m\rfloor)$ bits as a branch identifier. Each site embeds that fixed prefix in a given branch. When $\varepsilon>0$ put
+\[
+ K=\max\{q,\lceil sn/2+p\rceil\}.
+\]
+Choose $0\le r\le n-h_0$ as large as possible so that the construction in Lemma~\ref{lem:precision} satisfies $2KsH_{\mathrm{set}}\le\min(b,B)$, writing $H_{\mathrm{set}}$ for the largest integer in that lemma. The option $r=0$ is always free. When the smaller budget is infinite choose $r=n-h_0$. The extra factor two ensures the alternative cap as well, since the normalized size of the gadget is at most $2^{KsH_{\mathrm{set}}+sr/2}$ and $H_{\mathrm{set}}\ge 2^r-1$. We have
+\[
+  r\ \ge\ \min(n-h_0,\lambda_n)-O_s(\sqrt n).
+\]
+Indeed $K/Q\le 2+sn/2$ and $\log(sH_{\mathrm{set}})\le r+O_s(\sqrt n)$ for $1\le r\le n$. When $1\le\lambda_n<\infty$ the smaller budget is at least $Q2^{\lambda_n-1}$. Subtracting a sufficiently large multiple of $\sqrt n$ from $\min(n-h_0,\lambda_n)$, rounding down and clipping at zero therefore suffices. With zero error or $G=0$ simply use $r=0$.
+
+Use Lemma~\ref{lem:exact} for the remaining $k=n-h_0-r$ bits. Each of the $2^{h_0}\le m$ branches uses the exact diagonal on $k$
+bits. Tensor this diagonal with the rank-one construction on $r$ bits
+by appending one local vector at each site, and insert the prescribed
+common prefix. For $r=0$ use the scalar one. The congruence errors remain divisible, and neither grid nor magnitude budget changes. Tensoring with the exact diagonal preserves relative norm error. Summing over prefixes preserves it again because both the errors and targets of different branches have disjoint supports. The resulting cost is at most $\Gamma k+O(\sqrt{k}+1)$, which suffices since $k\le k_n+O_s(\sqrt n)$ and $k\le n$.
+\end{proof}
+
+If $\lambda_n/n\to\alpha$ and $\log m_n/n\to\beta$, the normalized cost tends to $\Gamma(1-\alpha-\beta)_+$. Zero limiting normalized cost means $o(n)$ cost. A positive cost can persist at every finite length.
+
+\subsubsection*{What this quantifies}
+At fixed $q$, fixed tolerated error strictly between zero and one and subexponentially many branches, saving a fraction $\xi>0$ of the asymptotic cost requires both $b_n$ and $B_n$ to be at least $2^{\xi n-o(n)}$ when those budgets are imposed. The number of \emph{bits} needed grows exponentially, so the allowed magnitude grows doubly exponentially. Conversely, the two budgets suffice to first order. Exponentially many branches are a different way of paying for the saving. Neither a branch count nor a coefficient of unbounded size is a free physical operation.
+
+\section{Relays and geometry}\label{sec:relays}
+
+For ordinary undirected wires the price has a useful metric interpretation. Let $S$ consist of the $a$ recipients, all other vertices being relays with a one-dimensional output. For a fixed finite connected graph with positive edge lengths use the shortest-path metric $d_S$ on $S$. In a metric space with arbitrary additional relay locations and all pair wires allowed, simply use the original distance. Write $\Gamma_S$ for the complete-graph value of $\Gamma$ on $S$ with these distances.
+
+\begin{corollary}[Relays]\label{cor:relay}
+Theorems~\ref{thm:branch} and~\ref{thm:phase} hold with $\Gamma_S$ and with $\kappa$ the minimum over cuts separating recipients, even if different branches use different finite sets of auxiliary relay locations.
+With unrestricted relay locations, $C_n^*$ takes the infimum also over those choices. For $a\ge3$, $2\Gamma_S$ equals the metric travelling salesman subtour linear programming value.
+\end{corollary}
+
+The last identification and the redundancy of Steiner vertices in the cut linear program follow from the parsimonious property of Goemans and Bertsimas \cite{GB}. We include the cost argument to clarify exactly how relays enter the tensor result.
+
+\begin{proof}
+For each branch and any cut separating recipients, grouping the relay maps with their respective sides still gives the same flattening rank bound. Thus the partition-rank argument is unchanged. It remains to prove that every branch costs at least $\Gamma_S$ times its terminal minimum cut.
+
+Fix a root terminal $o$. The dual of the complete-graph cut linear program has weights $y_U\ge0$ on nonempty $U\subseteq S\setminus\{o\}$, maximizing $\sum_U y_U$ subject to $\sum_{U\text{ separating }i,j} y_U\le d_S(i,j)$. Among optimal dual weights maximize $\sum_U |U|^2y_U$. An overlapping incomparable pair can be uncrossed, transferring the smaller weight from both sets to their intersection and union. For sets $U,W$ and transferred weight $\theta$, only the distances
+between $U\setminus W$ and $W\setminus U$ change, decreasing by $2\theta$.
+The objective stays fixed and the secondary objective increases by
+$2\theta|U\setminus W||W\setminus U|>0$. Thus the positive sets form a laminar family.
+
+They define a finite metric tree. Connect each positive set to its least strict superset in the family augmented by $S$, with edge length $y_U$. Place each terminal at its least containing set. The induced terminal distances are at most $d_S$, and each open tree edge separates terminals. The total length is $\Gamma_S$ by linear programming duality.
+
+Extend the terminal map into the tree one relay at a time with no increase of distances, using the ambient or graph metric. For a new relay, the closed balls about the existing images with radii equal to the corresponding distances from the relay intersect pairwise. A finite family of pairwise intersecting closed subtrees has a common point. Indeed root the tree and choose, among the nearest points of each subtree to the root, one farthest from the root. On a path from the root to a pairwise intersection this point belongs to the other subtree as well. Map the relay to such a common point.
+
+Each wire pays at least its image length times its capacity. Integrate the crossing capacities along the open tree edges, ignoring the finitely many images of vertices. Every resulting cut separates terminals. This proves the required inequality. Conversely, a direct terminal wire can be routed along a shortest path by imposing equality on its two adjacent indices at each internal vertex. Different paths use separate tensor factors. This implements the upper bound, and direct wires already exist in the ambient metric case.
+\end{proof}
+
+\subsection*{A relay infimum need not be attained}
+Take three terminals at mutual distance two and countably many other
+points $r_j$, $j\ge1$, also at mutual distance two. Give $r_j$ distance
+$1+1/j$ to each terminal. These distances define a metric since every
+nonzero distance lies in $(1,2]$. Use one branch, $q_n=1$,
+$b_n=B_n=0$, the entrywise cap and $\varepsilon_n=0$. The congruence
+forces $Z$ to vanish off the diagonal and to have diagonal entries
+$\pm1$. Each terminal flattening therefore has rank $2^n$.
+
+The sum of capacities incident to each terminal is at least $n$.
+Adding the three inequalities counts each direct wire twice and each
+terminal-to-relay wire once. The cost is thus at least $3n$, strictly
+more if any wire incident to a relay has positive capacity. Equality
+using only direct wires would require capacity $n/2$ on each pair.
+For odd $n$ this is impossible because the product of the wire
+dimensions on a pair must be an integer. Yet the star centered at
+$r_j$ with dimension $2^n$ on each arm realizes the exact diagonal when
+the relay tests equality of the three labels. Its cost is
+$3n(1+1/j)$. Thus for odd $n$ the infimum $3n$ is unattained.
+
+\subsection{Two planar examples}
+
+For Euclidean sites let $\Delta(S)$ be the half-perimeter of the convex hull, with a segment valued at its length. Always $\Gamma_S\ge\Delta(S)$. For a direction, integrate the cut constraint for thresholds between the extreme projections. Each wire contributes its absolute projected length. Integrating in angle from $0$ to $\pi$ and dividing by two gives the assertion by the planar perimeter formula. Indeed, around the boundary
+of a convex polygon the total absolute projection of the edges equals
+twice the width, as the two boundary chains between the extreme points
+are monotone in the projection. Integration gives the perimeter as the
+angular integral of width. The segment case follows directly. Equality holds for points in convex position by a half-capacity boundary cycle. Interior recipients can make the ratio arbitrarily large.
+
+\subsubsection*{A unit equilateral triangle and its center}
+The three corners cost $3/2$ per bit. Add the center as a fourth recipient. Give all six edges capacity $1/3$. The singleton cuts have capacity one and the two-versus-two cuts have capacity $4/3$. A dual optimum assigns $1/2$ to each corner singleton and $1/\sqrt3-1/2$ to the center singleton, orienting cuts away from the root if necessary. This gives
+$\Gamma_S=1+1/\sqrt3>3/2$. If the center is only a relay, the price stays $3/2$.
+
+\subsubsection*{An even $u$ by $u$ unit grid}
+The half-perimeter is $2(u-1)$. Assign weight $1/2$ to every singleton cut. The minimum distance one makes these dual weights feasible. Reserve the first column except its top vertex. Starting there at
+the top left, traverse columns $2$ through $u$ in alternating directions
+on successive rows, stepping down at each row end. As $u$ is even, the
+last row ends in column $2$. Return up the first column. The resulting
+Hamiltonian cycle of unit steps with capacity $1/2$ on each edge gives
+the matching upper bound. Thus
+\[
+ \Gamma_S=u^2/2,\qquad \frac{\Gamma_S}{\Delta(S)}=\frac{u^2}{4(u-1)}.
+\]
+For example, let $u=512$, $n=1024$, $m=2^{64}$, $q=8$, $b=10$ and $e\le0.01$. Using $s=u^2-1$ and
+$\eta\ge0.99(8-\log(1.1))$ in \eqref{eq:threshold} gives
+\[
+ T\ \ge\ 960+\log\left(
+ \frac{\ln(3/2)\cdot0.99(8-\log(1.1))}{18\,\mathrm e^2(512^2-1)}
+ \right)>936.60 .
+\]
+To certify the decimal, bound $\ln(3/2)$ below by
+$2\sum_{j=0}^3 5^{-2j-1}/(2j+1)$ using the series for
+$\ln((1+x)/(1-x))$ at $x=1/5$. Bound $\mathrm e$ above by
+$\sum_{j=0}^9 1/j!+11/(10\cdot10!)$ using a geometric tail, and use
+$\log(1.1)<69/500$ since $11^{500}<2^{69}10^{500}$.
+With these substitutions the argument $x$ of the outer logarithm
+satisfies $2^{117}x^5>1$ by integer arithmetic.
+The capacity bound holds on every terminal cut of one branch, whose cost exceeds
+$117.30\,n\Delta(S)$ by the displayed grid ratio.
+
+\section{Scope and open questions}
+A shared choice among $2^n$ labels has $n$ bits of log dimension.
+The network model charges the largest branch cost and leaves local
+linear maps unpriced. Transporting a dense vector of $2^n$ independent
+entries raises separate questions of encoding and arithmetic precision,
+as the rounding example in Section~\ref{sec:codec} illustrates.
+
+Three quantitative issues remain. The normalized bound loses a factor
+of $s$ in the lower estimate. The Walsh lift controls partition rank,
+leaving open the corresponding size of ordinary tensor rank in higher
+arity. Finally, the network upper bound has a square-root remainder.
+Improving that remainder would require tighter control of the exact
+restriction or the rank-one construction in the parameter range where
+it contributes. For products of labels shared on different sets,
+restriction to a smaller diagonal can increase the relative Frobenius
+error. A simultaneous cut statement for such targets would need to
+account for that increase.
+\begin{thebibliography}{99}
+\normalsize
+\bibitem{Behrend}
+F. A. Behrend.
+On sets of integers which contain no three terms in arithmetical progression.
+\emph{Proc. Natl. Acad. Sci. USA} 32 (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
+\bibitem{BC}
+J.-B. Bost and H. Chen.
+Concerning the semistability of tensor products in Arakelov geometry.
+\href{https://arxiv.org/abs/1203.0216}{arXiv:1203.0216}.
+
+\bibitem{Feng}
+P. Feng. Arithmetic tensor geometry and the cost of sharing information.
+\href{https://arxiv.org/abs/2612.21913}{arXiv:2612.21913}.
+
+\bibitem{GB}
+M. X. Goemans and D. J. Bertsimas.
+Survivable networks, linear programming relaxations and the parsimonious property.
+\emph{Mathematical Programming} 60 (1993), 145--166.
+\href{https://web.mit.edu/dbertsim/www/papers/ApproximationAlgorithms/Survivable\%20networks\%2C\%20LP\%20relaxations\%20and\%20the\%20parsimonious\%20property.pdf}{Author copy}.
+
+\bibitem{Naslund}
+E. Naslund.
+The partition rank of a tensor and $k$-right corners in $\mathbb F_q^n$.
+\href{https://arxiv.org/abs/1701.04475}{arXiv:1701.04475}.
+
+\bibitem{ATG}
+OpenAI. Arithmetic tensor geometry. 11 December 2026 edition.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Versioned manuscript source}.
+
+\bibitem{Peng}
+X. Peng. Restricted partition rank of products of diagonal tensors.
+\href{https://hexagonmath.org/pdf/2611.01470v1}{Hexagon 2611.01470v1}.
+
+\bibitem{VC}
+P. Vrana and M. Christandl.
+Entanglement distillation from Greenberger--Horne--Zeilinger shares.
+\href{https://arxiv.org/abs/1603.03964}{arXiv:1603.03964}.
+\end{thebibliography}
+
+\end{document}

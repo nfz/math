@@ -1,0 +1,763 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The second-order cost of exact sampling with input preview},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Exact sampling with input preview]%
+  {The second-order cost of exact sampling with input preview}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\DeclareMathSizes{9}{10}{7}{5}
+\begin{document}
+\begin{abstract}
+A sampler receives a sequence of row indices and must realize the
+corresponding product law from a single independent seed. How much
+entropy does it save to announce all indices in advance? Write \(h\)
+for the largest row entropy and \(a,b\) for the extreme standard
+deviations of self-information among the maximizing rows. With
+sequential announcements, the minimum seed entropy exceeds \(nh\)
+by \((b-a)\sqrt{2n/\pi}+o(\sqrt n)\) bits. Announcing the entire
+sequence at the outset halves the coefficient. Every prescribed
+schedule with sublinear maximum lookahead retains the sequential
+coefficient. The proof integrates optimal tail probabilities and
+uses a discrete comparison with a nonlinear heat equation. It
+includes zero variances and rows of strictly smaller entropy.
+For rational tables we also realize the two coefficients in a game
+whose optimal probability of winning every round is one half.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Exact sampling with input preview}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\on}{\mathrm{seq}}
+\newcommand{\pv}{\mathrm{full}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal T}
+
+\section{Introduction}
+
+Suppose two distributions each have entropy four bits. One assigns
+mass \(1/8\) to each of four outcomes and \(1/32\) to each of sixteen
+others. The second assigns mass \(1/4\) to each of two outcomes and
+\(1/64\) to each of thirty-two others. A sampler must handle any
+sequence of requests for these two distributions. For every fixed
+sequence, the requested \(n\) independent draws have entropy \(4n\).
+Yet a single source of randomness that serves every sequence needs
+more entropy. At four rounds its minimum is \(16+19/16\) bits if
+requests arrive one at a time, and \(16+9/8\) bits if all requests
+arrive before the first draw. We will compute the leading term of
+this difference for general finite tables.
+
+\subsection{Information available to the sampler}
+Let \(W=(W_i(y))\) be a fixed finite stochastic matrix.
+The request at position \(j\) is a row index \(i_j\). A prescribed
+schedule \(r=(r_1,\ldots,r_n)\), with \(1\le r_j\le j\), announces
+\(i_j\) immediately before output \(r_j\). Indices announced at the
+same time arrive together. The schedule is known in advance and
+does not depend on the input or on the outputs. The sampler draws
+a discrete seed \(Z\) before any announcement, independently of the
+input. Thereafter it uses deterministic functions of the seed,
+all announcements so far and previous outputs. We require
+\begin{equation}\label{eq:law}
+ \Pr\{Y_1=y_1,\ldots,Y_n=y_n\}
+       =\prod_{j=1}^n W_{i_j}(y_j)
+ \quad\text{for every fixed input word }(i_1,\ldots,i_n).
+\end{equation}
+Let \(C_n(r)\) be the minimum Shannon entropy of \(Z\), in bits.
+There are finitely many deterministic response plans. Combining
+seeds with the same plan can only decrease entropy. Independent
+draws prepared for each row and time give a feasible finite seed,
+so compactness and continuity yield the minimum.
+
+For \(Y\) distributed according to row \(i\), write
+\[
+ I_i=-\log_2 W_i(Y),\qquad h_i=\E I_i,\qquad
+ s_i^2=\Var(I_i).
+\]
+Only positive cells occur in \(I_i\). Define
+\[
+ h=\max_i h_i,\qquad \M=\{i:h_i=h\},\qquad
+ a=\min_{i\in\M}s_i,\qquad b=\max_{i\in\M}s_i .
+\]
+Using one maximizing row throughout shows \(C_n(r)\ge nh\).
+
+\begin{mainthm}
+For any sequence of schedules with maximum lookahead
+\(w_n=\max_j(j-r_j)=o(n)\),
+\begin{equation}\label{eq:seq}
+ C_n(r)=nh+(b-a)\sqrt{2n/\pi}+o(\sqrt n).
+\end{equation}
+This includes sequential announcements \(r_j=j\).
+With full preview \(r_j=1\) for every \(j\),
+\begin{equation}\label{eq:preview}
+ C_n^{\pv}=nh+(b-a)\sqrt{n/(2\pi)}+o(\sqrt n).
+\end{equation}
+\end{mainthm}
+
+When \(b>a\) the ratio of the two excesses over \(nh\) tends to
+two. If \(a=b\), the expansions give a vanishing square-root
+coefficient. Even in this case the finite costs can differ.
+The theorem leaves intermediate schedules with lookahead
+proportional to \(n\) open.
+
+\subsection{Why the coefficients differ}
+Full preview gives a minimum-entropy coupling problem across all
+input words. Information spectrum bounds and greedy couplings
+for such problems are developed in \cite{compton,sy}.
+Sequential announcements require that the responses agree up
+to each common history. We use a response tree as in \cite{cui}
+and give the finite argument below for arbitrary schedules.
+
+The key quantity is the largest attainable upper tail of path
+information at each threshold. Under full preview each test of
+this tail fixes an input word. In the sequential case a test may
+select a row of high variance while below the threshold and a row
+of low variance once above it. The resulting limiting profile
+appears in the theory of sublinear expectations \cite{peng}.
+For positive \(a\), our comparison function is the explicit
+one-sided solution of Peng and Zhou \cite[Theorem~2]{pz}.
+We prove the comparison directly to handle rows with negative
+centered means, the endpoint \(a=0\), and distributions of sums
+over growing blocks. The entropy coefficients come from integrating
+both sides of the resulting profiles.
+
+\section{From a seed to a family of tail probabilities}\label{sec:tree}
+
+Unfold the schedule into a finite tree. At an announcement node
+the branches are the possible tuples of announced indices. At an
+output node the branches are the possible outputs. Give the root
+mass one. Copy a node's mass to each announcement branch and
+split it at an output node according to the current row of \(W\).
+Call these masses \(q_v\). Each is the mass of seeds reproducing
+the indicated outputs when supplied with the indicated announcements.
+Indeed, complete the announcements to any fixed word and marginalize
+\eqref{eq:law} over the remaining outputs. The prefix is independent
+of the chosen completion by the schedule. Conversely the resulting
+leaf masses imply \eqref{eq:law}.
+
+A \emph{test} \(\sigma\) keeps one branch at every announcement
+node and all branches at every output node. Its decisions can depend
+on the entire past. On its retained leaves \(L_\sigma\) the masses
+sum to one. A deterministic plan makes the complementary choices,
+keeping all announcements and one output at each output node.
+Every plan meets every test in exactly one leaf.
+
+Let \(I_\sigma\) be \(-\log_2 q_\ell\) on a random retained leaf of
+positive mass \(q_\ell\). Set
+\[
+ T(t)=\max_\sigma\Pr\{I_\sigma\ge t\},
+ \qquad D=\int_0^\infty T(t)\dd t .
+\]
+The maximizing test may change with \(t\). This is essential.
+For example, in the opening pair each individual test has expected
+path information \(4n\) by conditional expectation.
+
+\begin{lemma}\label{lem:finite}
+For every finite schedule,
+\[
+ D\le C_n(r)\le D+\log_2 e.
+\]
+If the distinct positive leaf masses in descending order have
+integer ratios between consecutive terms, then \(C_n(r)=D\).
+\end{lemma}
+
+\begin{proof}
+Write \(p_z=\Pr\{Z=z\}\). Against any test, the leaf reached by
+seed \(z\) has mass at least \(p_z\). Thus the tail of
+\(-\log_2 p_Z\) dominates every test tail, giving the lower bound.
+
+For the upper bound, start with residual masses \(q_v\). At each
+iteration put the residual leaf masses at the leaves as capacities.
+Propagate capacities toward the root by taking a maximum at outputs
+and a minimum at announcements. The root capacity \(g\) is positive
+whenever the residual root mass is positive, by the split and copy
+rules. A plan choosing maximizing outputs can be removed with weight
+\(g\). Subtract \(g\) at every node of this plan. This preserves both
+rules, keeps all residuals nonnegative and exhausts at least one
+positive leaf, as seen by following minimizing announcements within
+the plan. The weights are nonincreasing by monotonicity of the
+capacity recursion. They sum to one after finitely many iterations.
+
+For \(0<u\le1\), stop just before the first removal of weight
+\(g\le u\). The residual root mass is the probability that the
+constructed seed has weight at most \(u\). If there is no such
+removal this probability is zero. Otherwise a test following
+minimizing announcements has every residual leaf mass at most \(g\).
+The residual root mass is therefore at most
+\[
+ \max_\sigma\sum_{\ell\in L_\sigma}\min(q_\ell,u)
+       =\max_\sigma \E\min(1,u2^{I_\sigma}).
+\]
+The nonincreasing left-continuous step function \(T\) is the
+inclusive tail of a finite random variable \(J\).
+Since \(J\) stochastically dominates every \(I_\sigma\), the last
+display is bounded by \(\E\min(1,u2^J)\). For \(u=2^{-t}\) this
+is \(\Pr\{J+E\ge t\}\), where \(E\) is independent and has tail
+\(2^{-s}\) for \(s\ge0\). Integration gives the upper bound
+\(D+1/\ln 2\).
+
+For the assertion about integer ratios, fix a prospective weight
+\(d>0\). The maximum number \(K_d\) of plans of this weight that
+fit in the original tree, allowing repetitions, is
+\[
+ K_d=\min_\sigma\sum_{\ell\in L_\sigma}\lfloor q_\ell/d\rfloor .
+\]
+Indeed the integer leaf capacities add at outputs. At announcements
+one takes the minimum, pairing lists of subplans across the branches
+after truncating to their common length. This also constructs any
+smaller number of plans.
+
+Process the distinct positive masses from largest to smallest.
+At level \(d\), all previous plan weights were multiples of \(d\).
+If their total was \(s\), each test's sum of floors has fallen by
+exactly \(s/d\), since each removed plan met it once. Pack the
+remaining \(K_d-s/d\) plans of weight \(d\). The cumulative assigned
+mass is now
+\[
+ dK_d=\min_\sigma\sum_{\ell\in L_\sigma}
+ q_\ell\ind_{\{q_\ell\ge d\}}
+ =1-\max_\sigma\Pr\{I_\sigma>-\log_2 d\}.
+\]
+The smallest level exhausts the root. The displayed cumulative
+masses give precisely the law of \(J\) for the seed information,
+including atoms at the thresholds, as the family of tests is finite.
+\end{proof}
+
+\subsection{Centering the information}
+Put \(X_i=I_i-h\), \(\mu_i=\E X_i=h_i-h\), and let \(S_n\)
+denote the sum of the successive increments under a test. Each
+increment, conditionally on past outputs, has law \(X_i\) for
+the selected row \(i\). In particular \(I_\sigma=nh+S_n\). Define
+\[
+ F_n^r(z)=\max_\sigma\Pr_\sigma\{S_n\ge z\sqrt n\}.
+\]
+We omit the superscript when the schedule is understood. Subtracting each
+conditional mean gives martingale differences. Let \(M_n\) denote
+their sum. Since \(S_n\le M_n\) and
+\(\E M_n^2\le nV\), where \(V=\max_i s_i^2\), Chebyshev's
+inequality gives
+\begin{equation}\label{eq:dom}
+ F_n(z)\le\min(1,V/z^2)\quad(z>0),\qquad
+ 1-F_n(z)\le\min(1,V/z^2)\quad(z<0).
+\end{equation}
+For the second bound use a single row from \(\M\) throughout.
+By Lemma~\ref{lem:finite},
+\begin{equation}\label{eq:integrate}
+ \frac{C_n(r)-nh}{\sqrt n}
+ =\int_0^\infty F_n(z)\dd z
+  -\int_{-\infty}^0(1-F_n(z))\dd z + O(n^{-1/2}).
+\end{equation}
+Indeed \(F_n(z)=1\) below \(-h\sqrt n\). The bounds
+\eqref{eq:dom} allow separate dominated convergence on both half-lines.
+
+\begin{proposition}\label{prop:flat}
+If \(b=0\), the excess \(C_n(r)-nh\) is bounded uniformly in
+\(n\) and the schedule.
+\end{proposition}
+\begin{proof}
+Every maximizing row has \(X_i=0\) almost surely. For each other
+row the derivative at zero of \(\E e^{\lambda X_i}\) is strictly
+negative. Finiteness permits one \(\lambda>0\) for which all these
+expectations are at most one. Conditional iteration gives
+\(\E_\sigma e^{\lambda S_n}\le1\) for every test. The upper tail
+at any excess \(u>0\) is at most \(e^{-\lambda u}\). The nonpositive
+thresholds can all be met with certainty. Integrating in bits gives
+\(0\le C_n(r)-nh\le 1/\lambda+\log_2 e\).
+\end{proof}
+
+\section{Full preview}\label{sec:full}
+
+Assume henceforth that \(b>0\). Write \(\Phi\) and \(\phi\)
+for the standard normal distribution function and density. We
+use \(\Phi(-u/0)=0\) for \(u>0\).
+
+\begin{proposition}\label{prop:full}
+For \(u>0\) the limiting probabilities with full preview satisfy
+\[
+ \lim_n F_n^{\pv}(u)=\Phi(-u/b),\qquad
+ \lim_n (1-F_n^{\pv}(-u))=\Phi(-u/a).
+\]
+\end{proposition}
+\begin{proof}
+A test selects the whole word before observing any output.
+The increments are independent. Fix a threshold \(z\ne0\) and
+take maximizing words on a subsequence attaining the limit superior
+of their hit probabilities. Write \(N_i\) for their row counts.
+By further extraction suppose that \(N_i/n\to p_i\) and
+\(-\sum_i N_i\mu_i/\sqrt n\to d\in[0,\infty]\).
+If \(d=\infty\), the variance bound \(nV\) forces the hit
+probabilities to zero.
+
+For \(d<\infty\), only \(O(\sqrt n)\) positions can use rows outside
+\(\M\), by the fixed positive entropy gaps. For each \(p_i>0\)
+the ordinary central limit theorem applies to the centered sum for
+that row. A group with \(p_i=0\) contributes vanishing variance
+after division by \(\sqrt n\). Independence of the groups gives
+\[
+ S_n/\sqrt n\ \Longrightarrow\ sG-d,\qquad
+ s^2=\sum_{i\in\M}p_i s_i^2\in[a^2,b^2],\quad G\sim N(0,1).
+\]
+If \(s>0\), the limiting probability \(\Phi(-(z+d)/s)\) is at most
+\(\Phi(-z/b)\) for \(z>0\), and at most \(\Phi(-z/a)\) for \(z<0\),
+with the latter bound interpreted as one when \(a=0\).
+When \(s=0\) the positive threshold probability tends to zero and
+the bound one suffices on the negative side, even at \(z=-d\).
+Constant words attaining \(b\) or \(a\), respectively, reach the
+bounds by the usual central limit theorem or a deterministic zero sum.
+\end{proof}
+
+\section{Sequential announcements}\label{sec:seq}
+
+For a signed surplus \(x\) above a fixed target, the probability of
+success with \(m\) draws left satisfies the recursion
+\begin{equation}\label{eq:bell}
+ f_0(x)=\ind_{\{x\ge0\}},\qquad
+ f_{m+1}(x)=(\T f_m)(x),\qquad
+ (\T v)(x)=\max_i\E v(x+X_i).
+\end{equation}
+The test sees the entire past. Since all future choices are available
+at each stage, backward induction gives \eqref{eq:bell} even when
+distinct outputs have the same information. In particular
+\(F_n^{\on}(z)=f_n(-z\sqrt n)\).
+
+\begin{proposition}\label{prop:seq}
+For \(u>0\),
+\begin{align*}
+ \lim_n F_n^{\on}(u)&=\frac{2b}{a+b}\Phi(-u/b),\\
+ \lim_n (1-F_n^{\on}(-u))&=\frac{2a}{a+b}\Phi(-u/a).
+\end{align*}
+The same limits hold for a family of recursions in which, at horizon
+\(n\), all choices have mean zero, the extreme standard deviations
+are fixed at \(a,b\), and the fourth moments are bounded by a common
+constant. The finite set of choices may then depend on \(n\).
+\end{proposition}
+
+\begin{proof}
+We first consider \(a>0\). For \(t>0\) set \(U(t,x)=g(x/\sqrt t)\),
+where
+\begin{equation}\label{eq:g}
+ g(v)=
+ \begin{cases}
+  \dfrac{2b}{a+b}\Phi(v/b),&v\le0,\\[4pt]
+  1-\dfrac{2a}{a+b}\Phi(-v/a),&v>0.
+ \end{cases}
+\end{equation}
+For \(\rho=b\) on the left and \(\rho=a\) on the right,
+\[
+ g'(v)=\frac{2}{a+b}\phi(v/\rho),\qquad
+ g''(v)=-\frac{v}{\rho^2}g'(v).
+\]
+The values and first two derivatives agree at zero. The second
+derivative is globally Lipschitz because the one-sided third
+derivatives are bounded. Convexity on the left and concavity on
+the right give the equation
+\begin{equation}\label{eq:pde}
+ U_t=\tfrac12\max_{\rho\in\{a,b\}}\rho^2 U_{xx}.
+\end{equation}
+
+\smallskip
+\noindent\emph{One step of the recursion.}
+For \(t\ge1\) we claim the uniform estimate
+\begin{equation}\label{eq:local}
+ \big|(\T U(t,\cdot))(x)-U(t+1,x)\big|\le K t^{-3/2}.
+\end{equation}
+Indeed, with derivatives evaluated at \((t,x)\),
+\[
+ \E U(t,x+X_i)=U+\mu_i U_x+
+             \tfrac12\E[X_i^2]U_{xx}+O(t^{-3/2}).
+\]
+The Lipschitz constant of \(U_{xx}\) is \(O(t^{-3/2})\), and
+the error uses only a uniform bound on third absolute moments.
+Maximizing over the mean-zero rows gives \(U+U_t+O(t^{-3/2})\)
+by \eqref{eq:pde}. For \(v=x/\sqrt t\),
+\(U_{tt}=(3vg'(v)+v^2g''(v))/(4t^2)\) is uniformly \(O(t^{-2})\),
+so the time expansion costs less than the claimed error.
+
+If there are rows with negative means, let
+\(\eta=\min_{i\notin\M}(-\mu_i)>0\). Relative to the maximizing
+quadratic term from a centered row, a negative-mean row contributes
+at most
+\[
+ -\eta U_x+K_1|U_{xx}|+O(t^{-3/2}).
+\]
+In \(|x|\le\epsilon t\) the ratio
+\(|U_{xx}|/U_x=|x|/(\rho^2t)\le\epsilon/a^2\).
+Take \(\epsilon>0\) small enough to absorb the curvature term.
+Outside this region both derivatives decay exponentially in \(t\)
+by the Gaussian formulas. This proves \eqref{eq:local}.
+For a changing family of centered choices the entire drift argument
+is unnecessary, and \(K\) is uniform by the fourth moment assumption.
+
+\smallskip
+\noindent\emph{The discontinuous starting value.}
+Choose \(t_0=n^{1/2}\) and \(L=n^{1/3}\). Since \(L/\sqrt{t_0}\to
+\infty\), there is a \(\delta_n\to0\) such that
+\[
+ U(t_0,x-L)-\delta_n\le f_0(x)\le U(t_0,x+L)+\delta_n
+ \quad\text{for all }x.
+\]
+The operator \(\T\) preserves order and commutes with translations
+of the argument and addition of constants. Applying \eqref{eq:local}
+at each step shows that \(f_n(x)\) lies between the same two shifted
+functions at time \(t_0+n\), up to error
+\[
+ \delta_n+K\sum_{j=0}^{n-1}(t_0+j)^{-3/2}
+         =\delta_n+O(t_0^{-1/2}).
+\]
+At \(x=-z\sqrt n\) both shifted functions tend to \(g(-z)\).
+
+\smallskip
+\noindent\emph{Zero minimum variance.}
+Suppose \(a=0<b\). A zero increment is available, so \(f_m(x)=1\)
+for \(x\ge0\). Use the smooth extension
+\[
+ U(t,x)=2\Phi(x/(b\sqrt t))\qquad(-\infty<x<\infty).
+\]
+For \(x<0\) the function is convex and \eqref{eq:pde} holds there.
+The proof of \eqref{eq:local} holds at all such \(x\) with \(b\)
+in the derivative ratio. The Taylor estimate uses the smooth
+extension on the whole line, including steps that cross zero.
+
+For the upper bound use \(U(t,x)\) without translation. It dominates
+one on \(x\ge0\), so the comparison propagates from \(f_0\) on the
+negative half-line with just the summed local errors. For the lower
+bound use \(U(t,x-L)\). It is at most \(U(t_0,-L)=o(1)\) for
+\(x<0\) at the initial time. In a backward step from \(x<0\), put
+\(y=x+X_i\). For \(y<0\) use the inductive lower bound. For
+\(0\le y\le L\), \(U(t,y-L)\le1=f_m(y)\). For \(y>L\) the
+comparison can lose at most one since \(U\le2\). This last case
+requires \(X_i>L\). Its total contribution to the error is at most
+\[
+ n\max_i\Pr\{X_i>L\}\le
+       nL^{-4}\max_i\E X_i^4=O(n^{-1/3}).
+\]
+Thus the same limiting comparison applies on \(x<0\). On \(x\ge0\)
+the value is already known. This proves both assertions.
+\end{proof}
+
+\section{Sublinear lookahead and integration}
+
+\begin{proposition}\label{prop:sub}
+If \(w_n=o(n)\), then for each fixed \(z\ne0\),
+\(F_n^r(z)-F_n^{\on}(z)\to0\).
+\end{proposition}
+
+\begin{proof}
+An online test can simulate the earlier choices of any test under
+schedule \(r\), storing them until needed. Thus \(F_n^r\le F_n^{\on}\).
+To prove the reverse asymptotic inequality, put
+\[
+ k=\left\lfloor\sqrt{\frac{n}{w_n+1}}\right\rfloor,\qquad
+ m=\lfloor n/k\rfloor-w_n.
+\]
+Then \(k\to\infty\), \(k(w_n+1)=o(n)\) and \(km/n\to1\).
+Form \(k\) consecutive groups of \(w_n+m\) positions, each with
+\(w_n\) buffer positions followed by a main block of length \(m\).
+Use a fixed maximizing row in every buffer and in leftover positions.
+
+For a group starting at position \(s\), no index of its main block
+can be announced before \(s\), since
+each such \(j\) satisfies \(r_j\ge j-w_n\ge s\). The test can
+therefore decide at \(s\), before the output at \(s\), to use one
+row throughout that block. It bases the choice only on the
+previous main blocks and supplies the chosen indices at their
+prescribed times. This argument also covers \(w_n=0\) and simultaneous
+announcements.
+
+Allow the two maximizing rows of standard deviations \(a\) and \(b\).
+Conditionally on the block choice, its sum divided by \(\sqrt m\)
+has the law of \(B_{i,m}=m^{-1/2}\sum_{j=1}^m X_{i,j}\) for
+independent copies \(X_{i,j}\) of \(X_i\). It has mean zero,
+variance \(s_i^2\), and
+\[
+ \E B_{i,m}^4=\frac{\E X_i^4}{m}
+             +3\frac{m-1}{m}s_i^4.
+\]
+Thus Proposition~\ref{prop:seq} applies to \(k\) successive
+normalized block sums uniformly in the block length.
+
+Write \(A\) for the unnormalized sum over the main blocks and
+\(R\) for the remaining sum. By martingale orthogonality
+\(\E R^2\le V(n-km)=o(n)\). Fix \(\epsilon>0\) small enough that
+\(z+2\epsilon\) and \(z\) have the same sign. Eventually
+\((z+2\epsilon)\sqrt{km}\ge(z+\epsilon)\sqrt n\).
+Choose the block test maximizing the probability of
+\(A\ge(z+2\epsilon)\sqrt{km}\). Then
+\[
+ F_n^r(z)\ge\Pr\{A\ge(z+2\epsilon)\sqrt{km}\}
+                      -\Pr\{|R|>\epsilon\sqrt n\}.
+\]
+The second term vanishes. Taking the lower limit and then letting
+\(\epsilon\downarrow0\) gives the required bound by continuity
+of the profile away from zero.
+\end{proof}
+
+\begin{proof}[Proof of the main theorem]
+Proposition~\ref{prop:flat} covers \(b=0\). For \(b>0\), apply
+\eqref{eq:integrate} and \eqref{eq:dom} to the limits just proved.
+For \(s\ge0\), integration in the opposite order gives
+\[
+ \int_0^\infty\Phi(-u/s)\dd u
+   =s\int_0^\infty v\phi(v)\dd v=\frac{s}{\sqrt{2\pi}} .
+\]
+Under full preview the two integrals contribute
+\((b-a)/\sqrt{2\pi}\) in total. For sequential announcements and
+sublinear lookahead the difference is
+\[
+ \frac{2b^2-2a^2}{(a+b)\sqrt{2\pi}}
+          =\sqrt{\frac2\pi}\,(b-a).
+\]
+This yields \eqref{eq:seq} and \eqref{eq:preview}.
+\end{proof}
+
+\section{Finite calculations and boundary examples}\label{sec:examples}
+
+The following four rows use powers of two as their positive
+probabilities. In each example \(h=4\). Each pair in the last column
+lists the two equally likely increment values, allowing repetition.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+Row & Cell counts and probabilities & \(X_i\)\\
+\midrule
+\(A\) & \(4\) at \(1/8\), \(16\) at \(1/32\) & \((-1,1)\)\\
+\(B\) & \(2\) at \(1/4\), \(32\) at \(1/64\) & \((-2,2)\)\\
+\(U\) & \(16\) at \(1/16\) & \((0,0)\)\\
+\(D\) & \(1\) at \(1/2\), \(32\) at \(1/64\) & \((-3,2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Zero padding gives a common output alphabet. Every leaf of positive
+mass has an integral information value. Hence the integer-ratio
+condition of Lemma~\ref{lem:finite} holds.
+
+\subsection{Two positive standard deviations}
+For the pair \(A,B\), let \(p_n(t)\) be the optimal probability of
+\(S_n\ge t\) for an integer threshold \(t\). Then
+\begin{equation}\label{eq:excess}
+ C_n-4n=-2n+\sum_{t=-2n+1}^{2n}p_n(t).
+\end{equation}
+Sequentially, \(p_0(t)=\ind_{\{t\le0\}}\) and
+\[
+ 2p_{n+1}(t)=
+ \max_{d\in\{1,2\}}\big(p_n(t-d)+p_n(t+d)\big).
+\]
+With full preview a word containing \(r\) requests for \(B\)
+gives mass \(2^{-n}[s^j]P_r(s)\) at \(S_n=2j-n-r\), where
+\[
+ P_r(s)=(1+s)^{n-r}(1+s^2)^r .
+\]
+Sum the coefficients at or above each threshold and maximize over
+\(0\le r\le n\). For example, the coefficients can be obtained
+by matching powers in
+\[
+ (1+s)(1+s^2)P'_r(s)=\big(n-r+2rs+(n+r)s^2\big)P_r(s),
+ \qquad P_r(0)=1 .
+\]
+Table~\ref{tab:ab} gives the resulting exact finite values rounded
+after scaling. The excess is positive even though every test has
+mean path information exactly \(4n\).
+
+\begin{table}[ht]
+\caption{Excess entropy divided by \(\sqrt n\) for rows \(A,B\).}
+\label{tab:ab}
+\centering
+\begin{tabular}{rrr}
+\toprule
+\(n\)&Sequential&Full preview\\
+\midrule
+4    &0.593750&0.562500\\
+16   &0.685070&0.517918\\
+64   &0.738483&0.467726\\
+256  &0.767413&0.435668\\
+1024 &0.782454&0.417889\\
+\midrule
+Limit&0.797885&0.398942\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coincident endpoints}
+Pair \(U\) with \(D\). Only \(U\) has maximum entropy, so \(a=b=0\).
+For three draws consider the thresholds from one to six.
+With denominator eight, the optimal tail probabilities have numerators
+\[
+ (5,4,2,2,1,1)\quad\text{sequentially},\qquad
+ (4,4,2,2,1,1)\quad\text{with full preview}.
+\]
+Indeed the sequential test can play \(D\)
+until it reaches the threshold and freeze with \(U\). Any other test
+uses an initial segment of the same list of independent \(D\)
+increments, so cannot do better. Full preview chooses a fixed
+number of increments from zero to three. Summing gives respective
+excesses \(15/8\) and \(7/4\) bits. Replacing \(U\) by \(A\)
+gives \(a=b=1\) and the same two methods of tail calculation as
+in \eqref{eq:excess}, with support extended down to \(-3n\) and
+each row's own increments. The excesses at \(n=3\) are \(7/8\)
+and \(3/4\). Thus a row whose entropy is only \(7/2\) bits can
+produce a finite timing difference in either case.
+
+\section{An application to winning every round}\label{sec:game}
+
+We now construct a game in which maximizing a worst-case probability
+forces the product laws above. Fix a rational table and a common
+denominator \(D\). For a given row write its positive probabilities
+as \(m_i/D\) for positive integers \(m_i\) summing to \(D\).
+Here \(i\) indexes cells within that row. The row for time \(t\)
+is announced at \(r_t\), according to the given schedule. Replace each
+cell by \(R_t=DL_t\) actions in group \(i\), where \(L_t\ge2\) is
+a predetermined integer. An input specifies the entire row word and
+one hidden forbidden set per round. Neither the forbidden sets nor
+any win or loss information is revealed during play. A win requires
+avoiding every forbidden set.
+
+A basic forbidden set takes \(D\) actions from each group. Also
+allow, for any two distinct groups \(i,j\), a change of the two
+counts by \(\pm(m_j,-m_i)\). Both signs are available and all subsets
+with the stated counts are allowed. These counts lie between zero
+and \(2D\le R_t\).
+
+\begin{proposition}\label{prop:game}
+The optimal worst-case win probability and its seed cost satisfy
+\[
+ V_n=\prod_{t=1}^n(1-1/L_t),\qquad
+ \left|C_n^{\mathrm{game}}(r)-C_n(r)-\sum_{t=1}^n\log_2 R_t\right|
+ \le\log_2 e .
+\]
+Here \(C_n(r)\) is the cost of the original table, and
+\(C_n^{\mathrm{game}}(r)\) is the least seed entropy attaining \(V_n\).
+Thus the main theorem gives both game expansions after addition of
+the displayed sum of logarithms.
+\end{proposition}
+
+\begin{proof}
+At a fixed time write \(R=R_t\) and \(L=L_t\). Assign mass
+\(m_i/(DR)\) to each action in group \(i\). Every forbidden set
+then has mass \(1/L\), since the changes cancel. Conversely choose
+a distribution with positive weight on the basic pattern and on
+every signed pair pattern, with equal weights for opposite signs.
+Choose the subsets uniformly within groups. Each action has
+probability \(D/R=1/L\) of being forbidden. Against independent
+such choices over time, any action word wins with probability equal
+to the stated product. This proves the upper bound. Independent
+use of the specified action probabilities attains it.
+
+Let \(B_t\) be the matrix with one row per forbidden set and one
+column per action, containing a one precisely when the action is
+allowed. In one round any optimal action distribution must give
+the same success on every row, since the averaging distribution
+has full support. Exchanging two actions of a group in a basic
+set shows that each action in group \(i\) has a common mass \(u_i\),
+as \(0<D<R\). The pair changes then give \(m_j u_i=m_i u_j\).
+Normalization forces \(u_i=m_i/(DR)\), including the single-group
+case. This strictly positive solution implies full column rank.
+Indeed if \(B_t z=0\), averaging over forbidden sets gives
+\((1-1/L)\sum_j z_j=0\). A nonzero \(z\) would allow a sufficiently
+small perturbation of the solution preserving positivity, total
+mass and success probabilities, contradicting uniqueness.
+
+Fix a row word. With no feedback, the action word distribution
+is independent of the hidden choices. Its success matrix is
+\(\bigotimes_t B_t\), of full column rank by taking tensor products
+of left inverses. Averaging with full support forces equality on
+every row of this matrix as well. Hence the product action law is
+the unique optimal distribution for this word. This holds for every
+word, which is precisely the exact sampling requirement for the
+expanded rows.
+
+Each leaf information value increases by
+\(c=\sum_t\log_2 R_t\). A test can also see the copy labels.
+Under the forced law these can be sampled as independent uniform
+labels at the respective times, conditionally on each chosen cell.
+Presampling the labels represents any such test as a mixture of
+tests on the original cells. Its hit probability is bounded by
+the best deterministic test at the shifted threshold, and ignoring
+labels attains that bound. Hence the tail integral increases by
+exactly \(c\). Applying Lemma~\ref{lem:finite} to both trees shows
+that the entropy shift differs from \(c\) by at most \(\log_2 e\),
+which suffices for the expansions.
+\end{proof}
+
+Taking \(L_t=n+t\) makes the probability telescope to \(1/2\).
+The number of actions then grows with \(n\). Taking \(L_t=2\)
+keeps a fixed action alphabet per row and gives probability \(2^{-n}\).
+The argument uses exact attainment and the absence of feedback about
+the forbidden sets.
+
+\begin{example}
+Take \((m_1,m_2)=(1,2)\), \(D=3\), \(L=2\). The twelve actions
+fall into two groups of six. The possible forbidden counts are
+\((3,3)\), \((5,2)\), and \((1,4)\), giving
+\(\binom63^2+2\binom65\binom62=580\) rows and column rank twelve.
+If one keeps only \((3,3)\), any mixture of the two uniform group
+laws succeeds with probability one half. In this case column rank
+drops to eleven. Indeed swapping actions shows that any vector in
+the kernel is constant within each group, and the two constants
+must sum to zero.
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{compton}
+S. Compton, D. Katz, B. Qi, K. Greenewald, and M. Kocaoglu,
+\emph{Minimum-entropy coupling approximation guarantees beyond
+the majorization barrier}, Proceedings of Machine Learning Research
+\textbf{206} (2023), 10445--10469.
+
+\bibitem{cui}
+K. Cui, \emph{The asymptotic seed entropy of exact causal channel
+realizations}, manuscript, 2026.
+
+\bibitem{peng}
+S. Peng, \emph{A new central limit theorem under sublinear expectations},
+\href{https://arxiv.org/abs/0803.2656}{arXiv:0803.2656}, 2008.
+
+\bibitem{pz}
+S. Peng and Q. Zhou, \emph{A hypothesis-testing perspective on
+the G-normal distribution theory},
+\href{https://arxiv.org/abs/1909.03530}{arXiv:1909.03530}, 2019.
+
+\bibitem{sy}
+Y. Y. Shkel and A. K. Yadav, \emph{Information spectrum converse for
+minimum entropy couplings and functional representations},
+\href{https://arxiv.org/abs/2305.05745}{arXiv:2305.05745}, 2023.
+\end{thebibliography}
+\end{document}

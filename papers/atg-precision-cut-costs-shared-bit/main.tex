@@ -1,0 +1,757 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Precision and cut costs for one shared bit},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Precision and cut costs for one shared bit]%
+  {Precision and cut costs for one shared bit}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\begin{document}
+\begin{abstract}
+Three sites share a binary index. At modulus \(256\), eight fractional
+bits suffice to give rank one across any prescribed cut, while sixteen
+are necessary to do so across all cuts at once. We study this distinction
+for one copy of the diagonal tensor, allowing an arbitrary multiple of
+the modulus in each entry and a small real residual. For independent
+groups and modulus \(2^q\), the required precision is
+within a bounded additive term of \(q\) bits per group after the first
+when the group count is fixed. This count is exact for two, three,
+and four groups.
+The maximum feasible group count determines two geometric minima, one
+over convex hulls and one over spanning forests. A finite integer
+calculation on the triangle also gives sharp bounds on local
+coefficients under either entrywise or relative Frobenius error.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Precision and cut costs for one shared bit}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\emp}{\varnothing}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\remd}{\operatorname{rem}}
+\newcommand{\half}{\operatorname{hp}}
+
+\section{Sharing a bit under two error allowances}
+
+Consider three sites \(A,B,C\). For an integer \(Q\ge4\), the tensor
+\[
+ (e_0+Qe_1)_A\otimes
+ (e_0\otimes e_0+Q^{-1}e_1\otimes e_1)_{BC}
+\]
+has value \(1\) at \(000\) and \(111\). Its two other nonzero entries
+are \(Q\) and \(1/Q\). If multiples of \(Q\) are free and errors of size
+\(1/Q\) are allowed, this tensor reproduces a shared bit. It separates
+\(A\) from \(BC\). Relabeling separates any desired site. How much
+precision does it take for a \emph{single} tensor to separate every site?
+
+We use the placed tensors and wire costs of arithmetic tensor geometry
+\cite{atg}. We fix one copy of a shared bit and vary the precision of
+the output. The model is finite, and the wire optimization uses a single
+network on the specified sites. This choice allows an exact comparison
+between a cost obtained by integrating over cuts and a cost obtained by
+paying for each wire.
+
+\subsection*{Model}
+At \(m\ge2\) distinct points of the plane let the target be
+\(D_m=e_0^{\otimes m}+e_1^{\otimes m}\), where \(e_0,e_1\) are the
+coordinate vectors of \(\R^2\). Fix integers \(q\ge2\), \(b\ge0\), and
+put \(Q=2^q,\ T=2^b\). A feasible output \(Z\) satisfies
+\begin{equation}\label{eq:model}
+ D_m=Z+G+E,\qquad TZ\text{ integral},\qquad
+ G\in Q\Z^{2\times\cdots\times2},\qquad \|E\|_\infty\le1/Q .
+\end{equation}
+The norm is the largest absolute entry. The correction \(G\) is free
+also on the two diagonal entries. The precision constraint applies to
+\(Z\) as a whole. Its magnitude and its local factors are unrestricted
+until Section~\ref{sec:height}.
+
+Given a partition into \(t\) nonempty blocks, we say the blocks are
+independent if \(Z\) factors as a tensor product over the blocks.
+Let \(b_t(q)\) be the least \(b\) permitting this, and set \(b_1(q)=0\).
+For each block retain just the all-zero and all-one coordinates.
+Restriction sends a feasible product to a product of \(t\) binary vectors
+satisfying \eqref{eq:model} for \(D_t\). Conversely, embedding these
+vectors into the same two coordinates and filling all others with zeros
+preserves feasibility. Thus \(b_t(q)\) depends only on \(t,q\).
+Merging blocks preserves a product, so \(b_t(q)\) is nondecreasing in \(t\).
+
+There are two separate optimization problems. A cut through a block
+measures the rank of the entire output across that cut. A wire joins
+two specified sites and is priced by its length and index size. Each
+problem optimizes over all feasible outputs. We will see that the two
+problems can have no optimal partition in common.
+
+\begin{mainthm}
+For every \(t\ge2\),
+\begin{equation}\label{eq:bounds}
+ (t-1)\log_2\left\lceil\frac{Q}{t-1}\right\rceil
+ \ \le\ b_t(q)\ \le\ (t-1)q .
+\end{equation}
+For \(t=2,3,4\) equality holds on the right. Let
+\(s=\max\{t\le m:b_t(q)\le b\}\). The minimum normalized integral of
+logarithmic cut rank equals the least sum of convex hull half-perimeters
+over all partitions into \(s\) blocks. The minimum wire cost equals the
+least length of a spanning forest with \(s\) components.
+\end{mainthm}
+
+Sections~\ref{sec:prefix} and \ref{sec:exact} prove the arithmetic
+statements. Section~\ref{sec:geometry} defines the two costs precisely
+and proves their formulas. For fixed \(m\) and
+\(b=\lfloor\lambda q\rfloor\), \(\lambda\ge0\), the bounds give
+\(s=\min(m,1+\lfloor\lambda\rfloor)\) for all sufficiently large \(q\).
+At integral \(\lambda\), the exact upper bound matters. For instance,
+\(b=q-1\) and \(b=q\) have the same limiting ratio to \(q\), yet
+only the latter permits two independent groups.
+
+\section{Counting sums along a chain}\label{sec:prefix}
+
+For the upper bound take the \(t\) vectors
+\begin{equation}\label{eq:powers}
+ (1,Q),\ \ldots,\ (1,Q),\ (1,Q^{-(t-1)}).
+\end{equation}
+Both diagonal products equal one. Every other product is \(Q^j\) for
+some nonzero integer \(j\). The positive powers are divisible by \(Q\)
+and the negative powers have magnitude at most \(1/Q\). The common
+denominator is \(Q^{t-1}\).
+
+For the lower bound identify coordinates with subsets \(S\) of
+\(\Om=\{1,\ldots,t\}\), recording where the output is one. Write
+\(z_S=Z_S\) and \(f_S=Z_S+G_S\). Call \(\emp,\Om\) the diagonals and
+all other subsets mixed. The diagonal \(f\)'s are within \(1/Q\) of
+one. No such number is a multiple of \(Q\), so both diagonal \(z\)'s
+are nonzero. In a product, all entries are then nonzero.
+
+Write \(\nu\) for the exponent of two in a nonzero rational, and let
+\(w_S=\nu(z_S)\). Since \(z_S\) is dyadic, \(w_S\ge-b\). A dyadic
+number strictly between zero and two has valuation at most zero, so
+subtracting a multiple of \(Q\) from either diagonal \(f\) preserves its
+valuation. Moreover,
+\begin{equation}\label{eq:weights}
+ w_\emp,w_\Om\le0,\qquad
+ w_S=w_\emp+\sum_{i\in S}d_i,\qquad
+ d_i=\nu(z_{\{i\}}/z_\emp).
+\end{equation}
+The ratios are rational even if the given local vectors have real
+entries, since they are ratios of output entries.
+
+\begin{lemma}\label{lem:shift}
+Suppose \(S\subseteq U_j\subseteq\Om\) for all \(j\) and
+\(w_S\le w_\emp\). For integers \(a_j\),
+\[
+ \sum_j a_j f_{U_j}\in Q\Z
+ \quad\Longrightarrow\quad
+ \sum_j a_j f_{U_j\setminus S}\in Q\Z .
+\]
+\end{lemma}
+\begin{proof}
+Subtract the corrections and multiply by \(z_\emp/z_S\). The multiplier
+has nonnegative valuation. Each term \(z_{U_j}\) becomes
+\(z_{U_j\setminus S}\) by the product identity. Hence the new sum is
+dyadic and, if nonzero, has valuation at least \(q\). It lies in \(Q\Z\).
+Adding back the new corrections proves the assertion.
+\end{proof}
+
+Interchange the two labels globally to arrange \(w_\emp\ge w_\Om\),
+then order the sites by increasing \(d_i\). Each prefix \(S_j\) of size
+\(j\) has \(w_{S_j}\le w_\emp\) since its average increment is at most
+the overall average. Put \(M=\lfloor(Q-1)/(t-1)\rfloor\). Consider
+the integers
+\[
+ T\sum_{j=1}^{t-1}c_j f_{S_j},\qquad c_j\in\{0,\ldots,M\}.
+\]
+If two choices agree, take their coefficient differences \(a_j\) and
+let \(\ell\) be the first nonzero position. Lemma~\ref{lem:shift} gives
+\[
+ a_\ell f_\emp+\sum_{j>\ell}a_j f_{S_j\setminus S_\ell}\in Q\Z .
+\]
+This number differs from \(a_\ell\) by at most \((t-1)M/Q<1\), whereas
+\(0<|a_\ell|<Q\). This is impossible. The distinct integers lie in an
+interval of length at most \(T(t-1)M/Q<T\), even if some \(f\)'s are
+negative. Consequently \(T\ge(M+1)^{t-1}\), proving the lower bound
+in \eqref{eq:bounds} and equality for \(t=2\).
+
+\section{Exact precision for three and four groups}\label{sec:exact}
+
+The small cases use an additional constraint. If the indicator vectors
+satisfy \(\mathbf1_A+\mathbf1_B=\mathbf1_C+\mathbf1_D\), then
+\(z_Az_B=z_Cz_D\). Expanding \(f=z+G\) yields
+\begin{equation}\label{eq:grid}
+ f_Af_B-f_Cf_D\in (Q/T)\Z .
+\end{equation}
+A zero complementary product will be handled separately.
+
+\begin{lemma}\label{lem:zero}
+Suppose the diagonal \(f\)'s lie strictly between zero and two, and
+\(f_S f_{\Om\setminus S}=0\) for every mixed \(S\). A product satisfying
+the grid and correction conditions of \eqref{eq:model} requires
+\(b\ge(t-1)q\).
+\end{lemma}
+\begin{proof}
+In each mixed complementary pair one \(z\) has valuation at least \(q\).
+The sum of the two valuations is \(w_\emp+w_\Om\).
+By \eqref{eq:weights}, for every mixed \(S\) this yields
+\[
+ \left|\sum_{i\in S}d_i\right|=|w_S-w_\emp|\ge q.
+\]
+In particular no increment vanishes.
+Let \(P,N\) be the totals of the positive increments and of the absolute
+values of the negative ones. Both are at most \(b\), since
+\(w_\emp-N=w_\Om-P\ge-b\).
+
+If both signs occur, list zero, the successive positive partial sums
+and the successive partial sums of negative magnitudes, omitting the last
+positive partial sum. This gives \(t\) numbers in \([0,b]\). A difference
+within one list uses a nonempty block of increments. A difference across
+lists uses the union of the two prefixes with their original signs.
+The omitted endpoint ensures that each subset used is proper.
+The numbers are therefore separated by at least \(q\). If only one
+sign occurs, the singleton bounds already give \(b\ge tq\).
+\end{proof}
+
+\subsection*{Three groups}
+Write \(a=f_\emp,\ d=f_\Om,\ x_i=f_{\{i\}},\
+y_i=f_{\Om\setminus\{i\}}\). For \(\{i,j,k\}=\Om\), define
+\begin{equation}\label{eq:minors}
+ m_i=a y_i-x_j x_k,\qquad n_i=d x_i-y_j y_k .
+\end{equation}
+If \(b<2q\), these numbers are multiples of \(Q/T\ge2/Q\), while
+their absolute values are at most \(1/Q+2/Q^2<2/Q\). All vanish.
+For \(H_0=\max_i\{|x_i|,|y_i|\}\) this implies
+\((1-1/Q)H_0\le H_0^2\), forcing \(H_0=0\).
+Lemma~\ref{lem:zero} gives a contradiction.
+
+\subsection*{Four groups}
+Suppose \(b<3q\). Whenever all four entries in \eqref{eq:grid} are
+mixed, the absolute difference is at most \(2/Q^2\le Q/T\). Equality
+at the first bound requires all four magnitudes to be \(1/Q\).
+In this case the difference is an integer by expanding the identity
+for \(z=f-G\), since each cross term contains a multiple of \(Q\).
+The number \(2/Q^2\) lies strictly between zero and one. Thus every
+such difference vanishes. In particular all mixed complementary
+products coincide. Lemma~\ref{lem:zero} rules out zero, so all mixed
+\(f\)'s are nonzero.
+
+Fix \(i\) and an edge \(S,S\cup\{i\}\) of the binary cube with both
+ends mixed and \(i\notin S\). The ratio
+\(f_{S\cup\{i\}}/f_S=p_i/n_i\) in lowest terms is independent of the edge,
+by cross multiplication on two parallel edges. We claim that
+\[
+ M_i=\max(|p_i|,|n_i|)\ge Q-1 .
+\]
+When \(w_S\le w_\emp\), Lemma~\ref{lem:shift} applied to the edge
+relation gives \(p_i f_\emp-n_i f_{\{i\}}\in Q\Z\).
+Otherwise \(w_{\Om\setminus S}<w_\Om\). Use the complementary edge
+\(\Om\setminus(S\cup\{i\}),\Om\setminus S\) and exchange the labels in
+the lemma to obtain
+\(p_i f_{\Om\setminus\{i\}}-n_i f_\Om\in Q\Z\).
+If the resulting number is zero, comparison of the diagonal and mixed
+magnitudes gives \(M_i\ge Q-1\). Otherwise
+\(Q\le M_i(1+2/Q)\), giving the same conclusion by integrality.
+
+Fix one site at zero and a second at one. The face on the remaining
+two sites \(i,j\) has only mixed entries. Its integral table \(Tf\) is
+a nonzero rational multiple of
+\((n_i,p_i)\otimes(n_j,p_j)\). The four entries of this outer product
+have greatest common divisor one, so the multiplier is an integer.
+Hence
+\[
+ T/Q\ge M_iM_j\ge(Q-1)^2>Q^2/2
+\]
+for \(Q\ge4\), contradicting \(T\le Q^3/2\). Together with
+\eqref{eq:powers}, this proves both exact thresholds.
+
+\section{Two planar costs}\label{sec:geometry}
+
+For a set \(A\) of sites let \(r_A(Z)\) denote the real matrix rank
+after flattening \(Z\) with the coordinates in \(A\) as rows. The empty
+and full cuts have rank one. For \(g\) a standard Gaussian in \(\R^2\)
+and sites \(p_i\), set \(A(g,u)=\{i:\langle g,p_i\rangle\le u\}\).
+Define
+\begin{equation}\label{eq:cut}
+ \mathcal I(Z)=\sqrt{\pi/2}\,\mathbb E_g
+ \int_{\R}\log_2 r_{A(g,u)}(Z)\,du .
+\end{equation}
+The prefactor makes the cost of splitting a pair once equal to its
+distance. For any nonempty block \(B\), let \(\half(B)\) be half
+the perimeter of its convex hull, with the length of a segment used
+for a collinear hull and zero for a point.
+
+A network is a finite graph on the given sites. Edge \(e\) has an index
+\(j_e\) of cardinality \(d_e\ge1\) shared by its endpoints. Each site
+has a real array \(L_i\) indexed by its output bit and incident indices.
+The output and cost are
+\[
+ Z_{\alpha}=\sum_{(j_e)}\prod_i L_i(\alpha_i,(j_e)_{e\ni i}),
+ \qquad
+ \mathcal W=\sum_{e}\operatorname{length}(e)\log_2 d_e .
+\]
+Edges are straight and crossings do not create sites. No additional
+relay sites or sums of networks are allowed.
+
+\begin{proposition}\label{prop:geometry}
+With \(s\) as in the main theorem,
+\[
+ \min_Z\mathcal I(Z)=\min_{|\mathcal P|=s}
+                 \sum_{B\in\mathcal P}\half(B),\qquad
+ \min\mathcal W=\min_{F\text{ spanning forest with }s\text{ components}}
+                 \operatorname{length}(F).
+\]
+The minima on the left sides require feasible outputs.
+\end{proposition}
+\begin{proof}
+Factor \(Z\) into blocks until no block can be split further as a
+product. Every cut through a block gives rank at least two on that
+block, since rank one is equivalent to factorization across that cut.
+Up to row and column permutations, the flattened matrix is a Kronecker
+product of block matrices. Its logarithmic rank is at least the number
+of blocks split.
+
+For a fixed \(g\), block \(B\) is split for a set of thresholds of length
+equal to its projection width. The total variation around the projected
+convex polygon is twice this width. For a segment traverse it in both
+directions. Each edge vector \(v\) contributes
+\(\mathbb E|\langle g,v\rangle|=\sqrt{2/\pi}\,\|v\|_2\).
+Thus the normalized mean width is \(\half(B)\), the polygonal case of
+Cauchy's perimeter formula \cite{curien}. The partition has at most
+\(s\) blocks. Splitting off a singleton cannot increase the sum of
+widths, so the lower bound holds with exactly \(s\) blocks.
+
+For the reverse inequality take \emph{any} feasible product on \(s\)
+binary sites at the given budget. Its existence follows from the
+definition of \(s\), even if the budget is below \((s-1)q\).
+Embed the two coordinates on each block of the minimizing partition
+as in Section~1. Both weights are nonzero. Each split block now contributes
+exactly rank two for every cut, giving equality in \eqref{eq:cut}.
+
+For the wire bound, discard edges of cardinality one. The output
+factors across components, so there are at most \(s\) components.
+Every remaining edge costs at least its length. Retain a spanning
+tree per component, then delete edges to reach \(s\) components.
+This proves the lower bound. Conversely, on a minimizing forest give
+each edge a binary index. At every vertex require all incident indices
+to equal the output bit. At a chosen vertex of each tree, including
+each singleton, multiply by the corresponding weight from the feasible
+product on \(s\) sites. Summation gives precisely its embedded tensor,
+at cost equal to the length of the forest.
+\end{proof}
+
+\begin{example}[Triangle and square]\label{ex:table}
+The table gives the two minima for an equilateral triangle and a square,
+both of side one. Here \(Q=256\). The triangle columns stabilize at zero
+as soon as \(b=16\).
+\[
+\begin{array}{c cc cc}
+ \toprule
+ &\multicolumn{2}{c}{\text{Triangle}}&
+  \multicolumn{2}{c}{\text{Square}}\\
+ b&\min\mathcal I&\min\mathcal W&\min\mathcal I&\min\mathcal W\\
+ \midrule
+ 0\text{--}7 &3/2&2&2&3\\
+ 8\text{--}15 &1&1&1+\sqrt2/2&2\\
+ 16\text{--}23 &0&0&1&1\\
+ \ge24 &0&0&0&0\\
+ \bottomrule
+\end{array}
+\]
+On the square, a singleton and a triangle have total half-perimeter
+\(1+\sqrt2/2\), below the cost of two disjoint pairs. On the triangle,
+when \(8\le b<16\), every cut individually admits logarithmic rank zero.
+Integrating these separate minima gives zero, while \(\min\mathcal I=1\).
+
+Even a correction with no effect on the optimal residual can change the
+rank. Add \(Q\) at \(010\) to the tensor in the opening paragraph.
+The \(A\)-flattening acquires a column \((Q,0)^\top\) independent
+of its column \((1,Q)^\top\). The correction at \(010\) simply
+decreases by \(Q\).
+\end{example}
+
+\section{The triangle under relative error}\label{sec:relative}
+
+For this section fix \(q=8\) and \(m=3\). Replace the entrywise bound
+by
+\begin{equation}\label{eq:relative}
+ \|E\|_F/\|D_3\|_F\le1/100,\qquad
+ \|E\|_F^2\le B_0=1/5000 .
+\end{equation}
+The two inequalities are equivalent. Set \(u=1/70\), so every error
+has magnitude less than \(u\).
+
+\begin{proposition}
+The two triangle columns in Example~\ref{ex:table} remain valid
+under \eqref{eq:relative}.
+\end{proposition}
+\begin{proof}
+The constructions with two and three blocks in \eqref{eq:powers}
+have squared errors \(Q^{-2}\) and \(2Q^{-2}+Q^{-4}\), respectively.
+Both suffice. Conversely, if a cut isolating site \(i\) has rank one,
+the minor on the two constant columns vanishes for \(Z\). Consequently
+\(ad-x_i y_i\) in the notation of Section~\ref{sec:exact} belongs to
+\((Q/T)\Z\). It lies strictly between zero and two, forcing \(b\ge8\).
+
+Suppose a product of three vectors exists with \(b\le15\). Use the
+common grid \(T=2^{15}\) and set \(\tau=Q/T=1/128\).
+The products \(x_i y_i\) coincide by \eqref{eq:grid}, since the
+difference of two is bounded by \(B_0/2<\tau\). They are nonzero by
+Lemma~\ref{lem:zero}. The six quantities in \eqref{eq:minors} are
+multiples of \(\tau\) of magnitude at most
+\((1+u)u+B_0/2<2\tau\). For any nonzero \(m_i\) the corresponding
+\(|y_i|\) lies between
+\[
+ l=\frac{\tau-B_0/2}{1+u},\qquad
+ L=\frac{\tau+B_0/2}{1-u}.
+\]
+The same holds for \(|x_i|\) when \(n_i\ne0\).
+Since \(4l^2>B_0\), at most three minors are nonzero.
+The values \(x_i m_i=a x_i y_i-x_1x_2x_3\) are independent of \(i\),
+as are \(y_i n_i\). Thus each triple is either entirely zero or entirely
+nonzero. If both vanish, the maximum mixed magnitude \(H_0\) satisfies
+\((1-u)H_0\le H_0^2\), impossible for \(0<H_0<u\).
+
+After exchanging labels we have \(m_i=0\) and \(|n_i|=\tau\).
+The identities for \(y_i n_i\) and \(x_i y_i\) give common magnitudes
+\(y=|y_i|\) and \(x=|x_i|\). Set \(A=Ta,\ X=Tx,\ Y=Ty\).
+These are positive integers. From \(ay=x^2\) and \(l\le x\le L\),
+\[
+ 1<\frac{Tl^2}{1+u}\le Y\le \frac{TL^2}{1-u}<3 .
+\]
+Hence \(Y=2\) and \(X^2=2A\). The integer \(X\) is even, and
+\(254^2<2T(1-u)\le 2A\le2T(1+u)<258^2\), so \(X=256\).
+Multiplying \(|n_i|=\tau\) by \(T^2\) now forces \(X\) to divide
+\(QT+4\) or \(QT-4\), which is impossible. The geometric argument of
+Proposition~\ref{prop:geometry} applies unchanged because restriction to
+constant coordinates can only reduce the error norm.
+\end{proof}
+
+\section{Height of the local maps}\label{sec:height}
+
+Impose on every entry \(v\) of every local array the additional conditions
+\[
+ 2^H v\in\Z,\qquad |v|\le2^H
+\]
+with \(H\) a nonnegative integer. There is no free scalar multiplier.
+The following result uses finite integer enumeration for the lower
+bound on the height of a product of three vectors.
+
+\begin{theorem}\label{thm:local}
+For the equilateral triangle of side one and \(2\le q\le8\) under
+\eqref{eq:model}, the minimum wire cost is the smallest entry in the
+left column whose two conditions hold. At \(q=8\) the same table holds
+under \eqref{eq:relative}.
+\[
+\begin{array}{ccc}
+\toprule
+\text{Cost}&\text{Output precision}&\text{Local height}\\
+\midrule
+ 2 & b\ge0 & H\ge0\\
+ 1 & b\ge q & H\ge\lceil q/2\rceil\\
+ 0 & b\ge 2q & H\ge q\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Two binary wires on a tree suffice for exact copying using only zeros
+and ones. For cost one, let \(B,C\) share a binary index, require both
+outputs to match it, and weight the outputs of \(A,B,C\), respectively,
+by the vectors
+\[
+ (2^{-h},2^{q-h}),\quad (2^h,2^{h-q}),\quad (1,1),
+ \qquad h=\lceil q/2\rceil .
+\]
+For cost zero use \((1/Q,1),(1,Q),(Q,1/Q)\). These give the same
+products on the constant block coordinates as \eqref{eq:powers}.
+The precision requirements have already been proved.
+
+A cost strictly below two leaves an isolated site, since each edge
+of cardinality at least two costs at least one. Restrict the other two
+sites to their constant coordinates. The resulting \(2\times2\) table
+\(F=Z+G\) is strictly diagonally dominant and invertible. Write the
+isolated vector as \((a,b')/2^H\). Its two entries are nonzero.
+The numbers \(b'F_{0j}-a F_{1j}\) are in \(Q\Z\). If \(2H<q\), their
+magnitudes are at most \(2^{2H}(1+2/Q)\le Q/2+1<Q\), forcing both to
+vanish. For relative error the bound is \(64(1+2/70)<256\).
+Both conclusions contradict invertibility.
+
+It remains to exclude cost zero at \(H=q-1\), which also covers all
+smaller heights. We give the full reduction and finite tests below.
+
+\section{A finite lower bound on local height}\label{sec:finite}
+
+Write the three local vectors as \((a_i,b_i)/S\), and put
+\[
+ S=Q/2,\qquad M=S^2,\qquad P=S^3,\qquad R=P^2,\qquad K=QP .
+\]
+The numerators \(a_i,b_i\) are integers of magnitude at most \(M\).
+All eight integers \(p_J=Pz_J\) are nonzero and satisfy \(|p_J|\le R\).
+Let \(A=p_\emp,\ D=p_\Om\), and write \(\remd(r)\) for a least absolute
+residue modulo \(K\), taking the negative representative at a tie.
+For entrywise error set \(L=P/Q\). For relative error put
+\(B=\lfloor R/5000\rfloor\) and \(L=\lfloor\sqrt B\rfloor\).
+Then \(|Pf_J|\le L\) on mixed entries, and both diagonals satisfy
+\begin{equation}\label{eq:diagonal}
+ |\remd(A-P)|\le L,\qquad |\remd(D-P)|\le L .
+\end{equation}
+
+\subsection*{Propagation around a hexagon}
+The six mixed vertices of the binary cube form a cycle.
+On a mixed edge \(J\to J\cup\{i\}\) define
+\[
+ d(J,i)=b_i f_J-a_i f_{J\cup\{i\}}\in Q\Z .
+\]
+Call an edge exceptional when this number is nonzero. In the entrywise
+case \(|d(J,i)|\le2M/Q=Q/2\), excluding all exceptional edges.
+In the relative case
+\[
+ d(J,i)^2\le2M^2(f_J^2+f_{J\cup\{i\}}^2)
+ \le2M^2/5000<(2Q)^2 .
+\]
+Each exceptional edge thus has absolute difference \(Q\). Two disjoint
+ones would consume squared error at least \(Q^2/M^2>1/5000\).
+Consequently either at most one edge is exceptional, or exactly two
+are exceptional and share a vertex.
+
+\subsection*{The connected case}
+If zero or one edge is removed, the other edges connect all six
+vertices, and hence \(f_J=c z_J\) for a common rational \(c\) on the
+mixed entries. If \(c=0\), two complementary mixed \(z\)'s are both
+multiples of \(Q\). Their product is also \(z_\emp z_\Om\), of
+nonpositive valuation, an impossibility. The same complementary
+identity gives
+\[
+ |c|^2 |AD|\le L^2,\qquad |c|\le L/(P-L)<1 ,
+\]
+where \(|A|,|D|\ge P-L\) follows from \eqref{eq:diagonal}.
+Exchange labels if needed so that \(|cA|\le L\).
+
+Let \(W\) be the positive greatest common divisor of the six mixed
+\(|p_J|\). On these entries \(c p_J=P f_J\) is integral and
+\((1-c)p_J\in K\Z\). Taking integer linear combinations gives
+\[
+ k=cW\in\Z\setminus\{0\},\qquad W=mK+k,\qquad m\ge1 .
+\]
+Here \(m\) is an integer quotient local to the calculation.
+Write \(A/W=h/n\) in lowest terms, \(n>0\), and set
+\(w=W/n\), so \(A=hw\). Since \((1-c)A=mKh/n\),
+\eqref{eq:diagonal} and \(|cA|\le L\) give
+\[
+ |K(mh-\ell n)-nP|\le 2nL
+\]
+for some integer \(\ell\). As \(P>2L\), the integer \(mh-\ell n\) is
+positive and \(n\ge n_0=\lceil K/(P+2L)\rceil\).
+
+For each singleton, \(p_{\{i\}}/W=h b_i/(n a_i)\) is integral.
+Thus \(n\mid b_i\), so \(n\le M\) and \(D=n^3u\) for a nonzero
+integer \(u\). Put \(v_{ij}=p_{\{i,j\}}/W\). By
+\(A p_{\{i,j\}}=p_{\{i\}}p_{\{j\}}\), the number \(h v_{ij}/n\)
+is integral, so \(n\mid v_{ij}\). It follows that
+\(nW\le R\) and \(n|k|\le L\). Finally,
+\[
+ \prod_{i<j}\frac{v_{ij}}{n}
+ =\frac{AD^2}{n^3W^3}=\frac{h u^2}{w^2}\in\Z\setminus\{0\}.
+\]
+The resulting necessary tests are
+\begin{equation}\label{eq:tests}
+ \left(\frac{w}{\gcd(w,u)}\right)^2\mid h,\qquad
+ 0<|h|\le\min\{R/w,nL/|k|\}.
+\end{equation}
+The two upper bounds come from \(|A|\le R\) and \(|cA|\le L\).
+
+\subsection*{Enumerating the connected case}
+The following loops specify the entire finite check. All endpoints are
+inclusive, with real bounds rounded inward.
+\begin{enumerate}
+\item Take \(n_0\le n\le\min\{M,L,(R+L)/K\}\) and
+\(1\le m\le(R+L)/(nK)\). These bounds follow from
+\(nmK=nW-nk\le R+L\).
+\item Take positive \(w\) with \(n^2w\le R\) and
+\(0<|nw-mK|\le L/n\). Set \(k=nw-mK\).
+\item For each triple take \(0<|u|\le R/n^3\) satisfying
+\(|\remd(n^3u-P)|\le L\).
+\item Test every signed multiple \(h\) in \eqref{eq:tests} for
+\(|\remd(hw-P)|\le L\). A feasible solution must pass this test.
+\end{enumerate}
+The last two columns below count signed values of \(h\) before and after
+the final residue test. The first seven rows use entrywise error.
+\[
+\begin{array}{r r r r r}
+\toprule
+ q &(n,m,w)&(n,m,w,u)&h\ \text{tested}&h\ \text{passing}\\
+\midrule
+ 2&0&0&0&0\\
+ 3&1&0&0&0\\
+ 4&1&2&0&0\\
+ 5&7&7&0&0\\
+ 6&53&92&0&0\\
+ 7&263&837&0&0\\
+ 8&1068&6635&0&0\\
+ 8\ \text{(relative)}&3911&97530&184&0\\
+\bottomrule
+\end{array}
+\]
+For example, in the last row \(n_0=249\) and \(L=29658\).
+Only twelve quadruples permit a nonzero multiple in \eqref{eq:tests}.
+This exhausts the connected case.
+
+\subsection*{Two exceptional edges}
+Only the relative case remains. We have \(Q=256\), \(M=16384\),
+\(P=2^{21}\), \(K=2^{29}\), and \(B=879609302\).
+By symmetry the common vertex is \(\{1\}\). The other five vertices
+are connected, so on them \(f_J=c z_J\). Suppressing braces and commas
+in subscripts, the exceptional differences are
+\(b_2(f_1-c z_1)\) and \(b_3(f_1-c z_1)\).
+Both have magnitude \(Q\), giving \(U=|b_2|=|b_3|\). Then
+\[
+ Q\le U|f_1|+M\min(|f_{12}|,|f_{13}|)
+ \le\sqrt{(U^2+M^2/2)/5000}.
+\]
+In the second step use the root mean square to bound the minimum and
+apply Cauchy--Schwarz. Thus \(13910\le U\le M\).
+
+Let \(v=|b_1|\), \(x=|a_2|\), \(y=|a_3|\), permuting the last two
+sites to ensure \(x\le y\). Let \(\sigma\) be the sign of \(b_1b_2b_3\).
+Define
+\[
+\begin{array}{ll}
+ r_D=\remd(vU^2-\sigma P),&r_1=\remd(vxy),\\
+ r_{12}=\remd(vUy),&r_{13}=\remd(vUx).
+\end{array}
+\]
+Each is the scaled deviation \(P(f_J-(D_3)_J)\) multiplied by the
+sign of \(p_J\), since every allowed deviation is smaller than \(K/2\).
+The two terms in each edge difference acquire the same sign factor.
+A necessary condition is therefore
+\begin{equation}\label{eq:bad}
+ r_D^2+r_1^2+r_{12}^2+r_{13}^2\le B,\qquad
+ |Ur_1-xr_{12}|=|Ur_1-yr_{13}|=K .
+\end{equation}
+
+For each \(U\) in its interval take \(1\le v\le M\) and
+\(\sigma\in\{-1,1\}\). Exactly \(8999\) triples satisfy \(r_D^2\le B\).
+For each such triple list all \(1\le x\le M\) with
+\(r_D^2+\remd(vUx)^2\le B\), obtaining \(12865\) list entries in total.
+For each list test its pairs \(x\le y\), including repetitions.
+Exactly \(55\) pairs pass the four-term inequality in \eqref{eq:bad}.
+In every one, \(Ur_1=xr_{12}=yr_{13}\), contradicting the required
+differences. This completes the finite proof of Theorem~\ref{thm:local}.
+
+\subsection*{Reproducing the enumeration}
+The accompanying program \texttt{checks/verify.py} uses integer and
+rational arithmetic for these exclusions. It handles long intervals
+by a change of summation index. To list integers \(a\le i\le b\) with
+\(|ci-t-Kj|\le L\) for some integer \(j\), first reduce \(c\) modulo
+\(K\) and change both signs if needed to get \(0\le c\le K/2\).
+The cases \(c=0\) and \(2L\ge K-1\) are immediate. Otherwise the
+possible interval numbers satisfy
+\[
+ (ca-t-L)/K\le j\le(cb-t+L)/K.
+\]
+Recursively list the \(j\)'s in this range with
+\(\dist(Kj+t,c\Z)\le L\), then emit the integers of
+\([(Kj+t-L)/c,(Kj+t+L)/c]\cap[a,b]\).
+The intervals are disjoint, and the period at least halves at each
+recursion. Every valid \(i\) has its interval number in the recursive
+list. This implements exactly the finite loops above.
+
+\section{Incompatible optima and scope}
+
+A rectangle illustrates a second distinction between the two costs.
+Even when both minima are known exactly, the networks attaining the
+wire minimum can all fail to attain the optimal cut integral.
+
+\begin{corollary}\label{cor:rectangle}
+Consider a rectangle with sides \(1\) and \(a\), where \(1<a<4/3\).
+For \(q\le b<2q\) under \eqref{eq:model} with unrestricted local arrays,
+\[
+ \min\mathcal W=2,\qquad
+ \min\mathcal I=\frac{1+a+\sqrt{1+a^2}}{2}<2 .
+\]
+Every network of cost two produces an output of cut integral two,
+provided the output is feasible.
+\end{corollary}
+\begin{proof}
+The maximum number of independent blocks is two. Any feasible network
+therefore needs at least two nontrivial edges. A cost of two forces
+both to be binary and of length one. These are the two disjoint short sides.
+Each pair forms an indecomposable block of the output, since splitting
+either would permit three blocks. A split pair has matrix rank exactly
+two, and the normalized integral is the sum of the two lengths.
+
+A partition into two pairs has sum of half-perimeters at least two.
+The remaining possibility is a singleton and a right triangle, giving
+the stated expression. It is less than two precisely when
+\(\sqrt{1+a^2}<3-a\), which holds in the given range. The claim
+follows from Proposition~\ref{prop:geometry}.
+\end{proof}
+
+For instance \(a=6/5\) gives an integral of \((11+\sqrt{61})/10\)
+for the optimal partition. As \(a\) decreases to one, the gap in minima
+persists, but at the square a shortest forest can also connect a
+triangle and leave a singleton.
+
+\subsection*{Limitations}
+
+The cut integral measures simultaneous ranks of the same output.
+A single network imposes the extra condition that distinct components
+produce independent factors. Sums of networks need not obey that
+condition. The calculations count no cost for the integer correction,
+whose entries can be large. In particular a zero wire cost gives no
+bound on the storage needed to realize the correction.
+
+For five or more groups, \eqref{eq:bounds} determines the leading
+precision for fixed group count as \(q\) grows. The proof leaves a
+finite gap in general. The joint local height thresholds here apply
+only to the triangle in the stated ranges. In particular, the
+relative-error calculation uses a single squared-error budget over
+eight entries and the specific modulus \(256\).
+
+\begin{thebibliography}{9}
+\bibitem{curien}
+N.~Curien, \emph{Poisson Point Measures \& Stochastic Geometry},
+\href{https://www.imo.universite-paris-saclay.fr/~nicolas.curien/cours/M12geosto2.pdf}{lecture notes},
+December 3, 2026, Section~8.2.2, Theorem~8.4.
+
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026}{preprint},
+December 11, 2026 edition.
+\end{thebibliography}
+\end{document}

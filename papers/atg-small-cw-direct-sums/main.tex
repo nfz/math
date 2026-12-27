@@ -1,0 +1,410 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Diagonal restrictions of direct sums of the small Coppersmith-Winograd tensor},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Diagonal restrictions of direct sums]%
+  {Diagonal restrictions of direct sums of the small Coppersmith--Winograd tensor}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sr}{\operatorname{srk}}
+\newcommand{\subr}{\mathrm{Q}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+\begin{abstract}
+We determine the minimum number of independent local linear images of
+the small Coppersmith--Winograd tensor whose sum equals the diagonal
+tensor in the same dimension. Over every field the minimum is two
+in dimensions two and three. In higher dimensions it equals one
+third of the dimension rounded up. More generally, in those higher
+dimensions the subrank of a direct sum of several copies equals
+three times the number of copies. A slice bound and explicit coordinate projections give
+matching estimates. Rank-one contractions account for the small
+dimensions. At equality in the slice bound, the images of the first
+basis vector in the three factors span coordinate subspaces that
+partition the output basis.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Diagonal restrictions of direct sums}
+
+\section{The conversion problem}
+
+Let \(\F\) be any field, \(V=\F^d\) with basis \(e_1,\ldots,e_d\),
+and \(W=\F^m\) with basis \(f_1,\ldots,f_m\). We study the source
+and target
+\begin{align}
+ U_d&=\sum_{j=2}^{d}
+ \bigl(e_1\otimes e_j\otimes e_j
+       +e_j\otimes e_1\otimes e_j
+       +e_j\otimes e_j\otimes e_1\bigr),\label{eq:source}\\
+ D_m&=\sum_{i=1}^{m} f_i\otimes f_i\otimes f_i .\label{eq:target}
+\end{align}
+Here \(d\ge2\) and \(m\ge1\). For \(d\ge3\), the source is the
+small Coppersmith--Winograd tensor with parameter \(d-1\)
+\cite{CVZ,ATG}. The same formula defines the case \(d=2\).
+Our question comes from the comparison of \(U_d\) with \(D_d\)
+in \cite[\S1]{ATG}. These two tensors have identical ranks across
+all three cuts. Indeed, in the first flattening of \(U_d\) the first
+row is supported on \((j,j)\) for \(j\ge2\), and row \(j\ge2\)
+is supported on \((1,j)\) and \((j,1)\). The rows have disjoint
+nonempty supports. Symmetry gives the other two ranks, and each
+flattening of \(D_d\) has \(d\) distinct unit rows.
+
+A \emph{restriction} to \(W^{\otimes3}\) is the image under a
+product of three linear maps from \(V\) to \(W\). Define \(b_d(m)\)
+to be the least nonnegative integer \(r\) for which
+\begin{equation}\label{eq:problem}
+ D_m=\sum_{\nu=1}^{r}(A_\nu\otimes B_\nu\otimes C_\nu)U_d .
+\end{equation}
+All maps may be singular. Their choices are independent across
+factors and summands. Each summand uses the same source and all
+summands have the same output spaces. We require exact equality
+of tensors.
+
+\begin{mainthm}
+For every field and every \(d\ge2\),
+\begin{equation}\label{eq:main}
+ b_d(d)=\max\{2,\lceil d/3\rceil\}.
+\end{equation}
+More generally, for \(d\ge4\) and \(m\ge1\),
+\(b_d(m)=\lceil m/3\rceil\). All the stated minima can be
+attained by matrices with at most one nonzero entry per row and
+per column, with each nonzero entry equal to \(1\).
+\end{mainthm}
+
+This formulation is equivalent to a subrank problem.
+The \emph{subrank} \(\subr(T)\) is the largest \(s\) for which
+\(D_s\) is a restriction of \(T\), with value zero if there is
+no positive such \(s\). In \(U_d^{\oplus r}\), the \(\nu\)-th copy
+of the source occupies block \(\nu\) in each of the three factors.
+The restrictions of three linear maps on \(V^{\oplus r}\) to
+these blocks are precisely the triples in \eqref{eq:problem}.
+Conversely, maps on the separate blocks determine maps on the
+whole direct sum. Projecting a larger diagonal onto its first
+\(m\) coordinates therefore gives
+\begin{equation}\label{eq:subrank}
+ b_d(m)\le r\quad\Longleftrightarrow\quad
+ \subr(U_d^{\oplus r})\ge m .
+\end{equation}
+One may append zero summands in the left-hand condition. Thus
+the general formula gives \(\subr(U_d^{\oplus r})=3r\) for
+\(d\ge4\) and \(r\ge1\). Subrank can fail to be additive on
+direct sums in general \cite{DMZ}. We prove this value by matching
+a bound for all \(r\) with explicit maps on each block.
+
+\section{A slice bound with coordinate information}
+
+A slice of a three-tensor is the tensor product of a vector in
+one factor and a matrix on the other two, with the factors in their
+original order. The slice rank \(\sr(T)\) is the least number of
+slices summing to \(T\). The subspace description and the diagonal
+slice-rank formula are standard \cite[Lemma 1 and Example 5]{ST}.
+We give a contraction argument which also records which coordinate
+vectors must belong to the subspaces.
+
+For subspaces \(P,Q,R\) of \(W\) write
+\begin{equation}\label{eq:space}
+ \mathcal S(P,Q,R)=
+ P\otimes W\otimes W+W\otimes Q\otimes W+W\otimes W\otimes R .
+\end{equation}
+Set \(I_P=\{i:f_i\in P\}\). The following bound counts actual
+coordinate vectors, which may be fewer than the dimension of \(P\).
+
+\begin{lemma}\label{lem:coord}
+Suppose \(D_m\in\mathcal S(P,Q,R)\). Then
+\begin{equation}\label{eq:coord}
+ m-|I_P|\le \dim Q+\dim R ,
+\end{equation}
+and the two cyclic analogues hold. In particular
+\(m\le\dim P+\dim Q+\dim R\).
+\end{lemma}
+
+\begin{proof}
+Contract the first factor against \(x\) in the annihilator
+\(P^\perp\subset W^*\). The result on the left is the matrix
+\(\diag(x(f_1),\ldots,x(f_m))\). On the right it belongs to
+\(Q\otimes W+W\otimes R\). The first matrix space consists of
+matrices with column space in \(Q\), and the second has row space
+in \(R\) under the coordinate identification. Subadditivity of
+matrix rank gives an upper bound \(\dim Q+\dim R\).
+
+To extract the full coordinate information, choose a basis
+\(x_1,\ldots,x_k\) of \(P^\perp\). If \(k=0\) the inequality holds
+since \(P=W\). Otherwise extend scalars to
+\(\F(t_1,\ldots,t_k)\) and take \(x=\sum_j t_j x_j\).
+The tensor identity and the matrix rank bound hold over this
+field by the same contraction. The polynomial \(x(f_i)\) vanishes
+identically exactly when every \(x_j(f_i)\) is zero, equivalently
+when \(f_i\in P\). The diagonal matrix consequently has rank
+\(m-|I_P|\). This proves \eqref{eq:coord} over the original
+field, since membership in \(I_P\) was determined by the original
+basis of the annihilator. Permuting the factors gives the other
+claims, using \(|I_P|\le\dim P\).
+\end{proof}
+
+The scalar extension avoids an assumption about simultaneous
+nonvanishing of several linear forms on a finite field. For instance,
+on \(\mathbb F_2^2\) the forms \(s,t,s+t\) are all nonzero as
+polynomials, yet at least one vanishes at each point. For the
+dimension bound alone, one can stay over the base field. Row reduce
+the equations for \(P^\perp\) and set all \(m-\dim P\) free
+coordinates to one. The resulting contraction has at least that
+many nonzero diagonal entries.
+
+For any expression \eqref{eq:problem}, consider the three spans
+\begin{equation}\label{eq:spans}
+ P=\Span_\nu A_\nu e_1,\qquad Q=\Span_\nu B_\nu e_1,\qquad
+ R=\Span_\nu C_\nu e_1 .
+\end{equation}
+Each term of \eqref{eq:source} has \(e_1\) in exactly one factor.
+Grouping by that factor places the image in \(\mathcal S(P,Q,R)\).
+Lemma~\ref{lem:coord} gives
+\begin{equation}\label{eq:lower}
+ m\le\dim P+\dim Q+\dim R\le3r .
+\end{equation}
+In slice-rank language the same argument proves
+\(\sr(D_m)=m\), since any slice presentation gives spaces in
+\eqref{eq:space} of total dimension at most its length, and
+\eqref{eq:target} supplies \(m\) slices.
+
+\begin{proposition}\label{prop:rigidity}
+Suppose \eqref{eq:problem} holds and put \(h=3r-m\).
+Each of \(P,Q,R\) contains at least \(r-h\) coordinate vectors.
+At most \(3h\) coordinates lie outside \(I_P\cup I_Q\cup I_R\).
+When \(m=3r\), the three spaces have dimension \(r\) and their
+coordinate bases partition the output basis.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:coord} gives \(|I_P|\ge m-2r=r-h\), and the
+other two inequalities follow cyclically. Let \(J\) be the
+complement of \(I_P\cup I_Q\cup I_R\). Apply the coordinate
+projection onto the span of the \(f_j\), \(j\in J\), in all
+three factors. The projected diagonal has size \(|J|\).
+The image of \(P\) has dimension at most \(\dim P-|I_P|\le h\),
+since every vector indexed by \(I_P\) is killed. The other images
+obey the same bound. The final inequality of Lemma~\ref{lem:coord}
+now gives \(|J|\le3h\), with the empty case immediate. If \(h=0\)
+each space is spanned by exactly \(r\) coordinate vectors. Their
+union has size \(3r\), so the three sets are disjoint.
+\end{proof}
+
+\section{Constructing diagonal restrictions}
+
+\begin{lemma}\label{lem:block}
+One copy of \(U_d\) can supply any prescribed set of
+\(k\le\min\{3,d-1\}\) distinct terms of \(D_m\).
+\end{lemma}
+
+\begin{proof}
+Write the selected output vectors as \(u_1,\ldots,u_k\), and
+put \(u_i=0\) for \(k<i\le3\). The following table specifies
+the images of the source basis vectors. Omit rows \(j>d\)
+and send all further basis vectors to zero.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(j\) & \(Ae_j\) & \(Be_j\) & \(Ce_j\)\\
+\midrule
+1 & \(u_1\) & \(u_2\) & \(u_3\)\\
+2 & \(0\) & \(u_1\) & \(u_1\)\\
+3 & \(u_2\) & \(0\) & \(u_2\)\\
+4 & \(u_3\) & \(u_3\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(j=2\) the two terms containing \(Ae_2\) vanish and the
+remaining term is \(u_1^{\otimes3}\). For \(j=3\) the factor
+\(Be_3=0\) leaves only \(u_2^{\otimes3}\), and for \(j=4\)
+the factor \(Ce_4=0\) leaves only \(u_3^{\otimes3}\).
+Omitted rows correspond to zero \(u_i\). Each selected basis
+vector occurs once in each column of the table, proving the
+claimed sparseness of the maps.
+\end{proof}
+
+For \(d\ge4\), split the target indices into groups of three with
+a last group of size one or two if needed. The lemma constructs
+\(\lceil m/3\rceil\) summands. Equation \eqref{eq:lower} proves
+optimality. When \(m=3r\), any prescribed ordered partition of
+the output coordinates into three sets of size \(r\) can occur
+in Proposition~\ref{prop:rigidity}. List each set in any order and
+choose \(u_1,u_2,u_3\) in summand \(\nu\) from position \(\nu\)
+in the three lists. This proves sufficiency at the level of the
+three spans for \(d\ge4\).
+
+\section{The obstruction in dimensions two and three}
+
+The bound \(d\le3r\) permits one copy when \(d=2\) or \(3\).
+An obstruction to one copy comes from the entire space of
+first-factor contractions.
+
+\begin{lemma}\label{lem:one}
+For every \(d\ge2\), \(D_d\) cannot be obtained from a single
+\(U_d\) by three linear maps.
+\end{lemma}
+
+\begin{proof}
+Suppose \(D_d=(A\otimes B\otimes C)U_d\). Its first flattening
+has rank \(d\), while the image lies in
+\(\operatorname{im}A\otimes W\otimes W\).
+It follows that \(A\) has rank \(d\). The other two flattenings
+prove that \(B,C\) are also invertible.
+
+Identify the last two factors with matrices. For a covector \(x\)
+on the output space the corresponding contraction is
+\(B\,U_d(A^*x)\,C^{\top}\), where \(U_d(y)\) denotes
+contraction against \(y\) in the first factor and \(A^*x=x\circ A\).
+Thus the dimension of the span of all rank-one contraction matrices
+is invariant under such an equivalence. For \(D_d\) this dimension
+is \(d\), as its coordinate contractions are the diagonal matrix
+units.
+
+Write the coordinates of \(y\) as \((a,v^{\top})\), with
+\(v\in\F^{d-1}\). By \eqref{eq:source},
+\[
+ U_d(y)=
+ \begin{pmatrix}
+ 0 & v^{\top}\\
+ v & aI_{d-1}
+ \end{pmatrix}.
+\]
+If \(v_j\ne0\), the principal minor on indices \(1,j+1\)
+has determinant \(-v_j^2\ne0\), also in characteristic two.
+When \(v=0\) and \(a\ne0\), the rank is \(d-1\). Hence the span
+of rank-one contractions has dimension one for \(d=2\) and zero
+for \(d\ge3\). Both values contradict dimension \(d\).
+\end{proof}
+
+\begin{proof}[Proof of the main theorem]
+For dimension two take two individual terms by
+Lemma~\ref{lem:block}. In dimension three combine a two-term
+restriction with a one-term restriction. Lemma~\ref{lem:one}
+proves both numbers minimal. The construction for \(d\ge4\)
+already gave the general assertion and all the required matrix
+entries.
+\end{proof}
+
+\begin{corollary}
+For a single copy, \(\subr(U_d)=\min\{3,d-1\}\) for all \(d\ge2\).
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:block} gives the lower bound. Equation
+\eqref{eq:lower} bounds the subrank by three. A restriction
+to a diagonal of size at least \(d\) would project to \(D_d\),
+contradicting Lemma~\ref{lem:one}.
+\end{proof}
+
+\section{Comparison with a spectral estimate}
+
+For context, in the complex unit equilateral placement of
+\cite[\S1]{ATG}, the shared diagonal has value
+\(\tfrac32\log_2 d\), and the source has spectral upper bound
+\(\log_2(d-1)+\tfrac32\log_2 3\). The direct sum estimate there
+adds at most \(\tfrac32\log_2 r\) for an ordinary sum of \(r\)
+restrictions. Indeed, before taking the logarithm each spectral
+point is monotone under restriction and additive on a direct sum.
+Applying the maps from that direct sum into the common output
+spaces bounds its value by \(r\) times the value of one source.
+Thus a sufficient obstruction in that setting is
+\begin{equation}\label{eq:spectral}
+ d^3>27r^3(d-1)^2 .
+\end{equation}
+The elementary proof of the main theorem applies independently
+of these spectral estimates.
+
+\begin{proposition}
+For integers \(d\ge2\) and \(r\ge1\), condition
+\eqref{eq:spectral} holds exactly when \(d\ge27r^3-2\).
+\end{proposition}
+\begin{proof}
+Put \(a=27r^3\). If \(a\le d+2\), then
+\(d^3-a(d-1)^2\ge3d-2>0\). Otherwise \(a\ge d+3\).
+For \(d\ge5\),
+\[
+ (d+3)(d-1)^2-d^3=d^2-5d+3>0 .
+\]
+For \(d=2,3,4\), the inequality \(d^3\le27(d-1)^2\)
+follows by substitution. These alternatives give the result.
+\end{proof}
+
+\begin{example}
+Let \(d=1024\). The threshold in the proposition is \(727\)
+at \(r=3\) and \(1726\) at \(r=4\). The spectral estimate
+therefore rules out up to three summands. The exact answer is
+\(342\). In fact \(341\) summands give at most \(1023\) diagonal
+coordinates by \eqref{eq:lower}, and \(341\) groups of three
+followed by one singleton give all \(1024\). At the first
+dimension \(d=25\) where \eqref{eq:spectral} rules out a single
+copy, the exact answer is already nine.
+\end{example}
+
+Independence of the three local maps matters even though \(U_d\)
+is symmetric. In characteristic three, imposing \(A=B=C\) on
+each summand would force every diagonal coordinate of that image
+to be \(3\sum_{j=2}^d A_{i1}A_{ij}^2=0\). No sum of such images
+could equal \(D_m\) for \(m\ge1\). The problem studied here allows
+different maps in the three factors. It concerns a fixed source
+and exact restrictions. Approximation, degenerations and tensor
+powers require separate arguments.
+
+\begin{thebibliography}{9}
+\bibitem{CVZ}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\href{https://theoryofcomputing.org/articles/v017a002/}{Barriers for fast matrix multiplication from irreversibility},
+\emph{Theory Comput.} \textbf{17} (2021), no.~2, 1--32.
+
+\bibitem{DMZ}
+H.~Derksen, V.~Makam and J.~Zuiddam,
+Subrank and optimal reduction of scalar multiplications to generic tensors,
+\href{https://arxiv.org/abs/2205.15168v2}{arXiv:2205.15168v2} (2022).
+
+\bibitem{ATG}
+OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry},
+preprint, December 9, 2026, Sections 1 and 3.
+
+\bibitem{ST}
+W.~Sawin and T.~Tao,
+\href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{Notes on the \textquotedblleft slice rank\textquotedblright\ of tensors},
+\emph{What's New}, August 24, 2016.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,842 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-9>cmsy8<9->cmsy10}{}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Unbiased joint estimation under an entropy budget},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Joint estimation under an entropy budget]%
+  {Unbiased joint estimation under an entropy budget}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cb}{C_{\mathrm B}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\begin{abstract}
+We study unbiased estimates of tensor powers when every realization
+obeys a bound on the weighted entropies of its coordinate projections.
+We determine the exponential rate of the relative variance, even when
+the estimate must preserve the total weight of each empirical type.
+The critical budget is the maximum of a function that adds pointwise
+under independent products. We show how a binary observation recovers
+each value of this function from critical budgets. For two positive
+integer tables the separate thresholds sum to approximately
+\(2.750014\), while the joint threshold is approximately \(2.665169\).
+A rational certificate gives opposite signs for the variance exponents
+at a total budget of \(2.70\). We also give conditions under which the
+support cost coincides with a tensor spectral functional on a line.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Joint estimation under an entropy budget}
+
+\section{Introduction}
+
+An unbiased estimate with a small support has to increase some
+coefficients to compensate for the ones it omits. When two observers
+read different coordinates, the useful size of the support depends on
+both projections. A choice that is efficient for one empirical
+distribution can be inefficient for another. This raises a question
+about independent inputs. Can a single budget for both inputs change
+the sign of the variance exponent?
+
+Consider a positive table \(w=(w_{xy})\). There are three readers.
+One reads \(x\), one reads \(y\), and one distinguishes every allowed
+pair. With standard basis vectors the tensor is
+\[
+ T_w=\sum_{(x,y)\in\cE}w_{xy}\,e_x\otimes e_{(x,y)}\otimes e_y .
+\]
+On a set \(S\subseteq\cE^n\) of retained pairs of words we charge
+\[
+ \Sc_n(S)=\max_{P\,:\,\supp P\subseteq S}
+       \{H_P(X^n)+H_P(Y^n)\}.
+\]
+All logarithms are binary unless written \(\ln\).
+The two entropies use the same law. A random estimate must have this
+cost at most \(nc\) on every draw, up to null events. It is supported
+on the allowed coordinates and has mean \(T_w^{\otimes n}\).
+Write \(v_w(c)\) for the limiting normalized logarithm of its
+infimum of the relative mean squared Frobenius error, as defined precisely
+below. Write \(\cb(w)\) for the transition between positive and
+negative exponents. Products group the coordinates seen by each
+reader, so a row of a product table is a pair of rows.
+
+\begin{mainthm}
+For the two tables
+\[
+ U=\begin{pmatrix}4&2\\2&16\end{pmatrix},
+ \qquad V=\begin{pmatrix}1&1\\4&4\end{pmatrix},
+\]
+the critical budgets satisfy
+\begin{align*}
+ 2.75001381444 &<\cb(U)+\cb(V)<2.75001381445,\\
+ 2.66516902475 &<\cb(U\otimes V)<2.66516902478 .
+\end{align*}
+In particular
+\[
+ v_U(1.16)>0.0185759,\qquad v_V(1.54)>0.0163933,\qquad
+ v_{U\otimes V}(2.70)<-0.01741548 .
+\]
+For every fixed positive split of \(2.70\), at least one factor
+has exponent greater than \(0.0177991\). These statements hold with
+nonnegative integer estimates that preserve each joint type total on
+every draw.
+\end{mainthm}
+
+Here and below an exponent strictly above zero for a factor refers to
+its own estimation problem. If a factor receives at least the cost of
+its exact table, it has zero variance. For independent separate estimates
+with relative variances \(r_1,r_2\), the relative variance of their tensor
+product is \((1+r_1)(1+r_2)-1\), by factorization of the second moment.
+The joint estimate is allowed to allocate its support differently on
+different types.
+
+The conditional entropy optimization in our proof is related to the
+Gray--Wyner region and its duals \cite{BG,W}. The type graph problem
+in \cite{YAC} prescribes the sizes of two projections. Here the
+constraint involves a single maximum of a sum of entropies. The
+squared coefficients of the tensor then select a relative entropy
+penalty. We first treat arbitrary finite projections and later relate
+the cost on a line to the readable block inequality of \cite{ATG}.
+
+\section{A support budget and the variance exponent}
+
+Let \(\cE\) be a nonempty finite alphabet of allowed tuples, with
+\(w_z>0\) for \(z\in\cE\). Take finitely many maps \(f_j\) to finite
+alphabets and costs \(b_j>0\). We assume that the maps jointly
+separate letters. Set
+\[
+ B=\sum_j b_j,\quad W(P)=\sum_j b_j H_P(f_j(Z)),\quad
+ C=\max_P W(P),\qquad Z\sim P.
+\]
+With \(f_j^n\) acting coordinatewise, charge the support \(S\) by
+\[
+ \Sc_n(S)=\max_{Q\,:\,\supp Q\subseteq S}
+           \sum_j b_j H_Q(f_j^n(Z^n)),\qquad \Sc_n(\varnothing)=0 .
+\]
+The cost of the full support is \(nC\), by subadditivity over
+positions and a product of maximizing laws. For any \(m\) supports,
+\begin{equation}\label{eq:union}
+ \Sc_n\Bigl(\bigcup_{i=1}^m S_i\Bigr)
+ \le B\log m+\max_i\Sc_n(S_i).
+\end{equation}
+Indeed, assign each word a containing set and condition on its index.
+Each projection gains at most \(\log m\) bits by forgetting the index.
+
+For \(s=z_1\cdots z_n\) write \(w_s=\prod_i w_{z_i}\). Put
+\[
+ A=\sum_z w_z^2,\qquad \pi_z=w_z^2/A,\qquad
+ D(P)=\sum_z P_z\log(P_z/\pi_z)
+\]
+with zero terms taken as zero. Our risk is
+\[
+ \cV_n(c)=\inf_{\widehat w}
+    \frac{1}{A^n}\sum_{s\in\cE^n}\E(\widehat w_s-w_s)^2,
+ \qquad \E\widehat w_s=w_s,\quad
+ \Sc_n(\supp\widehat w)\le nc\ \text{almost surely}.
+\]
+This coefficient norm agrees with the tensor norm because the full
+reader assigns distinct basis vectors to distinct words. We compare
+the infimum over all real estimates with the infimum over a smaller
+class specified below.
+
+For a finite auxiliary variable \(L\) generated from \(Z\), set
+\[
+ W(P\mid L)=\sum_j b_jH(f_j(Z)\mid L),\quad
+ g(P,c)=\min_{L\,:\, W(P\mid L)\le c} I(Z;L),\quad
+ F(P,c)=H(P)-g(P,c).
+\]
+The attainable pairs of conditional cost and conditional entropy
+\(H(Z\mid L)\) form a compact convex set. In fact, take convex
+combinations of \((Q,W(Q),H(Q))\) with first component \(P\).
+Carath\'eodory's theorem permits \(|\cE|+2\) terms. Thus the extrema
+exist, and \(F\) is continuous in \(P,c\) for \(c>0\).
+For the upper limit use compactness. For the lower limit mix an
+optimal channel with arbitrarily infrequent full disclosure of \(Z\),
+including the choice in \(L\). This gives strict feasibility, which
+persists under small changes of \(P,c\).
+In particular \(g(P,c)=0\) exactly when \(W(P)\le c\).
+
+\begin{lemma}\label{lem:count}
+Let \(\cT_P\) be the words with empirical law \(P\) and let \(c>0\)
+be fixed. For every \(S\subseteq\cT_P\) of cost at most \(nc\),
+\(\log |S|\le nF(P,c)\) when \(S\ne\varnothing\).
+Conversely, given \(K>0\), for all sufficiently large \(n\) there
+is a subset with cost at most \(nc-K\log(n+1)\) and log cardinality
+at least \(nF(P,c)-O(\log(n+1))\), uniformly over types.
+If \(nW(P)\le nc-K\log(n+1)\), one may take the entire type.
+\end{lemma}
+
+\begin{proof}
+Choose \(Z^n\) uniformly on \(S\) and \(J\) uniformly and independently
+on the positions. Then \(Z_J\sim P\). Put \(L=(J,Z_1,\ldots,Z_{J-1})\).
+The chain rule and conditioning on the full past give
+\[
+ \log |S|=nH(Z_J\mid L),\qquad
+ n\sum_j b_jH(f_j(Z_J)\mid L)
+ \le\sum_j b_jH(f_j^n(Z^n))\le nc .
+\]
+For the converse, start with a channel attaining \(F(P,c)\).
+With probability \(\eta=M\log(n+1)/n\) disclose the entire letter
+instead. The cost is at most \((1-\eta)c\), and the loss in conditional
+entropy is at most \(\eta\log|\cE|\). For each letter round the joint
+counts \(nP_{Z,L}(z,\ell)\) down and distribute the integer deficit
+to the largest remainders in that row. This keeps the \(Z\)-type
+unchanged. The number of cells is bounded independently of \(P,n,M\).
+Every entropy changes by \(O(\log(n+1)/n)\), by the modulus of
+continuity of \(-x\log x\) on \([0,1]\). Choose the constant \(M\)
+large enough to absorb both this cost error and the reserved slack.
+
+Fix an auxiliary word of the resulting type. Take all words with
+the rounded joint counts at its positions. Multiplying multinomial
+coefficients over auxiliary letters gives log size
+\(nH(Z\mid L)+O(\log(n+1))\) for the rounded law, by Stirling's
+bounds. Each projection has at most \(2^{nH(f_j(Z)\mid L)}\)
+possible words by the multinomial upper bound. The entropy under
+any law on the class is bounded by the log of this number. The same
+argument with a constant auxiliary proves the last assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:var}
+For \(0<c<C\),
+\begin{equation}\label{eq:rate}
+ v_w(c)=\lim_{n\to\infty}\frac{1}{n}\log\cV_n(c)
+   =\max_{P\,:\,W(P)\ge c}\bigl(g(P,c)-D(P)\bigr).
+\end{equation}
+The same limit holds if every coefficient must be a nonnegative
+integer multiple of its target and every realization must preserve
+the sum within each type.
+\end{theorem}
+
+\begin{proof}
+Write \(M=|\cT_P|\) and \(w\) for the common weight on this type.
+Uniformly in \(P\),
+\[
+ \log M=nH(P)+O(\log(n+1)),\qquad
+ \log(Mw^2/A^n)=-nD(P)+O(\log(n+1)).
+\]
+If at most \(m\) coordinates of the type occur on any draw,
+Cauchy--Schwarz and Jensen's inequality yield
+\[
+ \E\sum_{s\in\cT_P}\widehat w_s^2\ge
+ \frac{1}{m}\Bigl(\E\sum_{s\in\cT_P}\widehat w_s\Bigr)^2
+ =M^2w^2/m .
+\]
+Subtract \(Mw^2\) to obtain the variance bound.
+Lemma~\ref{lem:count} applies to each intersection with a type by
+monotonicity. When \(W(P)>c\), \(g(P,c)>0\), so along approximating
+types \(M/m\) grows exponentially and subtracting one from this
+ratio leaves its exponent unchanged. Laws with \(W(P)=c\) are limits
+of laws of strictly greater cost by mixing toward a maximizer of \(W\)
+and using concavity. Continuity now gives the lower bound in
+\eqref{eq:rate}.
+
+For the upper bound choose \(K>B|\cE|\) in Lemma~\ref{lem:count}.
+There are at most \((n+1)^{|\cE|}\) types. By \eqref{eq:union} their
+selected sets fit together even after separate permutations of the
+positions within each set. Such permutations preserve each cost.
+Keep all types fitting the reduced budget exactly. For every other
+type randomly permute the positions of the selected \(m\)-word set,
+uniformly over the symmetric group. Every word of the type is
+included with probability \(m/M\). Distribute \(M\) units among the
+selected words in counts \(\lfloor M/m\rfloor\) and
+\(\lceil M/m\rceil\), assigning the larger counts uniformly when
+needed. Each unit carries weight \(w\). The conditional mean count
+on inclusion is \(M/m\), giving exact unbiasedness. Every draw
+preserves the total \(Mw\), and the sum of squared counts is at most
+\(M(M/m+1)\). Hence the relative variance contributed by the type
+is at most \((Mw^2/A^n)(M/m)\).
+
+The log of this bound divided by \(n\) is at most
+\(g(P,c)-D(P)+O(\log(n+1)/n)\). Every limit point of the nonexact
+types has \(W(P)\ge c\). Taking the largest term and allowing the
+polynomial number of types proves the upper bound.
+\end{proof}
+
+\begin{example}
+Consider the type of length four with one occurrence of each binary
+pair. Encode \((x,y)\) by \(2x+y\), so the type consists of the
+\(24\) permutations of \(0123\). On this type alone select
+\[
+ \{0123,0132,1023,1032,0321\}.
+\]
+There are two row words and four column words, giving cost at most
+three. Apply a uniform permutation of the four positions to the
+whole set. In units of the common weight, give one uniformly chosen
+word count four and each other selected word count five. Each of
+the \(24\) type words has mean count \((5/24)(24/5)=1\). The
+relative variance within the type is
+\((4^2+4\cdot5^2)/24-1=23/6\), only \(1/30\) above the
+Cauchy--Schwarz bound \(24/5-1\).
+\end{example}
+
+\section{The critical budget and products}
+
+For \(t>0\) define
+\begin{align}
+ G_t(P)&=\min_L\{W(P\mid L)+t I(Z;L)\},\nonumber\\
+ \Phi_w(t)&=\max_P\{G_t(P)-tD(P)\},\qquad
+ \cb(w)=\sup_{t>0}\Phi_w(t).\label{eq:phi}
+\end{align}
+The channel alphabet bound above applies. In particular, minimizing
+over a fixed compact space of channels gives a continuous \(G_t(P)\).
+Since \(W(P)-W(P\mid L)=\sum_j b_j I(f_j(Z);L)\le BI(Z;L)\),
+\[
+ G_t(P)=W(P)\quad(t\ge B).
+\]
+Thus \(\Phi_w\) is nonincreasing on \([B,\infty)\). Full disclosure
+gives \(G_t(P)\le tH(P)\), so \(\Phi_w(0)=0\) by continuity.
+Also \(W(\pi)\le\cb(w)\le C\), with the first inequality obtained
+at \(t=B,P=\pi\). For a nontrivial alphabet the supremum is attained
+at a positive \(t\le B\).
+
+\begin{proposition}\label{prop:threshold}
+For \(0<c<C\), every \(t>0\) with \(\Phi_w(t)>c\) gives
+\(v_w(c)\ge(\Phi_w(t)-c)/t\).
+If \(c\ge\cb(w)\), then \(v_w(c)\le(\cb(w)-c)/B\).
+Consequently the exponent is positive below the critical budget
+and negative above it in this range.
+\end{proposition}
+
+\begin{proof}
+For \(W(P)\ge c>0\),
+\begin{equation}\label{eq:slope}
+ g(P,c)=\sup_{0<t\le B}\frac{G_t(P)-c}{t}.
+\end{equation}
+The right side is at most the left even when \(t>B\) is allowed,
+by testing a minimizing channel for \(g\). For \(W(P)=c\) use
+\(t=B\) to get equality. Otherwise \(g(P,\cdot)\) is finite, convex
+by mixing channels, and strictly positive at \(c\). Since it vanishes
+at \(W(P)>c\), a supporting slope at \(c\) is finite and negative,
+say \(-1/t\). For any channel of cost \(s\),
+\[
+ I(Z;L)\ge g(P,s)\ge g(P,c)-(s-c)/t.
+\]
+This gives the reverse inequality. Values \(t>B\) cannot improve on
+\(B\) because \((W(P)-c)/t\) is then nonincreasing.
+
+If \(\Phi_w(t)>c\), its maximizing \(P\) satisfies
+\(W(P)\ge G_t(P)>c\). Use that \(P\) in \eqref{eq:rate} and
+\(g(P,c)\ge(G_t(P)-c)/t\). For \(c\ge\cb(w)\), the expression
+\((G_t(P)-c)/t-D(P)\) for \(0<t\le B\) is bounded above by
+\((\cb(w)-c)/B\). Equations \eqref{eq:rate} and \eqref{eq:slope}
+complete the proof.
+\end{proof}
+
+At an interior critical budget, a maximizing \(t\) also gives
+\(W(P)\ge c\) and the same lower bound of zero. A zero exponent
+alone leaves boundedness of the variance undecided.
+
+One can also express the threshold directly as an information
+constraint,
+\[
+ \cb(w)=\max_P\min_{L\,:\, I(Z;L)\le D(P)} W(P\mid L).
+\]
+For fixed \(P\) and \(c>0\), the inner minimum exceeds \(c\)
+exactly when \(g(P,c)>D(P)\), by compactness. If \(W(P)>c\),
+equation~\eqref{eq:slope} makes this equivalent to
+\(\max_{0\le t\le B}(G_t(P)-tD(P))>c\), taking \(G_0=0\).
+If \(W(P)\le c\), both conditions fail. The two nonnegative
+values therefore agree for every \(P\). Maximizing over \(P\)
+gives the formula.
+
+\begin{theorem}\label{thm:add}
+For inputs with weights \(w^{(1)},w^{(2)}\), use a common list of
+costs and paired projections on the product alphabet. For every \(t>0\),
+\[
+ \Phi_{w^{(1)}\otimes w^{(2)}}(t)=
+ \Phi_{w^{(1)}}(t)+\Phi_{w^{(2)}}(t).
+\]
+In particular \(\cb\) is subadditive.
+\end{theorem}
+
+\begin{proof}
+Given any joint law \(P_{12}\), generate the optimizing channels
+\(L_i\) separately, conditionally independently given \(Z_1,Z_2\).
+Subadditivity and conditioning bound the joint conditional cost by
+the sum of the two marginal costs. Also
+\[
+ I(Z_1,Z_2;L_1,L_2)\le I(Z_1;L_1)+I(Z_2;L_2)
+\]
+by subadditivity of \(H(L_1,L_2)\) and conditional independence.
+Hence \(G_t(P_{12})\le G_t(P_1)+G_t(P_2)\).
+
+For independent \(Z_1,Z_2\) take any joint channel \(L\).
+Use \(L\) on the first input and \((L,Z_1)\) on the second.
+The two mutual informations sum to the original information by independence.
+For each pair \(X_i=f_j^{(i)}(Z_i)\),
+\[
+ H(X_1,X_2\mid L)
+ \ge H(X_1\mid L)+H(X_2\mid L,Z_1).
+\]
+This proves equality for product laws. Finally the squared-weight
+reference law is \(\pi_1\pi_2\), and
+\[
+ D(P_{12}\Vert\pi_1\pi_2)=D(P_1)+D(P_2)+I(Z_1;Z_2).
+\]
+Choosing the product of marginal maximizers proves the formula.
+\end{proof}
+
+Constant maps can be added to either list without affecting its
+cost. A map of weight \(b\) can also be repeated with weights summing
+to \(b\). This permits a common refinement of the lists.
+
+\begin{corollary}\label{cor:allocation}
+With \(0<c<C_1+C_2\), the product exponent is
+\[
+ \max_{\substack{P_1,P_2\\ W_1(P_1)+W_2(P_2)\ge c}}
+ \left[
+ \min_{\substack{c_1,c_2\ge0\\ c_1+c_2\le c}}
+     \bigl(g_1(P_1,c_1)+g_2(P_2,c_2)\bigr)-D(P_1)-D(P_2)
+ \right].
+\]
+\end{corollary}
+
+\begin{proof}
+The separate channels in the first part of the proof give the inner
+minimum as an upper bound on the joint \(g\). For a product law the
+two channels in the second part give the reverse bound, using their
+own conditional costs as \(c_1,c_2\). Passing to the product of
+fixed marginals can only increase \(W\) and decrease \(D\). Apply
+Theorem~\ref{thm:var}.
+\end{proof}
+
+\section{Recovering the function with a binary observation}
+
+Let \(Q_r\) have a single binary observation of cost \(r>0\) and
+weights \((1,4)\). Write \(p=(1,16)/17\) and
+\(H_\alpha(p)=\log(\sum_i p_i^\alpha)/(1-\alpha)\) for \(0<\alpha<1\).
+Then \(h=H_{1/2}(p)=\log(25/17)\), and
+\begin{equation}\label{eq:q}
+ q_r(t)=\Phi_{Q_r}(t)=
+ \begin{cases}
+ t h & 0<t\le r,\\
+ r H_{t/(t+r)}(p) & t\ge r .
+ \end{cases}
+\end{equation}
+Indeed \(G_t(P)=\min(t,r)H(P)\) by choosing either full disclosure
+or none. For \(s>0\), maximizing \(sH(P)-tD(P\Vert p)\) gives
+\((s+t)\log\sum_i p_i^{t/(s+t)}\), by subtracting a relative entropy
+against the normalized powers of \(p\).
+For \(t\ge r\), \(q_r\) is convex as a maximum of affine functions.
+It is strictly decreasing there. At each finite right endpoint the
+maximizing law differs from \(p\), hence the maximizing affine
+function has strictly negative slope.
+
+\begin{theorem}\label{thm:recover}
+For every \(r>0\) and all sufficiently large integers \(k\),
+\[
+ \Phi_w(r)=\cb(w\otimes Q_r^{\otimes k})-k\cb(Q_r).
+\]
+Consequently \(\Phi_{w^{(1)}}\le\Phi_{w^{(2)}}\) pointwise if and
+only if
+\(\cb(w^{(1)}\otimes R)\le\cb(w^{(2)}\otimes R)\) for every
+independent input \(R\). It suffices to test positive rational \(r\)
+and \(R=Q_r^{\otimes k}\) for all positive integers \(k\).
+\end{theorem}
+
+\begin{proof}
+Set \(L_0=\log(1/\min_z\pi_z)\). Both \(D(P)\) and \(I(Z;L)\)
+are in \([0,L_0]\), so the affine functions in \eqref{eq:phi} have
+slopes of absolute value at most \(L_0\). Taking minima and maxima
+preserves this Lipschitz bound. Choose \(kh>L_0\) and, if \(r<B\),
+also require
+\[
+ k\,\frac{q_r(r)-q_r(B)}{B-r}>L_0 .
+\]
+To the left of \(r\) the loss in \(kq_r\) dominates every possible
+gain in \(\Phi_w\). On \((r,B]\) when nonempty the same follows
+from the chord bound for the convex function \(q_r\). Beyond
+\(\max(r,B)\) the sum strictly decreases.
+By Theorem~\ref{thm:add} the product therefore has its unique maximum
+at \(r\), proving the identity. Pointwise order implies the asserted
+order of critical budgets by the same additivity. Conversely, choose
+\(k\) large enough for both identities at each rational \(r\), subtract
+the common term and use continuity.
+\end{proof}
+
+The finite integer \(k\) controls the number of added observations.
+Each critical budget in this identity is itself an asymptotic quantity.
+
+\section{A strict separation for two tables}
+
+For \(U,V\) in the Main Theorem, let the projections be row and
+column, each of cost one. Then \(B=2\) even for their product,
+because each projection reads an ordered pair. Full support gives
+\(C_U=C_V=2\) and \(C_{U\otimes V}=4\). Write
+\[
+ f_k(t)=\Phi_U(t)+k\Phi_V(t).
+\]
+The table \(V\) factors as a binary row of weights \((1,4)\) and a
+uniform binary column. Thus
+\begin{equation}\label{eq:f}
+ \Phi_V(t)=q_1(t)+\min(t,1),\qquad \cb(V)=1+\log(25/17).
+\end{equation}
+For \(0<t\le1\), the inequality
+\(H(X\mid L)+H(Y\mid L)\ge H(X,Y\mid L)\) gives
+\(G_t(P)=tH(P)\) by full disclosure. Therefore
+\[
+ \Phi_U(t)=t\log(24^2/280)\qquad(0<t\le1).
+\]
+Both functions are nonincreasing after \(2\). It remains to maximize
+\(f_k\) on \([1,2]\).
+
+\subsection{A lower bound at a specified multiplier}
+For \(1<t<2\) set \(\lambda=1/t\). For any \(0<z<1\) define
+\begin{equation}\label{eq:witness}
+ \tau=\frac{z^{1-\lambda}-z^\lambda}{1-z},\qquad
+ N=\begin{pmatrix}1&\tau\\ \tau&1\end{pmatrix},\qquad
+ K=\frac{1+2\tau z^\lambda+z^{2\lambda}}{(1+z)^{2\lambda}} .
+\end{equation}
+
+\begin{lemma}\label{lem:lower}
+For these parameters,
+\[
+ \Phi_U(t)\ge t\log\frac{(20+4\sqrt{\tau})^2}{280K}.
+\]
+\end{lemma}
+
+\begin{proof}
+For binary probability vectors \(a,b\) we first show
+\begin{equation}\label{eq:support}
+ \sum_{i,j}N_{ij}(a_i b_j)^\lambda\le K.
+\end{equation}
+The function \(s(x)=(x^{1-\lambda}-x^\lambda)/(1-x)\) increases
+from zero to \(2\lambda-1\) on \((0,1)\).
+Indeed \(x=e^{-2u}\) gives
+\(s(x)=\sinh((2\lambda-1)u)/\sinh u\), decreasing in \(u>0\)
+since \(u\coth u\) is strictly increasing. The latter derivative
+has the sign of \(\sinh u\cosh u-u>0\).
+Hence \(0<\tau<1\), so \(N\) is positive definite. Cauchy--Schwarz
+in its inner product reduces \eqref{eq:support} to \(a=b\).
+By symmetry the ratio of the smaller to the larger probability
+is \(x\in[0,1]\). The quadratic form then equals
+\[
+ \frac{1+2\tau x^\lambda+x^{2\lambda}}{(1+x)^{2\lambda}},
+\]
+whose derivative has the sign of \(\tau-s(x)\) in the interior.
+Its maximum occurs at \(x=z\).
+
+For a law \(R\) of a pair, take \(a=R_X,b=R_Y\). Compare \(R\)
+by relative entropy to the normalized array
+\(N_{ij}(a_i b_j)^\lambda\). This array is positive wherever
+\(R\) is positive. Its normalizing sum is at most \(K\), so
+\[
+ H_R(X)+H_R(Y)\ge
+ t\bigl[H(R)+\E_R\log N_{XY}-\log K\bigr].
+\]
+Apply this to the conditional law at each value of \(L\), average
+and add \(tI(Z;L)\). This bounds \(G_t(P)\) below by
+\(t[H(P)+\E_P\log N_{XY}-\log K]\).
+Subtract \(tD(P)\) and choose \(P_{ij}\) proportional to
+\(\sqrt{\pi_{ij}N_{ij}}\). The resulting bound is
+\(t\log((\sum_{ij}\sqrt{\pi_{ij}N_{ij}})^2/K)\), as required.
+\end{proof}
+
+\subsection{An upper bound on a whole interval}
+Let \(v\) be a positive probability vector on one or two signals,
+let \(a_z\) be a positive conditional probability vector on those
+signals for each pair \(z=(x,y)\), and let \(p_\ell\) be a positive
+binary probability vector. Define
+\[
+ d_z=D(a_z\Vert v),\qquad
+ h_z=-\sum_\ell a_z(\ell)\log(p_\ell(x)p_\ell(y)).
+\]
+For every such choice and \(1\le t\le2\),
+\begin{equation}\label{eq:upper}
+ f_k(t)\le t\log\sum_z\pi_z 2^{d_z+h_z/t}+k\Phi_V(t).
+\end{equation}
+In fact the channel \(a_z\) has information at most
+\(\sum_zP_zd_z\), the difference being the divergence from the signal
+marginal to \(v\). The two conditional entropies are bounded above by
+their cross entropies, of sum \(\sum_z P_z h_z\). Maximizing
+\(\sum_zP_z(h_z+td_z)-tD(P)\) gives the first term of
+\eqref{eq:upper}, which is thus convex as a maximum of affine
+functions. By \eqref{eq:f} the second term is convex on this interval
+as well. A fixed choice of channel and test distributions therefore
+requires just the two endpoint evaluations on any closed subinterval.
+
+\subsection{The finite certificate}
+The following enclosures use \(z=p/(1-p)\) in \eqref{eq:witness}.
+All displayed input decimals are exact rationals. In the last row
+\(E_k=\log(576/280)+k[1+\log(25/17)]\).
+\begin{center}
+\begin{tabular}{@{}crrlr@{}}
+\toprule
+\(k\)& \(t\) & \(p\) & Enclosure of \(\max f_k\) & Pieces\\
+\midrule
+0&1.8098947444741371&0.14485363818999644&
+\([1.19362046590,1.19362046594]\)&32\\
+1&1.7618337433075821&0.12130182681357565&
+\([2.66516902474,2.66516902478]\)&33\\
+2&1& &\(E_2\) exactly&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(k=0,1\) the lower endpoints follow from
+Lemma~\ref{lem:lower} and \eqref{eq:f} at the indicated \(t\).
+For \(k=2\) the lower witness is \(f_2(1)\).
+Each row of the accompanying table \texttt{checks/cover.tsv} gives
+\(k\), the two endpoints, \(p_1(0),p_2(0),v_1\) and the first signal
+probabilities \(a_{00}(1),a_{01}(1),a_{11}(1)\).
+Use \(a_{10}=a_{01}\) and fill in the remaining probabilities by
+complementation. A dash for the second distribution denotes a single
+signal. The rows for each \(k\) partition \([1,2]\).
+
+There is one exact comparison. The first piece for \(k=2\) uses
+\[
+ p_1(0)=7/8,\qquad p_2(0)=1/12,\qquad v=(4,15)/19 .
+\]
+At each \(z=(x,y)\) the certificate satisfies
+\(v_\ell p_\ell(x)p_\ell(y)=a_z(\ell)U_{xy}/24\).
+Consequently \(d_z+h_z=-\log(U_{xy}/24)\), so the right side of
+\eqref{eq:upper} at \(t=1\) is exactly \(E_2\). Every other tested
+endpoint for \(k=2\) gives a strict upper bound below \(E_2\) for
+its own test channel. Adding \((k-2)\Phi_V\), which is maximized at
+\(1\), proves
+\begin{equation}\label{eq:pin}
+ \cb(U\otimes V^{\otimes k})=E_k\qquad(k\ge2).
+\end{equation}
+
+For clarity, the finite arithmetic underlying the comparisons is
+described here. The accompanying program \texttt{checks/verify.py}
+uses rational endpoints. Within elementary functions it rounds
+outwards in units of \(2^{-108}\). For \(\ln x\), extract powers of
+two so \(1\le m\le2\), put \(y=(m-1)/(m+1)\), and use
+\[
+ 0\le\ln m-2\sum_{j=0}^{33}\frac{y^{2j+1}}{2j+1}
+ \le 3\cdot 3^{-69}.
+\]
+This follows by bounding the tail by a geometric series using
+\(y\le1/3\). For exponentiation, negate negative arguments and
+reciprocate, then halve the nonnegative argument until it is at
+most one. The Taylor polynomial through degree \(31\) has error
+between zero and \(3/32!\) there. Square the interval back to the
+original scale. Square roots use integer square roots with an extra
+unit at the upper end. Rational arithmetic suffices for the rest.
+In particular, the numerical comparisons do not require a hypothesis
+that either lower witness is optimal.
+
+\begin{proof}[Proof of the Main Theorem]
+Theorem~\ref{thm:add} gives \(\cb(U\otimes V^{\otimes k})=\max f_k\).
+Using the lower witnesses and the largest test endpoints before
+rounding to the table gives
+\begin{align*}
+ 1.19362046591774&<\cb(U)<1.19362046592004,\\
+ 2.66516902475830&<\cb(U\otimes V)<2.66516902476910 .
+\end{align*}
+Together with \eqref{eq:f} this proves the claimed budgets and a
+saving greater than \(0.08484\). For \(U\) take
+\(t_0=1.8098947444741371\), so \(\Phi_U(t_0)>1.19362046590\).
+Use \(t_0\) for \(U\) and \(1\) for \(V\) in
+Proposition~\ref{prop:threshold}. For the joint upper bound use
+\(B=2\). This gives all three exponent inequalities.
+
+For any positive split \(c_1+c_2=2.70\), the larger of
+\((\Phi_U(t_0)-c_1)/t_0\) and \(\Phi_V(1)-c_2\) is at least
+\[
+ \frac{\Phi_U(t_0)+\Phi_V(1)-2.70}{t_0+1}>0.0177991 .
+\]
+The factor attaining that larger value has budget strictly below
+its exact cost, so the proposition applies.
+Finally Theorem~\ref{thm:var} gives the stated conservation and
+integrality guarantees for these integer weights.
+\end{proof}
+
+\section{A geometric interpretation on a line}
+
+We conclude with a sufficient condition for using the preceding
+cost in tensor geometry. This interpretation is conditional on the
+properties of a logarithmic spectral functional stated below.
+The preceding variance and product results only use the definition
+of \(\Sc_n\).
+
+Place a full reader at the origin and sites on two opposite rays,
+at distances \(a_1>\cdots>a_m>0\) and \(d_1>\cdots>d_l>0\),
+with \(m,l\ge1\). Write \(a_{m+1}=d_{l+1}=0\), \(a=a_1\) and
+\(d=d_1\). An allowed tuple has local symbols \(X_1,\ldots,X_m\)
+and \(Y_1,\ldots,Y_l\), collected into \(X,Y\).
+The reader at the origin has a separate basis vector for each
+tuple. Every tuple in the support has a nonzero coefficient.
+Take the projections to be the prefixes in this outer to inner order,
+with
+\begin{equation}\label{eq:prefix}
+ W(P)=\sum_i(a_i-a_{i+1})H_P(X_{\le i})
+      +\sum_j(d_j-d_{j+1})H_P(Y_{\le j}).
+\end{equation}
+
+For a fixed placement of diameter \(a+d\), suppose a real functional
+\(\mathcal H\) on nonzero tensors is additive under products,
+monotone under local linear maps, and zero on simple tensors.
+A wire of size \(r\) between two sites is their shared diagonal
+\(\sum_{i=1}^r e_i\otimes e_i\), with unit factors elsewhere.
+Assume it has value equal to the distance times \(\log r\).
+Assume the value of a nonzero sum of \(s\) nonzero tensors is at
+most the largest summand value plus \((a+d)\log s\).
+Finally assume the readable block inequality of \cite{ATG}.
+If all sites in \(A_0\) can separately identify a common block
+index of a tensor \(T\) from their local basis coordinates, then
+for any law \(p\) on the nonzero blocks \(T_i\),
+\[
+ \mathcal H(T)\ge\operatorname{diam}(A_0)H(p)+
+                      \sum_i p_i\mathcal H(T_i).
+\]
+The inequality can be applied successively inside each block,
+in which case earlier indices are known.
+
+\begin{proposition}\label{prop:line}
+Under these hypotheses, a tensor of the specified form has
+\(\mathcal H(T)=\max_P W(P)\) on its support. In particular, regarding
+a word as one enlarged symbol at each site gives the cost
+\(\Sc_n\) on an arbitrary nonempty retained support.
+\end{proposition}
+
+\begin{proof}
+For the upper bound take a power of order \(N\) and separate the
+tuple words by joint type \(P\). For a fixed type the origin selects
+the two words and supplies their coefficients by a local map on
+the two incident wires. On the left, the segment between distances
+\(a_{i+1}\) and \(a_i\) carries the prefix \(X_{\le i}^N\).
+At each site a local map reads its symbol and relays the shorter
+prefix. The size of the wire is at most \(2^{NH_P(X_{\le i})}\)
+by the type bound. The right side uses the corresponding \(Y\)
+prefixes. Thus this term costs at most \(NW(P)\). There are
+polynomially many terms, giving the upper bound after division by
+\(N\) and passage to the limit.
+
+For the reverse bound fix a rational \(P\) and take \(N\) clearing
+its denominators. Restrict at the origin to the joint type, of size
+\(M\). For every fixed prefix word \(X_{<i}^N\) the number \(r_i\)
+of possible next words \(X_i^N\) is constant on that prefix type,
+by permutation symmetry. We have
+\(\log r_i=NH_P(X_i\mid X_{<i})+O(\log N)\).
+Define \(s_j\) on the right in the same way. Write \(N_X,N_Y\)
+for the numbers of distinct \(X^N,Y^N\) words. The number of
+right neighbors of each left word is \(r=M/N_X\).
+
+We use the following elementary selection rule. For lists of \(b\)
+distinct words indexed by side information, assign each word
+independently to one of \(b\) bins uniformly, with an independent
+continuous random priority. Within each list keep one word of
+highest priority per occupied bin. Each particular list member
+survives with probability \(1-(1-1/b)^b>1/2\), by symmetry and
+the expected number of occupied bins. The bin is a function of
+the word alone. On the surviving pairs the word is determined
+by that bin and the side information.
+
+Apply independent rules to \(X_i^N\) given \(X_{<i}^N\) for
+\(i>1\), to \(Y_j^N\) given \(Y_{<j}^N\) for \(j>1\), and to
+\(Y^N\) given \(X^N\) using \(r\) bins. Some choices retain at
+least \(2^{-(m+l-1)}M\) tuples in their intersection. Select those
+rows at the origin. Supply wires from each inner site to its
+outermost site to transmit its bin. A local map tests equality
+of the wire index with the bin and removes the sending coordinate.
+The outermost sites recover their entire words in prefix order.
+These wires add at most
+\[
+ \sum_{i>1}(a-a_i)\log r_i+
+ \sum_{j>1}(d-d_j)\log s_j .
+\]
+The final bin \(J\) of \(Y^N\) needs no wire.
+
+Use the uniform law on the retained tuples. First read \(J\) at
+the origin and the right endpoint. Given \(J\), read \(Y^N\) at
+both endpoints, since the left endpoint can decode it using \(X^N\).
+Finally read \(X^N\) at the origin and the left endpoint given
+\(Y^N\). The block inequality gives at least
+\begin{equation*}
+ dH(J)+(a+d)H(Y^N\mid J)+aH(X^N\mid Y^N)
+   = dH(Y^N)+aH(X^N,Y^N)-aH(J).
+\end{equation*}
+Every right word originally had \(M/N_Y\) neighbors. Thus
+\(H(Y^N)\ge\log N_Y-O(1)\) by the maximum atom bound, while
+\(H(X^N,Y^N)\ge\log M-O(1)\) and \(H(J)\le\log(M/N_X)\).
+This gives \(a\log N_X+d\log N_Y-O(1)\).
+Subtract the wire cost, divide by \(N\), and let \(N\) tend to
+infinity along the chosen multiples. The left contribution becomes
+\[
+ aH_P(X)-\sum_{i>1}(a-a_i)H_P(X_i\mid X_{<i})
+ =\sum_i(a_i-a_{i+1})H_P(X_{\le i}).
+\]
+The right contribution is identical with \(Y,d_j\) in place of
+\(X,a_i\). Approximation by rational laws proves the result.
+\end{proof}
+
+For example, take two unit distances and allowed pairs
+\((0,0),(0,1),(0,2),(1,2),(2,2)\). Mass \(1/4\) on each pair
+except \((0,2)\) gives entropy sum three. The two marginals of
+this law assign product probability at least \(1/8\) to each allowed
+pair. Cross entropy against them bounds the sum for every other
+law by three. Counting the projections separately would give
+\(2\log 3\). This distinction is essential even with a full reader.
+The geometric argument requires distinct central labels, and it
+does not address collisions at that reader or the cost of arbitrary
+changes outside the allowed support.
+
+\begin{thebibliography}{9}
+
+\bibitem{BG}
+S. Beigi and A. Gohari,
+\emph{On the duality of additivity and tensorization},
+\href{https://arxiv.org/abs/1502.00827}{arXiv:1502.00827}, 2016.
+
+\bibitem{ATG}
+OpenAI,
+\emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L739-L791}{preprint, December 2026},
+corollary on copying a readable label and evaluating its blocks.
+
+\bibitem{W}
+S. Watanabe,
+\emph{Second-order region for Gray--Wyner network},
+IEEE Trans. Inform. Theory \textbf{63} (2017), no.~2,
+\href{https://doi.org/10.1109/TIT.2016.2642985}{doi:10.1109/TIT.2016.2642985}.
+
+\bibitem{YAC}
+L. Yu, V. Anantharam and J. Chen,
+\emph{Graphs of joint types, noninteractive simulation, and stronger
+hypercontractivity},
+\href{https://arxiv.org/abs/2102.00668}{arXiv:2102.00668}, 2024.
+
+\end{thebibliography}
+\end{document}

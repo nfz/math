@@ -1,0 +1,775 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-8.5>cmsy8<8.5-9.5>cmsy9<9.5->cmsy10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\hypersetup{
+  pdftitle={Heights and position-dependent prices of integral tensor lifts},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Heights and prices of integral tensor lifts]%
+  {Heights and position-dependent prices of integral tensor lifts}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\begin{abstract}
+The entries of a matrix tuple are prescribed modulo an integer $M$.
+We ask how small an integral lift can be while preserving its
+three-site price, defined by the rational cut polygon.
+Allowing all finite index sets, we obtain the sharp order
+$M^3\sqrt{ab(a+b)}$ at effective endpoint ranks $a,b$.
+A universal tuple realizes the extremum for each polygon.
+For its single-block case, complete residue sets in three spaces
+give the lower bound by a volume argument. Independent rounding gives
+the matching order. We also exhibit a family of width-constrained
+dictionaries for which optimizing the price destroys convexity in the
+middle position at every radix depth at least four.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Heights and prices of integral tensor lifts}
+
+\section{Two questions about integral lifts}
+
+Place the input, slice and output indices of a matrix tuple at
+$0,\theta,1$ with $0<\theta<1$. A lift modulo $M\ge2$ replaces
+every residue entry by a congruent integer.
+Its height is the largest absolute entry, denoted by $\|Z\|_\infty$.
+We assume throughout that the residue tuple has at least one nonzero
+entry. All index sets are finite.
+
+Changing an entry by $M$ can change a rational rank. To track such
+changes simultaneously at the two ends we use the dimension data of
+cuts. The edge functional of Alman, Li and Pratt
+\cite[Corollary 8.8]{ALP} gives the relevant filtration formula in
+tensor terminology. We use that formula to define
+the three-site price, working directly with rational subspaces.
+
+For a tuple $Z=(Z_s\colon E\to F)_s$ over $\Q$, a cut $(u,v)$ means
+there are spaces $U\subseteq E$, $V\subseteq F$ with
+$\codim U=u$, $\dim V=v$ and $Z_s U\subseteq V$ for all $s$. Define
+\[
+ f_Z(c)=\min\{cu+v\mid (u,v)\text{ is a cut}\}, \qquad c>0.
+\]
+The effective input and output ranks are
+$a=\codim\bigcap_s\ker Z_s$ and $b=\dim\sum_s\im Z_s$.
+Traverse the exposed lower boundary of the cuts from $(a,0)$
+to $(0,b)$, recording the edge vectors $(-a_i,b_i)$.
+The pairs $(a_i,b_i)$ form the \emph{profile} $\pi$, with
+strictly increasing ratios $b_i/a_i$. The mass and price are
+\begin{equation}\label{mass}
+ \M_\theta(Z)=\sum_i a_i^\theta b_i^{1-\theta},
+ \qquad P_\theta(Z)=\log_2\M_\theta(Z).
+\end{equation}
+The zero tuple has mass zero. Each nonzero tuple has convex price by
+the log-sum-exp formula.
+
+Say $Z'$ is no dearer in cut order if $f_{Z'}\le f_Z$ pointwise.
+For fixed $a,b$ define
+\begin{equation}\label{extremal}
+ H_M(a,b)=\sup_Z\ \min\{\|Z'\|_\infty\mid Z'\equiv Z\bmod M,\
+                    f_{Z'}\le f_Z\}.
+\end{equation}
+The supremum ranges over integral tuples of effective ranks $a,b$,
+with arbitrary physical dimensions and numbers of slices.
+In particular, if $Z$ already minimizes price among all lifts at a
+chosen interior position, a replacement of this kind will retain
+that minimum.
+
+\begin{mainthm}
+For positive $a,b$ there are absolute constants in
+\[
+ H_M(a,b)=\Theta\bigl(M^3\sqrt{ab(a+b)}\bigr).
+\]
+For each fixed profile a single finite residue tuple attains the
+corresponding worst case. On that tuple, preserving the optimum at
+one interior position forces equality of the entire profile.
+\end{mainthm}
+
+The second question concerns restrictions on how a lift may be
+built. We consider dictionaries sharing scalar functions across
+eight unit slices modulo $16$. The output rows may have arbitrary
+integer scales. A common width budget per row permits $k$ centered
+radix digits. In Section~\ref{sec:dict} we show that the minimum
+price in this class has a strict midpoint violation for every
+$k\ge4$. A lower bound for \emph{all} dictionaries at the middle
+position is essential, since two crossing upper bounds alone would
+leave convexity undecided.
+
+\section{Cut order and a universal tuple}
+
+We give a few facts about cuts to make the arithmetic reductions
+explicit. They apply over any field. Reading a linear objective along
+the polygon gives
+\[
+ f_Z(c)=\sum_i\min(ca_i,b_i).
+\]
+Integration on either side of each breakpoint gives
+\begin{equation}\label{integral}
+ \M_\theta(Z)=\theta(1-\theta)\int_0^\infty
+                         f_Z(c)c^{-1-\theta}\,dc .
+\end{equation}
+Consequently a strict inequality of ordered cut functions anywhere
+forces strict mass inequality at every interior position, by
+continuity and positivity of the weight. The limiting values of
+the mass at $0,1$ are $b,a$, respectively.
+
+\begin{lemma}\label{cuts}
+The vertices of the cut polygon are attained by nested pairs of
+subspaces. Applying a common linear map at either end or taking
+linear combinations of slices cannot increase $f_Z$. For tuples
+with corresponding slices the cut function is additive under block
+direct sums.
+\end{lemma}
+\begin{proof}
+For $U\subseteq E$ put $W(U)=\sum_s Z_s U$ and $g(U)=\dim W(U)$.
+Then $W(U+U')=W(U)+W(U')$ and
+$W(U\cap U')\subseteq W(U)\cap W(U')$. Hence $g$ is submodular.
+If $U,U'$ minimize $g(D)-c\dim D$ and $g(D)-c'\dim D$ respectively,
+with $c<c'$, compare them to $U\cap U'$ and $U+U'$ in that order.
+Adding the two inequalities gives
+$(c'-c)(\dim U-\dim(U\cap U'))\le0$.
+Thus $U\subseteq U'$ and $W(U)\subseteq W(U')$.
+Choose one parameter exposing each vertex, starting at the common
+kernel and ending at the full domain.
+
+Pull back each input space under the new input map and push forward
+the output space. Neither codimension nor output dimension increases.
+Slice combinations preserve the containments. Finally direct sums of
+cuts give one inequality for a block sum. For the reverse, intersect a
+cut pair with the first summands and project it to the second ones.
+Both pairs are cuts and the two codimensions and dimensions add to
+the originals.
+\end{proof}
+
+In particular the mass of a sum is at most the sum of the masses,
+by applying the diagonal input map and the addition output map to
+a block sum. Over $\Q$ one can choose integral bases adapted to the
+nested pairs. Indeed the intersection of any rational space with the
+ambient integer lattice is saturated, since a nonzero integral multiple
+in the space forces membership. Its quotient is free by the structure
+theorem for finitely generated abelian groups. Extending bases along
+the flag therefore gives unimodular changes of basis. This also shows
+that any rational cut of an integer tuple survives reduction modulo
+any prime with the same dimensions.
+
+Write $R=\Z/M\Z$. For the profile $\pi$ let $\mathcal S_\pi$
+consist of all $b$ by $a$ matrices over $R$ partitioned into blocks
+of sizes $b_i$ by $a_j$ with entries zero whenever $i>j$.
+Define a residue tuple by
+\begin{equation}\label{all}
+ T_\pi(x,S,y)=x^{\mathrm{T}} S y,\qquad
+  x\in R^b,\quad S\in\mathcal S_\pi,\quad y\in R^a .
+\end{equation}
+
+\begin{theorem}\label{univ}
+Every integral lift of \eqref{all} has cut function at least
+$f_\pi(c)=\sum_i\min(ca_i,b_i)$. Equality is attainable.
+The least height of a price-minimizing lift at any fixed
+$0<\theta<1$ equals the supremum in \eqref{extremal} restricted to
+profile $\pi$.
+\end{theorem}
+\begin{proof}
+Restrict the endpoints to standard basis vectors and the middle
+index to the allowed matrix units. Reduce modulo any prime dividing
+$M$. For a nonzero input space whose last occupied block is $j$,
+the images under all these units span the output prefix through $j$.
+The input dimension is at most $\sum_{i\le j}a_i$.
+The input prefixes attain all those bounds, as does the zero space
+for the empty prefix. The resulting polygon has exactly profile
+$\pi$. Restriction and reduction can only decrease the cut function,
+giving the lower bound. Conversely take arbitrary integral representatives
+of the individual coordinates of $x,y,S$, keeping forbidden blocks zero.
+The resulting factorization preserves all prefix cuts. Equation
+\eqref{integral} now forces equality of the cut functions for any
+lift minimizing at a single interior position.
+
+Take an arbitrary integral $Z$ of profile $\pi$. Use the unimodular
+flag bases above, omitting the common kernel and unused output
+coordinates. In the original coordinates this gives
+$Z_s=U C_s V$ with integral factors and inner dimensions $b,a$.
+Nested cuts force the same block zeros in each $C_s$.
+Select in \eqref{all} the rows of $U$, the matrices $C_s$ and the
+columns of $V$, reduced modulo $M$. These selections, allowing
+repetitions, reproduce $Z$ modulo $M$. Applying them to an optimal
+lift of \eqref{all} increases neither its height nor its cut function.
+The reverse bound follows by taking that lift itself as $Z$ in
+\eqref{extremal}.
+\end{proof}
+
+\section{Uniform upper and lower bounds}
+
+Put $h=\lfloor M/2\rfloor$, write $\kappa_j$ for the volume of
+the Euclidean unit ball in $\R^j$ and set
+$D_j=(j!)^{1/(2j)}/\sqrt{2\pi e}$.
+
+\begin{theorem}\label{bounds}
+For all $M\ge2$ and $a,b\ge1$ one has
+\begin{align}
+ H_M(a,b)&\ge (M-1)^3\max\{D_a\kappa_b^{-2/b},
+                              D_b\kappa_a^{-2/a}\},\label{low}\\
+ H_M(a,b)&\le \min\left\{h^3ab,\
+         h^2 M\sqrt{ab(a+b+2)(\ln 2)/2}\right\}.\label{high}
+\end{align}
+The single-block tuple already requires the lower bound.
+\end{theorem}
+
+\begin{proof}[Proof of \eqref{high}]
+Use Theorem~\ref{univ}. Centering every coordinate of each factor
+in $[-h,M-1-h]$ gives the first estimate.
+
+For the second, keep the endpoints centered. For one fixed slice
+lift each allowed entry $z\in\{0,\ldots,M-1\}$ independently to
+$z-M$ with probability $z/M$ and to $z$ otherwise. Each such lift
+has mean zero, its range has length at most $M$, and zero stays zero.
+For any pair of sign vectors, the bilinear form is a sum $X$ of at
+most $ab$ independent terms of this type with signs. The log moment
+generating function of a single term has second derivative equal to
+its variance under exponential tilting. This is at most $M^2/4$ by
+taking the midpoint of its range as a trial mean. The function and
+its first derivative vanish at zero. Thus
+$\mathbb E e^{sX}\le\exp(s^2abM^2/8)$.
+Applying Markov's inequality with $s=4t/(abM^2)$ to both signs gives
+\[
+ \Pr(|X|>t)\le 2\exp(-2t^2/(abM^2)).
+\]
+At $t=M\sqrt{ab(a+b+2)(\ln2)/2}$ the union bound over the
+$2^{a+b}$ sign pairs is at most $1/2$. Choose a successful lift
+separately for each slice. Bilinearity extends the bound from
+vertices to the two unit cubes by convex combinations. The actual
+endpoint vectors cost an additional factor $h^2$.
+\end{proof}
+
+\begin{lemma}\label{volume}
+Let a compact convex set $K\subset\R^j$ contain an integral
+representative of every residue vector modulo $M$. Then
+$\vol(K)\ge(M-1)^j$. If $K=-K$, there is a square matrix $W$
+with columns in $K$ and
+$|\det W|^{1/j}\ge (M-1)D_j$.
+\end{lemma}
+\begin{proof}
+Successive reduction and division express every residue modulo $M^l$
+as a sum of the chosen digits with weights $1,M,\ldots,M^{l-1}$.
+The sums lie in $q_l K$ with $q_l=(M^l-1)/(M-1)$ by convexity.
+The $M^{lj}$ distinct lattice points so obtained have disjoint
+unit cube interiors. Therefore
+\[
+ (M^l/q_l)^j\le \vol\bigl(K+[-1/(2q_l),1/(2q_l)]^j\bigr).
+\]
+Continuity from above of volume gives the first claim.
+
+For symmetric $K$ let $X$ be uniform on $K$ with second moment
+matrix $\Sigma$. Positive volume makes $\Sigma$ invertible.
+If $\phi$ is the centered Gaussian density with covariance $\Sigma$,
+then
+\[
+ -\tfrac12\log((2\pi e)^j\det\Sigma)
+   =\mathbb E\log\phi(X)\le\log\mathbb E\phi(X)\le-\log\vol(K).
+\]
+For $j$ independent copies as columns of $W$, expanding both
+determinants and taking expectations column by column gives
+$\mathbb E(\det W)^2=j!\det\Sigma$. Indeed each fixed permutation
+in the first expansion leaves the same determinant after summing
+over the second. Some choice attains at least this mean square.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{low}]
+Consider an optimal integral lift of the single-block tuple. By
+Theorem~\ref{univ} it has effective ranks $a,b$ and an integral
+factorization $U C_S V$. Denote the submatrices indexed by the
+standard basis vectors at the two ends by $U_0,V_0$. Then
+\[
+ U_0 C_S V_0\equiv S\pmod M.
+\]
+Reducing modulo each prime divisor of $M$ and varying $S$ through
+all matrix units forces both square matrices $U_0,V_0$ to be
+invertible over every such field. Their determinants are therefore
+units modulo $M$. The cores $C_S$ run over a complete residue
+system. Comparing the row indexed by $x$ with the corresponding
+combination of basis rows against every basis column gives
+$(U_x-x^{\mathrm{T}}U_0)C_S V_0\equiv0$ for all $S$. Hence
+$U_x\equiv x^{\mathrm{T}}U_0$. Likewise $V_y\equiv V_0 y$.
+Both endpoint sets are complete too.
+
+Take symmetric convex hulls $K_U,K_V,K_C$ of the transposed rows
+of $U$, columns of $V$ and vectorized cores. All three indices
+range independently. Thus the lift height $H$ satisfies
+\[
+ |u^{\mathrm{T}} C v|\le H
+ \qquad(u\in K_U,\ C\in K_C,\ v\in K_V)
+\]
+by multilinearity. Choose $W$ from Lemma~\ref{volume} for $K_V$.
+Right multiplication by $W$ acts on the core space with absolute
+determinant $|\det W|^b$. Each column of $CW$ lies in
+$H K_U^\circ$, where $K^\circ=\{z\mid |z\cdot u|\le1\ \forall u\in K\}$.
+The symmetric Blaschke--Santal\'o inequality \cite{BK} gives
+$\vol(K_U)\vol(K_U^\circ)\le\kappa_b^2$. Consequently
+\[
+ (M-1)^{ab}|\det W|^b
+ \le \vol(K_C)|\det W|^b
+ \le H^{ab}\vol(K_U^\circ)^a
+ \le H^{ab}\bigl(\kappa_b^2/(M-1)^b\bigr)^a.
+\]
+Take the $ab$-th root and repeat with the two ends interchanged.
+\end{proof}
+
+For the asserted order of growth, $j!\ge(j/e)^j$ by integrating
+$\log x$, and $\kappa_j\le(2\pi e/j)^{j/2}$ by integrating
+$\exp(-j\|x\|^2/2)$ on the unit ball and then on all of $\R^j$.
+Thus the larger of the two expressions in \eqref{low} supplies a
+constant times $M^3\sqrt{ab\max(a,b)}$, as required.
+
+\section{Consequences and boundary cases}
+
+\begin{example}[An endpoint loses information]
+For $a=b=1$ the exact worst height is $h^3$. The three scalar
+factors of an optimal lift of \eqref{all} each contain all residues,
+so their maximum absolute values are each at least $h$ and can be
+attained independently. Centering attains equality.
+At $\theta=0$ only the output rank matters. For $M=4$ let $c$
+denote centering into $[-2,1]$. Then $Z(x,S,y)=c(x)c(Sy)$ has
+output rank one and height four, below eight. For $x=1$ the
+submatrix indexed by $S,y\in\{1,2\}$ has determinant $-4$, so
+the input rank has increased.
+\end{example}
+
+\subsection*{Fixed positional digits}
+For $M\ge3$, the sums of $k$ digits from $[-h,M-1-h]\cap\Z$
+with weights $1,M,\ldots,M^{k-1}$ form the consecutive interval
+$[-hR_k,(M-1-h)R_k]\cap\Z$, where $R_k=(M^k-1)/(M-1)$.
+Adding $h$ to every digit reduces this to ordinary radix expansion.
+A necessary condition to handle the worst instance is
+$hR_k\ge H_M(a,b)$, while $(M-1-h)R_k\ge H_M(a,b)$ suffices.
+For fixed $M$ and $a=b=r$ the least universal count is therefore
+$\tfrac32\log_M r+O_M(1)$. The alphabet at $M=2$ is one-sided.
+The estimate also depends on fixing the multipliers.
+
+For $M=16$ and $a=b=128$ the single-block example gives
+\[
+ 44593\le H_{16}(128,128)\le1239417 .
+\]
+In this example the slice count is $16^{16384}$.
+Four digits reach absolute value at most $34952$ and six suffice.
+The bounds leave five undecided. The integer bracket follows by
+using the strict upper bounds $355/113$, $27182819/10^7$ and
+$693147181/10^9$ for $\pi,e,\ln2$, respectively, and
+$\kappa_{128}=\pi^{64}/64!$. Raising the lower estimate to
+power $256$ clears the fractional exponents.
+
+\begin{proposition}[Small binary dimensions]\label{binary}
+For the single-block tuple modulo two with $1\le a,b\le3$, the least
+height at optimal price is one when $\max(a,b)\le2$ and two otherwise.
+\end{proposition}
+\begin{proof}
+Keep binary endpoint coordinates. For a binary slice sign every
+one independently and keep zeros fixed. For a signed matrix $C$
+and binary column $y$, the largest absolute evaluation over binary
+$x$ equals the larger of the positive and negative part sums of $Cy$.
+Maximize over $y$ and minimize over the signings of each slice.
+The finite calculation below lists the worst minimum and the total
+number of signings over all slices. It can be reproduced by iterating
+$C\in\{-1,0,1\}^{b\times a}$ and storing the smallest result in
+the bin indexed by $C\bmod2$. Transposition covers the other shapes.
+\[
+\begin{array}{c|rrrrrr}
+(a,b)&(1,1)&(1,2)&(2,2)&(1,3)&(2,3)&(3,3)\\ \hline
+3^{ab}&3&9&81&27&729&19683\\
+\text{worst minimum}&1&1&1&2&2&2
+\end{array}
+\]
+For the lower bound let $a=3$ and fix a basis output. Vary the
+corresponding row of $S$ to obtain the binary inner-product table
+with rational rank at most three. At height one its zeros are
+forced. Its three coordinate rows are independent on the three
+basis columns, so they span all rows. Normalize their values at
+column $111$ to $(1,1,1)$. The row indexed by $110$ uses only the
+first two coordinate rows, with nonzero coefficients summing to
+zero by evaluation at $111$. Evaluating at $110$ forces that column
+in the three coordinates to be proportional to $(1,1,0)$.
+The other pair columns are likewise proportional to $(1,0,1)$ and
+$(0,1,1)$. They are independent over $\Q$, yet the nonzero row
+indexed by $111$ must vanish on all three. Transpose for $b=3$.
+The nonzero residue gives the remaining lower bound.
+\end{proof}
+
+\subsection*{More leaves}
+For $d\ge2$ take one central index ranging over all residue arrays
+of shape $(r_1,\ldots,r_d)$ and $d$ independent leaf indices
+ranging over the corresponding residue vectors. Prescribe the
+multilinear evaluation. Write $N=\prod_i r_i$. Requiring the
+flattening at each leaf $i$ to have rank $r_i$ gives the exact
+order
+\[
+ \Theta_d\left(M^{d+1}\sqrt{N\sum_i r_i}\right)
+\]
+for the least height. Indeed coordinate arrays and basis vectors
+force at least these ranks. At equality unimodular bases adapted
+to the rational image at each leaf give an integral core, since
+in the new coordinates each unused slice vanishes. Restriction
+to basis-vector indices forces each square leaf submatrix to be
+invertible modulo $M$ as in Theorem~\ref{bounds}. Their tensor product
+is invertible as well, so all core residues occur. Varying the core
+against basis indices at the other leaves proves completeness at
+each leaf.
+
+Keep the polar argument at leaf $j$ and apply Lemma~\ref{volume}
+to all other leaves. The determinant multiplier for acting by
+$W_i$ in mode $i$ is $|\det W_i|^{N/r_i}$, by grouping the fibers.
+The transformed core has $N/r_j$ fibers in the height-scaled polar
+of the $j$th leaf body. Taking $N$th roots gives the lower bound
+\[
+ (M-1)^{d+1}\max_j\left(\kappa_{r_j}^{-2/r_j}
+                               \prod_{i\ne j}D_{r_i}\right).
+\]
+Choose a largest leaf. The upper argument with $2^{\sum_i r_i}$
+sign tuples gives
+\[
+ h^dM\sqrt{N(2+\sum_i r_i)(\ln2)/2}.
+\]
+This statement imposes the leaf ranks simultaneously.
+
+\section{A dictionary with no simultaneous optimizer}\label{sec:dict}
+
+We now change the feasible set. For $k\ge4$ put $L=16^{k-4}$,
+$r=2048L$ and $G=(\Z/16\Z)^r$. Let $\Lambda=\{1,3,\ldots,15\}$.
+Prescribe the eight slices
+\[
+ T_\lambda(x,y)=\lambda x\cdot y\bmod16,\qquad x,y\in G,\quad
+ \lambda\in\Lambda .
+\]
+A direction $g\in G$ is primitive if some coordinate is odd.
+Choose any finite collection of primitive $g_i$, no two differing
+by a unit factor. For each choose integer functions
+$f_{i,\lambda}(t)\equiv\lambda t\bmod16$ on the sixteen residues.
+Its charged width $w_i$ is the maximum minus the minimum over
+\emph{all} $(\lambda,t)$ for this direction.
+
+For each $x$ choose integers $a_{xi},\mu_x$ with
+\begin{equation}\label{budget}
+ \mu_x\sum_i a_{xi}g_i=x\ \text{in }G,\qquad
+ \sum_i w_i|a_{xi}|\le H=16^k-16=65536L-16 .
+\end{equation}
+A dictionary lift has the form
+\begin{equation}\label{dictionary}
+ Z_\lambda(x,y)=\mu_x\left(\sum_i a_{xi} f_{i,\lambda}(g_i\cdot y)
+                                      +16b_{x,\lambda}\right).
+\end{equation}
+The integers $b_{x,\lambda}$ must put the parenthesis in
+$[-8R_k,7R_k]$, with $R_k=(16^k-1)/15$. A common choice $b_x$
+already suffices. The untranslated width across all slices in a
+row is at most $H$, whereas the digit interval has width $H+15$.
+The feasible translations thus include a multiple of $16$.
+Consequently the expression uses $k$ digits with row multipliers
+$\mu_x16^j$, $0\le j<k$.
+
+Write $B_\theta$ for the minimum mass of the resulting \emph{integer
+tuples}. The constructions below show nonemptiness. There are only
+finitely many possible cut polygons for fixed physical dimensions.
+
+\begin{theorem}\label{bend}
+For either common or slice-dependent translations,
+\[
+ B_{1/50}<2626L,\qquad B_{9/50}>3360L,\qquad B_{17/50}<4257L.
+\]
+The function $\log_2 B_\theta$ exceeds the midpoint of its two
+indicated endpoint values by more than $0.0071$ bits. No one
+dictionary lift minimizes at all three positions.
+\end{theorem}
+
+\subsection*{A count and a rank bound on the same directions}
+Let $d_i$ be the rational rank of the matrix
+\[
+ \left(f_{i,\lambda}(t)-f_{i,\lambda}(t+8)\right)_{
+             \lambda\in\Lambda,\ 0\le t<8}.
+\]
+The following step keeps a lower bound even after arbitrary allowed
+mixing at the output.
+
+\begin{lemma}\label{charge}
+For each dictionary lift there is a set $J$ of directions satisfying
+\begin{align}
+ \M_\theta(Z)&\ge\sum_{j\in J}d_j^\theta,\label{rankcharge}\\
+ 16^r&\le16\cdot\#\{z\in\{-8,\ldots,7\}^{J}
+                      \mid\sum_{j\in J} w_j|z_j|\le H\}.\label{count}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $a_{xi}=0$ on rows with $\mu_x=0$, which by \eqref{budget}
+can occur only at $x=0$. Let $A=(a_{xi})$ have rational rank $s$.
+Intersect its rational row space with the integer lattice. The
+resulting saturated lattice admits a basis extending to a unimodular
+one. Its $s$ basis rows have a minor on columns $J$ that is odd,
+by reduction modulo two. Thus each lattice vector modulo $16$ is
+determined by its entries on $J$, by inverting the minor. Centering
+these entries cannot increase their absolute values. Together with
+$\mu_x\bmod16$ they determine $x$ by \eqref{budget}, which proves
+\eqref{count}. The columns of $A_J$ are independent over $\Q$ and
+remain so after multiplication of the rows by $\mu_x$.
+
+Here is a rational projection that separates these columns in the
+input functions. For primitive $g$ choose $v$ with $g\cdot v=1$.
+First average a function of $y$ over translations by $\ker g$,
+then apply $(I-\tau_{8v})/2$ with $\tau_z F(y)=F(y+z)$.
+On a function of $g\cdot y$ this returns half the half-period
+difference. Constants vanish. For another direction $g'$ the
+subgroup $g'(\ker g)$ is nonzero. Otherwise
+$g'=(g'\cdot v)g$ by writing $y=(g\cdot y)v+u$ with $u\in\ker g$,
+and primitivity would make the coefficient a unit. Every nonzero
+subgroup of $\Z/16\Z$ contains $8$, so the average of a function
+of $g'\cdot y$ is invariant under translation by $8v$.
+This proves mutual annihilation. Each operator fixes its own image
+since a second half-period shift restores the original argument.
+
+Apply the sum of the projections for $j\in J$ to input functions,
+then a rational left inverse to the selected scaled columns.
+The resulting rows lie in independent function spaces of dimensions
+$d_j$, since each primitive coordinate takes every residue.
+Choosing a basis of the input dual adapted to these spaces gives
+a block sum of one-output tuples. Each such tuple has mass
+$d_j^\theta$. Lemma~\ref{cuts} now proves \eqref{rankcharge}.
+\end{proof}
+
+\subsection*{A finite scalar calculation}
+For one direction the rank $d$ satisfies the following bounds.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Width $w$ & $15$ & $16,17$ & $18,19$ & $20,21$ & $\ge22$\\
+Rank lower bound & $5$ & $4$ & $3$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Surjectivity forces $w\ge15$ and each half-period difference is
+$8$ modulo $16$, giving the last bound. We give the complete
+enumeration rule for the remaining entries, so the finite proof
+can be checked with just row reduction.
+
+For $(W,D)=(15,5),(17,4),(19,3),(21,2)$ consider each interval
+$I=[l,l+W]\cap\Z$ with $l=0,\ldots,15$. Translating by a multiple
+of $16$ and enlarging at the right covers all eligible intervals.
+For a unit $\lambda$ form the eight sets
+\[
+ C_t=\{(a-b)/8\mid a,b\in I,\ a\equiv\lambda t,\
+                      b\equiv\lambda(t+8)\pmod{16}\},
+ \qquad 0\le t<8 .
+\]
+They are nonempty subsets of $\{-1,1\}$ since $W<24$.
+Let $V_\lambda$ be the set of all $(z_0 z_t)_{t=0}^7$ with
+$z_t\in C_t$. These are precisely the possible rows up to an
+irrelevant sign after division by eight. Starting with
+$\mathcal U=\{\{0\}\}$ over $\mathbb F_3$, replace $\mathcal U$
+successively for $\lambda=1,7,3,5,9,15,11,13$ by
+\[
+ \{U+\langle v\rangle\mid U\in\mathcal U,\ v\in V_\lambda,\
+                  \dim(U+\langle v\rangle)<D\}.
+\]
+The total numbers of surviving spaces after the last step, summed
+over the sixteen translations, are $0,0,0,0$ respectively.
+The recurrence discards only ranks that can never decrease.
+A nonvanishing minor modulo three is nonzero over $\Q$.
+This calculation and the binary enumeration of
+Proposition~\ref{binary} are the finite searches used in the proofs.
+
+Put $Z_w=\sum_{j=-8}^7 2^{-w|j|/20}$. Weight the count in
+\eqref{count} by $2^{(H-\sum_j w_j|z_j|)/20}$, which is at least
+one on its feasible set. Dropping the budget then gives
+\[
+ 4r\le4+H/20+\sum_{j\in J}\log_2 Z_{w_j}.
+\]
+For each width class use its smallest $w$ and the corresponding
+guaranteed $d$. The following integers certify
+$\log_2 Z_w<(307/210)d^{9/50}$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$w$ & $d$ & $t$ & $A$ & $B$\\
+\midrule
+15 & 5 & 59460356 & 125 & 64\\
+16 & 4 & 57434918 & 15 & 8\\
+18 & 3 & 53588674 & 7 & 4\\
+20 & 2 & 50000000 & 8 & 5\\
+22 & 1 & 46651650 & 19 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row, $u=t/10^8$ satisfies
+\[
+ 2^w u^{20}\ge1,\qquad
+ \left(\sum_{j=-8}^7 u^{|j|}\right)^B<2^A,\qquad
+ (210A)^{50}<d^9(307B)^{50}.
+\]
+Monotonicity in the width extends the inequalities to each entire
+class. By Lemma~\ref{charge},
+\[
+ \tfrac{307}{210}\M_{9/50}(Z)>4r-4-H/20
+     =4912L+\tfrac{16}{5}(L-1)\ge\tfrac{307}{210}\,3360L .
+\]
+This proves the middle bound of Theorem~\ref{bend}.
+
+\section{Two feasible endpoint prices}
+
+We give the finite counting argument for both endpoints. Start with
+one block of $r_0=2048$ coordinates and take the following parameters.
+The last column is a strict upper bound for $10^{12}\Gamma$
+as defined below.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$w$ & $n$ & $h$ & $t$ & bit length of $V$ & bound\\
+\midrule
+15 & 2531 & 4358 & $3/5$ & 8206 & 102702900\\
+16 & 2646 & 4085 & $9/16$ & 8205 & 124927624\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\mathcal A$ be the set of $n$-tuples with entries in
+$\{-8,\ldots,7\}$ and total absolute value at most $h$.
+For $V=|\mathcal A|$ we have
+\[
+ V=\sum_{j=0}^h [X^j]A(X),\qquad
+ A(X)=\left(\frac{(1+X)(1-X^8)}{1-X}\right)^n .
+\]
+Choose $n$ independent uniform directions in the block group
+$G_0=(\Z/16\Z)^{r_0}$ for now, and let $F$ take the corresponding
+linear combination of the directions. For $\alpha,\beta\in\mathcal A$
+the probability of $F(\alpha)=F(\beta)$ is $(g/16)^{r_0}$,
+where $g$ is the gcd of $16$ and all coordinate differences.
+Indeed the image of a uniform row paired with the difference is
+uniform on the multiples of $g$.
+
+Expand $g^{r_0}$ as one plus the successive increments
+$q^{r_0}-(q/2)^{r_0}$ for $q\in\{2,4,8,16\}$ dividing $g$.
+Only equal pairs contribute to the $q=16$ increment. For the others
+the number of contributing ordered pairs is at most
+$t^{-2h}F_q(t)^n$, where
+\[
+ F_q(t)=\sum_{\substack{-8\le i,j\le7\\i\equiv j\bmod q}}
+                              t^{|i|+|j|}.
+\]
+This follows by weighting each pair by at least $t^{2h}$.
+Thus the expected number of collisions including the diagonal is
+at most $(1+\Gamma)V^2/|G_0|$, with
+\[
+ \Gamma=\frac{16^{r_0}-8^{r_0}}{V}
+ +\frac{t^{-2h}}{V^2}\sum_{q\in\{2,4,8\}}
+                  (q^{r_0}-(q/2)^{r_0})F_q(t)^n .
+\]
+Cauchy--Schwarz bounds the image size below by $V^2$ divided
+by the collision count. Convexity of the reciprocal now bounds
+the expected missed fraction by $\Gamma/(1+\Gamma)$.
+
+For precision, the table can be verified by taking $a_0=1$,
+$a_j=0$ for $j<0$, and iterating
+\[
+ ja_j=2n(a_{j-1}-a_{j-9})+(j-2)a_{j-2}
+         +(j-8-8n)a_{j-8}+(8n-j+10)a_{j-10}
+\]
+for $1\le j\le h$. This follows by differentiating $A$ and
+multiplying by $(1-X^2)(1-X^8)$. Substituting $V=\sum_{j=0}^h a_j$
+in the rational expression gives the displayed bounds and
+$\Gamma<2^{-12}$ in both cases.
+
+The probability of a zero or repeated direction after reduction
+modulo two is at most $\binom{n+1}{2}2^{-r_0}<1/2$.
+Conditioning on avoiding these events therefore gives a choice
+missing a fraction less than $2^{-11}$. Append a uniform direction
+with allowed coefficient zero or one. The new missed set is the
+intersection of the old one and a uniform translate of it,
+so the expected fraction is the square of the old fraction.
+Requiring a fresh nonzero reduction modulo two costs a factor at
+most two in this expectation at each of ten steps, since at most
+$n+10$ reductions are forbidden. At each step choose a direction
+attaining at most the conditional mean. Iterating $b\mapsto2b-1$
+from $b=11$ gives $10241$ after ten steps. Hence the missed
+fraction is below $2^{-10241}$ and must vanish because
+$|G_0|=2^{8192}$.
+
+All directions are primitive and projectively distinct. The total
+absolute coefficient bound is $h+10$, with $w(h+10)=65520$ in
+both constructions. Taking $L$ disjoint coordinate blocks respects
+\eqref{budget}, since $65520L\le65536L-16$. Use $\mu_x=1$ and a
+common translation across slices.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{bend}]
+For width $15$ center each $\lambda t$ separately in $[-8,7]$.
+Opposite rows sum to the same function, so the scalar row rank
+is at most five. For width $16$ center the four units $1,3,5,7$
+and give their negatives exactly opposite functions. The rank is
+then at most four. Both bounds are sharp by the half-period
+calculation. Each direction in \eqref{dictionary} contributes a
+tuple of output rank at most one and input rank at most the scalar
+rank. The common translation contributes mass at most one.
+Mass subadditivity gives
+\[
+ B_\theta\le 1+\min\{2541L\,5^\theta,\ 2656L\,4^\theta\}.
+\]
+Now $5\cdot2541^{50}<2625^{50}$ and
+$4^{17}\cdot2656^{50}<4256^{50}$. Together with the middle bound
+these prove the stated inequalities. The strict excess follows from
+\[
+ 3360^2-2626\cdot4257=110718,\qquad
+ (3360^2)^{5000}>2^{71}(2626\cdot4257)^{5000}.
+\]
+An individual price is convex by \eqref{mass}, so no one lift
+attains all three minima.
+\end{proof}
+
+The argument depends on the width charged over all eight slices
+and on the exclusion of repeated projective directions. It gives
+an existence result for the two families of directions. It leaves
+open what happens with unrestricted row multipliers for each digit
+or with cancellations credited in the width budget.
+
+\begin{thebibliography}{9}
+\bibitem{ALP}
+J. Alman, B. Li, and K. Pratt,
+\emph{The edge of the asymptotic spectrum of tensors},
+\href{https://arxiv.org/abs/2604.01386}{arXiv:2604.01386} (2026).
+
+\bibitem{BK}
+G. Bianchi and M. Kelly,
+\emph{The Blaschke--Santal\'o inequality},
+Proc. Amer. Math. Soc. \textbf{143} (2015), 4901--4912.
+\href{https://doi.org/10.1090/proc/12785}{doi:10.1090/proc/12785}.
+\end{thebibliography}
+\end{document}

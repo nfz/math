@@ -1,8 +1,8 @@
 {
-  "title": "The asymptotic seed entropy of exact causal channel realizations",
+  "title": "nfz/math: Arithmetic Tensor Geometry and Selected Mathematical Working Papers (Curated 20-Paper Release)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Release 2026.12.27 of nfz/math featuring the working paper 'The asymptotic seed entropy of exact causal channel realizations' (v2) by Kevin Cui. Proves that for every finite memoryless channel W, the minimum seed entropy per use under exact causal simulation of every input word converges to the largest row entropy h = max_x H(W_x), resolving the asymptotic rate open problem of Maniches (arXiv:2612.27484v1). For W0 = ((1/4, 3/4), (1/2, 1/2)), proves n <= C_n(W0) <= n + log_2 e and bounds the limiting total excess strictly between 1.0666928 and 1.3656151 bits. Includes exact rational verification and mutation-testing suite.",
+  "description": "Curated 20-paper release of nfz/math by Kevin Cui (218 pages), featuring Track I (10 working papers on Arithmetic Tensor Geometry and the asymptotic spectrum of tensors: trees, robust partition rank, the binary-axis square test resolving Eto Problem 7.13 for q=2, common storage for mutually exclusive linear requests, entropy-budgeted joint estimation, small Coppersmith-Winograd direct-sum subrank, integral tensor lift heights, square local filters, rank-constrained forests, and shared-bit precision-cut tradeoffs) and Track II (10 self-contained papers on two-reflection odd sign sums, lattice quantizer minimax prediction and saturation rigidity, non-commutative powers of overlapping marginals, exact causal channel seed entropy and preview second-order cost, bilinear matrix multiplication compression/stability tradeoffs, three-vote majority under quartic penalties, and exact local certificates for the square-lattice Heisenberg antiferromagnet). Every paper includes standalone LaTeX source, compiled PDF, explicit scope boundaries, SHA-256 manifest, and zero-dependency Python standard-library verification suites.",
   "creators": [
     {
       "name": "Cui, Kevin"
@@ -11,16 +11,55 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
+    "arithmetic tensor geometry",
+    "asymptotic spectrum of tensors",
+    "partition rank",
+    "subrank",
     "information theory",
     "channel simulation",
-    "seed entropy",
-    "minimum-entropy coupling",
-    "response trees",
-    "exact causal channel realization"
+    "lattice quantization",
+    "boolean analysis",
+    "matrix multiplication complexity",
+    "quantum many-body certificates"
   ],
   "related_identifiers": [
     {
       "identifier": "https://arxiv.org/abs/2612.27484v1",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.21913",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.38525",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.34664",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.29703",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2604.01386",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2207.08769",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/pdf/2612.04265v1",
       "relation": "cites",
       "scheme": "url"
     }

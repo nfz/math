@@ -1,0 +1,5 @@
+Cycle assignments, surviving progressions, lost without closing term 55944 48 24
+Copy assignments, surviving labels, negative scores before selection 49664 84 20313
+Finite chord instances 34756
+Exact sequences, failed reversed pairs 40 8
+Swap control passed, successor has rank one

@@ -1,0 +1,6 @@
+Threshold cases and finite cutoffs: (8645, 2099)
+Diameter and Walsh checks: 42
+Grouped pairs, overlapping errors and rejected mutations: (21824, 12580, 256)
+One-site matrix entries: 640
+Full contractions and altered outputs when dropping fibers: (152, 148)
+PASS: fixed and growing periods, grouped filters, mixing, negative controls

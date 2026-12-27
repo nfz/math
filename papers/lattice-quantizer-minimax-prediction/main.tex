@@ -1,0 +1,992 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Minimax prediction for lattice quantizers},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Minimax prediction for lattice quantizers]%
+  {Minimax prediction for lattice quantizers with revealed dither}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\La}{\Lambda}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\hypersetup{pdfsubject={Revised manuscript, version 1.1}}
+\begin{document}
+\begin{abstract}
+We predict the output of a nearest-lattice quantizer given its uniform
+subtractive dither. An independent displacement has unknown distribution
+and bounded total second moment. A projection in the space of periodic
+error fields yields the exact minimax risk and a least favorable law.
+For each fixed dimension the cubic lattice uniquely minimizes risk, up to
+isometry, on a common interval of small positive budgets at fixed covolume.
+The proof combines a coupling of uniform ranks, an entropy estimate and
+a local bound on simultaneous coordinate jumps. We solve the rectangular
+case explicitly. At unit area the square and triangular lattices exchange
+rank exactly once at a positive budget. An integer certificate places the
+crossing strictly between $0.0781110412$ and $0.0781128461$.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Minimax prediction for lattice quantizers}
+
+\section{The prediction problem}
+
+Suppose a predicted input is close to a quantization boundary. A small
+change to the input can then produce a large jump in the quantized output.
+If the grid position is known, how should the prediction be adjusted?
+Even for scalar rounding the optimal rule depends on how much uncertainty
+the predictor must accommodate. In several dimensions the directions of
+the cell faces also matter.
+
+Let $\La\subset\R^d$ be a full-rank lattice, $d\ge1$, and let $Q$ select
+a Euclidean nearest lattice point with measurable tie breaking. Write $V$
+for the closed Voronoi cell of zero, $A$ for its volume, and $\T=\R^d/\La$.
+The error $e$, squared distance $\phi$ and total cell second moment $M$ are
+\[
+ e(u)=Q(u)-u,\qquad \phi(u)=\dist(u,\La)^2,\qquad
+ M=A^{-1}\int_V\norm{u}^2\,du.
+\]
+Here $e$ is periodic almost everywhere, with mean zero and squared norm
+$M$ in $L^2(\T,\R^d)$ for normalized Haar measure. We may fix a periodic
+version on ties. Subtractive dither gives a uniform cell error for each
+fixed input \cite{zamir}. In the present problem the predictor observes
+the dither.
+
+Translate the nominal input to zero. Draw $U$ uniformly on $V$ and let
+$X\in\R^d$ be independent of $U$. Its law is chosen subject only to
+$\E\norm{X}^2\le v$. For $v\ge0$ define
+\begin{equation}\label{game}
+ Y=Q(U+X)-U,\qquad
+ R_\La(v)=\inf_g\ \sup_{\mathcal L(X)}\E\norm{Y-g(U)}^2 .
+\end{equation}
+All measurable vector predictions are allowed. The law $X=0$ gives
+infinite loss for $g\notin L^2$. Private randomization cannot improve
+squared loss by conditional Jensen. For a known nominal input $x_0$,
+use $x_0+g((U+x_0)\bmod\La)$. Independent displacements may have nonzero
+mean, atoms or unbounded support. The budget applies to the entire vector.
+
+\begin{mainthm}
+At fixed dimension and covolume there is a common interval $0<v\le
+\epsilon$ on which the cubic lattice uniquely minimizes \eqref{game} up
+to orthogonal transformations. In the plane at area one the square has
+strictly lower risk than the triangular lattice for $0<v<v_*$ and
+strictly higher risk for $v>v_*$. The risks agree at $0$ and $v_*$, where
+\[
+             0.0781110412<v_*<0.0781128461 .
+\]
+\end{mainthm}
+
+The two assertions use different estimates. Near zero, a first variation
+of the expected squared jump leads to a sharp entropy bound. A separate
+estimate near the cube makes the comparison uniform over shapes. For the
+two planar lattices, we compute the jump kernel exactly and bound a
+concave optimization problem by affine functions. The latter comparison
+leaves open which lattices minimize the risk at intermediate budgets.
+
+\section{An exact saddle point}
+
+For a probability $p$ on $\T$ set
+\[
+ H_p(u)=\int e(u+x)\,dp(x),\qquad s_p=\int\phi\,dp,\qquad
+ \mathcal H_v=\{H_p\mid s_p\le v\}.
+\]
+The cost $s_p$ is the smallest second moment of any lift of $p$ to $\R^d$.
+
+\begin{theorem}\label{saddle}
+The set $\mathcal H_v$ has a unique element $H_*$ of minimum $L^2$
+norm. It is the unique minimax prediction up to Haar null sets, and
+\begin{equation}\label{value}
+ R_\La(v)=v+M-\norm{H_*}_2^2 .
+\end{equation}
+The zero prediction is optimal exactly when $v\ge M$.
+\end{theorem}
+
+\begin{proof}
+The constraint $s_p\le v$ is weakly closed on the compact space of
+probabilities on $\T$. Translations of $e$ vary continuously in $L^2$,
+as follows by approximation by continuous functions. Approximate this
+continuous map from the torus to $L^2$ uniformly by finite sums of fixed
+vectors times continuous partition-of-unity weights. Integration then
+takes weak convergence of $p$ to norm convergence of $H_p$. Thus
+$\mathcal H_v$ is compact and convex. Strict convexity of the squared
+norm gives uniqueness. Differentiating along segments from $H_*$ gives
+$\ip{H_*}{H_p}\ge\norm{H_*}_2^2$ for every feasible $p$.
+
+For an admissible displacement let $p$ be its reduction modulo $\La$.
+Translation invariance and independence give
+\[
+ \E\norm{Y}^2=\E\norm{X}^2+M,\qquad
+ \E[Y\mid U]=\E X+H_p(U).
+\]
+Since $H_*$ has mean zero, its risk is at most
+$v+M+\norm{H_*}_2^2-2\ip{H_*}{H_p}\le v+M-\norm{H_*}_2^2$.
+
+Conversely take $p$ giving $H_*$. Reflection of $p$ gives the field
+$-H_*(-u)$, which has the same norm and cost. By uniqueness this field
+equals $H_*$. Take measurable nearest representatives of $p$ and multiply
+by an independent fair sign. This symmetric lift has mean zero, second
+moment $s_p$, and still gives $H_*$. Add independent lattice noise which
+is zero except for equal masses $(v-s_p)/(2\norm{a}^2)$ at $\pm a$,
+where $a\in\La\setminus\{0\}$ is sufficiently long. The resulting $X$
+has second moment $v$ and conditional mean prediction $H_*$. Its loss
+against any $g$ equals
+\[
+ v+M-\norm{H_*}_2^2+\norm{g-H_*}_2^2 .
+\]
+This proves the saddle and uniqueness.
+
+Haar measure gives $H_p=0$ at cost $M$. Conversely $\phi$ is Lipschitz
+with weak gradient $-2e$. If $H_p=0$, the continuous function
+$u\mapsto\int\phi(u+x)\,dp(x)$ has zero weak gradient. It is constant
+on the connected torus, with average $M$. Evaluation at zero gives
+$s_p=M$.
+\end{proof}
+
+\begin{remark}\label{continuous}
+Restricting to $C^0(\T,\R^d)$ preserves the infimum. The worst-case
+root mean squared loss is $1$-Lipschitz in the $L^2$ norm of $g$ by
+the triangle inequality, uniformly in the displacement law. Use density
+of continuous functions. Attainment in this class requires a continuous
+representative of $H_*$. At $v=0$ the scalar unit grid has $H_*=e$,
+whose one-sided limits across a rounding boundary disagree. Here the
+endpoints of the phase interval are identified on the torus.
+\end{remark}
+
+Define the jump kernel
+\begin{equation}\label{jump}
+ D(z)=\E_U\norm{Q(U+z)-Q(U)}^2
+      =\norm{z}^2+2M-2\ip{e(\cdot+z)}{e}.
+\end{equation}
+Take two conditionally independent copies of $Y$ given $U$. Half their
+expected squared distance is the minimum loss for the chosen displacement
+law. Translation invariance in $U$ and the least favorable law in
+Theorem~\ref{saddle} therefore give, for an independent copy $X'$ of $X$,
+\begin{equation}\label{pair}
+ R_\La(v)=\max_{\E\norm{X}^2\le v}\tfrac12\E D(X-X').
+\end{equation}
+The minimum loss for a fixed law is concave in that law, as an infimum
+of linear functions. Mixing laws shows that $R_\La$ is concave in $v$.
+It is finite, nondecreasing and continuous on $(0,\infty)$.
+
+\begin{corollary}
+If a minimum $M_0$ of cell second moments at the prescribed covolume
+is attained, its minimizers are exactly the minimizers of risk for
+every $v\ge M_0$.
+\end{corollary}
+\begin{proof}
+For $M\le v$ the risk is $v+M$. For $M>v$ put mass $v/M$ on Haar
+measure and the balance at zero. The field is $(1-v/M)e$, so
+\eqref{value} gives $R_\La(v)\ge3v-v^2/M>2v\ge v+M_0$.
+\end{proof}
+
+\section{Ramps and rectangular grids}
+
+\begin{proposition}\label{box}
+For a rectangular lattice of spacings $q_j>0$, put $S=\sum_j q_j^2$.
+Then
+\[
+ R_\La(v)=
+ \begin{cases}
+ \sqrt{vS/3},&0\le v\le S/12,\\
+ v+S/12,&v\ge S/12.
+ \end{cases}
+\]
+In coordinate $j$ average the scalar quantizer over an interval centered
+at the phase, of half-width $q_j\min(\sqrt{3v/S},1/2)$, and subtract
+the phase. At zero width use ordinary rounding.
+\end{proposition}
+
+\begin{proof}
+In one dimension with spacing $q$, a displacement $(k+t)q$ for $k\in\Z$
+and $0\le t<1$ crosses $k$ or $k+1$ signed steps with probabilities
+$1-t,t$. Thus $D$ interpolates $z^2$ linearly on $q\Z$. Let $B,B'$
+be independent uniforms on $[-w,w]$, $0<w\le q/2$. The proposed
+prediction is the conditional mean for law $B$. By expanding squares
+its loss at fixed displacement $x$ equals
+\[
+ L_w(x)=\E D(x-B)-\tfrac12\E D(B-B')=\E D(x-B)-qw/3 .
+\]
+The weak second derivative of $D$ is $2q\sum_{k\in\Z}\delta_{kq}$.
+After averaging over $B$ this becomes a density bounded by $q/w$,
+equal to $q/w$ almost everywhere on $[-w,w]$. The averaged function
+is even and continuously differentiable. Since $L_w(0)=qw/6$,
+\begin{equation}\label{ramp}
+ L_w(x)\le qw/6+qx^2/(2w)
+\end{equation}
+with equality on $[-w,w]$. Taking $w=\sqrt{3v}$ when $v\le q^2/12$
+makes the expected upper bound equal to $q\sqrt{v/3}$ and this is
+attained under $B$.
+
+In several dimensions allocate $v_j=vq_j^2/S$. When $0<v\le S/12$
+the multipliers $q_j/(2\sqrt{3v_j})$ in \eqref{ramp} coincide. Summing
+the bounds uses only the total budget, including for dependent
+coordinates. The independent product of the uniform laws attains the
+bound. At $v\ge S/12=M$ the full-period average gives zero after
+phase subtraction, so Theorem~\ref{saddle} applies.
+\end{proof}
+
+\begin{example}
+At $q=1$, $v=1/75$, the ramp has half-width $1/5$ and risk $1/15$.
+For $0<v\le q^2/12$, using half-width $t\sqrt{3v}$ with
+$0<t\sqrt{3v}\le q/2$ inflates the risk by at most $(t+t^{-1})/2$ by \eqref{ramp}.
+Independence of $X$ and $U$ is essential. With $U$ uniform on
+$[-1/2,1/2]$, let $J$ be an independent fair bit and set
+$X=(J/4)\operatorname{sgn}(U)\mathbf 1_{\{|U|>1/4\}}$.
+Then $\E X^2=1/64$. The conditional variance of $Y$ equals $1/4$
+on the outer half of the phase interval. Every prediction has risk
+at least $1/8$, exceeding $1/\sqrt{192}$ from Proposition~\ref{box}.
+\end{example}
+
+\section{The first variation and a coupling of ranks}
+
+Index opposite pairs of facets of $V$ by $i$. Choose one outward unit
+normal $n_i$ per pair. Let $a_i=\ell_i n_i$ be the adjacent lattice
+point and $S_i$ the area of the chosen facet, with $S_i=1$ in dimension
+one. Define $c_i=S_i\ell_i/A$. The reflection $x\mapsto a_i-x$
+preserves the shared facet, so its centroid is $a_i/2$. Integrating
+$x n^T$ on the boundary by the divergence theorem gives
+\begin{equation}\label{frame}
+ \sum_i c_i n_i n_i^T=I_d,\qquad \sum_i c_i=d .
+\end{equation}
+In particular the matrix $N$ with rows $\sqrt{c_i}\, n_i^T$ is an
+isometry from $\R^d$ into the space of facet coordinates.
+
+\begin{proposition}\label{first}
+For each fixed lattice,
+$R_\La(v)=C_\La\sqrt v+O_\La(v)$ as $v\downarrow0$, where
+\begin{align}
+ C_\La&=\sup_{\E\norm{Z}^2\le1}
+ \tfrac12\sum_i c_i\ell_i\E|n_i^T(Z-Z')|,\label{gini}\\
+ C_\La^2&=\max_{(B_i)}\E\norm{\sum_i c_i\ell_i n_i B_i}^2
+       \le \tfrac13\sum_i c_i\ell_i^2 .\label{couple}
+\end{align}
+Here $Z'$ is an independent copy and the maximum ranges over all
+couplings with each $B_i$ uniform on $[-1,1]$.
+\end{proposition}
+
+\begin{proof}
+The expected number of crossings of facets of type $i$ by $[U,U+z]$
+is $S_i|n_i^Tz|/A$. Indeed, the volume swept by translating one facet
+through $-z$ is $S_i|n_i^Tz|$. Summing the translates of that swept
+set over a fundamental domain counts intersections with multiplicity.
+Edges and tangencies affect a null set of starting points. A single
+crossing contributes squared jump $\ell_i^2$.
+
+For $\norm z\le1$ only finitely many cells can be met, so the number
+and size of jumps are bounded. Two consecutive crossings enter and
+leave the same cell. Its opposite parallel facets have positive
+separation. For nonparallel faces the starting point must lie within
+$\norm z$ of both supporting planes. Inside a fixed ball these strips
+intersect in volume $O_\La(\norm z^2)$ by using the two normal
+coordinates. Thus for a finite constant $K_\La$,
+\begin{equation}\label{remainder}
+ \left|D(z)-\sum_i c_i\ell_i |n_i^Tz|\right|
+ \le K_\La\norm z^2 .
+\end{equation}
+For displacements away from zero increase $K_\La$ using
+$D(z)\le\norm z^2+4M$. In \eqref{pair} set $X=\sqrt v\,Z$ and use
+$\E\norm{Z-Z'}^2\le2$. The remainder is uniform over all admissible
+laws, even ones with rare large jumps.
+
+Let $T$ be a real random variable with $\E|T|<\infty$ and let
+$B$ be uniform on $[-1,1]$, possibly dependent on $T$.
+Take an independent copy $(T',B')$ of the pair. Then
+\[
+ \E[BT]=\tfrac12\E[(T-T')\operatorname{sgn}(B-B')]
+       \le\tfrac12\E|T-T'|,
+\]
+by exchangeability and $\E[\operatorname{sgn}(B-B')\mid T,B]=B$.
+Both products are integrable since $B$ and the sign are bounded.
+Equality in the inequality is obtained by
+using the quantile rank of $T$, uniformly randomized on its rank
+interval at each atom, rescaled to $[-1,1]$. Apply this construction
+jointly to all $n_i^TZ$, which are square integrable by the moment
+constraint, using fresh randomization as needed. The
+objective in \eqref{gini} becomes $\E[Z^TY]$ for
+$Y=\sum_i c_i\ell_i n_i B_i$, hence is at most
+$(\E\norm Y^2)^{1/2}$. Conversely for any coupling with positive
+second moment of $Y$, testing $Z=Y/(\E\norm Y^2)^{1/2}$ in
+\eqref{gini} gives at least that value. Compactness of the couplings
+gives a maximum, positive by independent ranks. The upper bound follows
+by applying the contraction $N^T$ to $(\sqrt{c_i}\ell_i B_i)_i$.
+\end{proof}
+
+\subsection{The entropy cost of a rank}
+We need a joint law of the ranks that retains enough of the squared
+length under $N^T$. We obtain it from the uniform law on $V$.
+
+\begin{lemma}\label{entropy}
+Let $T$ have an even density on $[-1,1]$, positive and continuous
+in the interior and nonincreasing on $[0,1)$. Let $B=2F_T(T)-1$ and
+let $D_0$ be the relative entropy of $T$ with respect to the uniform
+law, using natural logarithms. Then
+\[
+             3\E(B-T)^2\le1-\exp(-2D_0).
+\]
+Equality holds only for the uniform law.
+\end{lemma}
+\begin{proof}
+Let $F$ be the distribution function of $|T|$ and $g=F^{-1}$.
+The density is decreasing in the weak sense, so $F(x)\ge x$
+and $0\le g(s)\le s$. The ranks preserve signs and
+\[
+ \E(B-T)^2=\int_0^1(s-g(s))^2\,ds,\qquad
+ D_0=\int_0^1 F'\log F'\,dx=-\int_0^1\log g'\,ds .
+\]
+These substitutions hold first on compact interior intervals. The
+inverse is absolutely continuous on the full interval since its
+positive derivative integrates to $g(1)-g(0)=1$ by interior exhaustion.
+
+For $0<x<1$, Jensen on the two intervals split at $x$ bounds $D_0$
+below by
+$p\log(p/x)+(1-p)\log((1-p)/(1-x))$ for $p=F(x)$.
+As a function of $p$ this has minimum zero at $x$ and second derivative
+at least $4$. Set $x=g(s)$ to get $2(s-g(s))^2\le D_0$. For
+$0<D_0\le1/4$ this gives
+\[
+ 3\E(B-T)^2\le3D_0/2\le 2D_0-2D_0^2<1-e^{-2D_0}.
+\]
+For $D_0\ge1/4$ use $g^2\le sg$, integration by parts and Jensen to get
+\begin{align*}
+ 1-3\E(B-T)^2
+ &\ge3\int_0^1 sg(s)\,ds=\tfrac32\int_0^1(1-s^2)g'(s)\,ds\\
+ &\ge\tfrac32\exp\left(\int_0^1\log(1-s^2)\,ds-D_0\right)
+ =6e^{-2-D_0}>e^{-2D_0}.
+\end{align*}
+Here $e^{7/4}<6$, for example by summing through degree six and
+bounding the tail by a geometric series of ratio $7/32$. At $D_0=0$
+the law is uniform and $B=T$ almost surely.
+\end{proof}
+
+\begin{theorem}\label{cube}
+For every full-rank lattice,
+\[
+                  C_\La\ge\sqrt{d/3}\,A^{1/d}.
+\]
+Equality holds precisely for $A^{1/d}O\Z^d$ with $O$ orthogonal.
+\end{theorem}
+\begin{proof}
+For $X$ uniform on $V$ put $W_i=n_i^T X$, $T_i=2W_i/\ell_i$,
+$B_i=2F_{T_i}(T_i)-1$. Parallel sections of $V$ have even area as a
+function of height. For $d>1$ its $(d-1)$st root is concave by
+Brunn--Minkowski applied to the sections \cite{gardner}. This proves
+the hypotheses of Lemma~\ref{entropy}. For $d=1$ the projection is
+uniform. With $h_i$ the differential entropy of $W_i$, the relative
+entropy in that lemma is $\log\ell_i-h_i$.
+
+The geometric entropy inequality \cite{carlen} gives
+$\sum_i c_i h_i\ge\log A$. We include a verification in this setting.
+Let $f_{it}$ be the density of $W_i$ convolved with the heat kernel
+of variance $2t$. Define
+\[
+ G_t(x)=\prod_i f_{it}(n_i^Tx)^{c_i},\qquad
+ b_i=(\log f_{it})'(n_i^Tx).
+\]
+For $t>0$ the heat equation and \eqref{frame} imply
+\[
+ (\partial_t-\Delta)G_t=G_t\left(\sum_i c_i b_i^2-
+   \norm{\sum_i c_i b_i n_i}^2\right)\ge0 .
+\]
+On each compact positive time interval the initial bounded supports
+give Gaussian tails and at most polynomial growth of logarithmic
+derivatives, by differentiating the heat kernels. Thus integration by
+parts shows that $\int G_t$ is nondecreasing. Under $x=\sqrt t\,y$,
+$t^{d/2}G_t(\sqrt t\,y)$ tends to $(4\pi)^{-d/2}e^{-\norm y^2/4}$
+by \eqref{frame}, dominated for $t\ge1$ by a constant times
+$e^{-\norm y^2/8}$. Fatou at $t=0$ and Jensen restricted to $V$ give
+$1\ge\int G_0\ge A\E G_0(X)\ge A\exp(-\sum_i c_i h_i)$.
+
+Now let $P=NN^T$ and $b=(\sqrt{c_i}\ell_i B_i)_i$. Since $2NX$
+lies in the range of the orthogonal projection $P$,
+\begin{align*}
+ C_\La^2 &\ge \E\norm{N^Tb}^2
+  =\E\norm b^2-\E\norm{(I-P)b}^2
+  \ge \E\norm b^2-\E\norm{b-2NX}^2\\
+ &=\sum_i c_i\ell_i^2(1/3-\E(B_i-T_i)^2)
+ \ge\tfrac13\sum_i c_i e^{2h_i}
+ \ge\tfrac d3\exp\left(\tfrac2d\sum_i c_i h_i\right)
+ \ge\tfrac d3 A^{2/d}.
+\end{align*}
+Equality forces all projections $W_i$ to be uniform by
+Lemma~\ref{entropy}. The interior limit of the section density at
+the supporting face is $S_i/A$. Indeed, in coordinates parallel to
+the face the section indicators converge off its boundary to the face
+indicator, with bounded support. Thus $S_i/A=1/\ell_i$, or $c_i=1$.
+There are exactly $d$ pairs with orthonormal normals by \eqref{frame}.
+Equality in the exponential mean inequality forces the $\ell_i$ to be
+equal and their common value to be $A^{1/d}$. Their adjacent lattice
+vectors generate a sublattice of the full covolume $A$, hence all of
+$\La$. Proposition~\ref{box} proves the converse.
+\end{proof}
+
+\section{Uniformity over lattice shapes}
+
+Rescale to $A=1$. For a basis matrix $L$ use the squared Frobenius
+distance of its Gram matrix from the identity to define
+\[
+ \delta(\La)=\min\left(1,\inf_{L\Z^d=\La}\norm{L^TL-I}_F^2\right).
+\]
+Bounded regions contain only finitely many points of a fixed lattice.
+Consequently $\delta(\La)=0$ precisely for cubic lattices.
+
+\begin{theorem}\label{stability}
+For each $d$ there are $\epsilon_d\in(0,d/12]$ and $\kappa_d>0$
+such that for all lattices of covolume one and all $0<v\le\epsilon_d$,
+\[
+ R_\La(v)\ge\sqrt{dv/3}+\kappa_d\sqrt v\,\delta(\La).
+\]
+\end{theorem}
+
+We first prevent degeneration of sequences approaching the infimum.
+For $0\ne b\in\La^*=\{b\mid b^Ta\in\Z\text{ for all }a\in\La\}$,
+the scalar $b^T(Q(U+z)-Q(U))$ is an integer of mean $b^Tz$.
+An integer square dominates the absolute value, so
+$D(z)\ge|b^Tz|/\norm b^2$. In \eqref{pair} choose $X$ uniform along
+the direction of $b$ on a centered segment of half-length $\sqrt{3v}$.
+This gives
+\begin{equation}\label{compact}
+ R_\La(v)\ge\sqrt{v/3}/\norm b .
+\end{equation}
+A bounded ratio $R_\La(v)/\sqrt v$ therefore bounds the shortest
+nonzero dual length away from zero. Mahler's compactness criterion
+\cite[Theorem 2]{mahler} gives a subsequence of convergent dual bases
+with invertible limit. Taking inverse transposes gives convergent
+primal bases.
+
+\begin{lemma}\label{limit}
+If $L_j\to L$ with $L$ invertible and $v_j\downarrow0$, then
+\[
+ \liminf_j R_{L_j\Z^d}(v_j)/\sqrt{v_j}\ge C_{L\Z^d}.
+\]
+\end{lemma}
+\begin{proof}
+The bases and inverses are uniformly bounded. Fundamental
+parallelepipeds bound covering radii uniformly. All labels of neighbors
+and all cells meeting the unit neighborhood of the origin cell
+therefore belong to fixed finite lists of integer vectors. The facet
+area at a fixed nonzero label, taken as zero for a missing facet, is
+continuous in this sequence. To see this, choose convergent orthonormal
+coordinates on its bisector. On a common bounding ball the remaining
+inequalities converge and their indicators converge except on
+intersections with other limiting bisectors. Distinct nonzero labels
+have distinct bisectors at the limit, so these exceptions have zero
+section measure. Dominated convergence proves the assertion.
+
+In the proof of \eqref{remainder}, two consecutive crossings involve
+one cell. Opposite faces stay a positive distance apart. Nonparallel
+pairs have sines of angles bounded below, since independence of the
+two integer labels persists under $L$. Hence the remainder constant
+can be chosen uniformly. Test \eqref{pair} with the optimizing $Z$
+from \eqref{couple} for the limit, scaled by $\sqrt{v_j}$. Convergence
+of the finite sums in \eqref{gini} gives the claim. In dimension one
+the result follows directly from Proposition~\ref{box}.
+\end{proof}
+
+\subsection{A displacement detecting shear}
+Suppose $d\ge2$, $K=L^TL$, $T=\tr K$, $\eta=\max_{i\ne j}|K_{ij}|$,
+and
+\[
+ 9/10\le K_{ii}\le11/10,\quad d\eta\le1/64,\quad \det K=1 .
+\]
+The spectrum lies in $[1/2,2]$ by the row sums of the off-diagonal
+entries, and $d\le T\le2d$. Choose $\sigma\in\{-1,1\}^d$ such that
+$r=\sigma^TK\sigma\le T-2\eta$. Fix the product of the two signs at
+a maximizing pair to oppose the associated entry and average the other
+signs independently to obtain this choice.
+
+Take $X=tL\sigma B$ for $B$ uniform on $[-1,1]$ and
+$t=\sqrt{3v/r}$. In basis coordinates put $z=t\sigma(B-B')$, and
+let $u$ be uniform on $[0,1]^d$. Let $k(q)$ denote a closest integer
+vector to $q$ in the $K$ metric, and set $m=k(u+z)-k(u)$. The residual
+is periodic almost everywhere, so $\E_u m=z$. As in \eqref{compact},
+\begin{equation}\label{diag}
+ \tfrac12\sum_i K_{ii}\E m_i^2
+ \ge \tfrac12\sum_i K_{ii}\E|z_i|=tT/3 .
+\end{equation}
+
+For $t\le1/16$ all closest points on this segment belong to $\{0,1\}^d$.
+Indeed, comparison of $k=k(q)$ with $k\pm e_i$ for the coordinate
+vectors $e_i$ gives $|(K(q-k))_i|\le K_{ii}/2$. Using a coordinate of
+maximal absolute residual yields
+\[
+ \norm{q-k}_\infty\le[2(1-d\eta/(9/10))]^{-1}\le1/2+2d\eta .
+\]
+Since $q_i\in[-2t,1+2t]$, this proves the assertion. Thus $|m_i|\le1$,
+and $m_j\ne0$ requires $|u_j-1/2|\le2d\eta+2t$.
+
+Let $F_i(q)$ be the minimum squared $K$ distance to a vertex with
+bit $i$ equal to one minus the corresponding minimum for bit zero.
+This function is continuous and piecewise affine. On a piece its
+gradient is $-2K(k_1-k_0)$ with $(k_1-k_0)_i=1$. Its slope in
+coordinate $i$ is at most $-2(9/10-d\eta)<-3/2$, and its gradient
+has $\ell^1$ norm below $3d$. These bounds extend along segments by
+continuity. If $m_i\ne0$ then $F_i$ vanishes somewhere on the segment,
+so $|F_i(u)|\le6dt$. With the other coordinates fixed the allowable
+interval for $u_i$ has length at most $8dt$. Integrating over the
+necessary interval for $u_j$ gives
+\[
+ \Pr_u(m_i m_j\ne0\mid z)\le32dt(d\eta+t)\qquad(i\ne j).
+\]
+Summing the cross terms of $\tfrac12\E m^TKm$ using \eqref{diag}
+and \eqref{pair} now gives
+\[
+ R_\La(v)\ge tT/3-32d^3\eta t(d\eta+t).
+\]
+When $d\eta+t\le1/(384d^3)$ the deduction is at most $\eta t/12$.
+Also
+\[
+ T-\sqrt{dr}
+ =\frac{T^2-dr}{T+\sqrt{dr}}
+ \ge\frac{T(T-d)+2d\eta}{2T}\ge(T-d)/2+\eta/2 .
+\]
+Since $\sqrt{dv/3}=t\sqrt{dr}/3$, this gives
+\begin{equation}\label{local}
+ R_\La(v)-\sqrt{dv/3}
+ \ge t\left((T-d)/6+\eta/12\right)
+ \ge \frac{\sqrt{3/(2d)}}{48}\sqrt v\,\norm{K-I}_F^2 .
+\end{equation}
+For the last step sum $x-1-\log x\ge(x-1)^2/8$ over eigenvalues,
+using $\det K=1$ and $r\le2d$.
+
+\begin{proof}[Proof of Theorem~\ref{stability}]
+The one-dimensional assertion is immediate. Otherwise failure gives
+$v_j\downarrow0$ with $v_j\le d/12$ and lattices $\La_j$ satisfying
+\[
+ R_{\La_j}(v_j)/\sqrt{v_j}<\sqrt{d/3}+\delta(\La_j)/j .
+\]
+By \eqref{compact} pass to convergent bases. Lemma~\ref{limit} and
+Theorem~\ref{cube} force the limiting lattice to be cubic. Apply the
+same unimodular basis change throughout to make the limiting basis
+orthogonal. Then $K_j\to I$ and $t_j\to0$, contradicting \eqref{local}
+since $\delta(\La_j)\le\norm{K_j-I}_F^2$.
+\end{proof}
+
+For general covolume, $R_{a\La}(v)=a^2R_\La(v/a^2)$ for $a>0$.
+Thus the interval scales by $A^{2/d}$. The proof gives no maximal
+endpoint or dimension-independent interval.
+
+\section{A fourth-moment obstruction}
+
+When all $\ell_i=\ell$ and $d\le3$, equality holds in the upper bound
+of \eqref{couple}. Project a uniform point of the sphere of radius
+$\sqrt{3/d}$ in $\R^3$ to its first $d$ coordinates. This has second
+moment one and uniform projections on every unit direction by the area
+formula for spherical bands. Substitution in \eqref{gini} gives
+$C_\La=\ell\sqrt{d/3}$. The following example shows a change in
+dimension four.
+
+\begin{proposition}
+For $D_4=\{x\in\Z^4\mid\sum_i x_i\text{ is even}\}$, with
+$\ell=\sqrt2$,
+\[
+ \frac{512}{45\pi^2}\le C_{D_4}/\ell<\sqrt{4/3-0.002664}.
+\]
+\end{proposition}
+
+\begin{proof}
+The $24$ vectors $\pm e_i\pm e_j$, $i<j$, cut out
+$|x_i|+|x_j|\le1$. The region has volume
+$1+8\int_{1/2}^1[2(1-t)]^3\,dt=2$ by splitting off the central
+unit cube. This equals the covolume, so the region is the Voronoi cell.
+Symmetry and \eqref{frame} give $c_i=1/3$ for each of the twelve pairs.
+Expanding their fourth powers gives
+$\sum_i c_i(n_i^Ty)^4=\norm y^4/2$.
+
+For an optimal coupling put $Y=\sum_i c_i n_i B_i$, $t_i=n_i^TY$,
+and $\Delta=\sum_i c_i\E(t_i-B_i)^2$. By \eqref{frame},
+\[
+ \Delta=4/3-\E\norm Y^2=4/3-C_{D_4}^2/\ell^2,\qquad
+ \sum_i c_i\E B_i(t_i-B_i)=-\Delta,\qquad \norm Y\le2.
+\]
+Expand
+$t^4-b^4=4b^3(t-b)+(t-b)^2(t^2+2tb+3b^2)$.
+Write $b^3=3b/5+(b^3-3b/5)$. The remainder has second moment
+$4/175$ for uniform $b$. By Jensen on $\norm Y^2$, Cauchy--Schwarz
+on the remainder, and $|t_i|\le2$,
+\[
+ \tfrac12(4/3-\Delta)^2\le4/5+8\sqrt{4\Delta/175}
+                              +(11-12/5)\Delta .
+\]
+At $\Delta=0.002664$ the left side exceeds the right side by squaring
+after moving the rational terms to the left. The inequality therefore
+fails for all smaller nonnegative $\Delta$ by monotonicity.
+
+For the lower bound use the uniform unit sphere in $\R^4$ in
+\eqref{gini}. Its marginal density is $2\sqrt{1-x^2}/\pi$ on
+$[-1,1]$ by spherical coordinates. Its distribution function satisfies
+$2F(x)-1=2(\arcsin x+x\sqrt{1-x^2})/\pi$. Integration by parts gives
+$\int_{-1}^1 x\arcsin x\sqrt{1-x^2}\,dx=4/9$. Thus the half mean
+absolute difference is $\int x(2F(x)-1)\,dF(x)
+=4(4/9+4/15)/\pi^2$. Multiply by $\sum_i c_i=4$.
+\end{proof}
+
+\section{The triangular kernel}
+
+Normalize the triangular lattice to have neighbor distance one, with
+generators $e_1=(1,0)$ and $e_2=(1/2,\sqrt3/2)$. Put
+\[
+ u(z)=\max_{n\in\{e_1,e_2,e_1-e_2\}}|n^T z|,\qquad
+ t(z)=\min_{a\in\La} u(z-a).
+\]
+The hexagon $u\le1/2$ has the full covolume $\sqrt3/2$ and its six
+defining half-planes are Voronoi inequalities, so it is $V$. In basis
+coordinates the squared length is $x^2+xy+y^2$, and twice the
+three signed projections are $2x+y,x+2y,x-y$. A nonzero lattice
+vector has $u\ge1$, as follows immediately for integer $x,y$.
+Thus $0\le t\le1/2$ everywhere and $t=u$ on $V$ by the triangle
+inequality. Splitting $V$ into six equal triangles gives $M=5/36$.
+Indeed, with $p,q$ successive vertices,
+$\norm p^2=\norm q^2=1/3$ and $p^Tq=1/6$. For a uniform point
+$r p+s q$ of the triangle with third vertex zero,
+$\E r^2=\E s^2=1/6$ and $\E rs=1/12$ by integration.
+
+\begin{lemma}\label{hex}
+For every $z\in\R^2$,
+\[
+ D(z)=\norm z^2+h(z),\qquad h(z)=\tfrac43\,t(z)(1-t(z)).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{jump} the difference $D(z)-\norm z^2$ is periodic. For
+$U,z\in V$, $\norm{U+z}\le2/\sqrt3$. A nearest lattice point lies
+within $1/\sqrt3$ of $U+z$. The next shell beyond the unit neighbors
+has radius $\sqrt3$ by the integer quadratic form, so only zero and
+the six unit neighbors are possible up to null boundary events. Thus
+$D(z)$ is the fraction of $V$ leaving $V$ when translated by $z$.
+
+Choose signs and order of the projections so their absolute values are
+$b,c,u$ with $u=b+c$ and the third signed coordinate the sum of the
+first two. This is possible because one of the original signed
+projections is the difference of the other two. In the first two
+coordinates the centered intersection of $V$ with its translate is
+a rectangle of side lengths $1-b,1-c$ cut by a centered strip of
+width $1-u$ in the sum coordinate. The two removed corners are right
+triangles with legs $1/2$ since $b+c=u\le1/2$. Thus the intersection
+has coordinate area $(1-b)(1-c)-1/4$ and the unshifted cell has area
+$3/4$. Their ratio cancels the coordinate Jacobian. Consequently
+$D(z)=4(u-bc)/3$. The projection identity
+$u^2+b^2+c^2=3\norm z^2/2$ gives $bc=u^2-3\norm z^2/4$, as required.
+\end{proof}
+
+At unit area the triangular neighbor distance is $a=\sqrt{2/\sqrt3}$.
+Divide the two unit-area risks by $a^2$ and write $s=v/a^2$. Denote
+the normalized triangular risk by $T(s)$, the risk for Lemma~\ref{hex}.
+The normalized square risk by Proposition~\ref{box} is
+\begin{equation}\label{square}
+ B(s)=
+ \begin{cases}
+ 3^{-1/4}\sqrt s,&0\le s\le 1/(4\sqrt3),\\
+ s+1/(4\sqrt3),&s\ge 1/(4\sqrt3).
+ \end{cases}
+\end{equation}
+The ratio of triangular to square leading coefficients is $a$ by
+\eqref{gini} and the sphere construction. At $v\ge1/6$ the triangle
+has smaller risk by exactly $1/6-5/(18\sqrt3)$, the difference in
+unit-area cell second moments. Replacing two unit axes by this
+unit-area triangular lattice also reduces the cubic cell second moment
+in every dimension $d\ge2$.
+
+\begin{lemma}\label{lower}
+For every $s\ge0$,
+\[
+ T(s)\ge L(s)=\sqrt{2s/3}-\left(\sqrt3/\pi-1/3\right)s .
+\]
+\end{lemma}
+\begin{proof}
+We have $t(1-t)\ge u(1-u)$ everywhere. On $V$ equality holds.
+For $1/2<u\le1$ the reverse triangle inequality gives $t\ge1-u$,
+and for $u>1$ the right side is negative. Let $X$ be the planar
+projection of a uniform point on the sphere of radius $\sqrt{3s/2}$
+in $\R^3$. Then $\E\norm X^2=s$. For $Z=X-X'$ the three absolute
+projections sum to $2u(Z)$. Each is the absolute difference between
+two independent uniforms on a diameter, of mean absolute difference
+$2\sqrt{3s/2}/3$. Thus $(2/3)\E u(Z)=\sqrt{2s/3}$.
+By rotation invariance and the average of $\cos^2$ over
+$[-\pi/6,\pi/6]$,
+\[
+ \E u(Z)^2=2s\left(\tfrac12+\frac{3\sqrt3}{4\pi}\right).
+\]
+Use Lemma~\ref{hex} in \eqref{pair} to obtain the stated bound.
+\end{proof}
+
+\section{Affine bounds with a finite certificate}
+
+For a probability $p$ on the triangular torus set
+$F(p)=\tfrac12\iint h(x-y)\,dp(x)\,dp(y)$. By \eqref{jump},
+$F(p)=M-\norm{H_p}_2^2$. Thus
+\begin{equation}\label{primal}
+ T(s)=s+\max_{s_p\le s}F(p),\qquad T(s_q)\ge s_q+F(q).
+\end{equation}
+For any probability $q$ the tangent bound for the concave quadratic
+$F$ follows by discarding $-\norm{H_p-H_q}_2^2$, giving
+$F(p)\le\int(h*q)(x)\,dp(x)-F(q)$ where
+$(h*q)(x)=\int h(x-y)\,dq(y)$. Hence, for any $\lambda\ge0$,
+\begin{equation}\label{upper}
+ T(s)\le(1+\lambda)s+\max_x f(x)-F(q),\qquad
+ f=h*q-\lambda\phi .
+\end{equation}
+These bounds hold irrespective of how $q$ was selected.
+
+\begin{lemma}\label{mesh}
+Let $G_n=(n^{-1}\La)/\La$. Then
+\[
+ \max_x f(x)\le\max_{x\in G_n} f(x)
+                    +\frac{4/3+\lambda}{3n^2}.
+\]
+\end{lemma}
+\begin{proof}
+In a cell centered at $a_0$ the function $h$ is the maximum of the
+six expressions $\tfrac43 r(1-r)$ with $r$ the signed normal
+projections of $x-a_0$, each at most $1/2$. Adding
+$\tfrac43\norm x^2$ makes each expression convex by Cauchy--Schwarz.
+At a cell boundary $t=1/2$. Since $t$ is Lipschitz and
+$h=1/3-\tfrac43(t-1/2)^2$, $h$ is differentiable there with zero
+derivative. Convexity along a line therefore extends across cells,
+including lines lying on a boundary. Also
+$\norm x^2-\phi(x)=\sup_{a\in\La}(2a^Tx-\norm a^2)$ is convex.
+Translations change the added quadratic only by affine terms, so
+$f(x)+(4/3+\lambda)\norm x^2$ is convex on the plane.
+
+Interpolate this convex function at the vertices $x_i$ of a grid
+triangle containing $x=\sum_i\theta_i x_i$. For its circumcenter $o$,
+\[
+ \sum_i\theta_i\norm{x_i}^2-\norm x^2
+ =1/(3n^2)-\norm{x-o}^2 .
+\]
+Jensen's inequality gives the result.
+\end{proof}
+
+\subsection{Integer data and exact comparisons}
+The following certificate uses three probabilities. For each row take
+a nonnegative integer array $p_{ij}$ on $G_m$ in the generator
+coordinates and divide by its positive sum $w$ to obtain $q$. Write
+\[
+ S=s_q,\qquad V_q=S+F(q),\qquad
+ I_q=\max_{x\in G_n} f(x)+\frac{4/3+\lambda}{3n^2}-F(q).
+\]
+Write $\lfloor x\rfloor_{14}=\lfloor 10^{14}x\rfloor$.
+The final three columns of Table~\ref{numbers} give integer lower
+endpoints in these units. Increasing each by one gives an upper
+endpoint.
+
+\begin{table}[ht]
+\centering
+\caption{Primal points and affine intercepts for the normalized risk.}
+\label{numbers}
+\normalsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrcrrr@{}}
+\toprule
+ & $m$ & $n$ & $\lambda$ & $\lfloor S\rfloor_{14}$
+  & $\lfloor V_q\rfloor_{14}$ & $\lfloor I_q\rfloor_{14}$\\
+\midrule
+$Z$ &1152&6912&$44/125$&6764309743432&19762059562274&10616727682761\\
+$W$ &144&144&$43/125$&6835865478771&19858312747020&10673628595418\\
+$Y$ &72&72&$1/4$&7861773608746&21185601634644&11368593646343\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are details for verifying every entry from the accompanying
+integer files. The file \texttt{mass}$m$\texttt{.gz} stores one
+unsigned little-endian 64-bit integer per representative
+$0\le j\le\lfloor m/3\rfloor$, $j\le i\le\lfloor(m-j)/2\rfloor$,
+in order of increasing $j$ and then $i$. Assign that integer to each
+distinct image of $(i,j)$ under the group generated by
+$(i,j)\mapsto(-j,i+j)$ and $(i,j)\mapsto(j,i)$ modulo~$m$.
+The verifier checks that these orbits partition the grid. These maps
+represent a rotation and reflection preserving $h$ and $\phi$.
+
+Put $k=n/m$. Split the fine grid into cosets $(ki+r,kj+s)$ indexed
+by $0\le r,s<k$. For each point subtract zero or $n$ in each
+coordinate to find a pair $(x,y)$ satisfying
+\[
+ b=\max(|2x+y|,|x+2y|,|x-y|)\le n .
+\]
+These four choices suffice as the centered cell lies in the basis box
+$[-2/3,2/3]^2$. For the resulting arrays indexed by $i,j$ set
+\[
+ H=b(2n-b)=3n^2h,\qquad C=x^2+xy+y^2=n^2\phi,\qquad
+ J_{ij}=\sum_{\alpha,\beta} p_{\alpha\beta}
+               H_{i-\alpha,j-\beta},
+\]
+with subscripts modulo $m$. Then $f=J/(3n^2w)-\lambda C/n^2$
+pointwise. On the zero coset compute
+\[
+ S=\frac{\sum p_{ij}C_{ij}}{n^2w},\qquad
+ F(q)=\frac{\sum p_{ij}J_{ij}}{6n^2 w^2}.
+\]
+The maximum of $f$ requires all cosets. Symmetry reduces the $36$
+cosets for $Z$ to seven representatives
+$(0,0),(0,1),(0,2),(0,3),(1,1),(1,2),(2,2)$.
+The verifier explicitly checks coverage under the two generators.
+
+For exact convolution encode an entry at $(i,j)$ as the coefficient
+of $z^{2mi+j}$. The row stride prevents overlap of column sums.
+Evaluate the two polynomials at a power of ten strictly greater than
+all entries and $w\max H$. Their product has no carries between
+coefficient blocks, even after folding both indices modulo $m$,
+since each folded sum is bounded by $w\max H$. The accompanying
+program \texttt{checks/verify.py} uses exact integer-valued decimal
+multiplication with rounding trapped. It checks direct sums on small
+arrays and selected coefficients of each large product. The only data inputs are the masses. No claim of optimality of the arrays is needed.
+
+\section{The unique crossing}
+
+\begin{proof}[Proof of the Main Theorem]
+Theorem~\ref{stability} and scaling prove the uniform assertion.
+For the planar comparison use normalized units and put
+\[
+ u_0=0.064,\quad a_0=0.06755,\quad b_0=0.068,\quad
+ c_0=0.073,\quad d_0=0.094 .
+\]
+Use subscripts $Z,W,Y$ for the rows of Table~\ref{numbers}.
+For any listed quantity $x$, let $x^-$ and $x^+$ be its displayed
+integer divided by $10^{14}$ and that lower endpoint plus $10^{-14}$,
+respectively. Define
+\[
+ U_Z(s)=\tfrac{169}{125}s+I_Z^+,\qquad
+ U_Y(s)=\tfrac54s+I_Y^+ .
+\]
+Both functions bound $T$ above by \eqref{upper} and Lemma~\ref{mesh}.
+
+First $L(a_0)>B(a_0)$. Since $L(s)/\sqrt s$ decreases, $T>B$ on
+$(0,a_0]$. By concavity every secant slope of $T$ on $[a_0,b_0]$
+is bounded above by the secant slope from $u_0$ to $a_0$, hence by
+\[
+ \frac{U_Z(a_0)-L(u_0)}{a_0-u_0}<7/5<B'(b_0).
+\]
+The derivative of $B$ is decreasing here, so $T-B$ is strictly
+decreasing across this interval.
+
+Take $l=0.067646146$ and $r=0.067647709$.
+The order is $a_0<S_Z<l<r<b_0<S_W$. The chord joining the two
+feasible lower points in \eqref{primal} lies below $T$ by concavity.
+The chord weight of $W$ at $l$ is $(l-S_Z)/(S_W-S_Z)$.
+It increases when either budget decreases. Therefore
+\begin{align*}
+ T(l)&\ge V_Z^-+(V_W^--V_Z^-)\frac{l-S_Z^+}{S_W^+-S_Z^+}
+             > B(l)+6\cdot10^{-11},\\
+ T(r)&\le U_Z(r)< B(r)-4\cdot10^{-11}.
+\end{align*}
+This proves existence and uniqueness within $[a_0,b_0]$.
+
+For completeness, the endpoint comparisons
+\[
+ U_Z<B\ \text{at }r,c_0,\qquad
+ U_Y<B\ \text{at }c_0,d_0,\qquad d_0+5/36<B(d_0)
+\]
+exclude a further crossing. Indeed $B$ is concave, so each of the first
+two affine bounds is strictly below $B$ on the corresponding closed
+interval. The bound $T(s)\le s+5/36$ holds by Theorem~\ref{saddle}.
+It is also strictly below $B$ at $1/(4\sqrt3)$ since $5/36<1/(4\sqrt3)$.
+Concavity covers the intervening interval and the lines are parallel
+thereafter.
+
+All strict numerical comparisons above have rational tests.
+For $x>0$ and $0<48s^2\le1$ the sign of $x-B(s)$ is the sign of
+$3x^4-s^2$. The derivative test is $48 b_0^2(7/5)^4<1$.
+In the lower bounds for $L$, round $\sqrt{2s/3}$ down to $16$
+decimal places by integer square root and replace $\sqrt3/\pi$
+by $1.73205081/3.14159265$. The numerator bound follows by squaring.
+For the denominator use $\pi=16\arctan(1/5)-4\arctan(1/239)$,
+obtained by the tangent addition formula, taking ten and five terms
+of the alternating series respectively for a lower bound.
+Finally $v_*=2s_*/\sqrt3$ with $l<s_*<r$. Squaring gives
+$3(0.0781110412)^2<4l^2$ and $4r^2<3(0.0781128461)^2$.
+At zero both risks vanish by \eqref{game}.
+\end{proof}
+
+\section{Two consequences for prediction}
+
+On a scalar grid of spacing $q$, hard rounding of the nominal input
+uses $g(U)=e(U)$. Its loss for fixed displacement $x$ is $D(x)$.
+The interpolation in Proposition~\ref{box} gives
+$D(x)=x^2+q^2t(1-t)$ with $t$ the fractional part of $|x|/q$.
+Thus $D(x)\le x^2+q|x|$, with $D(x)=q|x|$ on $[-q,q]$.
+Using $x=\sqrt v$ for the lower bound, we get for $0<v\le q^2$,
+\[
+ q\sqrt v\le\sup_{\E X^2\le v}\E D(X)\le q\sqrt v+v .
+\]
+The optimal ramp therefore multiplies the leading worst-case risk
+of hard rounding by $1/\sqrt3$.
+
+A different loss arises when predictions are corrected by sampling.
+Let $y_i$ be $N>1$ fixed vectors with predictions $p_i$ and residuals
+$r_i=y_i-p_i$. Denote population means by bars. If $J$ is a uniform
+subset of $k$ indices with $1\le k\le N$, then
+\[
+ \widehat m=\bar p+\frac1k\sum_{i\in J}r_i,\qquad
+ \E\norm{\widehat m-\bar y}^2=
+ \frac{N-k}{kN(N-1)}\sum_i\norm{r_i-\bar r}^2 .
+\]
+Indeed, each index is included with probability $k/N$, proving
+unbiasedness. Two distinct indices occur with probability
+$k(k-1)/(N(N-1))$. Expand the squared norm using these probabilities
+and $\sum_i(r_i-\bar r)=0$ to obtain the formula.
+For two scalar responses, residuals $(1,1)$ give zero sampling error,
+while $(1/2,-1/2)$ have smaller mean square and positive sampling
+error at $k=1$. Applications of \eqref{game} to a sampled aggregate
+therefore require an additional comparison of centered errors.
+
+\begin{thebibliography}{9}
+\bibitem{carlen}
+E.~A. Carlen and D. Cordero-Erausquin,
+\emph{Subadditivity of the entropy and its relation to Brascamp--Lieb
+type inequalities}, \href{https://arxiv.org/abs/0710.0870}{arXiv:0710.0870}.
+\bibitem{gardner}
+R.~J. Gardner, \emph{The Brunn--Minkowski inequality},
+\href{https://doi.org/10.1090/S0273-0979-02-00941-2}{Bull. Amer. Math. Soc.
+\textbf{39} (2002), 355--405}.
+\bibitem{mahler}
+K. Mahler, \emph{On lattice points in n-dimensional star bodies.
+I. Existence theorems},
+\href{https://doi.org/10.1098/rspa.1946.0072}{Proc. Roy. Soc. London
+Ser. A \textbf{187} (1946), 151--187}.
+\bibitem{zamir}
+R. Zamir and M. Feder, \emph{On lattice quantization noise},
+\href{https://doi.org/10.1109/18.508838}{IEEE Trans. Inform. Theory
+\textbf{42} (1996), 1152--1159}.
+\end{thebibliography}
+\end{document}

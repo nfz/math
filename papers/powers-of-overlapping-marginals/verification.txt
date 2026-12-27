@@ -1,0 +1,5 @@
+PASS exact p=3/2 controls (2), p=7/5 controls (3)
+PASS projection equalities and missing mixed term (2)
+PASS arrays 1365, equality cases 27
+PASS full 12, partial 30, regularized 20, sign averages 8
+PASS noncommuting pairs 3, wrong transpose detected 12 times

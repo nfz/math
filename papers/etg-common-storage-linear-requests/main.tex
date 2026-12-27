@@ -1,0 +1,764 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Common storage for linear requests},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Common storage for linear requests]%
+  {Common storage for mutually exclusive paths of linear requests}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cut}{h_{\mathrm{cut}}}
+\newcommand{\Cost}{\mathcal H}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\hypersetup{pdfsubject={Revised manuscript, version 1.1}}
+\begin{document}
+\begin{abstract}
+A receiver stores one description of a finite-field source before learning
+which of \(b\) paths of linear requests it will serve. On each round it
+receives a bounded message and can retain only a bounded state.
+We give a finite linear program for the minimum common storage per
+source copy, allowing nonlinear block codes. Its constraints use
+intersections with the cumulative request spaces. Two paths attain
+the joint prefix cut bound. A fractional covering argument shows that
+the largest possible ratio of storage to this bound is \(b/2\).
+Two families with identical joint ranks attain opposite ends of the
+range. For coordinate requests a Gaussian width test optimized over
+all placements gives exactly the cut bound.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Common storage for linear requests}
+
+\section{Introduction}
+
+Suppose that a source holds three bits \(x,y,z\). It fills a receiver's
+cache before the receiver learns which of three requests to answer.
+The source can then send one further bit. Compare the two rows
+of the following table, with addition in \(\F_2\).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Family & First request & Second request & Third request\\
+\midrule
+A & \((z,x)\) & \((z,y)\) & \((z,x+y)\)\\
+B & \((x,y)\) & \((x,z)\) & \((y,z)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each request has rank two. Any two requests together have rank three,
+as do all three together. Family A needs only the cached bit \(z\).
+For B, over two independent copies, storing the first copy in full and
+using the two available message bits on the second copy costs \(3/2\)
+bits of storage per copy. We will see why this is optimal even with
+arbitrary nonlinear coding across copies.
+
+The same issue arises when a choice determines an entire sequence of
+requests. A transmission early in a sequence can prepare for a later
+deadline, but the information must survive every intervening limit on
+retained state. A prefix cut counts the joint answers on selected
+prefixes of the possible paths and subtracts their combined message
+budgets. It gives a necessary lower bound on the initial cache.
+
+\begin{mainthm}
+For \(b\ge 2\) feasible paths in the model below, write \(h_*\) for
+the minimum common storage per copy and \(\cut\) for the largest
+prefix cut. Then
+\[
+                 \cut\ \le\ h_*\ \le\ \frac b2\,\cut .
+\]
+For each \(b\ge 3\) there are two single-round families with the same
+joint ranks for every subset of requests and the same budgets, for
+which \(\cut=1\) and the respective storage costs are \(1\) and \(b/2\).
+\end{mainthm}
+
+Common and private descriptions appear in the network of Gray and
+Wyner \cite{GW}. Wang, Lim and Gastpar \cite{WLG} study caching before
+a request is disclosed. Here each possible path has its own fixed
+budgets, and a single evolving state constrains all transfers within
+that path. The proof separates the deadlines on a path from the
+choice of a common cache. An entropy argument converts a nonlinear
+cache to a distribution on subspaces. A second use of the same
+construction combines several such distributions even when they
+assign value to overlapping directions.
+
+\subsection{Model and notation}
+Fix a finite field \(\F_q\), a positive integer \(d\), and the dual
+space \(E=(\F_q^d)^*\). Write \(r(U)=\dim U\). The source holds a
+block \(X\) of \(N\) columns in \(\F_q^d\). For \(U\le E\), let \(X_U\)
+record the evaluations of a fixed basis of \(U\) on all \(N\) columns.
+Changing that basis merely recodes the answers.
+
+There are \(b\) publicly known paths. Path \(i\) has \(T_i\ge1\)
+rounds, with request \(V_{it}\le E\), message rate \(c_{it}\), and
+retained state rate \(s_{it}\) in round \(t\). We take all rates to be
+nonnegative rational numbers. Rate \(u\) permits an alphabet of size
+at most \(q^{\lfloor Nu\rfloor}\), including all data-dependent
+metadata. Costs are measured in field symbols per copy.
+
+The source may freely prepare one cache \(Z=Z(X)\) of rate \(h\).
+The path index is then disclosed. It carries no source information,
+and just one path is executed. The source knows the full block and
+the chosen path and may prefetch any information. Each round the
+receiver uses only the previous state and the current message to
+produce \(X_{V_{it}}\) and its next state. The initial state is \(Z\).
+Earlier messages and answers are inaccessible unless retained. Local
+computation and temporary space within a round are free. All maps may
+be arbitrary deterministic functions of their available data.
+
+Zero error requires correct answers for every input and every choice.
+We minimize \(h\) over all positive block lengths, writing \(h_*\)
+for the infimum. We will prove attainment at some block length. For
+the success probability \(p_N(h)\) we take a uniform block and
+maximize the probability that the \emph{same input} would be answered
+correctly on every path. This event tests all hypothetical paths
+separately from the same initial cache. Averaging over a random
+choice of one path gives a different criterion.
+
+Write \(F_{ij}=\sum_{t=1}^j V_{it}\),
+\(C_{ij}=\sum_{t=1}^j c_{it}\), and \(a_{ij}=r(F_{ij})-C_{ij}\).
+Include the empty prefix with all three quantities zero. The cut is
+\begin{equation}\label{cut}
+ \cut=\max_{0\le j_i\le T_i}
+       \left\{r\left(\sum_{i=1}^b F_{i j_i}\right)
+                    -\sum_{i=1}^b C_{i j_i}\right\}.
+\end{equation}
+Indeed, from one cache and the messages of those prefixes one can
+reproduce all indicated answers. They have
+\(q^{N r(U)}\) possible joint values, where \(U=\sum_i F_{i j_i}\). Counting the
+available transcripts gives \(h\ge\cut\). Empty prefixes ensure
+\(\cut\ge0\).
+
+We assume throughout that every internal interval satisfies
+\begin{equation}\label{internal}
+ r\left(\sum_{t=u}^{v}V_{it}\right)
+ \le s_{i,u-1}+\sum_{t=u}^{v}c_{it}
+ \qquad (2\le u\le v\le T_i).
+\end{equation}
+An interval starts with just its incoming state. A violation therefore
+precludes zero error even with an unlimited initial cache. The next
+section shows why these are all the feasibility conditions independent
+of the initial cache.
+
+\section{Deadlines on one path}\label{path}
+
+Drop the path index and write \(R_{u:v}=r(F_{u:v})\) for
+\(F_{u:v}=\sum_{t=u}^v V_t\), with empty sums zero. First consider
+one copy and integral budgets. In this single-path theorem the
+entire initial state is \(Z=X_{K_0}\) for a specified subspace
+\(K_0\), up to an invertible linear change of basis.
+Such a change and its inverse may be absorbed into the linear maps.
+The general cache model of the preceding section remains unrestricted.
+
+\begin{theorem}\label{schedule}
+A zero-error schedule exists if and only if the internal intervals
+satisfy \eqref{internal} and
+\begin{equation}\label{initial}
+ R_{1:j}-r(K_0\cap F_{1:j})\le\sum_{t=1}^j c_t
+ \qquad(1\le j\le T).
+\end{equation}
+Whenever these inequalities hold, a linear schedule suffices.
+\end{theorem}
+
+\begin{proof}
+For necessity in \eqref{initial}, fix a fiber of \(X_{K_0}\).
+All inputs in this fiber induce the same initial state, so the message
+transcript determines the answers on the prefix. The number of possible
+joint answers is
+\(q^{r(K_0+F_{1:j})-r(K_0)}\). Each must have a distinct transcript.
+The internal condition follows by the same counting argument with
+the incoming state included in the transcript.
+
+For sufficiency let \(K_t\) be the directions retained after round
+\(t\). For \(j\ge t\) define the remaining deficit
+\[
+ D_t(j)=R_{t+1:j}-r(K_t\cap F_{t+1:j}).
+\]
+In round \(t\) first spend \(D_{t-1}(t)\) symbols to extend \(K_{t-1}\)
+to \(B=K_{t-1}+V_t\). The current answer is now available. Assume
+for the moment that \(c_t\) covers this cost. In \(E/B\), extend a
+basis along the increasing chain of images of \(F_{t+1:j}\) for
+\(j=t+1,\ldots,T\). Use the remaining message slots on the earliest
+vectors of this basis, lifting them to \(E\). Call the enlarged
+available space \(B'\).
+
+Before this prefetch the image at deadline \(j\) has dimension
+\[
+ r(B+F_{t+1:j})-r(B)=D_{t-1}(j)-D_{t-1}(t).
+\]
+The chosen initial basis segment therefore leaves precisely
+\(\max\{0,D_{t-1}(j)-c_t\}\) dimensions missing at each deadline.
+For retention, extend a basis along the chain \(B'\cap F_{t+1:j}\)
+and keep the first \(s_t\) vectors or all of them if fewer are
+available. This retains \(\min\{s_t,r(B'\cap F_{t+1:j})\}\)
+directions for every \(j\). Consequently
+\begin{equation}\label{rec}
+ D_t(j)=\max\{0,\ R_{t+1:j}-s_t,\ D_{t-1}(j)-c_t\}.
+\end{equation}
+Unrolling this recurrence to the start of round \(t\) gives the
+maximum of zero, \(D_0(t)-\sum_{k=1}^{t-1}c_k\), and the terms
+\(R_{u:t}-s_{u-1}-\sum_{k=u}^{t-1}c_k\) for \(2\le u\le t\).
+Each is at most \(c_t\) by hypothesis. Induction justifies the assumed
+payment at every round.
+\end{proof}
+
+\begin{corollary}\label{partition}
+With an empty initial cache, integral state budgets and freely chosen
+message sizes, the minimum total number of symbols is
+\[
+ L_T=\max_{\mathcal P}
+ \left(\sum_{[u,v]\in\mathcal P} R_{u:v}
+          -\sum_{t\in B(\mathcal P)}s_t\right).
+\]
+Here \(\mathcal P\) is a partition into consecutive nonempty intervals,
+and \(B(\mathcal P)\) consists of their right endpoints except \(T\).
+The minimum equals \(R_{1:T}\) exactly when
+\(s_t\ge r(F_{1:t}\cap F_{t+1:T})\) for every \(1\le t<T\).
+\end{corollary}
+
+\begin{proof}
+Sum the interval inequalities for any partition. Conversely define
+\(L_j\) by the displayed maximum for the prefix of length \(j\) and
+put \(L_0=s_0=0\). Separating the last interval gives
+\(L_j=\max_{u\le j}(L_{u-1}+R_{u:j}-s_{u-1})\).
+Extending the last interval cannot lower its rank, so \(L_j\)
+is nondecreasing. Taking \(c_j=L_j-L_{j-1}\) meets all interval
+inequalities. For the last assertion a two-interval partition proves
+necessity. Merge successive intervals from the left. At each merge
+the rank double-counted across a boundary \(t\) is at most the
+intersection dimension stated there, hence at most \(s_t\).
+\end{proof}
+
+\begin{example}
+Request \(x,y\) in round one and \(x+y\) in round two. One retained
+symbol suffices to meet the total lower bound of two symbols. The
+state must be able to store a combination such as \(x+y\). Keeping
+only one of the two original coordinates would require a third
+transmission.
+\end{example}
+
+
+\section{A finite program for the initial cache}
+
+The following construction on the lattice of subspaces will do two
+jobs. It turns an entropy bound into a distribution of linear caches,
+and it controls overlaps when caches for smaller groups of paths are
+combined. For background on filtrations of modular lattices see
+Cornut \cite{Cornut}. We give the finite argument in full.
+
+A function \(g\) on the subspaces of \(E\) is supermodular if
+\[
+ g(A)+g(B)\le g(A\cap B)+g(A+B).
+\]
+All functions in the next lemma are real valued, nondecreasing under
+inclusion, and vanish at zero.
+
+\begin{lemma}\label{filter}
+Suppose \(g\) is supermodular. For \(0\le t\le1\) let \(K(t)\) be
+the largest maximizer under inclusion of \(g(U)-t r(U)\) over
+\(U\le E\). It exists and satisfies
+\begin{equation}\label{area}
+ \int_0^1 r(K(t))\,dt
+ =g(E)-\max_{U\le E}\{g(U)-r(U)\}\le g(E).
+\end{equation}
+Let \(f\) be another supermodular function with \(f(U)\le r(U)\)
+and with \(g-f\) nondecreasing. Then for every \(F\le E\),
+\begin{equation}\label{cover}
+                \int_0^1 r(K(t)\cap F)\,dt\ \ge\ f(F).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dimension is modular, so the maximizers are closed under sums and
+intersections. The lattice is finite and the sum of all maximizers is
+the largest. The upper envelope of the finitely many affine functions
+of \(t\) has derivative \(-r(K(t))\) away from finitely many breakpoints.
+Its value at zero is \(g(E)\), proving \eqref{area}.
+
+Fix \(F\) and write \(P=f-tr\), \(Q=g-tr\). Let \(A\) be the largest
+maximizer of \(P\) within \(F\) and \(B=K(t)\). Supermodularity of
+\(P\) and monotonicity of \(Q-P\) give
+\[
+ P(A)+Q(B)\le P(A\cap B)+Q(A+B)\le P(A)+Q(B).
+\]
+The second inequality uses optimality on the respective domains.
+Thus \(A+B\) maximizes \(Q\) and \(A\subseteq B\cap F\). Applying
+\eqref{area} to \(f\) inside \(F\), its envelope at one vanishes
+since \(f\le r\). The integral of \(r(A)\) therefore equals \(f(F)\).
+The comparison uses the same \(K(t)\) for every \(F\).
+\end{proof}
+
+\begin{theorem}\label{program}
+Under \eqref{internal}, the optimal cache rate is the minimum in
+the finite program
+\begin{equation}\label{lp}
+\begin{aligned}
+ \text{minimize}\quad &\sum_{K\le E}\lambda_K r(K)\\
+ \text{subject to}\quad &\sum_{K\le E}\lambda_K=1,\quad \lambda_K\ge0,\\
+ &\sum_{K\le E}\lambda_K r(K\cap F_{ij})\ge a_{ij}
+                  \quad\text{for every }i,j .
+\end{aligned}
+\end{equation}
+A linear code attains the minimum for some block length. For any
+nonnegative rational \(h\) put \(\delta=(h_*-h)_+\). Then
+\begin{equation}\label{success}
+ p_N(h)\le q^{-N\delta},\qquad
+ \lim_{N\to\infty}-\frac1N\log_q p_N(h)=\delta ,
+\end{equation}
+where \(u_+=\max\{u,0\}\). The bound on \(p_N(h)\) is attained on
+all multiples of some positive integer.
+\end{theorem}
+
+\begin{proof}
+Denote the value of \eqref{lp} by \(v\). The full space is feasible,
+and the feasible region is a compact rational polytope.
+
+\emph{Converse.} Take a deterministic code with positive joint
+success probability \(p\) on the uniform source. For this part of the
+proof put the uniform distribution on its successful inputs alone.
+Write \(H\) for entropy with logarithms to base \(q\), so that
+\(H(X)=Nd+\log_q p\). Define
+\[
+                  f(U)=r(U)-N^{-1}H(X_U\mid Z).
+\]
+This function is nondecreasing since observations added along
+\(U\subseteq V\) have conditional entropy at most \(N(r(V)-r(U))\).
+It vanishes at zero and is bounded above by dimension. For \(A,B\le E\)
+the pair \((X_A,X_B)\) is equivalent to \(X_{A+B}\), and \(X_{A\cap B}\)
+is a function of each observation. Hence
+\[
+\begin{aligned}
+ &H(X_A\mid Z)+H(X_B\mid Z)-H(X_{A+B}\mid Z)-H(X_{A\cap B}\mid Z)\\
+ &\hspace{25mm}=I(X_A;X_B\mid Z,X_{A\cap B})\ge0 .
+\end{aligned}
+\]
+Dimension is modular, so \(f\) is supermodular. On the success set
+the cache and the corresponding prefix messages recover \(X_{F_{ij}}\).
+It follows that \(H(X_{F_{ij}}\mid Z)\le NC_{ij}\) and
+\(f(F_{ij})\ge a_{ij}\).
+
+Use Lemma~\ref{filter} with \(g=f\) and let \(\lambda\) be the law of
+\(K(t)\) for uniform \(t\in[0,1]\). By \eqref{cover} it satisfies
+all constraints at once. Since \(Z\) is a function of \(X\),
+\[
+ v\le f(E)=d-\frac{H(X\mid Z)}N
+    =\frac{H(Z)-\log_q p}N\le h-\frac{\log_q p}N .
+\]
+This proves \(v\le h\) for every zero-error protocol, together with
+the success bound with \(v\) in place of \(h_*\).
+
+\emph{Construction.} Choose a rational optimal solution at a vertex.
+Take a length \(L\) clearing all denominators of its weights, the
+budgets and \(h\). On \(L\lambda_K\) copies store the evaluations of
+a basis of \(K\). This costs \(Lv\) symbols. On the direct sum of
+the \(L\) copies, the initial subspace meets the repeated prefix space
+in dimension \(L\sum_K\lambda_K r(K\cap F_{ij})\). Thus \eqref{lp}
+gives precisely the initial conditions \eqref{initial} for each
+selected path. The internal conditions scale by \(L\). Apply
+Theorem~\ref{schedule} after the choice, allowing a round to use its
+message budget across the entire block. This proves \(h_*=v\).
+
+If \(h<v\), omit \(L(v-h)\) of the cached independent symbols and
+temporarily assign them the value zero during decoding. The original
+messages can still be generated by the source. When the guesses are
+correct all answers are correct, an event of probability
+\(q^{-L(v-h)}\). This attains the converse on multiples of \(L\).
+For \(N=kL+m\), \(0\le m<L\), use the code on the first \(kL\)
+copies and treat the remaining \(m\) columns as zero. This respects
+the rounded budgets and loses at most a factor \(q^{-md}\) in success
+probability, giving the limit in \eqref{success}.
+\end{proof}
+
+\begin{remark}
+The block-length qualification matters. Even in one round, suppose
+a single coordinate is requested and the two rates are an irrational
+\(h\in(0,1)\) and \(1-h\). At every length their rounded capacities
+sum to \(N-1\). Counting gives success at most \(q^{-1}\), attained
+by guessing the missing symbol. Thus a zero exponent can coexist
+with failure of zero error at every length outside the rational model.
+\end{remark}
+
+\section{Pairwise feasibility and fractional covers}
+
+\begin{theorem}\label{pair}
+With two paths, \(h_*=\cut\). Integral message and state budgets allow
+a single-copy linear solution.
+\end{theorem}
+
+\begin{proof}
+Take integral budgets and set \(h=\cut\). Write the two prefix chains
+as \(A_i,B_j\), with quotas \(\alpha_i,\beta_j\) given by the
+corresponding \(a_{ij}\) in the model. Include zero spaces with zero
+quotas at index zero. The cut inequalities are
+\begin{equation}\label{paircut}
+       \alpha_i+\beta_j-r(A_i\cap B_j)\le h .
+\end{equation}
+In particular every quota is at most \(h\). Append to each chain the
+whole space with quota \(h\). The inequalities persist, since each
+earlier quota is at most its space dimension and \(h\le d\).
+Let \(m,n\) be the final chain indices.
+
+Construct a basis adapted to both chains. For each \(i,j\ge1\)
+choose a basis of a complement inside \(A_i\cap B_j\) to
+\[
+             (A_{i-1}\cap B_j)+(A_i\cap B_{j-1}).
+\]
+Call its cardinality \(m_{ij}\). The vectors in the rectangle
+\(u\le i,v\le j\) form a basis of \(A_i\cap B_j\). Indeed the
+two preceding rectangles span the indicated summands, and their
+common rectangle is a basis of the intersection, by induction.
+Adding the chosen complement proves the assertion. The full
+rectangle is a basis of \(E\).
+
+Use a directed network with chains \(L_1,\ldots,L_m\) and
+\(R_n,\ldots,R_1\) in the indicated orders. Give the source edge
+to \(L_1\) and the edge from \(R_1\) to the sink capacity \(h\).
+The edges \(L_i\to L_{i+1}\) have capacities \(h-\alpha_i\).
+The edges \(R_{j+1}\to R_j\) have capacities \(h-\beta_j\).
+Each edge \(L_i\to R_j\) has capacity \(m_{ij}\).
+
+For any cut, take \(i\) maximal with \(L_1,\ldots,L_i\) on the
+source side and \(j\) maximal with \(R_1,\ldots,R_j\) on the sink
+side. Allow either prefix to be empty. The two chain boundaries
+and the crossing rectangle contribute at least
+\[
+ (h-\alpha_i)+(h-\beta_j)+\sum_{u\le i,v\le j}m_{uv}
+   =2h-\alpha_i-\beta_j+r(A_i\cap B_j)\ge h .
+\]
+For a full prefix the corresponding boundary term is zero. Thus an
+integral flow of value \(h\) exists by the max-flow min-cut theorem
+\cite{FF}. Integrality also follows by augmenting along residual
+paths in integer amounts until none remain.
+
+Select as many vectors in each cell as its crossing flow. The left
+chain ensures at least \(\alpha_i\) selected vectors in \(A_i\),
+since at most \(h-\alpha_i\) units can continue past \(L_i\).
+Likewise at most \(h-\beta_j\) units enter the first \(j\) right
+vertices from larger indices. The \(h\) selected vectors therefore
+span a feasible initial cache for both paths by Theorem~\ref{schedule}.
+For rational rates clear the denominators on a direct sum of copies.
+All cut values scale by the number of copies.
+\end{proof}
+
+For each nonempty \(J\subseteq[b]=\{1,\ldots,b\}\), let \(\Cost(J)\)
+denote the optimum for the paths in \(J\). The next step permits
+overlapping groups. Simply adding their fractional rates may assign
+more than one unit of storage to a single source direction. The
+threshold construction of Lemma~\ref{filter} resolves this conflict.
+
+\begin{theorem}\label{merge}
+For any nonnegative weights \(\theta_J\) satisfying
+\(\sum_{J\ni i}\theta_J\ge1\) at every path \(i\),
+\[
+                  \Cost([b])\le\sum_J\theta_J\Cost(J).
+\]
+In particular,
+\begin{equation}\label{pairsum}
+ \cut\le h_*\le\frac{1}{b-1}\sum_{i<j}\Cost(\{i,j\})
+             \le\frac b2\,\cut .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose an optimal distribution \(\lambda^J\) in \eqref{lp} for each
+group and set
+\[
+ g_J(U)=\sum_K\lambda^J_K r(K\cap U),\qquad
+ g(U)=\sum_J\theta_J g_J(U).
+\]
+Each \(g_J\) is nondecreasing and supermodular. Indeed
+\((K\cap A)+(K\cap B)\subseteq K\cap(A+B)\) and the intersection
+of the summands is \(K\cap(A\cap B)\). Each \(g_J(U)\le r(U)\).
+For path \(i\) set \(w_i=\sum_{J\ni i}\theta_J\) and
+\(f_i=w_i^{-1}\sum_{J\ni i}\theta_J g_J\). This convex combination
+satisfies \(f_i\le r\) and \(f_i(F_{ij})\ge a_{ij}\) for every prefix.
+Also \(g-f_i\) is nondecreasing since all its coefficients on the
+\(g_J\) are nonnegative.
+
+Apply Lemma~\ref{filter} to \(g\), using each \(f_i\) in
+\eqref{cover}. The single law of \(K(t)\) meets every prefix quota
+and costs at most \(g(E)=\sum_J\theta_J\Cost(J)\).
+Give every pair weight \(1/(b-1)\). Its optimum is at most
+\(\cut\) by Theorem~\ref{pair}, since the remaining prefixes in
+\eqref{cut} may be empty. There are \(\binom b2\) pairs, proving
+\eqref{pairsum}.
+\end{proof}
+
+
+\section{Identical joint ranks and different storage costs}
+
+When every prefix is a coordinate space in one basis, \eqref{lp}
+has an elementary reduction. Identify a coordinate space with its
+index set. Then
+\begin{equation}\label{coord}
+ h_*=\min\left\{\sum_e x_e\ \middle|\
+      0\le x_e\le1,\quad \sum_{e\in F_{ij}}x_e\ge a_{ij}
+        \text{ for all }i,j\right\}.
+\end{equation}
+To see this, row reduce a basis of \(K\). Every nonzero vector in
+\(K\cap F\) has its first nonzero entry at a pivot lying in \(F\).
+The dimension of this intersection is at most the number of such
+pivots, by row reduction within the intersection. Replacing \(K\)
+by the span of its pivot coordinates preserves dimension and can
+only increase the relevant intersections. Take \(x_e\) to be the
+probability of choosing coordinate \(e\). Conversely, independent
+inclusion with probabilities \(x_e\) gives a distribution of coordinate
+spaces with exactly these expected intersection dimensions.
+
+\begin{theorem}\label{sharp}
+Fix \(b\ge3\). Over every finite field there are two one-round
+families A and B on \(\binom b2\) source coordinates, each with
+message rate \(b-2\) per path. Every nonempty set of \(k\) requests
+in either family has joint rank
+\begin{equation}\label{joint}
+                       k(b-1)-\binom k2 .
+\end{equation}
+Their optimal common storage rates are \(1\) and \(b/2\), respectively.
+For B the least integral storage on a single copy is \(\lceil b/2\rceil\).
+\end{theorem}
+
+\begin{proof}
+Index the coordinate forms \(e_{ij}=e_{ji}\) by edges of the complete
+graph on \(b\) vertices. Write \(V_i\) for the span of the edges
+incident to \(i\). Family B requests \(V_i\) at vertex \(i\).
+For a set of \(k\) vertices, counting the incident edges counts
+each internal edge twice. Subtracting one copy of every internal edge
+gives \eqref{joint}.
+
+For family A let \(D\) be the hyperplane of forms whose coefficients
+in the edge basis sum to zero. Fix \(z\notin D\), for instance
+\(z=e_{12}\). At vertex \(i\) request
+\[
+                       U_i=(V_i\cap D)\oplus\langle z\rangle .
+\]
+In each star, differences between its edge forms span \(V_i\cap D\).
+Two stars have a common edge. Differences between a form in the first
+and one in the second can be expressed by passing through their
+common edge. The differences in any nonempty collection of stars
+therefore span the intersection of the union's coordinate space with
+\(D\). Its dimension is one less than the number of edges in the
+union. The extra direction \(z\) restores this dimension over every
+characteristic. This proves \eqref{joint} for A.
+
+Subtracting \(k(b-2)\) from \eqref{joint} gives
+\(k-\binom k2\), whose maximum is one. Family A attains this cut
+by caching \(X_{\langle z\rangle}\) and sending the \(b-2\) requested
+difference coordinates. In family B each vertex needs at least one
+unit of cached incident information by \eqref{coord}. Summing the
+constraints gives \(2\sum_e x_e\ge b\). The uniform weights
+\(x_e=1/(b-1)\) attain equality.
+
+For even \(b\), cache a perfect matching. For odd \(b\) on one copy,
+pair off \(b-1\) vertices and add one edge covering the remaining
+vertex. This matches the rounded lower bound. To attain the normalized
+optimum for odd \(b\), take two copies and store the edges of a cycle
+through all vertices in the first copy only. Each vertex then needs
+\(b-3\) further symbols in the first copy and \(b-1\) in the second,
+exactly the combined allowance \(2(b-2)\).
+\end{proof}
+
+Together Theorems~\ref{pair}, \ref{merge} and \ref{sharp} prove the
+main theorem. For example, with \(b=200\) there are \(19\,900\)
+coordinates and \(198\) private symbols per path. The cache rates
+are \(1\) and \(100\). With one cached bit and one binary source
+copy, B has optimal joint success probability \(2^{-99}\), by
+\eqref{success} and guessing the other \(99\) matching bits.
+The private budget is unchanged in this comparison.
+
+\begin{corollary}
+The two families have identical ranks across every flattening of
+their evaluation tensors.
+\end{corollary}
+
+\begin{proof}
+Choose linear maps \(L_i\) with the specified row spaces. Over any
+coefficient field, write \(\mathbf e_y\) for the formal basis vector
+indexed by a label \(y\). The tensor is
+\[
+          \sum_{x\in\F_q^d}\mathbf e_x\otimes
+             \bigotimes_{i=1}^b \mathbf e_{L_i x}.
+\]
+Group the factors on the side of a cut without the source into rows,
+and the rest into columns. Distinct nonzero rows have disjoint support
+because each column retains the full source label. There is one
+nonzero row for each attainable joint value on the chosen side.
+The matrix rank is therefore \(q\) raised to the corresponding joint
+rank, which agrees by \eqref{joint}.
+\end{proof}
+
+\subsection{A finite-length distinction}
+Three binary planes already illustrate the role of the block length.
+The next assertion computes the exact one-copy probability without
+rounding an exponent.
+
+\begin{proposition}
+Let \(E=(\F_2^3)^*\) and take three requests for planes in \(E\),
+allowing repeats. Each request has a private budget of one bit.
+If the planes contain a common line, one cached bit gives zero error.
+Otherwise the optimal joint success probability with one cached bit
+on one uniform copy is \(1/2\), and the optimal zero-error storage
+rate over blocks is \(3/2\).
+\end{proposition}
+
+\begin{proof}
+A common line supplies one of the two directions in each plane, so
+one further bit suffices. If the intersection is zero, the three
+nonzero defining functionals on \(E\) are independent. Using them
+as coordinates on \(E\) turns the planes into the three coordinate
+planes. This is family B for \(b=3\), giving the block rate by
+Theorem~\ref{sharp}.
+
+Fix a value of the cached bit. Among the successful inputs with
+this value, each pair of coordinates can take at most two values.
+Suppose there were three distinct successful input triples. Some
+coordinate separates one of them from the other two. A second
+coordinate distinguishes the latter two from each other. The pair
+would then take three distinct values, a contradiction. The two
+cache values can cover at most four of the eight triples. Caching
+the first coordinate and guessing the second to be zero when needed
+attains four successes, since the private bit can convey the third
+coordinate or the second when only the first two are requested.
+\end{proof}
+
+There are seven planes, with one nonzero defining functional each.
+Of the \(\binom{9}{3}=84\) unordered triples with repetition, exactly
+\(7\cdot6\cdot4/6=28\) have independent defining functionals. This
+counts ordered bases and divides by the number of permutations.
+All \(28\) have the same one-copy loss of joint success.
+
+\section{A Gaussian width test for coordinate requests}
+
+A geometric way of combining cuts uses the normalized mean width of
+a shared label, as in \cite{width}. We evaluate the following test
+directly for a one-round coordinate family. Let \(S_e\subseteq[b]\)
+be the paths requesting coordinate \(e\), let \(c_i\) be their
+respective message budgets, and choose points \(p_1,\ldots,p_b\)
+in any finite-dimensional Euclidean space, with the source at zero.
+For a standard Gaussian \(G\) in that space put
+\[
+ W(S)=\sqrt{2\pi}\,\E\max\bigl(\{0\}\cup
+                   \{\langle G,p_i\rangle:i\in S\}\bigr).
+\]
+This normalization gives \(W(\{i\})=\|p_i\|\) by integration of
+the positive part of a centered normal variable. Define
+\[
+ \Gamma=\max\left\{0,\ 
+   \sup_{p:\,W([b])>0}
+      \frac{\sum_e W(S_e)-\sum_i c_i\|p_i\|}{W([b])}\right\}.
+\]
+
+\begin{proposition}
+For one-round coordinate requests \(\Gamma=\cut\).
+\end{proposition}
+
+\begin{proof}
+For \(u>0\) let \(I=I(G,u)=\{i:\langle G,p_i\rangle>u\}\)
+and use the product measure \(d\mu=\sqrt{2\pi}\,d\Prob(G)\,du\).
+Integrating the indicator of \(I\cap S\ne\varnothing\) gives \(W(S)\).
+Thus the ratio inside the supremum is the average over \(I\ne\varnothing\),
+with respect to the normalized restriction of \(\mu\), of
+\[
+             \card{\{e:I\cap S_e\ne\varnothing\}}-\sum_{i\in I}c_i .
+\]
+This finite-valued function is the cut value for \(I\), and the
+normalizing mass is \(W([b])\). The average is at most \(\cut\).
+If the cut is positive, place all points of a maximizing subset
+at the same unit vector and all remaining points at zero. This
+achieves the cut. When only the empty set maximizes the cut, the
+outer maximum with zero is essential.
+\end{proof}
+
+For family B this gives \(\Gamma=1\) even though the cache rate grows
+linearly in \(b\). The formula uses the coordinate decomposition
+explicitly. It makes no assertion about Gaussian width prices for
+arbitrary tensors.
+
+\section{Why the initial preparation matters}
+
+The permission to write the common cache from the entire input
+cannot be discarded. Suppose the future requests are \((x,z)\) and
+\((y,z)\) with one private bit each. Free preparation allows the
+single cached bit \(z\). Now require an earlier round that receives
+just two bits, answers \((x,y)\), and must form the cache from that
+transcript. In a zero-error code on \(N\) copies the transcript has
+at most \(2^{2N}\) values and must distinguish every pair of input
+strings \(x,y\). Its value is consequently determined by those two
+strings. So is the retained state \(Z\).
+
+On independent uniform binary inputs \(z\) is independent of
+\((x,y,Z)\). For the first future request, in bits,
+\[
+            N\ge H(x,z\mid Z)=H(x\mid Z)+N .
+\]
+Thus \(x\) is determined by \(Z\). The second request forces the same
+for \(y\), so the required state rate is two, attained by keeping
+both strings. This change of access rules doubles the storage cost.
+The preceding bounds concern only one freely prepared cache,
+one selected path, and the stated symbol budgets. Computation,
+memory layout and elapsed time are outside the model.
+
+\begin{thebibliography}{9}
+\bibitem{Cornut}
+C.~Cornut, \emph{On Harder--Narasimhan filtrations and their
+compatibility with tensor products}, preprint,
+\href{https://arxiv.org/abs/1703.08047}{arXiv:1703.08047}, 2017.
+
+\bibitem{FF}
+L.~R.~Ford, Jr., and D.~R.~Fulkerson,
+\href{https://doi.org/10.4153/CJM-1956-045-5}{\emph{Maximal flow
+through a network}}, Canad. J. Math. \textbf{8} (1956), 399--404.
+
+\bibitem{GW}
+R.~M.~Gray and A.~D.~Wyner,
+\href{https://doi.org/10.1002/j.1538-7305.1974.tb02812.x}{\emph{Source
+coding for a simple network}}, Bell System Tech. J. \textbf{53}
+(1974), 1681--1721.
+
+\bibitem{width}
+OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+preprint, November 24, 2026 edition.
+
+\bibitem{WLG}
+C.-Y.~Wang, S.~H.~Lim and M.~Gastpar,
+\emph{Information-theoretic caching: Sequential coding for computing},
+\href{https://arxiv.org/abs/1504.00553}{arXiv:1504.00553}, 2015.
+\end{thebibliography}
+\end{document}

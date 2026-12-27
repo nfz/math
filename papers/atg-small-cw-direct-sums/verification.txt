@@ -1,0 +1,6 @@
+Exact integer constructions 268
+Binary triples (all, feasible, tight) (304992, 45762, 120)
+Binary basis changes 36 28224
+Finite field contractions 4320
+Spectral inequalities 15666
+PASS including missing-summand and swapped-column controls

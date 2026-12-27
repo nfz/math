@@ -1,0 +1,6 @@
+Signed and folded residue tests: 7
+Complete graph and path comparisons: 149
+Exact matrix ranks: 192
+Exact nonzero corners by budget: [2048, 4096, 4096]
+Optima (cost in tenths, rank): [(110, 2048), (105, 2), (100, 1024)]
+PASS including sign, multiplier, denominator and rank-cap controls

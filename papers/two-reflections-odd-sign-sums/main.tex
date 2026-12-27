@@ -1,0 +1,838 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Two reflections and odd sign sums},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Two reflections and odd sign sums]%
+  {Two reflections and odd sign sums}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\begin{document}
+\begin{abstract}
+Among sums of independent symmetric random variables bounded in absolute
+value by one, with total variance an odd integer \(n\), the sum of \(n\)
+fair signs minimizes the Gaussian transform at every positive time.
+The comparison survives cosine modulation up to frequency \(\pi/2\),
+including the equality characterization at the endpoints. At each
+frequency outside this interval the comparison can fail.
+We obtain the boundary sign by reflecting a heat solution on a larger
+interval. A signed power of the cosine extends the comparison to real
+variance. Integration gives moment inequalities, sharp constants for
+the first absolute moment of weighted signs, and exact bounds for the
+first Fourier level at every odd majority threshold.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Two reflections and odd sign sums}
+
+\section{A walk at odd variance}
+
+Consider three independent fair signs. Their sum \(W_3\) has absolute
+value one with probability \(3/4\) and three with probability \(1/4\).
+Six independent signs scaled by \(1/\sqrt{2}\) have the same total
+variance. Their sum can vanish, which increases its Gaussian transform
+at large times. The following comparison holds at arbitrarily small
+positive times as well, even when the competing sum has no atom at zero.
+
+Throughout, the real variables \(Y_j\) are independent and symmetric
+about zero, with
+\[
+ |Y_j|\le 1\quad\text{almost surely},\qquad
+ 0<s=\sum_j \E Y_j^2<\infty,\qquad X=\sum_jY_j .
+\]
+Countable families are allowed. Centering and independence give convergence
+in \(L^2\) and \(\E X^2=s\). Write \(W_n=\sum_{j=1}^n\eps_j\) for the sum
+of \(n\) independent uniform signs. We call the family consisting of \(n\)
+unit signs and any number of zero variables the \emph{unit walk} of
+length \(n\).
+
+\begin{mainthm}
+If \(s=n\) is an odd positive integer, then for \(t>0\) and
+\(|y|\le\pi/2\),
+\begin{equation}\label{eq:main}
+ \E\big[e^{-tX^2}\cos(yX)\big]
+ \ \ge\ \E\big[e^{-tW_n^2}\cos(yW_n)\big].
+\end{equation}
+Equality at any one such pair \((t,y)\) holds exactly for the unit walk
+of length \(n\).
+\end{mainthm}
+
+At \(y=\pi/2\) the walk contributes zero. Individual samples on the
+left can contribute negatively, as happens when \(X=2\). The sign of
+their average is the central issue. We first compare a reflected sum of
+two heat solutions on \([0,\pi]\). Its midpoint supplies the boundary
+value needed to compare two solutions on \([-\pi/2,\pi/2]\).
+
+The moment consequences range from negative powers to powers above
+two. For real \(s\), the corresponding heat solution yields a gamma
+quotient that bounds \(\E|X|\). This leads to estimates for weighted
+signs in which both the largest weight and the sum of fourth powers
+appear. In the classical Khintchine inequality, optimal constants for
+the unrestricted weights were determined by Haagerup \cite{H}.
+Yu \cite{Y} proves a quadratic error estimate for small maximal weights
+and applies it to the first Fourier level. Here the estimates hold for
+the full range of weights, with separate optimal constants for the two
+directions. The use of positive mixtures of Gaussians also has a parallel
+in the work of Carneiro, Littmann and Vaaler \cite{CLV} on one-sided
+approximation by entire functions.
+
+\section{The two intervals}
+
+For \(s>0\) put \(h_s(y)=\sgn(\cos y)|\cos y|^s\), with value zero
+at the zeros of \(\cos y\). For a standard normal variable \(Z\) write
+\[
+ P_t f(y)=\E f(y+\sqrt{2t}Z),\qquad H_s(t,y)=P_t h_s(y),\qquad
+ U(t,y)=\E\big[e^{-tX^2}\cos(yX)\big].
+\]
+The function \(h_s\) is continuous for every \(s>0\). We use it as
+initial data without assuming it is a characteristic function.
+
+\begin{theorem}\label{thm:real}
+For every \(s>0\), every \(t>0\) and \(|y|\le\pi/2\),
+\begin{equation}\label{eq:real}
+ U(t,y)\ge H_s(t,y).
+\end{equation}
+Equality at any such point forces \(s\) to be an odd integer and the
+family to be the unit walk of length \(s\). Conversely, for that family
+the two heat solutions agree on the whole line.
+\end{theorem}
+
+\begin{lemma}\label{lem:init}
+Let \(\phi(y)=\E\cos(yX)\). On \(0\le y\le\pi/2\) one has
+\begin{equation}\label{eq:initial}
+ \phi(y)\ge(\cos y)^s,\qquad \phi(y)\ge|\phi(\pi-y)|.
+\end{equation}
+Moreover \(1+\phi(\pi)=0\) holds precisely for unit walks of odd length.
+\end{lemma}
+\begin{proof}
+For \(0<y<\pi/2\) and \(0\le a\le1\),
+\[
+ \cos(ay)\ge(\cos y)^{a^2},\qquad
+ \cos(ay)\ge|\cos(a(\pi-y))|.
+\]
+For the first bound use \(\tan(av)\le a\tan v\) by convexity, and
+integrate \(a\tan(av)\) from \(0\) to \(y\). For the second, the angle
+\(a(\pi-y)\) lies between \(ay\) and \(\pi-ay\).
+Take \(a=|Y_j|\) and average. Jensen's inequality for
+\(v\mapsto(\cos y)^v\) gives the lower bound
+\((\cos y)^{\E Y_j^2}\) for each factor. The triangle inequality gives
+the reflected bound. Symmetry and independence give
+\(\phi(y)=\prod_j\E\cos(yY_j)\), first for finite sums and then by
+\(L^2\) convergence. Multiplication and continuity prove
+\eqref{eq:initial}.
+
+If the product at \(\pi\) equals \(-1\), every factor has modulus one,
+since the remaining product has modulus at most one. Thus for each \(j\)
+either \(\cos(\pi Y_j)=1\) almost surely or
+\(\cos(\pi Y_j)=-1\) almost surely. The unit bound forces \(Y_j=0\)
+in the first case and \(|Y_j|=1\) in the second. The latter variables
+are fair signs by symmetry, and finite variance allows only finitely
+many. The product is \(-1\) exactly when their number is odd.
+\end{proof}
+
+We record a short strict comparison argument to handle the two different
+roles of the endpoints.
+
+\begin{lemma}\label{lem:heat}
+On a closed bounded interval let \(v\) be a continuous solution of
+\(v_t=v_{yy}\), classical in the interior for \(t>0\), continuous also
+at \(t=0\). Nonnegative initial and boundary values imply \(v\ge0\).
+Under these sign conditions, if \(v\) is positive at one point at time \(t_0\), even at an endpoint,
+then at every later time \(v\) is positive throughout the open interval.
+\end{lemma}
+\begin{proof}
+On each finite time strip add \(\eta(1+t)\), with \(\eta>0\).
+At a first zero the time derivative is nonpositive and the spatial
+second derivative nonnegative, contradicting their difference \(\eta\).
+Let \(\eta\) decrease to zero. The same argument works between two
+continuously moving endpoints.
+
+By continuity there is an interior point \(a\) with a positive closed
+neighborhood at time \(t_0\). Given an interior point \(b\) at time
+\(T>t_0\), put \(c=(b-a)/(T-t_0)\) and \(\xi=y-a-c(t-t_0)\).
+Choose \(\rho>0\) so the strip \(|\xi|\le\rho\) stays inside the interval
+and starts in that neighborhood. With \(k=\pi/(2\rho)\), the function
+\[
+ A\exp\!\big(-(k^2+c^2/4)(t-t_0)-c\xi/2\big)\cos(k\xi)
+\]
+solves the heat equation by differentiation. It vanishes on the moving
+sides and lies below \(v\) initially for small \(A>0\). Comparison at
+\((T,b)\) proves strict positivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real} and the main theorem]
+Gaussian integration gives \(U(t,y)=P_t\phi(y)\). Both heat evolutions
+are continuous up to \(t=0\), and differentiation of the Gaussian density
+gives the heat equation for \(t>0\).
+
+\emph{First interval.} For \(0\le y\le\pi\) define
+\[
+ B(t,y)=U(t,y)+U(t,\pi-y).
+\]
+Its initial data are nonnegative by \eqref{eq:initial} and reflection.
+At both endpoints it equals
+\(\E[e^{-tX^2}(1+\cos(\pi X))]\ge0\).
+Lemma~\ref{lem:heat} implies \(2U(t,\pi/2)=B(t,\pi/2)\ge0\).
+Unless the family is an odd unit walk, Lemma~\ref{lem:init} gives
+\(B(0,0)>0\), so the midpoint inequality is strict at every positive time.
+
+\emph{Second interval.} On \([-\pi/2,\pi/2]\), the initial value of
+\(U-H_s\) is nonnegative by evenness and \eqref{eq:initial}. The initial
+function \(h_s\) is odd about each endpoint. The symmetric Gaussian
+preserves these two symmetries, so \(H_s\) vanishes there. Thus the first
+interval supplies both boundary signs. Lemma~\ref{lem:heat} proves
+\eqref{eq:real}. For a family other than an odd unit walk, the boundary
+values are positive at time \(t/2\), hence the difference is positive
+at every interior point at time \(t\) as well.
+
+For odd \(n\), the characteristic function of \(W_n\) is
+\(\cos^n y=h_n(y)\). Its Gaussian convolution is exactly the right
+side of \eqref{eq:main}. This proves the converse and identifies the
+comparison at odd variance.
+\end{proof}
+
+\section{Limits of the walk comparison}
+
+We first vary the hypotheses at zero frequency. We then identify the
+full set of frequencies for which the stated uniform conclusion holds.
+
+\begin{example}[Even variance]
+Let \(X=\eps_1+(\eps_2+\eps_3+\eps_4+\eps_5)/2\). Then \(s=2\).
+For \(t=4\log(4/3)\) and \(a=e^{-t}=(3/4)^4\), binomial counting gives
+\[
+ \E e^{-tX^2}=\frac{4+7a+4a^4+a^9}{16}
+   <\frac{1+a^4}{2}=\E e^{-tW_2^2}.
+\]
+Indeed \(a<1/3\) gives \(7a+a^9<4\). The function \(h_2\) changes
+sign beyond \(\pi/2\), whereas the characteristic function of \(W_2\)
+stays nonnegative.
+\end{example}
+
+\begin{example}[A larger summand]
+Let \(X=(5\eps_1+\eps_2+\eps_3)/3\). The variance is three.
+For \(t=9\log(9/8)\) and \(b=8/9\), the comparison reverses since
+\[
+ 4\E e^{-tX^2}=b^9+2b^{25}+b^{49}
+ <3b^9+b^{81}=4\E e^{-tW_3^2}.
+\]
+Here \(2b^{16}+b^{40}<3b^{16}<2\).
+\end{example}
+
+\begin{example}[Independence of triples]
+Choose \((\sigma_1,\ldots,\sigma_4)\) uniformly among the eight sign
+vectors with product \(-1\). Each triple determines the last sign and
+is uniform. Put \(Y_j=\sqrt{3}\,\sigma_j/2\).
+Both \(\sum_j\E Y_j^2\) and \(\E X^2\) equal three.
+The number of negative signs is odd, so \(X^2=3\) identically.
+For \(t>0\), strict convexity gives
+\[
+ \E e^{-tX^2}=e^{-3t}
+   <\tfrac34e^{-t}+\tfrac14e^{-9t}=\E e^{-tW_3^2}.
+\]
+\end{example}
+
+\begin{proposition}[Exact frequency range]\label{prop:range}
+Fix a positive odd integer \(n\). At each frequency \(|y|>\pi/2\) there
+exists an admissible family of variance \(n\) for which
+\eqref{eq:main} reverses strictly for all sufficiently large \(t\).
+\end{proposition}
+\begin{proof}
+Choose \(0<c<1\) so that \(\pi/2<c|y|<3\pi/2\), and put
+\[
+ a=\frac{\sqrt{2-c^2}+c}{2},\qquad b=\frac{\sqrt{2-c^2}-c}{2}.
+\]
+Then \(0<b<a<1\), \(a-b=c\) and \(a^2+b^2=1\).
+Take \(X=W_{n-1}+a\eps+b\eps'\) with independent signs and \(W_0=0\).
+The even walk can vanish. Whenever it is nonzero,
+\(|X|\ge2-a-b>c\), since \(a<1\). Thus the smallest possible
+absolute value is \(c\), with positive probability, and
+\[
+ e^{tc^2}U(t,y)\longrightarrow
+ \mathbb P(|X|=c)\cos(cy)<0 .
+\]
+Multiplying the walk transform by the same factor gives a limit of zero
+because \(|W_n|\ge1>c\). This proves the claim.
+\end{proof}
+
+For instance take \(n=1\), \(a=4/5\), \(b=3/5\) and \(y=5\pi\).
+All cosines equal \(-1\), and \(X^2\) takes the distinct values
+\(1/25\) and \(49/25\) equally often. Strict convexity gives a reversal
+for every \(t>0\).
+
+\section{One extremizer for all absolute moments}
+
+At any frequency covered by the main theorem, integration against
+\(e^{-\lambda t}\,dt\), \(\lambda>0\), gives
+\[
+ \E\frac{\cos(yX)}{\lambda+X^2}\ge
+ \E\frac{\cos(yW_n)}{\lambda+W_n^2}.
+\]
+Absolute integrability follows from the factor \(e^{-\lambda t}\).
+At frequency zero we can integrate against singular measures after
+subtracting the common terms at the origin.
+
+\begin{theorem}\label{thm:moments}
+For odd \(s=n\) the moment comparisons are
+\[
+\begin{array}{c@{\qquad}c@{\ }c@{\ }c}
+ p<0\ \text{or}\ p>2 & \E |X|^p &\ge& \E |W_n|^p\\
+ 0<p<2 & \E |X|^p &\le& \E |W_n|^p\\
+ & \E\log|X| &\le& \E\log|W_n|.
+\end{array}
+\]
+For \(p<0\) we use \(0^p=+\infty\), and \(\log 0=-\infty\).
+Each displayed equality characterizes the unit walk of length \(n\).
+The second moment is always \(n\).
+\end{theorem}
+\begin{proof}
+First observe that all positive moments are finite. By the power
+series for \(\cosh\),
+\[
+ \E e^{\lambda Y_j}=\E\cosh(\lambda Y_j)
+ \le 1+(\cosh\lambda-1)\E Y_j^2,\qquad
+ \E e^{\lambda X}\le\exp\!\big(s(\cosh\lambda-1)\big).
+\]
+The second inequality follows by multiplication and, in the countable
+case, Fatou's lemma along an almost surely convergent subsequence.
+
+\emph{Powers below four.} For \(x\ge0\) and \(\alpha=p/2\) use the kernels
+\[
+ K_\alpha(t,x)=
+ \begin{cases}
+ e^{-tx} &\alpha<0,\\
+ 1-e^{-tx} &0<\alpha<1,\\
+ e^{-tx}-1+tx &1<\alpha<2.
+ \end{cases}
+\]
+They are nonnegative. Substitution \(v=tx\) gives
+\(\int_0^\infty K_\alpha(t,x)t^{-1-\alpha}\,dt=C_\alpha x^\alpha\),
+where \(C_\alpha\) is the integral at \(x=1\). The three kernels at one
+have orders \(1,t,t^2\) at zero and decay exponentially, stay bounded,
+or grow linearly at infinity, respectively. Thus \(0<C_\alpha<\infty\),
+with the identity at \(x=0\) read directly. Apply Tonelli to \(X^2\)
+and \(W_n^2\) and use \eqref{eq:main}. The linear terms cancel because
+the variances agree.
+
+For the logarithm use
+\[
+ \log x=\int_0^\infty(e^{-t}-e^{-tx})\,\frac{dt}{t}.
+\]
+This follows by integrating \(e^{-ut}\) first over \(u\) between \(1\)
+and \(x\), and then over \(t\). For \(0<t<1\) the integrand has absolute
+value at most \(1+x\). For \(t\ge1\) the positive part is bounded by
+\(e^{-t}/t\), and the negative part may have infinite integral.
+With \(x=X^2\) or \(W_n^2\), division by two gives the claim.
+In every comparison so far, strictness for a different family follows
+by integration over any compact interval of positive times of positive length.
+
+\emph{Powers at least four.} Let \(f(x)=|x|^p\). For a fixed sum \(a\)
+of the other variables, put
+\[
+ J(v)=\tfrac12\big(f(a+\sqrt v)+f(a-\sqrt v)\big),\qquad
+ J'(v)=\tfrac14\int_{-1}^1 f''(a+u\sqrt v)\,du.
+\]
+The derivative formula extends from \(v>0\) to the right derivative at
+zero. Strict convexity of \(f''\) makes its symmetric pair average
+strictly increasing with the radius, hence \(J\) is strictly convex.
+Symmetry and Jensen now allow replacement of \(Y_j\) by an independent
+sign of magnitude \(\sqrt{\E Y_j^2}\), decreasing the moment strictly
+when \(|Y_j|\) varies.
+
+For two resulting squared magnitudes \(v,w\), the conditional average is
+\[
+ \tfrac12\big[J(v+w+2\sqrt{vw})+J(v+w-2\sqrt{vw})\big].
+\]
+It increases strictly with \(vw\) at fixed \(v+w\). Two weights in
+\((0,1)\) can be moved to an endpoint of their fixed-sum segment in
+\([0,1]^2\), strictly decreasing their product. For a finite family
+iteration leaves at most one fractional weight, which integrality of the
+total excludes.
+
+For a countable family truncate after \(N\) terms and add an independent
+sign of magnitude \((\sum_{j>N}\E Y_j^2)^{1/2}\). Eventually this is at
+most one. The sums converge in \(L^2\), and the uniform exponential
+bound above gives convergence of the \(p\)-th moments. This proves the
+weak inequality. If any magnitude varies, one strict replacement before
+applying that inequality rules out equality. Otherwise any nonintegral
+squared magnitude has a second such partner, and one strict pair
+replacement suffices.
+\end{proof}
+
+\section{The first absolute moment at real variance}
+
+Write \(I_b=\int_0^{\pi/2}\cos^b y\,dy\) for \(b>-1\). The beta integral
+gives
+\[
+ I_b=\frac{\sqrt{\pi}\,\Gamma((b+1)/2)}{2\Gamma((b+2)/2)},\qquad
+ I_{b+2}=\frac{b+1}{b+2}I_b .
+\]
+We first describe the integration that converts the heat comparison to
+a trigonometric integral.
+
+\begin{lemma}\label{lem:fold}
+For bounded measurable \(D\) with \(D(y)=O(y^2)\) near zero,
+\begin{equation}\label{eq:fold}
+ \frac1{2\sqrt\pi}\int_0^\infty P_tD(0)\,\frac{dt}{t^{3/2}}
+ =\frac1\pi\int_{\R}\frac{D(y)}{y^2}\,dy.
+\end{equation}
+If \(D\) is also even and \(2\pi\)-periodic, the right side equals
+\(\pi^{-1}\int_0^\pi D(y)/(1-\cos y)\,dy\).
+\end{lemma}
+\begin{proof}
+Insert the density \(e^{-y^2/(4t)}/\sqrt{4\pi t}\) and use
+\(\int_0^\infty t^{-2}e^{-y^2/(4t)}\,dt=4/y^2\) for \(y\ne0\).
+The same computation for \(|D|\) proves absolute integrability.
+
+To sum over periods use
+\begin{equation}\label{eq:series}
+ \sum_{j\in\mathbb Z}(x+j\pi)^{-2}=\csc^2 x,\qquad x\notin\pi\mathbb Z.
+\end{equation}
+Indeed for odd \(N=2m+1\) the product of the sines of \((x+j\pi)/N\),
+\(-m\le j\le m\), is a nonzero constant times \(\sin x\), by factoring
+the difference of \(N\)-th powers in complex exponentials.
+Twice differentiating the logarithm of its absolute value gives
+\(\sum_{j=-m}^m N^{-2}\csc^2((x+j\pi)/N)=\csc^2 x\).
+Reduce to \(0<|x|\le\pi/2\). The summands are bounded by
+\(\pi^2/(4(x+j\pi)^2)\) because each argument has modulus at most
+\(\pi/2\). Dominated convergence gives \eqref{eq:series}.
+Taking \(x=y/2\) and pairing positive and negative \(y\) proves the
+periodic assertion.
+\end{proof}
+
+\pagebreak[3]
+\begin{proposition}\label{prop:first}
+For every \(s>0\),
+\begin{equation}\label{eq:first}
+ \E|X|\le\frac{2s}{\pi}I_{s-1}
+ =\frac{s}{\sqrt\pi}\frac{\Gamma(s/2)}{\Gamma((s+1)/2)} .
+\end{equation}
+Equality holds precisely for an odd unit walk.
+\end{proposition}
+\begin{proof}
+Integration by parts gives
+\(\int_0^\infty (1-e^{-v})v^{-3/2}\,dv=2\sqrt\pi\). Thus by Tonelli,
+Theorem~\ref{thm:real} and Lemma~\ref{lem:fold} with \(D=1-h_s\),
+\begin{align*}
+ \E|X|&=\frac1{2\sqrt\pi}\int_0^\infty(1-U(t,0))\,\frac{dt}{t^{3/2}}\\
+ &\le\frac1{2\sqrt\pi}\int_0^\infty(1-H_s(t,0))\,\frac{dt}{t^{3/2}}
+ =\frac1\pi\int_0^\pi\frac{1-h_s(y)}{1-\cos y}\,dy .
+\end{align*}
+The initial function is absolutely continuous on \([0,\pi]\) with
+derivative \(-s\sin y\,|\cos y|^{s-1}\) almost everywhere. This is
+integrable across \(\pi/2\) even for \(0<s<1\).
+Use \(1/(1-\cos y)=-(\cot(y/2))'\). The boundary terms vanish since
+\(1-h_s(y)=O(y^2)\) at zero and \(\cot(\pi/2)=0\). The remaining
+integrand is \(s(1+\cos y)|\cos y|^{s-1}\) before division by \(\pi\).
+Pairing \(y\) with \(\pi-y\) gives \eqref{eq:first}.
+Strictness follows from Theorem~\ref{thm:real}.
+\end{proof}
+
+For odd \(n\) define
+\[
+ c_n=2^{1-n}\binom{n-1}{(n-1)/2}.
+\]
+Then \(\E|W_n|=n c_n\), since
+\(\E[\eps_j\sgn(W_n)]\) is the probability that the other \(n-1\)
+signs sum to zero. The bounds for \(s=3,5,7\) are consequently
+\(3/2,15/8,35/16\).
+
+\section{Bounds for weighted signs}
+
+Let \(z\) be a real unit vector, possibly in \(\ell^2\). Put
+\[
+ T_z=\sum_i z_i\eps_i,\quad r=\E|T_z|,\quad p_i=z_i^2,\quad
+ q=\max_i p_i,\quad u=\sum_i p_i^2,\quad g=\sqrt{2/\pi},\quad G=g^2 .
+\]
+A positive maximum exists since \(\sum_i p_i=1\). We omit zero
+coordinates. For \(x>0\) set
+\[
+ L(x)=\frac{\Gamma(1/(2x))}
+ {\sqrt{\pi x}\,\Gamma(1/(2x)+1/2)},\qquad V(x)=\frac{G}{L(x)}.
+\]
+In particular \(L(1/n)=\sqrt n\,c_n\) for odd \(n\).
+
+\begin{theorem}\label{thm:bounds}
+For every such vector,
+\begin{equation}\label{eq:bounds}
+ V(u)\le r\le L(q)\left(1-\frac{q-u}{12(1+q)(1+3q)}\right)\le L(q).
+\end{equation}
+The lower bound is attained exactly when all nonzero magnitudes are
+equal and their number is even. Equality in \(r\le L(q)\) requires and
+suffices that they be equal and their number odd.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bounds]
+Apply Proposition~\ref{prop:first} to \(X=T_z/\sqrt q\), of variance
+\(s=1/q\), to obtain \(r\le L(q)\) and its equality case.
+For the improvement put \(v_i=p_i/q\) and \(A=(q-u)/(12q^2)\).
+For \(|y|<\pi/2\),
+\[
+ \log\frac{\prod_i\cos(\sqrt{v_i}y)}{\cos^s y}
+ \ge \frac{y^4}{12}\left(s-\sum_i v_i^2\right)=Ay^4.
+\]
+In fact \(-\log\cos y=y^2/2+y^4/12+\cdots\) has positive coefficients
+in all positive even degrees, by integrating the series of \(\tan y\)
+obtained from \((\tan y)'=1+\tan^2 y\). The series converges up to the
+nearest zeros of the cosine. Since \(\sum_i v_i=s\) and
+\(v_i^k\le v_i\) for \(k\ge1\), the logarithms converge absolutely,
+the quadratic terms cancel, and every higher difference is nonnegative.
+
+Consequently the initial difference \(\phi-h_s\) on the central interval
+dominates \(D(y)=Ay^4\cos^s y\) there, using \(e^x\ge1+x\).
+Extend \(D\) by \(D(y+\pi)=-D(y)\). It is even and continuous, and
+\(P_tD\) vanishes at both ends of the central interval by reflection.
+Apply Lemma~\ref{lem:heat} to \(U-H_s-P_tD\) there. Integrating the
+result at zero as in Proposition~\ref{prop:first} gives
+\begin{align*}
+ L(q)-r
+ &\ge \frac{\sqrt q}{\pi}\int_0^\pi\frac{D(y)}{1-\cos y}\,dy\\
+ &=\frac{2\sqrt q\, A}{\pi}\int_0^{\pi/2}
+       \frac{y^4\cos^{s+1}y}{\sin^2 y}\,dy .
+\end{align*}
+The first step is absolutely convergent by Lemma~\ref{lem:fold}.
+The second pairs the two half intervals using
+\((1-\cos y)^{-1}-(1+\cos y)^{-1}=2\cos y/\sin^2 y\).
+Replacing \(y^4\) by \(\sin^4 y\) decreases the integral to
+\[
+ I_{s+1}-I_{s+3}=\frac{s I_{s-1}}{(s+1)(s+3)}.
+\]
+Substitute \(L(q)=2I_{s-1}/(\pi\sqrt q)\) to obtain the middle
+inequality of \eqref{eq:bounds}. Finally \(u\le q\sum_i p_i=q\).
+\end{proof}
+
+\begin{proof}[Proof of the lower bound]
+Use the cosine integral method for Khintchine inequalities
+\cite{H}. By weighted arithmetic and geometric means,
+\[
+ \E\cos(tT_z)=\prod_i\cos(z_i t)
+ \le\prod_i|\cos(z_i t)|
+ \le\sum_i p_i|\cos(\sqrt{p_i}t)|^{1/p_i}.
+\]
+For an infinite family apply the finite inequality to an initial segment
+with an extra value one of weight \(1-\sum_{i\le N}p_i\), then pass to
+the limit. Formula \eqref{eq:fold} with \(D=1-\cos(x\,\cdot)\) gives
+\(|x|=(2/\pi)\int_0^\infty(1-\cos(tx))\,dt/t^2\).
+Taking expectations, subtracting the displayed arithmetic mean from
+one and using Tonelli yields \(r\ge\sum_i p_i V(p_i)\). Indeed, for
+\(s=1/p\), rescaling and using \eqref{eq:series} with period \(\pi\)
+gives
+\begin{align*}
+ \frac2\pi\int_0^\infty\frac{1-|\cos(\sqrt p\,t)|^{1/p}}{t^2}\,dt
+ &=\frac2{\pi\sqrt s}\int_0^{\pi/2}
+       \frac{1-\cos^s y}{\sin^2 y}\,dy\\
+ &=\frac{2\sqrt s}{\pi}I_s=V(p),
+\end{align*}
+where integration by parts uses \(-(\cot y)'=\csc^2 y\).
+
+It remains to check strict convexity of \(V\). The beta integral with
+substitution \(w=e^{-xt}\) gives
+\begin{equation}\label{eq:V}
+ V(x)=\frac1\pi\int_0^\infty e^{-t/2}t^{-1/2}D_0(xt)\,dt,\qquad
+ D_0(y)=\sqrt{\frac{y}{e^y-1}},\quad D_0(0)=1.
+\end{equation}
+For \(y>0\), \((\log D_0)'\le-1/4\) follows from
+\(\tanh(y/2)\le y/2\). Also
+\[
+ (\log D_0)''=-\tfrac12\left(\frac1{y^2}
+                   -\frac1{4\sinh^2(y/2)}\right)\ge-\frac1{24}.
+\]
+For \(y^2\ge12\) discard the positive term. Otherwise bound
+\(\sinh^2(y/2)=(\cosh y-1)/2\) by a geometric series of first term
+\(y^2/4\) and ratio \(y^2/12\). Thus \(D_0''/D_0\ge1/16-1/24>0\),
+proving strict convexity of \(V\). Jensen for the discrete law assigning
+mass \(p_i\) to the value \(p_i\) gives \(\sum_i p_i V(p_i)\ge V(u)\).
+Equality requires all \(p_i\) equal. The arithmetic mean inequality is
+then exact, and the cosine product agrees with its absolute value
+everywhere exactly for an even number of factors. For odd length the
+product is negative on an open interval, giving strictness.
+\end{proof}
+
+\section{The optimal quadratic error}
+
+The comparison with the Gaussian mean \(g\) has different sharp
+constants above and below. We need a quantitative estimate on the
+variation of \(L\) near zero.
+
+\begin{lemma}\label{lem:Phi}
+For \(s>0\), define \(\Phi(s)=\log(L(1/s)/g)\). Then
+\begin{equation}\label{eq:laplace}
+ \Phi(s)=\int_0^\infty e^{-st}f(t)\,dt,\qquad
+ f(t)=\frac{\tanh(t/2)}{2t}.
+\end{equation}
+In particular \(L\) is strictly increasing, and
+\begin{equation}\label{eq:phibounds}
+ \frac1{4s}-\frac1{24s^3}\le\Phi(s)\le\frac1{4s},
+ \qquad \Phi(s)+s\Phi'(s)\le\frac1{12s^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(0<D_0\le1\), \eqref{eq:V} and dominated convergence give
+\(V(x)\to g\) as \(x\downarrow0\). Thus \(\Phi(s)\to0\) as
+\(s\to\infty\). Gamma recursion and the logarithm integral give
+\[
+ \Phi(s)-\Phi(s+2)=\log\frac{s+1}{\sqrt{s(s+2)}}
+ =\int_0^\infty e^{-st}\frac{(1-e^{-t})^2}{2t}\,dt.
+\]
+Sum this identity over \(s,s+2,\ldots\) and use Tonelli. The geometric
+series gives \eqref{eq:laplace}, from which strict monotonicity follows.
+
+For \(v\ge0\), integration of \((\tanh v)'=1-\tanh^2 v\) gives
+\(v-v^3/3\le\tanh v\le v\). Also
+\[
+ 0\le\tanh v-v\sech^2 v\le 2v^3/3
+\]
+by integrating \(2v\sech^2 v\tanh v\).
+The first bounds give \(1/4-t^2/48\le f(t)\le1/4\),
+and the last gives \(0\le-tf'(t)\le t^2/24\).
+Exponential decay permits differentiation and integration by parts in
+\eqref{eq:laplace}, yielding
+\(\Phi+s\Phi'=-\int_0^\infty te^{-st}f'(t)\,dt\).
+Integration of the bounds proves \eqref{eq:phibounds}.
+\end{proof}
+
+\begin{theorem}\label{thm:best}
+For every real unit vector \(z\),
+\begin{equation}\label{eq:best}
+ -\frac g4 q<r-g\le3\left(\frac{\sqrt3}{2}-g\right)q .
+\end{equation}
+Both coefficients are optimal. The right equality holds exactly for
+three equal nonzero magnitudes, with all other entries zero.
+\end{theorem}
+\begin{proof}
+The lower bound follows from
+\(r\ge V(u)=g e^{-\Phi(1/u)}\ge g e^{-u/4}>g(1-q/4)\).
+For equally weighted even walks of length \(N\), \(u=q=1/N\) and
+\(r=V(q)\). Formula \eqref{eq:phibounds} implies
+\((r-g)/q\to-g/4\).
+
+For \(q\le1/3\) put \(s=1/q\). We show that
+\(s(L(1/s)-g)\) is strictly decreasing on \([3,\infty)\).
+Its derivative has the sign of \(1-e^{-\Phi}+s\Phi'\).
+By \eqref{eq:phibounds}, \(\Phi\ge53/(216s)\) and \(\Phi\le1/12\)
+there. Taylor's inequality gives
+\[
+ \Phi-1+e^{-\Phi}
+ \ge\frac{\Phi^2}{2}(1-\Phi/3)
+ \ge\frac{1}{s^2}\left(\frac{53}{216}\right)^2\frac{35}{72}
+ >\frac1{12s^3}\ge\Phi+s\Phi'.
+\]
+The strict numerical step follows by bounding \(1/(12s)\) by \(1/36\).
+This proves the derivative claim. Use \(r\le L(q)\) and
+\(L(1/3)=\sqrt3/2\) to get the desired line.
+
+For larger \(q\) isolate a sign of magnitude \(\sqrt q\), writing
+\(T\) for the remaining sum. Averaging that sign and using
+\((x-a)_+\le x^2/(4a)\) for \(a>0\) gives
+\begin{equation}\label{eq:largest}
+ r=\E\max(\sqrt q,|T|)\le\sqrt q+\frac{1-q}{4\sqrt q}
+ =\frac{1+3q}{4\sqrt q}.
+\end{equation}
+The last function has second derivative \(3(1-q)/(16q^{5/2})\).
+At \(1/3\) it meets the proposed line, and at \(1\) its value is one,
+strictly below \(3\sqrt3/2-2g\). For instance
+\(\sqrt3/2>433/500\) and \(g<799/1000\) by \(\pi>3.14\).
+Convexity proves the bound with strictness for \(q>1/3\).
+Theorem~\ref{thm:bounds} identifies the optimizers at \(q=1/3\).
+\end{proof}
+
+\section{First Fourier coefficients of bounded functions}
+
+Let \(F\) be a real-valued measurable function of finitely or countably many
+independent uniform signs with \(|F|\le1\). Define its first Fourier
+coefficients and their mass by
+\[
+ a_i=\E[F\eps_i],\qquad S=\sum_i a_i^2,\qquad m=\max_i |a_i|.
+\]
+Orthonormality gives \(S\le\E F^2\le1\). A signed \(n\)-vote majority
+is the sign of a sum of \(n\) distinct coordinates after arbitrary
+coordinate sign changes. Statements of equality for \(F\) hold almost
+surely.
+
+\begin{theorem}\label{thm:threshold}
+For every odd \(n\ge1\),
+\[
+ m\le c_n\quad\Longrightarrow\quad S\le n c_n^2.
+\]
+Equality holds exactly for signed \(n\)-vote majorities. More generally,
+for \(s\ge1\) put \(P(s)=L(1/s)^2/s\). Then \(m^2\le P(s)\) implies
+\(S\le sP(s)\), with equality possible precisely for an odd integer \(s\) for which
+at least \(s\) coordinates are available.
+\end{theorem}
+\begin{proof}
+If \(S\ge sP(s)>0\), normalize \(z_i=a_i/\sqrt S\). Thus
+\(q=m^2/S\le1/s\), and \(L^2\) convergence gives
+\[
+ \sqrt S=\E[F T_z]\le\E|T_z|\le L(q)\le L(1/s).
+\]
+All inequalities must be equalities. Strict increase of \(L\) forces
+\(q=1/s\), and Theorem~\ref{thm:bounds} forces exactly \(s\) nonzero coordinates,
+all of the same magnitude, for an odd integer \(s\). In that case \(T_z\ne0\) almost
+surely, so \(F=\sgn(T_z)\). Conversely, conditioning on the other
+\(n-1\) votes gives coefficient magnitude \(c_n\) on each participating
+coordinate and zero elsewhere.
+\end{proof}
+
+The continuous function \(P\) decreases strictly from \(1\) to \(0\)
+on \([1,\infty)\), so every positive coefficient cap at most one is
+covered. The correction in \eqref{eq:bounds} distinguishes unattainable
+values from limits of attainable values.
+
+\begin{corollary}\label{cor:gap}
+For fixed \(s\ge1\) other than an odd integer, the supremum of \(S\)
+under \(m^2\le P(s)\) is strictly less than \(sP(s)\), even when the
+dimension can vary.
+\end{corollary}
+\begin{proof}
+Suppose \(S_k\to sP(s)\) for admissible functions \(F_k\). Discarding
+finitely many terms, take \(S_k>0\) and normalize as before, with
+parameters \(q_k,u_k,r_k\). Since
+\[
+ q_k\le P(s)/S_k,\qquad \sqrt{S_k}\le r_k\le L(q_k),
+\]
+continuity and strict monotonicity of \(L\) give \(q_k\to1/s\) and
+\(r_k\to L(1/s)\). By \eqref{eq:bounds},
+\(\Delta_k=q_k-u_k=\sum_i p_{k,i}(q_k-p_{k,i})\to0\), where
+\(p_{k,i}\) are the squared normalized coefficients.
+
+Reorder magnitudes decreasingly and append zeros if needed. Let \(N_k\)
+count the entries \(p_{k,i}\ge q_k/2\). Then \(N_k\le 2/q_k\), and
+\[
+ \sum_{i\le N_k}(q_k-p_{k,i})\le 2\Delta_k/q_k,\qquad
+ \sum_{i>N_k}p_{k,i}\le 2\Delta_k/q_k .
+\]
+Along a subsequence \(N_k=N\) is fixed, so the normalization forces
+\(1=N/s\). In particular \(s=N\) is an integer. The vectors of
+magnitudes converge in \(\ell^2\) to \(N\) copies of \(1/\sqrt N\)
+followed by zeros. Permutations and sign changes preserve \(r_k\).
+Using a common independent sign sequence, the corresponding sums
+converge in \(L^2\), hence their first absolute moments converge.
+The limit must attain \(L(1/N)\). By Theorem~\ref{thm:bounds} this
+forces \(N\) odd, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:quartic}
+Without a cap assumption,
+\begin{equation}\label{eq:quartic}
+ S\le G+\tfrac12m^2-(G-\tfrac12)m^4 .
+\end{equation}
+Equality holds exactly when \(F=\pm\eps_j\) for some coordinate \(j\).
+Among bounds of the form \(G+A m^2-Bm^4\) with fixed real coefficients,
+the smallest possible \(A\) is \(1/2\). For this \(A\), the largest
+possible \(B\) is \(G-1/2\).
+\end{theorem}
+\begin{proof}
+The case \(S=0\) is strict. For \(S>0\) normalize \(z\) as above, write
+\(C=G-1/2>0\) and use \(m^2=qS\). It suffices to prove
+\begin{equation}\label{eq:goal}
+ (1-q/2)S+Cq^2 S^2\le G .
+\end{equation}
+The left side increases strictly in \(S\), and \(S\le r^2\).
+
+\emph{Small maximal weight.} For \(q\le1/2\), put \(s=1/q\ge2\) and
+substitute \(S\le L(q)^2=sP(s)\). Writing \(R(s)=(s-1/2)P(s)\), the
+new left side is \(R(s)+CP(s)^2\). Gamma recursion gives
+\[
+ P(s+2)=\frac{s^2}{(s+1)^2}P(s),\qquad
+ R(s+2)-R(s)=\frac{P(s)}{2(s+1)^2}.
+\]
+As \(R(s)\to G\), iteration shows \(P(s)<G/(s-1/2)\).
+The increment of \(R(s)+CP(s)^2\) over the same step equals
+\[
+ \frac{P(s)}{2(s+1)^2}
+ \left(1-\frac{2CP(s)(4s^3+6s^2+4s+1)}{(s+1)^2}\right).
+\]
+It is positive. Indeed \(2CG<9/50\) follows from \(\pi>3.14\), and
+with \(x=s-2\ge0\) we have
+\[
+ 50(s-1/2)(s+1)^2-9(4s^3+6s^2+4s+1)
+ =90+216x+105x^2+14x^3.
+\]
+Hence the substituted expression increases along the progression
+\(s,s+2,\ldots\) to \(G\), proving strictness in \eqref{eq:goal}.
+
+\emph{Large maximal weight.} For \(1/2\le q\le1\), use
+\eqref{eq:largest} to substitute \(S\le(1+3q)^2/(16q)\).
+The left side of \eqref{eq:goal} is then at most
+\[
+ H(q)=\frac{1/q+11/2+6q-(9/2)q^2}{16}
+       +\frac{C(1+3q)^4}{256},\qquad
+ H''(q)=\frac{2/q^3-9}{16}+\frac{108C(1+3q)^2}{256}.
+\]
+For an interval \([l,h]\), use \(q=h\) in the first term of \(H''\)
+and \(q=l\) in the second for a lower bound. Since \(C>3/22\) by
+\(\pi<22/7\), the intervals \([1/2,2/3]\) and \([2/3,1]\) give lower
+bounds \(1233/5632\) and \(113/1408\), respectively.
+Also \(H(1)=G\), while
+\(H(1/2)=75/128+625C/4096<G\) using the same bound on \(C\).
+Convexity leaves equality possible only for \(q=1\), and strict
+increase in \(S\) then requires \(S=1\). Thus \(|a_j|=1\) for some
+\(j\), forcing \(F=\pm\eps_j\). The converse follows by substitution.
+
+Finally, on odd majorities \eqref{eq:phibounds} gives
+\[
+ S=n c_n^2=G\exp(2\Phi(n))
+ =G\big(1+1/(2n)+O(n^{-2})\big),\qquad m^2=S/n .
+\]
+Taking \(n\to\infty\) in \((S-G)/m^2\) forces \(A\ge1/2\).
+At \(A=1/2\) a single signed coordinate forces \(B\le G-1/2\),
+proving both sharpness assertions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CLV}
+E. Carneiro, F. Littmann and J. D. Vaaler,
+\emph{Gaussian subordination for the Beurling--Selberg extremal problem},
+Trans. Amer. Math. Soc. \textbf{365} (2013), 3493--3534.
+\href{https://doi.org/10.1090/S0002-9947-2013-05716-9}{doi:10.1090/S0002-9947-2013-05716-9}.
+
+\bibitem{H}
+U. Haagerup, \emph{The best constants in the Khintchine inequality},
+Studia Mathematica \textbf{70} (1981), 231--283.
+\href{https://doi.org/10.4064/sm-70-3-231-283}{doi:10.4064/sm-70-3-231-283}.
+
+\bibitem{Y}
+L. Yu, \emph{A sharp small-coefficient variant of Khintchine's
+inequality and the sharp \(\pi/2\) theorem}, preprint (2026),
+\href{https://arxiv.org/abs/2608.29703}{arXiv:2608.29703}.
+\end{thebibliography}
+\end{document}

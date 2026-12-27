@@ -1,0 +1,6 @@
+Bernstein roots, leaves, coefficients, maximum depth: 15 48 3567 8
+Rejected intercept 217/100 at k=3, s=109/20, m=21/50
+All 64 mixed coefficients verified. Mass 32 Missing product rejected
+Signed majority coordinate identities: 1082
+Permutation samples 48 forward 1625/24576 reverse 673705/38535168 shared sign rejected
+Protected range ceiling 16843009/2088960 relative error lower bound > 7.7574%

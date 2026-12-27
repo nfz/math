@@ -1,0 +1,795 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The exact range of three-vote majority},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[The range of three-vote majority]%
+  {The exact range of three-vote majority under a quartic penalty}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Maj}{\mathcal M}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{abstract}\normalsize
+For a function on independent fair signs with values in $[-1,1]$, let
+$S$ and $V$ denote the sums of the squares and the fourth powers of its
+first Fourier coefficients. We prove the sharp supporting inequalities
+$13S-4V\le 9$ and $484S-256V\le315$. Consequently three-vote majority
+maximizes $S-bV$ over all dimensions exactly when
+$4/13\le b\le64/121$. At the two endpoints the other optimizers are
+one-vote and five-vote majorities, respectively, with arbitrary choices
+of input signs. We also determine the sharp first-order relation
+between score loss and distance to the optimizers. The proof combines
+a comparison for absolute moments of sign sums with a finite rational
+calculation indexed by integer partitions.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{The range of three-vote majority}
+
+\section{The two supporting lines}
+
+Let $(\epsilon_i)$ be independent fair signs and let $F$ be a real-valued measurable
+function of them with $|F|\le1$. We allow any finite number of inputs or
+a countable product. Write
+\[
+ a_i=\E F\epsilon_i,\qquad S=\sum_i a_i^2,\qquad
+ V=\sum_i a_i^4,\qquad \Phi_b(F)=S-bV .
+\]
+Orthogonality gives $V\le S^2\le1$. Concentrating the first Fourier
+weight on a single input attains $S=1$, but it also incurs the full
+penalty when $b>0$. We ask exactly when a majority of three inputs
+gives the best tradeoff.
+
+Let $\Maj_j$ consist of the functions
+$\sign(\sum_{i\in I}\sigma_i\epsilon_i)$, with $|I|=j$ odd and
+$\sigma_i\in\{-1,1\}$. We may always adjoin unused inputs. Conditioning
+on the other votes shows that $a_i=\sigma_i c_j$ on $I$, where
+$c_j=2^{1-j}\binom{j-1}{(j-1)/2}$ is the probability that they tie.
+All the other coefficients vanish. The points $(V,S)$ for $j=1,3,5$
+are therefore
+\[
+ (1,1),\qquad (3/16,3/4),\qquad (405/4096,45/64).
+\]
+The slopes between successive points are
+$\alpha=4/13$ and $\beta=64/121$. The main issue is to exclude
+functions lying above either line, even in unbounded dimension.
+
+\begin{mainthm}
+For every such $F$ one has
+\begin{equation}\label{eq:lines}
+ 13 S-4 V\le 9,\qquad 484 S-256 V\le315 .
+\end{equation}
+The respective equality sets, up to null sets, are
+$\Maj_1\cup\Maj_3$ and $\Maj_3\cup\Maj_5$.
+Consequently the dimension-free maximum $C_b$ and its full set of
+optimizers $\mathcal A_b$ for $b\le\beta$ are as follows.
+\[
+\begin{array}{ccc}
+\toprule
+ b & C_b & \mathcal A_b\\
+\midrule
+ b<\alpha & 1-b & \Maj_1\\
+ b=\alpha & 9/13 & \Maj_1\cup\Maj_3\\
+ \alpha<b<\beta &3/4-3b/16 & \Maj_3\\
+ b=\beta &315/484&\Maj_3\cup\Maj_5\\
+\bottomrule
+\end{array}
+\]
+Three-vote majority is optimal exactly on $[\alpha,\beta]$. These
+statements also hold when $F$ is required to be sign-valued.
+\end{mainthm}
+
+Indeed, the table follows from \eqref{eq:lines} by interpolation, with
+simultaneous equality required in the interior. For $b<\alpha$ use
+$\Phi_b=\Phi_\alpha+(\alpha-b)V$ and $V\le1$. Above $\beta$ the
+five-vote example strictly improves on three votes. Determining the
+optimum above $\beta$ is outside the scope of this result.
+
+\begin{example}\label{ex:half}
+At $b=1/2$ the maximum is $21/32$, attained precisely on $\Maj_3$.
+Under the separate constraint $\max_i|a_i|\le3/8$, the second line in
+\eqref{eq:lines} and $V\le9S/64$ give $S\le45/64$, with equality
+precisely on $\Maj_5$.
+\end{example}
+
+For background on Boolean Fourier expansions and majority see
+O'Donnell~\cite{od}. The comparison below concerns absolute moments
+of Rademacher sums, as in the Khintchine inequalities~\cite{haag}.
+Yu~\cite{yu} studies the approximation of the first absolute moment
+under a small maximum coefficient. Here the fourth-power sum of the
+normalized coefficients selects a comparison curve with two specified
+points of contact. We first prove the second line of \eqref{eq:lines}
+via this curve, then deduce the first line by treating a large individual
+coefficient separately. Section~\ref{sec:stability} gives the sharp
+linear stability constants.
+
+\section{A sign-sum comparison at the upper endpoint}
+
+Set $C=315/484$. For a real unit vector $z$ put
+\[
+ Z=\sum_i z_i\epsilon_i,\qquad r=\E|Z|,\qquad
+ u=\sum_i z_i^4,\qquad J(y,u)=y^2-\beta u y^4 .
+\]
+By symmetry arrange $z_1\ge z_2\ge\cdots\ge0$, omitting zero terms or
+padding with zeros as needed. The minimum squared distance to a unit
+vector with $j$ equal nonzero magnitudes is
+\[
+ D_j=2-\frac2{\sqrt j}\sum_{i=1}^j z_i .
+\]
+Write $D=\min(D_3,D_5)$ and $r_j=\sqrt j\,c_j$.
+
+\begin{proposition}\label{prop:scalar}
+For $0\le y\le r$ one has
+\begin{equation}\label{eq:scalar}
+ C-J(y,u)\ \ge\ D/200000 .
+\end{equation}
+Equality holds exactly when $D=0$ and $y=r$. If the left side is at
+most $10^{-5}$, some $j\in\{3,5\}$ satisfies
+\begin{equation}\label{eq:near}
+ C-J(y,u)\ \ge\ 0.99\,\bigl(f(u)-y\bigr)
+ \ \ge\ 0.99\,\bigl(r-y+\eta_jD_j\bigr),
+ \qquad \eta_3=1/50,\quad \eta_5=1/20 ,
+\end{equation}
+where $f$ is defined below.
+\end{proposition}
+
+To apply the proposition, take $S>0$ and $z_i=a_i/\sqrt S$ before
+changing input signs. Then
+\begin{equation}\label{eq:projection}
+ y=\sqrt S=\E FZ\le r,\qquad V=u S^2 .
+\end{equation}
+Equality $\Phi_\beta=C$ forces an equally weighted triple or quintuple
+and $\E FZ=\E|Z|$. As $Z$ never vanishes in either case, $F=\sign Z$
+almost surely. This proves the second line, including its equality cases,
+once the proposition is established. The case $S=0$ is strict.
+
+A second consequence is a sharp bound for unit vectors with $u\le1/5$.
+Since $J(y,1/5)$ is strictly increasing on $[0,1]$,
+\[
+ J(r,1/5)\le J(r,u)\le C=J(r_5,1/5)
+ \quad\Longrightarrow\quad r\le3\sqrt5/8 .
+\]
+Only the equal quintuple attains this bound. The condition allows
+$z_1^2>1/5$, for instance when the squares are $1/4$ and five copies
+of $3/20$.
+
+\subsection{The target and the split}
+All terminating decimals in the proof are exact rationals.
+One cannot always substitute $r$ for $y$ in an upper bound on $J$.
+For example $u=r=1$ and $y=\sqrt{121/128}$ give $J(y,1)>J(1,1)$.
+If $u\ge0.661$, then $y\le r\le1$ gives
+$J(y,u)\le J(1,0.661)<C-0.0004$. Hence suppose $u<0.661$ and define
+\begin{equation}\label{eq:target}
+ f(u)=\sqrt{\frac{2C}{1+\sqrt{1-4\beta C u}}},\qquad
+ f'(u)=\frac{\beta f(u)^3}{2(1-2\beta u f(u)^2)} .
+\end{equation}
+This is the smaller positive solution of $J(f(u),u)=C$ when $u>0$.
+It satisfies $f(u)<1.002$ by substitution. The denominator in $f'$
+decreases and the numerator increases, so $f$ is convex.
+
+Put $q=z_1^2$. If $q>0.138$, extract the first coordinate and define
+\[
+ t=\sqrt{q/(1-q)},\qquad v_i=\frac{z_{i+1}^2}{1-q},\qquad
+ T=\sum_i\sqrt{v_i}\epsilon_{i+1},\qquad U=\sum_i v_i^2 .
+\]
+Here $0.4<t<2.25$ since $q^2\le u<0.661$, and
+$v_i\le\min(1,t^2)$. If $q\le0.138$, instead use $t=0$, $v_i=z_i^2$,
+$T=Z$, $U=u$. In both cases $\sum_i v_i=1$ and
+\begin{equation}\label{eq:split}
+ u=\frac{t^4+U}{(1+t^2)^2},\qquad
+ r\sqrt{1+t^2}=\E\max(t,|T|).
+\end{equation}
+The second identity follows by averaging over the extracted sign.
+
+All sign-sum manipulations apply to a countable product. Partial sums
+converge in $L^2$, and for each positive integer $k$ the multinomial
+expansion gives
+$\E|\sum_{i\in I}z_i\epsilon_i|^{2k}\le
+(2k-1)!!(\sum_{i\in I}z_i^2)^k$ for finite $I$. Indeed
+$(2m)!\ge2^m m!$ in each contributing even term.
+Applying this bound to tails gives $L^{2k}$ convergence as well.
+
+\subsection{The two neighborhoods of equality}
+Let $\tau=\sum_{i>j}z_i^2$. Suppose the head sum of the first $j$ terms
+has the sign of their majority and magnitude at least $h>0$ for every
+choice of signs. Its mean absolute value equals
+$c_j\sum_{i\le j} z_i=r_j(1-D_j/2)$. By symmetry of the independent
+tail, the increase in this mean upon adding the tail is at most the
+expectation of its absolute value in excess of $h$, with negative
+excess replaced by zero. The inequality
+$(x-h)_+\le 27x^4/(256h^3)$ for $x\ge0$ follows by maximizing the
+ratio at $4h/3$. The fourth moment bound thus gives
+\begin{equation}\label{eq:tail}
+ r\le r_j(1-D_j/2)+81\tau^2/(256h^3).
+\end{equation}
+Also $\tau\le D_j$, and Cauchy--Schwarz gives
+$u\ge (1-\tau)^2/j$. Since $f(1/j)=r_j$ for $j=3,5$, the tangent at
+$1/j$ yields
+\begin{equation}\label{eq:head}
+ f(u)-r\ge
+ \left(\frac{r_j}{2}-\frac{2f'(1/j)}j-
+                 \frac{81\tau}{256h^3}\right)D_j .
+\end{equation}
+
+\paragraph{Three votes}
+Suppose $0.675\le t\le0.75$ and $U\ge0.46$. Then
+$0.31<q\le0.36$ and $0.46\le v_1\le9/16$, since $U\le v_1$.
+If $v_1+v_2\le0.92$, the vector $(v_1,0.92-v_1,0.08)$ majorizes
+$v$. Consequently
+\[
+ U\le v_1^2+(0.92-v_1)^2+0.08^2<0.46 ,
+\]
+where convexity reduces the second inequality to the two endpoints.
+The majorization step follows by moving mass from smaller components
+to larger ones up to the indicated partial sums, increasing the sum of
+squares. Thus $\tau<0.69\cdot0.08=0.0552$. Moreover,
+\[
+ z_2+z_3-z_1>
+ \sqrt{0.64\cdot0.46}+\sqrt{0.64(0.92-9/16)}-0.6>0.41 .
+\]
+This worst majority margin permits $h=0.41$. The last term in
+parentheses in \eqref{eq:head} is below $0.254$, and $f'(1/3)<0.235$.
+It follows that $f(u)-r\ge D_3/50$.
+
+\paragraph{Five votes}
+Suppose $0.48\le t\le0.52$ and $U\ge0.244$. Put
+$H=0.52^2$, $e=0.043$, $a=1-3H-e$, so $e<a<H$.
+If the four largest $v_i$ sum to at most $1-e$, then $(H,H,H,a,e)$
+majorizes $v$, giving $U\le 3H^2+a^2+e^2<0.244$. Hence
+$\tau<e/(1+0.48^2)<0.035$. In units scaled by $\sqrt{1+t^2}$, the
+squares of coordinates three through five sum to more than $2H+a$,
+each at most $H$. Concavity of the square root gives a sum of magnitudes
+greater than $2\sqrt H+\sqrt a$ by concentrating the mass at the cap.
+The first two scaled magnitudes sum to at most $2\sqrt H$. Thus
+$\sqrt{a/(1+H)}>0.338$ bounds the worst margin from below.
+Take $h=0.338$. Now $81\tau/(256h^3)<0.287$ and
+$f'(1/5)<0.185$, so \eqref{eq:head} gives $f(u)-r\ge D_5/20$.
+
+\section{Covering the complement by majorants}\label{sec:certificate}
+
+\begin{lemma}\label{lem:complement}
+For the parameters of \eqref{eq:split} with $u<0.661$, outside the
+two neighborhoods just described,
+\[
+ f(u)-r>37\cdot10^{-6}.
+\]
+\end{lemma}
+
+The proof consists of an analytic reduction and a finite rational
+verification. We give the reduction, the arithmetic rules, and the
+bounds certified by the accompanying data.
+
+\subsection{Two tangents}
+Choose a rational ordinate $z_*=f(u_*)$ by setting
+\[
+ u_*=\frac{z_*^2-C}{\beta z_*^4},\qquad B=f'(u_*),\qquad A=z_*-Bu_*.
+\]
+Each choice satisfies $0\le u_*<0.661$, $z_*>0$,
+$2\beta u_*z_*^2<1$ and $A>3B>0$. The tangent to $f$ gives
+\[
+ f(u)\sqrt{1+t^2}\ \ge\
+ H(t,U)=A\sqrt{1+t^2}+B\frac{t^4+U}{(1+t^2)^{3/2}} .
+\]
+This expression is convex in $t$ for fixed $0\le U\le1$, because
+\[
+ (1+t^2)^{7/2} H_{tt}=
+ A(1+t^2)^2+B\bigl(12t^2-3t^4+U(12t^2-3)\bigr)>0 .
+\]
+Take its tangent $\ell(t,U)$ in $t$ at $x=2p/(1-p^2)$ with rational
+$0\le p<1$. With $m=(1+p^2)/(1-p^2)=\sqrt{1+x^2}$ this gives
+\begin{align*}
+ \ell(t,U)&=A m+B(x^4+U)/m^3\\
+ &\quad +(t-x)\left(Ax/m+B(x^5+4x^3-3xU)/m^5\right).
+\end{align*}
+For each interval $[l,h]$ and each indicated side of the cut in
+Table~\ref{tab:cover}, fix $v$ with $\max v_i\le\min(1,h^2)$, or
+$\max v_i\le0.138$ for $t=0$. It suffices to prove, at both endpoints,
+\begin{equation}\label{eq:goal}
+ \E\max(t,|T|)\le\ell(t,U)-\delta,\qquad
+ \delta>37\cdot10^{-6}\sqrt{1+h^2}.
+\end{equation}
+Indeed, both use the same $z_*,p$. Convexity of the left side in $t$
+extends the smaller endpoint margin throughout the interval, without
+changing $v$. Only the actual $(t,U)$ needs to satisfy $u<0.661$ for
+the tangent to $f$ to be used.
+
+\begin{table}[t]\normalsize
+\centering
+\caption{Coverage for \eqref{eq:goal}. The columns list the half-degree
+$d$ below and above the cut in $U$. A single entry with no cut covers
+all $U$. A star refers to an analytic neighborhood.}\label{tab:cover}
+\begin{tabular}{cccc}
+\toprule
+$t$ & Cut & Lower or all & Upper\\
+\midrule
+$0$ & $0.063$ & 10 & 29\\
+$[0.40,0.45]$ & $0.08$ &25&25\\
+$[0.45,0.48]$ & --- &25&\\
+$[0.48,0.52]$ & $0.244$ &22& $*$\\
+$[0.52,0.54]$ & $0.21$ &22&23\\
+$[0.54,0.55]$ & $0.185$ &20&23\\
+$[0.55,0.625]$ & $0.14$ &20&22\\
+$[0.625,0.675]$ & --- &17&\\
+$[0.675,0.75]$ & $0.46$ &16& $*$\\
+$[0.75,0.80]$ & $0.17$ &18&18\\
+$[0.80,0.90]$ & --- &19&\\
+$[0.90,1.15]$ & --- &14&\\
+$[1.15,1.675]$ & --- &9&\\
+$[1.675,2.25]$ & --- &6&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{From even moments to partitions}
+An endpoint uses an even polynomial $P(x)=\sum_{j=0}^d b_j x^{2j}$.
+All but one endpoint use $P(x)\ge\max(t,|x|)$ directly. For the first
+entry of Table~\ref{tab:cover}, $t=0$ and $U\le0.063$, the majorant is
+$P(x)+\sum_w c_w\cos(wx)$. We handle this additional term below.
+
+Draw $d$ independent labels with probabilities $v_i$. The sorted list
+of positive multiplicities is its type, a partition $\lambda$ of $d$.
+Denote its probability by $B_\lambda(v)$ and the number of its parts
+equal to $k$ by $n_k(\lambda)$. We seek the coefficients $M_j(\lambda)$
+in the identity
+\begin{equation}\label{eq:moments}
+ \E T^{2j}=\sum_{\lambda\vdash d}B_\lambda(v)M_j(\lambda),
+ \qquad 0\le j\le d .
+\end{equation}
+For $j=d$, fix counts $\lambda_i$ on specified labels. The probability
+of these counts has multinomial factor $d!/\prod_i\lambda_i!$.
+In $\E T^{2d}$ the same monomial has factor $(2d)!/\prod_i(2\lambda_i)!$
+because signs kill odd exponents. Their ratio gives
+\[
+ M_d(\lambda)=\frac{(2d)!}{d!}
+       \prod_i\frac{\lambda_i!}{(2\lambda_i)!},\qquad M_0(\varnothing)=1.
+\]
+For $j<d$, average the formula for $d-1$ draws over the last label.
+Write $\lambda\downarrow k$ for reducing one part $k$ by one, deleting
+a zero and sorting again. Conditional on the type, the last label has
+multiplicity $k$ with probability $k n_k(\lambda)/d$ by exchangeability.
+Thus
+\begin{equation}\label{eq:delete}
+ M_j(\lambda)=\sum_{k:\,n_k(\lambda)>0}
+    \frac{k n_k(\lambda)}d M_j(\lambda\downarrow k).
+\end{equation}
+This proves \eqref{eq:moments} by induction and gives a recursion using
+only integers for $d!M_j(\lambda)$. Likewise the coefficient of $U$ is
+the conditional probability of a collision in the last two positions,
+\[
+ U_\lambda=\frac{\sum_k k(k-1)n_k(\lambda)}{d(d-1)} .
+\]
+The sum of the $B_\lambda$ is one, even when there are infinitely many
+possible labels.
+
+\subsection{Nonnegative corrections}
+To establish an upper bound on $\E P(T)$ one can first increase it by
+nonnegative quantities. The individual partition coefficients of these
+quantities can have either sign. Three kinds suffice.
+
+\paragraph{Transferring a unit}
+For a fixed label set of size $s$ the number of strings of type
+$\lambda$ using this set is
+\[
+ m_\lambda=\frac{d!\,s!}{\prod_i\lambda_i!\prod_k n_k(\lambda)!}.
+\]
+Replace two parts $a\ge b\ge2$ by $a+1,b-1$ to form $\nu$.
+The allowed correction is
+$(m_\lambda/m_\nu)B_\nu-B_\lambda$. On each fixed label set,
+division by the corresponding $m$ averages the monomial over all
+permutations of its exponents. Pair the permutations interchanging
+the two chosen positions. For probabilities $x,y$ the difference
+factors, apart from other nonnegative factors, as
+\[
+ (xy)^{b-1}(x-y)(x^{a-b+1}-y^{a-b+1})\ge0 .
+\]
+Summing proves the claim, including repeated parts.
+
+\paragraph{Marking a label}
+Given type $\rho$ on the first $d-1$ draws, choose uniformly a label
+of multiplicity $j$ in it. Multiply the event indicator by the cap on
+$v_i$ minus the probability of that label, and take expectation. This
+is nonnegative. Test the subtracted probability by matching the last
+draw. In \eqref{eq:delete}, retain only deletions with
+$\lambda\downarrow k=\rho$, and average
+$\mathrm{cap}-\mathbf1_{\{k=j+1\}}/n_j(\rho)$ with the same weights.
+
+\paragraph{Using the cut}
+For a cut $U_0$ multiply $B_\rho(v)$ for $d-2$ draws by $U_0-U$ on
+the lower side, or by $U-U_0$ on the upper side. The coefficient of
+$B_\rho$ in degree $d$ results from two successive deletions. That of
+$U B_\rho$ uses only pairs of identical last labels. Delete two units
+from a single part $k\ge2$ with weight $k(k-1)n_k(\lambda)/(d(d-1))$,
+retaining results of type $\rho$. Independence of the last two draws
+from the prefix proves both formulas.
+
+Write $R_\lambda$ for the sum of the resulting coefficients with the
+supplied positive multipliers. Let $W$ bound the expected trigonometric
+term from above, with $W=0$ when absent. It now suffices to bound
+\begin{equation}\label{eq:slack}
+ \delta_\lambda=\ell(t,U_\lambda)-
+      \sum_{j=0}^d b_jM_j(\lambda)-R_\lambda-W .
+\end{equation}
+Indeed $\ell(t,\cdot)$ is affine. Averaging \eqref{eq:slack} with
+weights $B_\lambda(v)$ proves \eqref{eq:goal} with
+$\delta=\min_\lambda\delta_\lambda$.
+
+\subsection{The ten cosine terms}
+For $y\ge0$ set
+\[
+ \psi(y)=
+ \begin{cases}
+  1-27y/(16\pi^2),&0\le y\le4\pi^2/9,\\
+  (\pi/\sqrt y-1)^2,&4\pi^2/9\le y\le\pi^2,\\
+  0,&y\ge\pi^2 .
+ \end{cases}
+\]
+It is decreasing in the weak sense and convex. On the middle interval
+the second derivative is $\pi y^{-3}(2\pi-3\sqrt y/2)>0$,
+and values and slopes match at both joins. For
+$d(x)=\operatorname{dist}(x,\pi\mathbb Z)$,
+$d(x)^2\ge x^2\psi(x^2)$. This is immediate for $|x|\le\pi/2$ or
+$|x|\ge\pi$. In between, the first piece is a tangent minorant of
+the middle formula extended down to $y=\pi^2/4$.
+Integrating $\tan x\ge x$ on $[0,\pi/2)$ gives
+$|\cos x|\le e^{-d(x)^2/2}$. Jensen's inequality with weights $v_i$
+therefore gives
+\[
+ |\E\cos(wT)|\le
+ \exp\left(-\tfrac12 w^2\sum_i v_i\psi(w^2v_i)\right)
+ \le\exp\left(-\tfrac12 w^2\psi(0.063w^2)\right).
+\]
+Infinite products follow by limits of characteristic functions.
+The function $\psi(y)$ depends decreasingly on $y/\pi^2$. Replacing
+$\pi$ by $3.14$ and, in the second formula, $\sqrt{0.063}$ by
+$0.251$ with the positive part taken before squaring gives a rational
+lower bound $x_w$ for the nonnegative exponent magnitude.
+Consequently one can use
+\[
+ W=\sum_w |c_w|\left(\sum_{j=0}^{40}x_w^j/j!\right)^{-1}.
+\]
+
+\subsection{Certifying a majorant on the real line}
+For a polynomial $Q(v)=\sum_{i=0}^n a_i v^i$ let
+$A_j=\sum_{i=0}^j a_i$. The identity
+\[
+ Q(v)=(1-v)\sum_{j=0}^{n-1} A_j v^j+A_n v^n
+\]
+proves strict positivity on $[0,1]$ whenever every $A_j>0$. If the
+test fails, bisect, using $v/2$ and $(1+v)/2$ as substitutions.
+For an ordinary endpoint, apply this test to $P(x)-x$ and $P(x)-t$
+after scaling $[0,16]$ to $[0,1]$. On $x\ge16$ all coefficients in
+$x-16$ are positive. Evenness then covers negative arguments.
+
+For the trigonometric case use $x=(k+v)/32$,
+$0\le k<448$, $0\le v\le1$. Each frequency satisfies $0<w\le11.5$,
+with $2w$ integral. Compute the real and imaginary parts of
+$\exp(\mathrm i wk/32)$ by the Taylor polynomial of degree $512$
+with exact rational arithmetic, rounding each part down to units of
+$10^{-21}$. Here $\mathrm i$ denotes the imaginary unit.
+The phase is below $162$, and
+$162^{513}/513!<10^{-21}$, so each component error is below
+$2\cdot10^{-21}$. For the local increment $wv/32$, use the polynomial
+through degree five. Since $\sum_{j=0}^5 (w/32)^j/j!<3$, the total
+error to subtract from the constant coefficient is at most
+\[
+ \sum_w |c_w|\left(6\cdot10^{-21}+(w/32)^6/6!\right).
+\]
+Round each local coefficient of the correction down to a multiple
+of $1/(10^{72}32^{2d})$. The resulting polynomial plus $P(x)-x$ is
+a lower bound, so the prefix sum test applies. Beyond $14$ all
+coefficients of $P(14+v)-14-v-\sum_w|c_w|$ are positive.
+
+\begin{proof}[Completion of Lemma~\ref{lem:complement}]
+The accompanying file \texttt{checks/witnesses.json.gz} is required
+for the finite calculation. It supplies the endpoint
+choices. The fields \texttt{z}, \texttt{p}, \texttt{t}, \texttt{cap}
+record $z_*,p,t$ and the coordinate cap. The signed cut \texttt{vmax}
+is positive on a lower side, negative on an upper side and zero for
+an unrestricted row. The integers in \texttt{poly} give $10^{72}b_j$
+in ascending order. Each entry of \texttt{move}, \texttt{mark},
+\texttt{pair} or \texttt{waves} ends with its multiplier in units of
+$10^{-12}$, preceded respectively by $(\lambda,\nu)$, $(\rho,j)$,
+$\rho$ or $w$.
+
+To reproduce the arithmetic, run
+\texttt{python3 -I -B -O checks/verify.py}. The calculation checks the
+interval and cut cover against Table~\ref{tab:cover}, including both
+exceptional neighborhoods. The 38 endpoint records use 5,041 terminal
+intervals or rays in the positivity tests. For each record, enumerate
+all partitions by choosing a first part from $1$ to $d$ and recursing
+on the remainder with no increase in part size. Across 33,823 tests of
+\eqref{eq:slack}, the floor of $10^{12}$ times the least slack is
+$42\,565\,173$. More specifically, for each record the minimum is
+positive and its square exceeds $(1+h^2)(37\cdot10^{-6})^2$.
+These latter checks give \eqref{eq:goal}. Dividing by $\sqrt{1+t^2}$
+in \eqref{eq:split} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:scalar}]
+We have shown $r\le f(u)$ when $u<0.661$. Suppose
+$C-J(y,u)\le10^{-5}$. Then $u<0.661$ by the initial estimate, and
+$y>0.806$ since $J(y,u)\le y^2$. Factor
+\[
+ C-J(y,u)=(f(u)-y)(f(u)+y)\bigl(1-\beta u(f(u)^2+y^2)\bigr).
+\]
+The last two factors have product greater than $1.612(1-0.71)$.
+By Lemma~\ref{lem:complement} we must be in one of the neighborhoods.
+There $u\le q\le0.36$ and $f(u)<1$, so the same product is greater
+than $1.612(1-0.72\beta)>0.99$. This proves \eqref{eq:near} and
+hence \eqref{eq:scalar} for small loss. Larger loss gives strict
+inequality since $D\le2$. In the small-loss case equality requires
+$D_j=0$ and $r=y$, which indeed give equality.
+\end{proof}
+
+\section{The transition from one vote to three}
+
+Change signs and permute so that $a_1=m=\max_i|a_i|$. This maximum
+exists since the coefficients are square summable. Write
+\[
+ F=H+\epsilon_1 I,\qquad R=\sum_{i>1}a_i\epsilon_i,\qquad
+ s=\E R^2=S-m^2 .
+\]
+The variables $H,I$ are functions of the other signs, obtained by
+taking the half-sum and half-difference of the two values of $F$.
+Hence $|H|+|I|\le1$, $\E I=m$, $\E|H|\le1-m$, and $\E HR=s$.
+
+\begin{lemma}\label{lem:small}
+If $m\le0.66$, then $S\le3/4$, with equality only on $\Maj_3$.
+\end{lemma}
+\begin{proof}
+For $m\le1/2$ we have $V\le S/4$. The second line of
+\eqref{eq:lines} yields $(484-64)S\le315$ and its equality
+classification excludes all but $\Maj_3$ at $S=3/4$.
+
+Assume $1/2<m\le0.66$ and $S\ge3/4$. Put $d=m-1/2$.
+Use an auxiliary independent uniform random variable on $[0,1]$ to
+set $Y=\sign H$ with conditional probability $|H|$, and $Y=0$
+otherwise. Then $\E RY=s$ and
+\[
+ \Prob(Y\ne0)=\E|H|\le1-m,\qquad
+ \E(R-Y)^2=\E|H|-s\le d^2 .
+\]
+For each $i>1$ compare both choices of $\epsilon_i$ using the same
+uniform variable and remaining signs. By the union bound, both
+rounded values vanish with probability at least $1-2(1-m)=2d$.
+On that event the average of the squared errors is at least $a_i^2$,
+since the two values of $R$ differ by $2a_i$. Thus
+$a_i^2\le d/2\le0.08$.
+
+The integrality of $Y$ now leads to a contradiction. On the one hand,
+\[
+ \prod_{i>1}\cos(2\pi a_i)=\E\cos(2\pi(R-Y))
+ \ge1-2\pi^2d^2>1-20(0.16)^2 .
+\]
+On the other hand, $|\cos(2\pi x)|\le1-8x^2$ for
+$0\le x\le\sqrt{0.08}$. Up to $1/4$ use $\sin(\pi x)\ge2x$.
+Above $1/4$ use $-\cos(2\pi x)\le2\pi(x-1/4)$, which is below
+$1-8x^2$ even at the right endpoint. The absolute product is therefore
+at most
+\[
+ e^{-8s}\le\frac1{1+8s}\le
+ \frac1{1+8(3/4-0.66^2)}<1-20(0.16)^2 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:stop}
+Every variance-one Rademacher sum $T$ satisfies
+$\E(|T|-6/5)_+\le3/20$.
+\end{lemma}
+\begin{proof}
+Use the even polynomial
+\[
+ P(x)=\frac{4844-275x^2+508x^4-70x^6+3x^8}{4000}.
+\]
+The prefix sum test of Section~\ref{sec:certificate} verifies
+$P(x)\ge\max(6/5,|x|)$ on the whole line. To make this small
+calculation reproducible separately, the following are the successive
+right endpoints starting at zero, in units of $1/16$.
+\begin{align*}
+ P-6/5\quad &4,6,8,10,12,16,32,48,64,128,256,\\
+ P-x\quad &16,20,22,24,25,26,27,28,32,40,44,48,52,56,64,128,256.
+\end{align*}
+For each $Q$ in the left column and interval $[a,b]$ on that row,
+the coefficients of $Q(a+(b-a)v)$ have strictly positive prefix sums.
+Both $Q(16+v)$ have strictly positive coefficients. These checks are
+implemented in \texttt{small\_majorant}.
+
+Apply \eqref{eq:moments} with $d=5$ and $b_5=0$. For partitions
+$11111,2111,311,221,41,32,5$, respectively, the coefficients of
+$\E P(T)$ are
+\[
+ 1.3395,\quad 1.3351,\quad 1.3319,\quad 1.3377,\quad
+ 1.3157,\quad 1.3485,\quad 1.2525 .
+\]
+Their maximum is below $1.35$. Subtracting $6/5$ proves the claim.
+\end{proof}
+
+\begin{proof}[Completion of the Main Theorem]
+When $m\le0.66$ interpolate Lemma~\ref{lem:small} and the second
+supporting line using
+\begin{equation}\label{eq:interpolate}
+ \Phi_\alpha=\frac{87}{208} S+\frac{121}{208}\Phi_\beta .
+\end{equation}
+This yields $\Phi_\alpha\le9/13$ with equality only on $\Maj_3$.
+
+For $0.66\le m\le3/4$ and $s>0$, apply Lemma~\ref{lem:stop} to
+$T=R/\sqrt s$. The bound $|H|\le1$ gives
+\[
+ \sqrt s=\E HT\le(6/5)\E|H|+\E(|T|-6/5)_+\le1.35-1.2m ,
+\]
+which also holds when $s=0$. Therefore
+\[
+ 13S-4V\le13\bigl(m^2+(1.35-1.2m)^2\bigr)-4m^4<9 .
+\]
+The polynomial has second derivative $26(1+1.2^2)-48m^2>0$ on the
+interval. Its endpoint values are both below $8.96$.
+
+For $3/4\le m\le1$, H\"older's inequality and
+$\E R^4\le3s^2$ give
+$s=\E HR\le (1-m)^{3/4}3^{1/4}\sqrt s$. Hence
+\[
+ 13S-4V\le K(m)=13\bigl(m^2+\sqrt3(1-m)^{3/2}\bigr)-4m^4.
+\]
+Here $K''(m)=26-48m^2+39\sqrt3/(4\sqrt{1-m})>0$ on $[3/4,1)$.
+By continuity and convexity, $K(3/4)<8.87$ and $K(1)=9$ imply
+strict inequality except at $m=1$. Then $\E F\epsilon_1=1$ forces
+$F=\epsilon_1$ almost surely. This proves the first line and completes
+the argument.
+\end{proof}
+
+\section{Sharp first-order stability}\label{sec:stability}
+For $b\le\beta$ set
+\[
+ \Delta_b=C_b-\Phi_b(F),\qquad
+ d_b=\inf_{M\in\mathcal A_b}\E|F-M|,\qquad
+ \lambda_j=2c_j(1-2b c_j^2).
+\]
+The index set $I_b=\{j:\Maj_j\subseteq\mathcal A_b\}$ is read from
+the table in the Main Theorem. Each $\lambda_j$ with $j\in I_b$ is
+strictly positive.
+
+\begin{theorem}\label{thm:stability}
+For every fixed $b\le\beta$,
+\begin{equation}\label{eq:stability}
+ \lim_{\delta\downarrow0}
+ \sup_{0<\Delta_b\le\delta}\frac{d_b}{\Delta_b}
+   =\max_{j\in I_b}\lambda_j^{-1}.
+\end{equation}
+The supremum ranges over all dimensions. Restriction to sign-valued
+functions gives the same limit. At $b=\alpha,1/2,\beta$ the constants
+are respectively $13/10,4/3,484/309$. In addition,
+$d_\beta\le1.6\Delta_\beta$ whenever $\Delta_\beta\le10^{-5}$.
+\end{theorem}
+
+\begin{proof}
+First we show that $\Delta_b\to0$ forces $d_b\to0$ uniformly over
+dimension. At $b=\beta$, assume $\Delta_\beta\le10^{-5}$ and use
+\eqref{eq:projection} and \eqref{eq:near}. In the coordinates sorted
+and signed there, take $T_j=\sum_{i\le j}\epsilon_i/\sqrt j$ and
+$M_j=\sign T_j$ for the specified $j$. Since $|T_j|\ge1/\sqrt j$,
+\begin{align*}
+ \E|F-M_j|
+ &\le\sqrt j\bigl(\E|T_j|-\E F T_j\bigr)
+ =\sqrt j\bigl(r_j-y(1-D_j/2)\bigr)\\
+ &\le\sqrt j\left(f(u)-y+
+       \left(\frac{2f'(1/j)}{j}+\frac12\right)D_j\right).
+\end{align*}
+The last line uses $y\le1$ and the same tangent as in
+\eqref{eq:head}. By \eqref{eq:near} both $f(u)-y$ and $\eta_j D_j$
+are at most $\Delta_\beta/0.99$. Substituting the derivative bounds
+$0.235$ and $0.185$ gives $d_\beta\le60\Delta_\beta$.
+
+At $b=\alpha$ the range $0.66\le m\le3/4$ is excluded for small
+loss by the strict uniform margin above. When $m\ge3/4$ the chord
+bound on $K$ gives $\Delta_\alpha\ge0.04(1-m)$, and
+$\E|F-\epsilon_1|=1-m$. When $m\le0.66$, \eqref{eq:interpolate}
+expresses the loss as a positive combination of $3/4-S$ and
+$\Delta_\beta$, both nonnegative. Thus $S\to3/4$ and the function
+approaches a three- or five-vote majority. The latter possibility is
+excluded since $\|F-M\|_2^2\le2\E|F-M|$ and orthogonal projection is a
+contraction, whereas the first Fourier weight of a five-vote majority
+is $45/64$.
+
+For $\alpha<b<\beta$ both endpoint losses must tend to zero by
+interpolation. Distinct candidate majorities have $L^1$ distance at
+least $2^{-9}$, since each pair uses at most ten signs. Thus the two
+nearby majorities must coincide for small loss and belong to $\Maj_3$.
+For $b<\alpha$ the identity
+$\Delta_b=\Delta_\alpha+(\alpha-b)(1-V)$ gives $V\to1$, hence
+$m\to1$ since $V\le m^2 S$. These arguments establish the asserted
+uniform convergence. The separation also implies existence of a unique
+nearest optimizer for sufficiently small loss, even on the countable
+product.
+
+Let $M\in\Maj_j$ be this optimizer and put $d=d_b$,
+$e_i=\E[(F-M)\epsilon_i]$. Write $T_e=\sum_i e_i\epsilon_i$.
+By H\"older and the fourth moment bound,
+\[
+ \|e\|_2^2=\E[(F-M)T_e]\le
+ 3^{1/4}\|e\|_2\bigl(\E|F-M|^{4/3}\bigr)^{3/4},
+ \qquad \|e\|_2^2\le\sqrt6\,d^{3/2},
+\]
+using $|F-M|\le2$. Let $W$ denote the unnormalized signed vote sum
+for $M$. Taylor expansion of $x^2-bx^4$ about each first coefficient
+of $M$ gives
+\begin{equation}\label{eq:taylor}
+ \Delta_b=\lambda_j\,\E[|F-M|\,|W|]+O_b(d^{3/2})
+ \ \ge\ \lambda_j d-(1+6\max(0,-b))\sqrt6\,d^{3/2}.
+\end{equation}
+Indeed the linear term is $\lambda_j\E[(M-F)W]$, and the second
+derivative $2-12b x^2$ is at most $2+12\max(0,-b)$ on $[-1,1]$.
+The absolute remainders are summable by the bound on $\|e\|_2^2$.
+Since $|W|\ge1$, this proves the upper limit in \eqref{eq:stability}.
+For $\beta$ the least $\lambda_j$ is $309/484$. Starting with
+$d_\beta\le60\Delta_\beta$ and $\Delta_\beta\le10^{-5}$, use
+$d_\beta\le\Delta_\beta/(309/484-\sqrt{6d_\beta})$ twice. The
+successive factors are bounded by $1.74$ and $1.6$.
+
+Finally choose an optimizing $j$ with least $\lambda_j$. On the event
+$|W|=1$, reverse $M$ with probability $2^{-k}$ by requiring $k$ fresh
+signs to be positive. Keep $M$ elsewhere. The event of reversal has
+positive probability tending to zero, so $M$ is the unique closest
+optimizer for large $k$. The expectation in \eqref{eq:taylor} equals
+$d$ exactly. Thus $\Delta_b/d\to\lambda_j$ along sign-valued
+functions, proving sharpness.
+\end{proof}
+
+For sign-valued $F$ the distance in disagreement probability is $d_b/2$.
+The constants in \eqref{eq:stability} are therefore halved under that
+convention. The lower-bound construction uses extra coordinates, a
+feature of the dimension-free formulation.
+
+\begin{thebibliography}{9}\normalsize
+\bibitem{haag}
+U. Haagerup, \emph{The best constants in the Khintchine inequality},
+Studia Math. \textbf{70} (1981), 231--283.
+\href{https://doi.org/10.4064/sm-70-3-231-283}{doi 10.4064/sm-70-3-231-283}.
+\bibitem{od}
+R. O'Donnell, \emph{Analysis of Boolean Functions},
+Cambridge University Press, 2014.
+\href{https://arxiv.org/abs/2105.10386}{Corrected edition, arXiv 2105.10386}.
+\bibitem{yu}
+L. Yu, \emph{A sharp small-coefficient variant of Khintchine's inequality
+and the sharp $\pi/2$ theorem},
+\href{https://arxiv.org/abs/2608.29703}{arXiv 2608.29703} (2026).
+\end{thebibliography}
+\end{document}

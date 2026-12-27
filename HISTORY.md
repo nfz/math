@@ -2,7 +2,36 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
-## December 27, 2026
+## December 27, 2026 — Curated ATG & Core Release (20 Papers)
+
+### Added (19 Curated Working Papers)
+
+- **Track I — Arithmetic Tensor Geometry & Asymptotic Tensor Spectrum (10 papers)**:
+  - **P40** — [Trees in arithmetic tensor geometry](papers/atg-trees/) (`v1.0`, 12 pp.)
+  - **P03** — [Robust partition rank of the diagonal tensor and the cost of a common label](papers/atg-robust-partition-rank/) (`v1.1`, 24 pp.)
+  - **P02** — [A binary axis in the square test for arithmetic tensor geometry](papers/atg-binary-axis-square-test/) (`v1.0`, 7 pp.)
+  - **X01** — [Common storage for mutually exclusive paths of linear requests](papers/etg-common-storage-linear-requests/) (`v1.1`, 9 pp.)
+  - **P08** — [Unbiased joint estimation under an entropy budget](papers/atg-unbiased-joint-estimation/) (`v1.0`, 10 pp.)
+  - **P52b** — [Diagonal restrictions of direct sums of the small Coppersmith–Winograd tensor](papers/atg-small-cw-direct-sums/) (`v1.0`, 5 pp.)
+  - **P09** — [Heights and position-dependent prices of integral tensor lifts](papers/atg-integral-tensor-lifts/) (`v1.0`, 9 pp.)
+  - **P41** — [Local filters at the square in arithmetic tensor geometry](papers/atg-local-filters-square/) (`v1.0`, 9 pp.)
+  - **P43** — [Rank-constrained forests and communication reversals in arithmetic tensor geometry](papers/atg-rank-constrained-forests/) (`v1.0`, 9 pp.)
+  - **P42** — [Precision and cut costs for one shared bit](papers/atg-precision-cut-costs-shared-bit/) (`v1.0`, 9 pp.)
+- **Track II — Core Self-Contained Mathematics & Exact Certificates (9 new papers, joining P01)**:
+  - **P36** — [Two reflections and odd sign sums](papers/two-reflections-odd-sign-sums/) (`v1.0`, 10 pp.)
+  - **P05** — [Arithmetic rigidity at saturation in lattice quantizer prediction](papers/lattice-quantizer-arithmetic-rigidity/) (`v1.0`, 15 pp.)
+  - **P04** — [Minimax prediction for lattice quantizers with revealed dither](papers/lattice-quantizer-minimax-prediction/) (`v1.1`, 13 pp.)
+  - **P35** — [Powers of overlapping marginals](papers/powers-of-overlapping-marginals/) (`v1.0`, 8 pp.)
+  - **P38** — [The second-order cost of exact sampling with input preview](papers/exact-sampling-input-preview/) (`v1.0`, 9 pp.)
+  - **P32** — [The price of compression in matrix multiplication](papers/matrix-multiplication-price-of-compression/) (`v1.0`, 15 pp.)
+  - **P33** — [Stability and coefficient mass in matrix multiplication](papers/matrix-multiplication-stability-mass/) (`v1.0`, 18 pp.)
+  - **P31** — [The exact range of three-vote majority under a quartic penalty](papers/three-vote-majority-quartic-penalty/) (`v1.0`, 10 pp.)
+  - **P28** — [Exact local certificates for the square-lattice Heisenberg antiferromagnet](papers/heisenberg-antiferromagnet-local-certificates/) (`v1.1`, 7 pp.)
+- **Repository Infrastructure**:
+  - Unified author byline capitalization (`Kevin Cui`) across all 19 newly added TeX sources and freshly recompiled PDFs (Tectonic `0.17.0`), pinned upstream OpenAI `math` commit hashes in `X01` and `P42`, and added top-level `verify_all.py` and `manifest.json`.
+  - Left `papers/exact-causal-channels/` (`P01`, `v2026.12.27`) untouched.
+
+## December 27, 2026 — Initial Release (`v2026.12.27`)
 
 ### Added
 

@@ -1,0 +1,963 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-> cmsy10}{}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Trees in arithmetic tensor geometry},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Trees in arithmetic tensor geometry]%
+  {Trees in arithmetic tensor geometry}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\begin{document}
+\begin{abstract}
+A tensor direct sum makes the choice of summand visible at every site.
+We determine the asymptotic size of a label that a prescribed set of
+receivers can extract from a direct sum of products of shared labels.
+A single metric tree attains the optimum. More generally, the minimal
+normalized prices of all shared labels in the rational modular spectrum
+are exactly the subtree lengths in unit trees spanned by the receivers.
+We prove modular monotonicity of the noncrossing upper quantum functionals
+by constructing short integer tests and bounding intersections of
+representation spaces. For $m$ receivers we also find the sharp ratio
+between the best single Euclidean evaluation and the tree optimum.
+In the plane it is $\csc(\pi/m)$. With unrestricted dimension it first
+exceeds one hundred at $m=797$.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Trees in arithmetic tensor geometry}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cuts}{\mathcal B_R}
+\newcommand{\act}{\Lambda}
+\newcommand{\one}{\mathbf 1}
+
+\section{Introduction}
+A helper can share one of $m$ different labels, each with a different
+receiver. Suppose each label takes $2^u$ values, and the choice of receiver
+is itself available at all sites. What is the largest common label the
+receivers can obtain by applying linear maps locally? A single use omits
+$m-1$ receivers in each summand. Many uses allow the summands to be
+grouped according to how often they address each receiver. The answer in
+bits per use is
+\[
+                         \log m+u/m.
+\]
+The two terms record the common choice and a balanced use of all the
+labels. The proof below treats arbitrary families of shared labels and
+arbitrarily many helpers. All logarithms are binary except $\ln$.
+
+Let $S$ be a finite set of at least two sites and $R\subseteq S$ a
+specified set of $m\ge2$ receivers. Tensor factors at each site are
+grouped into one local space. A restriction applies one linear map at
+each site. Unless specified otherwise, the field is $\Q$. Write
+\[
+ D_e(q)=\sum_{i=1}^q\bigotimes_{s\in e} e_i^{(s)}
+\]
+for a shared label on $e\subseteq S$, with trivial one-dimensional
+factors elsewhere. Here $|e|\ge2$, $q$ is a positive integer and
+$e_i^{(s)}$ are coordinate vectors. Consider the supply
+\begin{equation}\label{eq:supply}
+ U=\bigoplus_{j=1}^{l}\ \bigoplus_{h=1}^{a_j}
+                   \bigotimes_e D_e(q_{je}),
+ \qquad l,a_j,q_{je}\ge1 .
+\end{equation}
+A direct sum uses disjoint coordinate blocks at \emph{every} site,
+including those with trivial factors in a summand. Let $N_n$ be the
+largest $N$ for which $D_R(N)$ is a restriction of $U^{\otimes n}$.
+The following statement uses finite metric trees with marks indexed by
+$S$. The marks may coincide or lie inside edges. We require total
+length one and require the subtree spanned by $R$ to be the entire
+tree. Set $w_{\T}(e)=\len(\hull_{\T} e)$.
+
+\begin{mainthm}
+The common label has limiting rate
+\begin{equation}\label{eq:main}
+ C_R=\lim_{n\to\infty}\frac{\log N_n}{n}
+       =\min_{\T}\log\sum_{j=1}^{l} a_j
+                   2^{\sum_e w_{\T}(e)\log q_{je}} .
+\end{equation}
+The vectors $w_{\T}$ are precisely the coordinatewise minimal normalized
+shared-label prices, both for the ordinary rational spectrum and for
+its modular subspace. The normalization assigns price one to $D_R(2)$.
+\end{mainthm}
+
+We develop the modular statement first. It requires controlling a
+small entrywise error in the presence of an arbitrarily large divisible
+error, as in arithmetic tensor geometry \cite{ATG}. We use the ordinary
+spectrality theorem of Vrana and Zuiddam \cite{VZ} for upper quantum
+functionals \cite{CVZ}. The ordinary shared-label evaluation also
+appears in Zhou \cite[pp.~78--79]{Zhou}. The passage to modular
+comparison is in Sections~\ref{sec:short} and \ref{sec:average}.
+The opposite inequality for the price vectors combines hypergraph
+splitting \cite{BCKK} with a rational version of the distillation
+argument of Vrana and Christandl \cite{VC}. We conclude with a sharp
+comparison of \eqref{eq:main} to Euclidean widths, using the Gaussian
+maximum theorem of Mulgund \cite{Mulgund} in unrestricted dimension.
+
+\section{Modular comparison and integer tests}\label{sec:short}
+
+An ordinary spectral point $\varphi$ is a function on tensors with
+nonnegative real values. It is additive on direct sums, multiplicative
+on tensor products, normalized by $\varphi(D_S(1))=1$, and nonincreasing
+under restrictions. It vanishes at zero and takes value at least one
+on any nonzero tensor, by restriction to a nonzero coordinate.
+
+For the modular order of \cite[Definition 5.1]{ATG} one may use integral
+representatives $T,U$ of rational tensors, clearing denominators.
+For every $\eta>0$ and positive integer $c$, all sufficiently large $n$
+must admit
+\begin{equation}\label{eq:order}
+ T^{\otimes n}=Z_n+G_n+E_n,\qquad
+ G_n\in 2^{cn}\Z\ \text{entrywise},\qquad
+ \|E_n\|_\infty\le 2^{-cn}.
+\end{equation}
+Here $Z_n$ is a restriction of at most $2^{\eta n}$ direct copies of
+$U^{\otimes n}$. Its local maps have dyadic coefficients whose absolute
+values and denominators are at most $2^{O(n)}$, with the constant
+allowed to depend on $T,U,\eta,c$. We write $T\preceq_{\rm M}U$.
+A modular point is an ordinary point monotone for this comparison.
+In particular, a fixed modulus alone does not test \eqref{eq:order}.
+
+Orient a family of bipartitions by taking the sides $I$ avoiding one
+fixed site. The family is noncrossing if these sides form a laminar
+family $\LL$, meaning that any two are nested or disjoint. Write
+$V_I=\bigotimes_{i\in I}V_i$ for coordinate spaces, $D_I=\dim V_I$.
+A cover with allowances $r_I$ means
+\begin{equation}\label{eq:cover}
+       Z\in\sum_{I\in\LL} W_I\otimes V_{I^c},\qquad
+       W_I\subseteq V_I,\quad\dim W_I\le r_I .
+\end{equation}
+Thus one decomposition uses summands of bounded matrix rank at
+different cuts. The arithmetic issue is that even when $AZ$ is
+integral, its individual summands may have unrelated denominators.
+
+\begin{lemma}\label{lem:short}
+Suppose $T=Z+G+E$ in a fixed format, $T$ and $AZ$ are integral,
+$G\in M\Z$ entrywise, and $Z$ has a rational cover
+\eqref{eq:cover}. For integers $A,b\ge1$, $M\ge2$, put
+$B=\prod_{I\in\LL}(2^bD_I)$. If
+\[
+             B\|E\|_\infty<1,\qquad B\|T\|_\infty<M ,
+\]
+then $T$ has a rational cover on the same cuts with allowances
+$r_I\log(AM)/b$.
+\end{lemma}
+
+\begin{proof}
+Adjoin $S$ and all singleton leaves to the inclusion tree, setting
+$W_I=0$ at added nodes. Children partition their parent. Write
+$\Gamma_I=\Z^{D_I}$ and define recursively
+\[
+ J_I^-=\sum_{C\text{ child of }I} J_C\otimes V_{I\setminus C},
+ \qquad J_I=J_I^-+W_I .
+\]
+The empty sum is zero. Each lattice $J_C\cap\Gamma_C$ is saturated
+in $\Gamma_C$, since division by an integer within the ambient
+lattice preserves membership in the rational subspace. Its basis
+extends to an integral basis. In the product of these bases we have
+\[
+ J_I^-\cap\Gamma_I=
+       \sum_C(J_C\cap\Gamma_C)\otimes\Gamma_{I\setminus C}.
+\]
+The quotient of $J_I\cap\Gamma_I$ by $J_I^-\cap\Gamma_I$ is free
+of rank at most $r_I$ at a weighted node. Choose integral lifts of
+a basis, with no size condition on the lifts.
+
+At a leaf begin with the coordinate covectors. At any other node
+begin with the products of the retained child lists. These independent
+integer covectors kill $J_I^-\cap\Gamma_I$ modulo $AM$ by the lattice
+identity. At an added node retain all of them. At a weighted node with
+$p$ starting covectors, use every combination with coefficients in
+$\{0,\ldots,2^b-1\}$. Some class of equal evaluations on the lifts
+modulo $AM$ contains at least $2^{bp}(AM)^{-r_I}$ coefficient vectors.
+Any affine subspace of dimension $v$ contains at most $2^{bv}$ such
+vectors, by choosing $v$ coordinates giving an injective projection. Subtract one
+representative and retain a basis chosen among the differences.
+These kill $J_I\cap\Gamma_I$ modulo $AM$. The dimension lost relative
+to the starting list is at most $r_I\log(AM)/b$. Since $p\le D_I$,
+the bound on the $\ell^1$ norms grows by at most $2^bD_I$ times
+the product of the child bounds.
+
+At the root each retained $v$ has $\|v\|_1\le B$ and
+$v(AZ)\in AM\Z$. Hence $v(T)-v(E)\in M\Z$. Integrality of $v(T)$
+and $|v(E)|<1$ give $v(E)=0$, and then $|v(T)|<M$ gives $v(T)=0$.
+Finally the annihilator of a product of covector spaces is the sum of
+the extended child annihilators, as seen in adapted bases. Losing $h$
+dimensions in the product adds a complement of dimension $h$ to that
+annihilator. Recursion shows that the root annihilator gives precisely
+a cover with the stated allowances.
+\end{proof}
+
+\begin{example}
+Saturation matters even for two children of dimension two.
+The child lines spanned by $(1,1)$ and $(1,-1)$ have extended sum
+equal to the kernel of $\pi=(1,1,-1,-1)$ in row-major coordinates.
+Add the parent line through $(1,-1,0,2)$. The covector $\pi$ kills
+the indicated integral generators modulo two. The resulting rational
+space is the whole block and $\pi$ takes the value $-1$ on its last
+coordinate vector. Testing only the given generators would miss this
+vector.
+\end{example}
+
+\section{Noncrossing upper quantum functionals}\label{sec:average}
+
+For the moment work over $\C$ with orthonormal coordinate bases.
+Let $\theta_I>0$ sum to one on $\LL$. For $\lambda\vdash n$, let
+$P_{I,\lambda}$ be the isotypic projection for the irreducible
+symmetric group representation $[\lambda]$ of dimension $d_\lambda$,
+acting by permutations of the $n$ copies on $I$ only. These projections
+have rational matrices by the central character formula and integrality
+of symmetric group characters. They commute for disjoint sides. For
+nested sides the smaller projection commutes with each simultaneous
+permutation on the larger side by centrality.
+
+Call $\act=(\lambda_I)_{I\in\LL}$ active for $T$ at $n$ if
+$\bigl(\prod_I P_{I,\lambda_I}\bigr)T^{\otimes n}\ne0$. With $H$
+the Shannon entropy in bits, set $F^\theta(0)=0$ and
+\[
+ \log F^\theta(T)=
+      \sup_{n,\act\ {\rm active}}\sum_I\theta_I H(\lambda_I/n)
+            \qquad(T\ne0).
+\]
+By \cite[Theorem 6.8]{VZ} this is an ordinary complex spectral point
+and $F^\theta(T)\le\prod_I\rk_I(T)^{\theta_I}$, where $\rk_I$ denotes
+matrix rank across the cut. For two sites we use $F^\theta=\rk$,
+which is modular by \cite[Section 5]{ATG}. We use the following
+argument for at least three sites.
+
+\begin{theorem}\label{thm:mod}
+The restriction of $F^\theta$ to rational tensors is modular.
+\end{theorem}
+
+The proof needs a lower bound on cover sizes independent of any
+cancellation among the summands. For a fixed one-copy format set
+$m_I(n)=(n+1)^{D_I^2}$. This bounds the sum of the multiplicities
+in $V_I^{\otimes n}$. Indeed the sum of their squares is the commutant
+dimension. A commuting matrix is constant on orbits of word pairs,
+and the counts of the $D_I^2$ possible pairs of letters specify the
+orbit. Write $p(n)=\prod_I m_I(n)$. Then for $T\ne0$
+\begin{equation}\label{eq:poly}
+ M_n(T)\le F^\theta(T)^n\le p(n)^2 M_n(T),
+ \qquad M_n(T)=\max_{\act\ {\rm active}}\prod_I d_{\lambda_I}^{\theta_I}.
+\end{equation}
+For the first bound count standard tableaux by their row sets to get
+$d_\lambda\le n!/\prod_i\lambda_i!\le 2^{nH(\lambda/n)}$.
+For the second, the active components sum to the tensor power. There
+are at most $p(n)$ of them and each has rank at most
+$m_I(n)d_{\lambda_I}$ at cut $I$. Apply the rank bound to each
+component and use the restriction from a direct sum to a sum.
+
+\begin{lemma}\label{lem:avg}
+Let a finite group act unitarily on an invariant orthogonal sum
+$G\oplus B$, with all irreducibles in $G$ of dimension at least $d$.
+Denote conjugation averaging by $\mathcal A$ and orthogonal projections
+by $P$. If $\mathcal A(1-P_K)\le\delta\,1$ for a subspace $K$, then
+\[
+ \mathcal A(1_G-P_{G\cap K})\le(2+2\dim B/d)\delta\,1_G .
+\]
+Further intersection with the orthogonal complement of an $r$-dimensional
+space increases this bound by at most $(r/d)1_G$.
+\end{lemma}
+
+\begin{proof}
+A projection of rank $r$ inside $G$ has average of norm at most $r/d$.
+Its top eigenspace is invariant and its trace is $r$. The missing
+subspace in $G$ is $P_G K^\perp$. Choose an orthonormal basis $u_i$
+of $K^\perp$ diagonalizing the compression of $P_G$, so the $P_Gu_i$
+are mutually orthogonal. The span projection for those of squared
+norm at least $1/2$ is bounded by $2P_G(1-P_K)P_G$. The remaining
+vectors number at most
+$2\tr(P_B(1-P_K))\le2\delta\dim B$, since $B$ is invariant. Average
+the first bound and use the rank estimate on the remaining span.
+The last intersection removes at most $r$ more directions.
+\end{proof}
+
+\begin{proposition}\label{prop:cover}
+For any active tuple at $n$, every complex cover of $T^{\otimes n}$
+with dimensions $r_I$ satisfies
+\[
+  1\le\left(\prod_{I\in\LL}(2+2m_I(n))\right)
+                         \sum_{I\in\LL}\frac{r_I}{d_{\lambda_I}} .
+\]
+\end{proposition}
+
+\begin{proof}
+Use the completed inclusion tree of Lemma~\ref{lem:short}. Construct
+invariant spaces $G_I$ from the leaves up. Start with the product of
+the child spaces, or the full power space at a leaf. At $I\in\LL$
+keep only isotypic components with dimension of the irreducible at
+least $d_{\lambda_I}$. At an added node keep the whole product.
+These thresholds are central projections on invariant products.
+The root projection is their product, and the active component
+survives every threshold. Thus the projection of $T^{\otimes n}$
+onto $G_S$ is a nonzero invariant vector.
+
+Now take $K_I$ to be $G_I$ intersected with the product of the child
+$K_C$ and with $W_I^\perp$. At a leaf omit the child constraint.
+Let $\delta_I$ bound the norm of the averaged projection onto the
+missing directions in $G_I$. In the starting product this bound
+before thresholding is $\sum_C\delta_C$, since
+\[
+ 1-\bigotimes_C P_{K_C}\ \le\
+       \sum_C 1\otimes(1_{G_C}-P_{K_C})\otimes1 .
+\]
+The omitted identities act on the other children. The same permutation
+acts on every child in this average. The low part discarded at $I$
+has dimension at most $m_I(n)d_{\lambda_I}$. Lemma~\ref{lem:avg}
+therefore allows
+\[
+ \delta_I=(2+2m_I(n))\sum_C\delta_C+r_I/d_{\lambda_I}
+\]
+at a weighted node and just the sum at added nodes. Every vector in
+$K_S$ is orthogonal to the cover. The projected invariant vector at
+the root is consequently orthogonal to $K_S$ and all its translates.
+The averaged missing projection has eigenvalue one, and expanding
+the recursion gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mod}]
+Assume $T\preceq_{\rm M}U$ with integral representatives. If $U=0$,
+a nonzero coordinate of $T$ raised to power $n$ contradicts
+\eqref{eq:order} for sufficiently large $c$. The case $T=0$ is
+immediate. Otherwise suppose
+$\log F^\theta(T)>\log F^\theta(U)+4\xi$ for some $\xi>0$.
+At each large $n$ choose an active maximizing tuple for $T$ in
+\eqref{eq:poly} and put $d_I=d_{\lambda_I}$. Each active tuple
+$(\mu_I)_I$ for $U$ has some $d_{\mu_I}\le2^{-3\xi n}d_I$,
+by comparing the weighted products in \eqref{eq:poly}. Assign that
+component to one such cut. Taking the sums of their column spaces
+gives a rational cover of $U^{\otimes n}$ with allowances
+$P(n)2^{-3\xi n}d_I$ for a fixed polynomial $P$, by rationality and
+the rank bounds above.
+
+Choose $\eta=\xi$ and an integer
+$c>\sum_I(1+\log D_I)+\log\max(1,\|T\|_\infty)$, using one-copy
+target dimensions. The direct copies multiply the allowances by at
+most $2^{\xi n}$, and local maps preserve the cover bounds. Since
+the maps are dyadic of height $O(n)$, $Z_n$ has a common denominator
+$A\le2^{O(n)}$. Apply Lemma~\ref{lem:short} with $b=n$,
+$M=2^{cn}$ and block dimensions $D_I^n$. The two strict inequalities
+hold by the choice of $c$. We obtain an exact cover of $T^{\otimes n}$
+with allowances $O(P(n)2^{-2\xi n})d_I$, contradicting
+Proposition~\ref{prop:cover} for large $n$.
+\end{proof}
+
+\section{The smallest shared-label profiles}\label{sec:tree}
+
+For a spectral point write $w_\varphi(e)=\log\varphi(D_e(2))$.
+A global label can be restricted to any subset by summing out
+the unwanted legs. Hence $0\le w_\varphi(e)\le w_\varphi(S)=1$.
+For every $q\ge1$,
+\begin{equation}\label{eq:q}
+            \log\varphi(D_e(q))=w_\varphi(e)\log q .
+\end{equation}
+Indeed $D_e(q)^{\otimes n}$ equals $D_e(q^n)$ after relabeling.
+Compare its dimension with $2^{\lfloor n\log q\rfloor}$ and
+$2^{\lceil n\log q\rceil}$ by coordinate projections, take logarithms,
+and divide by $n$. This handles labels that omit some sites.
+
+Write $\cuts$ for all bipartitions of $S$ separating two members of
+$R$, and $v_b(e)$ for the indicator that $e$ meets both sides of $b$.
+The edges of an admissible tree induce noncrossing cuts in $\cuts$.
+Subdivide at all marks. Collecting lengths at identical splits gives
+\[
+ w_\T(e)=\sum_{b\in\cuts}\theta_b v_b(e),\qquad
+               \theta_b\ge0,\quad\sum_b\theta_b=1 .
+\]
+Conversely, orient the positive sides of a noncrossing distribution
+away from a fixed receiver. Make each side a vertex joined to its
+smallest strict superset, using $S$ as the root, with edge length
+equal to its weight. Place each mark at the smallest vertex containing
+it. Every edge separates receivers and the hull formula follows.
+
+\begin{proposition}\label{prop:flat}
+Each such tree has $w_\T=w_{F^\theta}$. More generally, if for each
+positive cut the nonzero singular values of a nonzero tensor $Y$
+are equal on that cut, then
+\[
+                 \log F^\theta(Y)=\sum_I\theta_I\log\rk_I(Y).
+\]
+\end{proposition}
+\begin{proof}
+Normalize the squared Frobenius norm to one. At cut $I$ of rank $r_I$
+the reduced matrix of $Y^{\otimes n}$, obtained by multiplying its
+flattening by its adjoint, is a projection divided by $r_I^n$.
+Consequently the total squared norm in sectors with
+$d_\lambda<r_I^n2^{-\xi n}$ is at most $m_I(n)2^{-\xi n}$.
+For any $\xi>0$ the sum of these bounds tends to zero. Commutation
+therefore gives an active tuple above all thresholds for large $n$.
+Use \eqref{eq:poly} and let $\xi$ decrease to zero. The reverse
+inequality is the ordinary rank bound. On a binary label the rank
+is two at a crossing cut and one elsewhere, with equal nonzero
+singular values.
+\end{proof}
+
+For example, the indicator of a subgroup of a product of finite
+abelian groups, or of a translate, has this singular value property.
+At any cut each nonempty row support is a coset of the subgroup
+supported only on the column side. These cosets are equal or disjoint.
+Each distinct nonempty row occurs as many times as the size of the
+subgroup supported only on the row side. After permutations the nonzero
+blocks are all-ones rectangles of the same size.
+
+\subsection{Removing the helpers}
+The converse uses exact rational restrictions. First take nonnegative
+integers $x_e$ and form $X=\bigotimes_e D_e(2)^{\otimes x_e}$.
+Its underlying hypergraph has $x_e$ distinct copies of edge $e$.
+
+\begin{lemma}\label{lem:distil}
+For $a=\min_{b\in\cuts}\sum_e x_e v_b(e)$ one can obtain a label on
+$R$ of log dimension at least $at^2-O(t+\log t)$ from $X^{\otimes t^2}$
+by exact rational restriction. The constants may depend on the
+hypergraph.
+\end{lemma}
+\begin{proof}
+By \cite[Definitions 1.1--1.2 and Theorem 1.1]{BCKK}, at any helper
+one can split off all incident hyperedges while preserving every
+pairwise minimum cut between the other sites. For a merge of two
+edges meeting only at the helper apply
+$e_i\otimes e_j\mapsto\one_{\{i=j\}}e_i$ there. This retains the
+helper on the union. A trim subsequently removes the helper from
+an edge by $e_i\mapsto1$. Integer weights use distinct binary copies.
+Singleton factors can be discarded by selecting a coordinate.
+Repeat until only $R$ remains. The global minimum cut is $a$, since
+the minimum of all receiver pair connectivities is unchanged.
+
+Write $L$ for the remaining number of unit edges. For $a=0$ take the
+trivial label. For $a=L>0$ every edge contains every receiver, by
+considering singleton cuts. Otherwise, with $d=L-a>0$, use
+\cite[Theorem 3]{VC} to choose $c_i\in\Z^d$, one per edge, orthogonal
+for disjoint edges and independent on every set of at most $d$ edges.
+
+Group $t^2$ independent bits on each edge into $t$ letters of size
+$Q=2^t$. At position $h$ let $g_h=\sum_i c_i x_{ih}$, where the
+letters lie in $\{0,\ldots,Q-1\}$. Each vector has at most
+$(C Q)^d$ possible values for fixed $C$. Thus a single sequence of
+values retains at least $2^{at^2-O(t)}$ words among $2^{Lt^2}$.
+To enforce these values by independent local maps, expand
+\[
+                  \sum_{h=1}^t\left\|\sum_i c_i x_{ih}-g_h\right\|_2^2.
+\]
+Each nonzero cross term belongs to two edges with a common receiver.
+Assign every term, including the constant, to one receiver seeing all
+its variables. This writes the sum as local integer functions bounded
+in magnitude by $O(tQ^2)$. Within the chosen words select the most
+frequent joint list of their local values, losing $O(t+\log t)$ bits.
+
+Project each local basis onto the inputs with the selected value.
+Any word passing all these projections has sum of squares zero, so
+it satisfies the prescribed equations. Each receiver sees at least
+$a$ edges and therefore misses at most $d$ letters at each position.
+The independence of the missing columns determines those letters
+uniquely. Each receiver can thus relabel its surviving inputs by
+the full word. This gives an exact diagonal, with all maps rational.
+\end{proof}
+
+By \eqref{eq:q}, applying $\varphi$ and taking the limit yields
+\begin{equation}\label{eq:terminal}
+  \sum_e x_e w_\varphi(e)\ge w_\varphi(R)
+                 \min_{b\in\cuts}\sum_e x_e v_b(e)
+            \qquad (x_e\ge0).
+\end{equation}
+Homogeneity and continuity extend the inequality to all real
+nonnegative coefficients.
+
+\subsection{Uncrossing and minimality}
+Suppose $w_\varphi(R)>0$. The normalized vector
+$y=w_\varphi/w_\varphi(R)$ dominates some convex combination of the
+$v_b$, by \eqref{eq:terminal}. Indeed the convex hull plus the positive
+orthant is closed, and a separating normal bounded below on it must
+be nonnegative.
+
+Among all combinations dominated by $y$ minimize the sum of the
+coordinates indexed by pairs of sites. The feasible distributions
+are compact. If two positive sides $A,B$ cross, orient them away
+from one receiver. Put
+\[
+ I=A\cap B,\quad P=A\setminus B,\quad Q=B\setminus A,\quad
+ O=S\setminus(A\cup B).
+\]
+All four sets are nonempty. Move equal mass $\gamma>0$ from each
+of $A,B$ to each of $I,A\cup B$ when $I$ contains a receiver.
+Otherwise move it to each of $P,Q$. All new cuts separate receivers.
+Every coordinate is nonincreasing. Indeed as a function of a side $A$,
+the crossing indicator is
+\[
+      \one_{\{A\cap e\ne\varnothing\}}+
+      \one_{\{A^c\cap e\ne\varnothing\}}-1 .
+\]
+Each summand depending on $A$ is submodular by inspection, and
+complementing $B$ gives the second replacement. The pair sum drops
+by $2\gamma |P||Q|$ or $2\gamma |I||O|$, respectively, by counting
+the pairs separated twice before the move and never afterwards.
+This contradiction proves that an optimizing distribution defines
+one tree. By Proposition~\ref{prop:flat} and Theorem~\ref{thm:mod}
+its profile is attained in the modular spectrum with price one on $R$.
+
+On a tree, the shortest cyclic tour through the marks of any subset
+has length twice its hull length. Every hull edge must be crossed
+twice, and a contour traversal attains the bound after shortcutting
+repeated visits. Any two prescribed marks can be consecutive in a
+shortest tour. Travel directly from one to the other and visit all
+side branches and skipped marks on the return, including coincident
+marks at zero cost. If one unit tree profile dominated another with
+a strictly larger pair distance, choose such a shortest tour of the
+full set for the larger profile with that pair consecutive. Its length
+in the smaller profile would be less than two. Thus comparable unit
+trees have equal pair distances, and the tour formula on each subset
+gives equality everywhere. This proves the minimality assertion of
+the Main Theorem.
+
+\section{Capacity of a direct sum}\label{sec:capacity}
+
+Let $\Delta(A)$ denote distributions on a finite set $A$. Put
+$c_j(b)=\sum_e v_b(e)\log q_{je}$ and $H_a(p)=H(p)+\sum_jp_j\log a_j$.
+The value of the tree minimum in \eqref{eq:main} is
+\begin{align}
+ C_R&=\min_{\theta\in\Delta(\cuts)}
+             \log\sum_j a_j\,2^{\sum_b\theta_b c_j(b)}
+             \label{eq:min}\\
+    &=\max_{p\in\Delta(\{1,\ldots,l\})}
+       \left(H_a(p)+\min_{b\in\cuts}\sum_jp_j c_j(b)\right).
+             \label{eq:max}
+\end{align}
+The uncrossing argument just given applies to every convex combination
+and can only decrease the objective in \eqref{eq:min}. To see the
+second equality, write $f(\theta)$ for the first objective and
+$g(p,\theta)=H_a(p)+\sum_{jb}p_j\theta_b c_j(b)$. For fixed $\theta$
+the maximum of $g$ equals $f$, by the entropy identity with
+$p_j$ proportional to $a_j2^{\sum_b\theta_b c_j(b)}$. At a minimizer
+$\theta^*$ the resulting $p^*$ gives
+$\partial_b f(\theta^*)=\sum_jp_j^*c_j(b)$. Nonnegative directional
+derivatives towards every vertex imply that $\theta^*$ minimizes
+$g(p^*,\cdot)$. This proves the saddle point identity.
+
+A minimizing tree gives $F^\theta(U)=2^{C_R}$ and
+$F^\theta(D_R(N))=N$, proving $\log N_n\le n C_R$.
+In fact $C_R$ is the minimum of
+$\log\varphi(U)/w_\varphi(R)$ over ordinary or modular points with
+$w_\varphi(R)>0$. For $\alpha=w_\varphi(R)\in(0,1]$, the normalized
+profile dominates a tree. By additivity, \eqref{eq:q}, and
+$\sum_i t_i^\alpha\ge(\sum_i t_i)^\alpha$ for $t_i\ge0$, using
+multiplicities as repeated terms, we get $\log\varphi(U)\ge\alpha C_R$.
+
+For the reverse rate fix a rational $p$ and a large $k$ such that
+$kp_j$ are integers. Retain the words in $U^{\otimes k}$ with these
+counts. Local permutations identify all their tensor products. Hence
+the block contains the separate global label of size
+\[
+                 B_k=\frac{k!}{\prod_j(kp_j)!}\prod_j a_j^{kp_j}.
+\]
+Each edge carries $\sum_j kp_j\log q_{je}$ bits, of which the integer
+part can be retained by projection to a power of two. This loses at
+most the number of edge types on any cut. Repeat the block $t^2$
+times and use Lemma~\ref{lem:distil}, also restricting the global
+identifier to $R$. For arbitrary $n$ take $t=\lfloor\sqrt{n/k}\rfloor$
+and project the unused tail to a nonzero coordinate. At fixed $k$
+we have $kt^2/n\to1$. Taking the lower limit gives
+\[
+ \liminf_n\frac{\log N_n}{n}\ \ge\
+ \frac{\log B_k}{k}+\min_b\sum_j p_j c_j(b)-\frac{2^{|S|}}{k}.
+\]
+Let $k$ increase through the admissible multiples. Stirling's formula
+gives $\log B_k/k\to H_a(p)$. Rational distributions are dense, so
+\eqref{eq:max} finishes the proof of the Main Theorem.
+
+\begin{corollary}\label{cor:selector}
+For a fixed integer $d\ge1$, the least asymptotic rate of an extra label
+$D_S(J_n)$ needed to supply $D_R(d^n)$ from $U^{\otimes n}$ is
+\[
+                     [\log d-C_R]_+=\max(0,\log d-C_R).
+\]
+This holds for exact rational restriction and for the modular test
+\eqref{eq:order} with $T=D_R(d)$. A rate $r\ge0$ allows
+$J_n\le2^{(r+\eta)n}$ for every slack $\eta>0$ and all sufficiently
+large $n$, with the same accuracy and map conditions as in
+\eqref{eq:order} for the modular test.
+\end{corollary}
+\begin{proof}
+For the exact lower bound evaluate on a minimizing tree. For the
+modular lower bound suppose $\log d>C_R+r+4\xi$ for some $\xi>0$.
+In the proof of Theorem~\ref{thm:mod} the assigned components now
+satisfy $d_{\mu_I}\le2^{-(r+3\xi)n}d_I$ on their chosen cuts.
+With slack $\xi$ the copies again leave the factor $2^{-2\xi n}$,
+giving the same contradiction. For two sites the identical cover
+argument uses a single cut. In this case one can take $d_I=d^n$,
+use the ordinary rank $2^{nC_R}$ of the supply power, and apply
+Lemma~\ref{lem:short} directly to contradict the rank of the target.
+
+Conversely, for every $\epsilon>0$ the construction above yields
+a label of dimension $L_n\ge 2^{n(C_R-\epsilon)}$ for all sufficiently
+large $n$. Each local map sends each basis vector to zero or a basis
+vector. These maps satisfy the height condition. Give the extra
+identifier to $R$ and take $J_n=\lceil d^n/L_n\rceil$. The combined
+label can be truncated to the target with both errors zero. Taking
+$\epsilon$ smaller than the desired slack proves feasibility.
+\end{proof}
+
+\subsection{A finite bound}
+For a word $w\in\{1,\ldots,l\}^n$ choose a minimizing cut separately
+and set
+\[
+ K_n=\sum_w\left(\prod_{h=1}^n a_{w_h}\right)
+                      2^{\min_{b\in\cuts}\sum_{h=1}^n c_{w_h}(b)} .
+\]
+
+\begin{proposition}\label{prop:finite}
+One has $N_n\le K_n\le 2^{nC_R}$ for every $n$.
+\end{proposition}
+\begin{proof}
+The second inequality replaces the minimum in each word by the same
+optimal weighted average from \eqref{eq:min} and then factors the sum.
+For the first inequality, a word has matrix rank equal to the
+indicated power of two across its chosen cut. After local restrictions
+and contraction of helpers, a diagonal of size $N$ therefore splits
+into $r\le K_n$ terms, each a product across some nontrivial receiver
+cut.
+
+Orient these cuts away from the last receiver. In the polynomial ring
+$A$ on the variables $x_{hi}$ of the first $m-1$ receivers, the
+away-side factors $g_j$ are homogeneous of degrees $u_j\ge1$.
+The last-leg slices $a_i=\prod_{h<m}x_{hi}$ of the diagonal all
+belong to the ideal $(g_1,\ldots,g_r)$. For Hilbert series at
+$0<z<1$ this gives
+\[
+ H_A(z)\prod_j(1-z^{u_j})
+ \le H_{A/(g)}(z)\le H_{A/(a)}(z)
+ =H_A(z)(1-z^{m-1})^N .
+\]
+Indeed imposing a homogeneous relation of degree $u$ removes in
+degree $j$ at most the previous dimension in degree $j-u$. The
+last equality excludes multiples of each monomial on disjoint
+variable blocks. Cancelling $H_A(z)$ and comparing orders of
+vanishing as $z\uparrow1$ gives $r\ge N$.
+\end{proof}
+
+\begin{example}
+For one helper $o$ and receivers $1,\ldots,m$ consider the spoke family
+\begin{equation}\label{eq:spoke}
+       U=\bigoplus_{i=1}^m D_{\{o,i\}}(2^u),\qquad u\ge1 .
+\end{equation}
+Every receiver cut crosses at least one spoke. Taking $p$ uniform in
+\eqref{eq:max} and the equal star in \eqref{eq:min} yields
+$C_R=\log m+u/m$. For $m=3,u=3$, the values $K_1,K_2,K_3$ are
+$3,9,69$. At length three, six of the $27$ words use all spokes
+and each contributes eight. A single fixed cut applied to the
+one-copy sum would give minimum rank ten. For $n<m$ every word misses
+a receiver, so $K_n=m^n$. Pinning each spoke to one letter retains
+all identifiers and proves $N_n=m^n$ in this range.
+\end{example}
+
+\section{Comparison with a single Euclidean placement}\label{sec:geometry}
+
+For a placement $x:S\to\R^k$ and a standard Gaussian $g$ define
+\[
+ W_x(e)=\sqrt{2\pi}\,\E\max_{i\in e}g\cdot x_i
+       =\sqrt{\pi/2}\,\E\left(\max_{i\in e}g\cdot x_i
+                                  -\min_{i\in e}g\cdot x_i\right).
+\]
+This normalization assigns a segment its length. For $D=W_x(S)$
+and $W_x(R)>0$ the single-placement evaluation of \eqref{eq:supply}
+uses the same placement for every summand. Define
+\begin{equation}\label{eq:eu}
+ C_k=\inf_x \frac{D}{W_x(R)}
+      \log\sum_j a_j\,2^{\sum_e W_x(e)\log q_{je}/D},
+\end{equation}
+and let $C_\infty$ be the infimum over all finite dimensions. The
+notation follows the mean-width evaluation of labels in \cite{ATG}.
+We compare the explicit expression \eqref{eq:eu} with \eqref{eq:min}.
+
+For any fixed placement, $W_x$ is a nonnegative combination of cut
+indicators. In each projection the range of a subset is the sum of
+the gaps between consecutive ordered marks that separate the subset.
+Take expectations with the range normalization. The cuts separating
+$R$ have total weight $W_x(R)$. In the entropy expression for the
+numerator of \eqref{eq:eu},
+\begin{equation}\label{eq:numerator}
+           \max_p\left(D H_a(p)+
+                    \sum_{j,e}p_j W_x(e)\log q_{je}\right),
+\end{equation}
+discard the remaining cuts and replace $D$ by $W_x(R)$. After division
+by $W_x(R)$ this gives an admissible value in \eqref{eq:min}, proving
+$C_k\ge C_R$.
+
+\begin{theorem}\label{thm:dist}
+For $k=1,2,\infty$ the supremum over \eqref{eq:supply} with $m$
+receivers, arbitrary helpers and $C_R>0$ is
+\[
+          \sup\frac{C_k}{C_R}=\frac{m}{W_k(m)},
+\]
+where $W_k(m)$ is the largest width of $m$ points in the unit ball.
+Writing $Z_i$ for independent standard normal variables, one has
+\begin{align*}
+ W_1(m)&=2,\qquad W_2(m)=m\sin(\pi/m),\\
+ W_\infty(m)&=\sqrt{\frac{2\pi m}{m-1}}\,\E\max_{1\le i\le m} Z_i .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+On the line use the two endpoints. In the plane the width is half
+the perimeter of the convex hull, counting a segment twice in the
+perimeter. Indeed the sum of absolute projected differences around
+a convex polygon equals twice its projected range in each direction.
+The Gaussian definition is convex in each mark separately, so each
+can be moved to the unit circle without decreasing the width. In
+circular order the half-perimeter is the sum of the sines of the
+half-angle gaps. Concavity gives the stated maximum at a regular
+polygon. For unrestricted dimension apply
+\cite[Corollary 2.7, equation (17)]{Mulgund} to the Gram matrix of
+the points. Its diagonal entries are at most one. Equality is realized
+by the unit simplex vertices
+$v_i=\sqrt{m/(m-1)}(e_i-\mathbf1/m)$ in $\R^m$.
+
+Choose a minimizing tree of length one. We will place it so that
+\begin{equation}\label{eq:place}
+        W_x(e)\le w_\T(e)\ \text{for all }e,\qquad
+        W_x(R)\ge W_k(m)/m .
+\end{equation}
+It suffices for the first inequality to map each edge to a segment
+of at most its original length. Each projected range is then bounded
+by the sum of absolute projected increments along the corresponding
+hull. For the line, a contour tour of the receivers has $m$ jumps
+and length two. Choose a path between two receivers of distance at
+least $2/m$, and project every point to its nearest point on the path.
+This projection fixes the path and collapses each off-path branch.
+
+For the other two cases root the tree at a receiver. Write $I_b$
+for the receivers beyond an edge $b$ of length $\ell_b$. These are
+nonempty proper sets. A depth-first order of receiver marks makes
+each an interval, allowing marks at internal vertices. Partition the
+Gaussian space into events $A_1,\ldots,A_m$, one for each receiver,
+and put
+\[
+ z_i=\sqrt{2\pi}\,\E[g\one_{A_i}],\qquad z(I)=\sum_{i\in I}z_i .
+\]
+Starting at the origin, map edge $b$ to an increment of length
+$\ell_b$ in the direction $z(I_b)$, using any direction if zero.
+Choosing the indicated receiver in each event gives
+\[
+ W_x(R)\ge\sum_i x_i\cdot z_i
+                  =\sum_b\ell_b\|z(I_b)\|_2 .
+\]
+In the plane take equal angular sectors in traversal order. A sector
+of angle $2\alpha$ has vector norm $\sin\alpha$, by integrating the
+unit direction over the sector and using $\E\|g\|_2=\sqrt{\pi/2}$.
+Thus each proper interval yields at least $\sin(\pi/m)$.
+
+In $\R^m$ take $A_i$ to be the event that coordinate $i$ is the largest,
+resolving ties arbitrarily. Symmetry makes $z_i$ a common scalar
+multiple of $v_i$, since the mean coordinate is independent of the
+ordering and has zero expectation. Summing $v_i\cdot z_i$ gives
+$W_\infty(m)$ by the maximizing rule. Hence
+\[
+       \|z(I)\|_2=\frac{W_\infty(m)}{m}
+                    \sqrt{\frac{|I|(m-|I|)}{m-1}}
+\]
+for every nonempty proper $I$. This proves \eqref{eq:place}.
+In particular $D\le1$. The numerator \eqref{eq:numerator} is
+nondecreasing in every width and in $D$, so it is at most the tree
+optimum $C_R$. The asserted upper bound follows.
+
+For sharpness use \eqref{eq:spoke}. At any placement let
+$r=\max_i\|x_i-x_o\|_2>0$. The largest summand gives numerator at
+least $ur$, and the receiver width is at most $r W_k(m)$. Therefore
+\[
+                 \frac{C_k}{C_R}\ge
+            \frac{u}{W_k(m)(\log m+u/m)} .
+\]
+Let the positive integer $u$ tend to infinity.
+\end{proof}
+
+\subsection{Growth and a family without helpers}
+The unrestricted ratio is asymptotic to $m/(2\sqrt{\pi\ln m})$.
+Indeed, for independent standard normals, Jensen's inequality applied
+to the exponential of their maximum gives
+\[
+      \E\max_i Z_i\le\inf_{\lambda>0}
+                  \left(\frac{\ln m}{\lambda}+\frac{\lambda}{2}\right)
+                      =\sqrt{2\ln m}.
+\]
+For any fixed $0<\delta<1$ put $t=(1-\delta)\sqrt{2\ln m}$.
+The probability of $[t,t+1/t]$ is at least $\phi(t+1/t)/t$, where
+$\phi$ is the standard normal density. Its product with $m$ diverges,
+so the maximum exceeds $t$ with probability tending to one. Its
+negative part has bounded expectation by comparison with $Z_1$.
+Letting $\delta$ tend to zero proves the asymptotic formula.
+
+An unbounded ratio already occurs with $S=R$. Use one summand for
+each unordered pair, carrying $u$ bits on that pair alone. Every
+nontrivial cut separates at least $m-1$ pairs, so the uniform
+distribution on pairs and the unit star with $m$ equal arms give
+\[
+                  C_R=\log\binom m2+2u/m .
+\]
+Normalize the receiver width to one and let $d$ be the diameter.
+Translate one mark to the origin. The Gaussian projections then
+have variances at most $d^2$, so the exponential estimate above,
+which needs only the marginal moment bounds, gives
+$1\le 2d\sqrt{\pi\ln m}$. The most distant pair alone contributes a lower bound of $ud$ on
+the placement cost. It follows that $C_\infty$ is at least
+$u/(2\sqrt{\pi\ln m})$. Choosing $u=m^2$ shows that the ratio
+diverges. At $m=4096$, $u=65536$, the lower bound is above
+$6300$ while the tree value is below $55$, using
+$\ln 4096<8.4$ and $\pi<22/7$.
+
+\section{The first factor above one hundred}\label{sec:num}
+
+The line threshold is $201$. The planar threshold is $315$ by
+$\pi/315<1/100$ and
+$\pi/314-(\pi/314)^3/6>1/100$. In unrestricted dimension it is
+$797$. The following enclosures give the finite comparisons.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Receivers & Lower bound for $W_\infty(m)$ & Upper bound for $W_\infty(m)$\\
+\midrule
+796 & 7.964360 & 7.964372\\
+797 & 7.965274 & 7.965287\\
+1024 & 8.146102 & 8.146114\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For completeness let $\Phi,\phi$ denote the standard normal
+distribution function and density. Integration of the two tails gives
+\begin{equation}\label{eq:tail}
+ \E\max_i Z_i=\int_0^\infty f_m(t)\,dt,\qquad
+ f_m(t)=1-\Phi(t)^m-(1-\Phi(t))^m .
+\end{equation}
+At each $t$ the integrand is concave in $m$ and $f_3/3=f_2/2$.
+Successive differences show by induction that $f_m/m$ is
+nonincreasing for integer $m\ge2$. The additional factor
+$\sqrt{m/(m-1)}$ decreases, so the ratio in Theorem~\ref{thm:dist}
+increases. The table separates the two adjacent cases from $100$.
+At $m=797$ a finite witness is $u=2^{24}$ in \eqref{eq:spoke}, using
+$\log 797<10$ in the last bound of the proof. At $m=1024$ and
+$u=65536$ the exact rate is $74$ bits per power, while the best
+single Euclidean evaluation exceeds $8045$ bits. For $d=2^{8000}$,
+Corollary~\ref{cor:selector} therefore requires $7926$ extra bits per
+power despite the apparent surplus in every Euclidean placement.
+
+\subsection{Enclosure details}
+The table uses only integer arithmetic. Apply the trapezoid rule on
+$[0,8]$ with mesh $h=2^{-10}$. The omitted tail is at most
+$m\phi(8)<m2^{-40}$, since $f_m(t)\le m(1-\Phi(t))$. On the interval
+the quadrature error is at most
+\[
+         \frac{h^2}{8}\int_0^8 |f_m''(t)|\,dt\le 19h^2/8 .
+\]
+The first bound integrates the interpolation error on each cell with
+kernel $(t-a)(a+h-t)/2$. For the second, $-f_m'$ is the difference
+of $m\phi\Phi^{m-1}$ and $m\phi(1-\Phi)^{m-1}$. The latter decreases
+from a value at most one. The former is unimodal since its logarithmic
+derivative $-t+(m-1)\phi/\Phi$ decreases. Its maximum is at most nine
+by $m(1-\Phi)\Phi^{m-1}\le1$ and
+$\phi(t)\le(t+1)(1-\Phi(t))$ for $t\ge0$. For the last inequality
+differentiate $1-\Phi(t)-\phi(t)/(t+1)$, which decreases to zero.
+The total variation is therefore at most $18+1$.
+
+For the node enclosures use scale $S_0=2^{156}$. At node $x$ put
+$V_0=S_0$ and $V_j=\lfloor V_{j-1}x^2/(2j)\rfloor$ through $j=192$.
+An approximation in scaled units to
+$\int_0^x e^{-t^2/2}\,dt$ is
+\[
+                   x\sum_{j=0}^{192}(-1)^j
+                             \lfloor V_j/(2j+1)\rfloor .
+\]
+Each $V_j$ differs from $S_0(x^2/2)^j/j!$ by at most $e^{32}<3^{32}$
+units, since the errors propagate through products of consecutive
+divisors. The Taylor remainder before integration is bounded by
+$S_0\,32^{193}/193!<1$. Thus $8(193(3^{32}+1)+1)$ units on each
+side suffice before rounding outwards. Enclose $\pi$ by the first
+48 terms of each alternating series in
+$16\arctan(1/5)-4\arctan(1/239)$ with the next term as error.
+Integer square roots then bound the density normalizer and the final
+prefactor. Use outward rounding at each multiplication in binary
+exponentiation in \eqref{eq:tail}. As checks, the same computation
+contains the values $2$ and $3\sqrt3/2$ for $m=2,3$.
+
+The comparison concerns one placement applied to the entire direct
+sum. Reoptimizing after separating words by type changes the
+expression. The exact extraction rate is asymptotic, and the modular
+argument requires arbitrary prescribed accuracy exponents. Neither
+gives a finite-error estimate at a fixed modulus.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BCKK}
+K.~B\'erczi, K.~Chandrasekaran, T.~Kir\'aly and S.~Kulkarni,
+\emph{Splitting-off in hypergraphs},
+\href{https://arxiv.org/abs/2307.08555v4}{arXiv:2307.08555v4} (2024).
+\bibitem{CVZ}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+\href{https://doi.org/10.1090/jams/996}{doi:10.1090/jams/996}.
+\bibitem{Mulgund}
+A.~Mulgund,
+\emph{Stochastic domination of Gaussian maxima. A resolution of the weak
+simplex conjecture},
+\href{https://arxiv.org/abs/2607.14087v4}{arXiv:2607.14087v4} (2026).
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{December 11, 2026 edition}.
+\bibitem{VC}
+P.~Vrana and M.~Christandl,
+\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares},
+\href{https://arxiv.org/abs/1603.03964v2}{arXiv:1603.03964v2} (2016).
+\bibitem{VZ}
+P.~Vrana and J.~Zuiddam,
+\emph{The asymptotic spectrum of tensors is connected},
+\href{https://arxiv.org/abs/2611.34664v1}{arXiv:2611.34664v1} (2026).
+\bibitem{Zhou}
+H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors},
+\href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525} (2026).
+\end{thebibliography}
+\end{document}

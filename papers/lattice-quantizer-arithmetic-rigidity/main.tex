@@ -1,0 +1,671 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\ifXeTeX
+  % Scale Computer Modern extensions from the available 10 pt master.
+  \DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\fi
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Arithmetic rigidity at saturation in lattice quantizer prediction},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Saturation in lattice quantizer prediction]%
+  {Arithmetic rigidity at saturation in lattice quantizer prediction}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\La}{\Lambda}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+\begin{abstract}
+A nearest-lattice quantizer is driven by a revealed uniform dither and an independent displacement of unknown law. We predict its output under a second moment constraint. The minimax gain from knowing the dither vanishes when the budget reaches the total Voronoi second moment. Just below this threshold the quadratic coefficient of the gain is positive precisely for lattices with an orthogonal basis. In the plane all other lattices exhibit a logarithmic correction. After normalization the limit is $\pi$ for almost every shape, $3\pi/2$ for the regular hexagonal cell, and $5\pi/4$ for a class with one wall of rational direction and badly approximable relative length. On a dense $G_\delta$ set of shapes the normalized gain has every value in $[\pi,5\pi/4]$ as a cluster point.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Saturation in lattice quantizer prediction}
+
+\section{The prediction problem}
+
+A uniform subtractive dither gives a quantization error whose marginal law is known. An observer who sees the dither can also use its dependence on the output. How much can this observer gain against the least favorable input law? The answer near saturation depends on where the sides of the Voronoi cell end, even when the cell is an arbitrarily small perturbation of a rectangle.
+
+Let $\La\subset\R^d$ be a full-rank lattice of covolume $A$, $V$ its closed Voronoi cell at zero, and $Q$ the Euclidean nearest-lattice quantizer with any measurable tie rule. Use normalized Haar measure $dx/A$ on the torus $\mathbb T=\R^d/\La$ and put
+\[
+ e(x)=Q(x)-x,\qquad \phi(x)=\dist(x,\La)^2,\qquad
+ M=\int_{\mathbb T}\phi(x)\,\frac{dx}{A}.
+\]
+
+All integrals without a measure below use normalized Haar measure on the indicated torus. We identify $e$ with a bounded almost everywhere periodic field. The tie set is Haar null, and independence ensures that every displacement law encounters ties with probability zero. Thus reflection and periodicity identities for $e$ are understood almost everywhere. For background on quantization and dither see \cite{gray,zamir}.
+
+Translate the known input estimate to zero. Draw $U$ uniformly on $V$ and reveal it. Let $X$ range over all displacements independent of $U$ with $\E\norm X^2\le v$, where $v\ge0$. The output and minimax prediction risk are
+\[
+ Y=Q(U+X)-U,\qquad R_\La(v)=\inf_f\sup_X \E\norm{Y-f(U)}^2 .
+\]
+The predictors are measurable vector functions modulo Haar null sets in $L^2(\mathbb T,\R^d)$. Any predictor outside this space has infinite risk at $X=0$. Since $Y=X+e(U+X)$ and the error conditional on $X$ has mean zero and second moment $M$, the zero predictor has worst risk $v+M$. Centered laws exhausting the budget show it is optimal among constants.
+
+Saturation refers to the budget at which this constant predictor becomes minimax. The grid itself extends throughout space. We study the gain just below saturation,
+\begin{equation}
+ G(\delta)=2M-\delta-R_\La(M-\delta),\qquad 0<\delta<M .
+ \label{gain}
+\end{equation}
+In dimension two we also consider the scale invariant statistic
+\begin{equation}
+ \mathcal C_\La(t)=\frac{A G(tM)}{(tM)^2}\log(1/t),\qquad 0<t<1 .
+ \label{stat}
+\end{equation}
+Indeed dilation by a factor $q>0$ multiplies area, moment budgets and squared risks by $q^2$ in the plane. Throughout, the logarithm is natural and the lattice is fixed as the budget changes.
+
+Our first result characterizes orthogonal grids by the quadratic term of \eqref{gain}. Its proof detects an interrupted wall through a differential operator. In the plane, the resulting spectral count gives a lower bound for \eqref{stat}. Matching it requires nonnegative probability densities. We construct these explicitly, and show how a wall of rational direction can force a different bound.
+
+\section{The minimax identity and the quadratic coefficient}
+\begin{proposition}\label{gameprop}
+For a torus probability $\mu$ let $h_\mu=\int e(\cdot+x)\,d\mu(x)$ in $L^2$. Then
+\begin{equation}
+ v+M-R_\La(v)=\min_{\mu:\int\phi\,d\mu\le v}\norm{h_\mu}_{L^2}^2 .\label{game}
+\end{equation}
+
+The minimum is attained. Its value vanishes exactly for $v\ge M$.
+\end{proposition}
+\begin{proof}
+A displacement law reduces modulo $\La$ to a feasible probability because $\phi(X)\le\norm X^2$.
+
+The feasible fields form a compact convex set. Indeed probabilities on the torus are weakly compact, $\phi$ is continuous, and $x\mapsto e(\cdot+x)$ is continuous into $L^2$. A continuous partition of unity approximates this last map uniformly by finite-dimensional continuous maps. Weak convergence of probabilities therefore gives norm convergence of their fields.
+
+Let $h_*$ be the unique field of smallest norm. For a displacement law reducing to $\mu$,
+\[
+ \E[Y\mid U]=\E X+h_\mu(U),\quad
+ \E\norm Y^2=\E\norm X^2+M,\quad
+ \ip{h_*}{h_\mu}\ge\norm{h_*}_2^2.
+\]
+The last inequality is the projection condition. All fields have zero mean. Using $h_*$ therefore gives risk at most $v+M-\norm{h_*}_2^2$.
+
+For equality choose a probability giving $h_*$. Its reflection gives $-h_*(-\cdot)$ with the same norm. Uniqueness allows us to average the two probabilities. Lift the resulting symmetric law by a measurable choice of nearest representatives, then multiply the lift by an independent fair sign. This preserves the symmetric torus law and yields mean zero and second moment $\int\phi\,d\mu$. Any remaining budget is attained by adding independent centered lattice noise, mixing zero and two sufficiently distant opposite lattice points. For this law the conditional mean is $h_*$, so its minimum squared error is exactly $v+M-\norm{h_*}_2^2$.
+
+At $v\ge M$ uniform $\mu$ gives zero in \eqref{game}. Conversely, $\phi$ is continuous with weak gradient $-2e$. If $h_\mu=0$, the continuous function $u\mapsto\int\phi(u+x)\,d\mu(x)$ has zero weak gradient and hence is constant on the connected torus. Its average is $M$, so evaluation at zero requires $v\ge M$. Thus $M$ is the exact threshold at which the phase loses its value.
+\end{proof}
+
+\begin{remark}
+Continuous periodic predictors give the same infimum by $L^2$ density. Indeed the worst root mean squared error is $1$-Lipschitz in the $L^2$ norm by the triangle inequality. Attainment can fail in the continuous class. For $v=0$ on $\R/\Z$ the unique optimum equals $-u$ almost everywhere on $(-1/2,1/2)$, with incompatible one-sided limits at the identified endpoints.
+\end{remark}
+
+Let $\La^*=\{k\in\R^d:k\cdot a\in\Z\ \text{for all }a\in\La\}$.
+
+Use Fourier characters $e^{2\pi i k\cdot x}$ for $k\in\La^*$ and the negative sign in the transform. The weak derivative identity gives $\widehat e(k)=-\pi i k\widehat\phi(k)$, while translation averaging contributes $\overline{\widehat\mu(k)}$. By Parseval and \eqref{game},
+\begin{align}
+ G(\delta)&=\min_{\mu:\int\phi\,d\mu\le M-\delta}\mathcal E(\mu), \label{energy}\\
+ \mathcal E(\mu)&=\pi^2\sum_{k\ne0}\norm k^2|\widehat\phi(k)|^2|\widehat\mu(k)|^2 .\nonumber
+\end{align}
+We also apply the energy seminorm $\sqrt{\mathcal E}$ to signed densities. Define
+\[
+ \mathcal S=\{k\ne0:\widehat\phi(k)\ne0\},\qquad
+ H(J)=\frac1{\pi^2}\sum_{k\in J}\norm k^{-2}.
+\]
+
+\begin{theorem}\label{rigidity}
+For every fixed full-rank lattice in any dimension $d\ge1$,
+\begin{equation}
+ \lim_{\delta\downarrow0}G(\delta)/\delta^2=1/H(\mathcal S),\qquad 1/\infty=0.\label{spectral}
+\end{equation}
+The limit is $1/(4M)$ if $\La$ has an orthogonal basis. Otherwise it is zero, and in that case $G(\delta)=O_\La(\delta^2/\log(M/\delta))$.
+\end{theorem}
+
+\subsection{The spectral formula}
+
+For a finite nonempty symmetric $J\subset\mathcal S$ use the Haar density
+\begin{equation}
+ 1-\frac{\delta}{H(J)}\sum_{k\in J}
+ \frac{e^{2\pi i k\cdot x}}{\pi^2\norm k^2\widehat\phi(k)} .\label{trial}
+\end{equation}
+It is real since $\phi$ is even. For fixed $J$ it is nonnegative at sufficiently small $\delta$, has mass one and cost $M-\delta$. Its energy is $\delta^2/H(J)$. Let $\delta$ tend to zero before enlarging $J$. This suffices when $H(\mathcal S)=\infty$. Otherwise Cauchy--Schwarz gives absolute convergence of $\sum|\widehat\phi(k)\widehat\mu(k)|$ and bounds the nonconstant part by $\sqrt{H(\mathcal S)\mathcal E(\mu)}$. Evaluating the absolutely convergent Fourier series of the continuous convolution at zero gives $\delta\le M-\int\phi\,d\mu\le\sqrt{H(\mathcal S)\mathcal E(\mu)}$, as required.
+
+For orthogonal spacings $q_i$, $\phi$ is the sum of one-dimensional periodic squared distances. On the $i$th axis the coefficient at $n/q_i$, $n\ne0$, is $(-1)^n q_i^2/(2\pi^2 n^2)$ by two integrations by parts. All other nonconstant coefficients vanish. Hence
+\[
+ H(\mathcal S)=\pi^{-2}\sum_i q_i^2\sum_{n\ne0}n^{-2}=\sum_i q_i^2/3=4M .
+\]
+It remains to show that every lattice lacking an orthogonal basis has enough frequencies of appreciable size.
+
+\section{Rigidity from interrupted walls}
+
+Assume $d\ge2$. Call a shared facet of two neighboring cells a wall. Let $\sigma$ be the area measure on walls, weighted by adjacent lattice-point distance $\ell$ and divided by the cell volume. Count each wall once. The gradient of $\phi$ has a normal jump $-2\ell$ across a wall. In the sense of distributions, with normalized volume,
+\begin{equation}
+ \Delta\phi=2d-2\sigma,\qquad
+ \widehat\sigma(k)=2\pi^2\norm k^2\widehat\phi(k)\quad(k\ne0).\label{wall}
+\end{equation}
+
+This follows by integrating by parts in each cell. Each pair of opposite facets of $V$ represents one wall in the quotient, and the total mass of $\sigma$ is $d$.
+
+\subsection{The geometric alternative}
+At an interior point of a codimension-two ridge, the walls in a normal two-plane are rays. Suppose every ray continues through the center as an opposite ray at every ridge. Then every wall extends to its entire hyperplane inside the wall set. Indeed in the hyperplane take polygonal paths crossing ridges transversely and avoiding all cells of dimension at most $d-3$. Local finiteness gives such paths to a dense set of endpoints. In dimension two just continue along the line. Use closedness to conclude.
+
+Consider the wall of $V$ at $n_i^Tx=\ell_i/2$, with outward unit normal $n_i$ and neighbor $a_i=\ell_i n_i$. All lattice translates of this entire hyperplane must also be walls. None can meet the interior of $V$, whose projection is $(-\ell_i/2,\ell_i/2)$. Thus $n_i^T\La$ contains $\ell_i$ and no shorter nonzero scalar, so equals $\ell_i\Z$. For distinct unoriented normals the product
+\[
+ \frac{n_i^Ta_j}{\ell_i}\frac{n_j^Ta_i}{\ell_j}=(n_i^Tn_j)^2
+\]
+is an integer strictly less than one and nonnegative. The normals span the space and are pairwise orthogonal. The adjacent points form a basis by the coordinate divisibility just proved. Consequently every lattice without an orthogonal basis has a ridge with an unpaired ray.
+
+\subsection{Localizing on that ridge}
+For each unoriented wall normal choose one nonzero tangent $u_i$. At the selected ridge, use for incident walls the tangents in its normal plane. For other walls require a nonzero projection to that plane, possible by dimension. Put $P(\partial)=\prod_{i=1}^m\partial_{u_i}$ and
+\[
+ f_s=s^m P(\partial)(\psi_s*\sigma).
+\]
+Here $\psi_s$ is a periodized smooth probability mollifier supported locally at scale $s$, obtained by scaling a Euclidean bump supported on the unit ball. The operator kills constant density on each complete hyperplane. Thus $f_s$ is supported in the $s$-neighborhood of the wall boundaries, of volume $O(s^2)$. Area in a mollifier window is $O(s^{d-1})$. Derivatives of order $j$ have supremum $O_j(s^{-1-j})$ and $L^1$ norm $O_j(s^{1-j})$. Integration by parts yields
+\begin{equation}
+ |\widehat f_s(k)|\le C_N s(1+s\norm k)^{-N} .\label{decay}
+\end{equation}
+
+On a small interior patch the wall measure is a flat ridge times weighted rays in the normal plane. Differentiate each ray first along its own line. This gives a signed point mass at the origin in the plane. The two weights subtract when both rays are present. Removing the common factors from directions absent on the patch, the symbol of the resulting derivatives of a point mass is proportional to
+\[
+ \sum_{i\in I} b_i\prod_{j\in I\setminus\{i\}} \ip{u_j}{\xi},
+\]
+where $I$ consists of the incident directions. Some $b_i\ne0$. Taking $\xi$ perpendicular to that $u_i$ leaves exactly one nonzero term. The removed factors also have nonzero symbols on the normal plane. Hence the polynomial is nonzero.
+
+After convolution with the marginal bump this gives a nonzero transverse profile, since its Fourier transform is that polynomial times a continuous function equal to one at zero. On a fixed smaller patch, $f_s$ has this transverse profile contracted by $s$ and multiplied by $1/s$. In two dimensions use the single junction as the patch. Consequently $\norm{f_s}_2^2\ge c>0$ for small $s$. If $H(\mathcal S)$ were finite, \eqref{decay}, Parseval and dominated convergence would contradict this,
+\[
+ c\le C_N^2\sum_{k\in\mathcal S}\norm k^{-2}
+       (s\norm k)^2(1+s\norm k)^{-2N}\longrightarrow0 .
+\]
+
+\subsection{Discarding small coefficients}
+To control the signs of \eqref{trial}, take $J_R=\{0<\norm k\le R:|\widehat\sigma(k)|\ge R^{-d}\}$. For $R^{-1/2}\le s\le s_0$ the multiplier mapping $\sigma$ to $f_s$ is bounded uniformly. Inside radius $R$ the discarded squared coefficients of $f_s$ sum to $O(R^{-d})$. Outside, \eqref{decay} gives
+\[
+ O(s^{2-2N}R^{d-2N})=O(R^{d-N-1})
+\]
+for $N>d$. Thus the sum on $J_R$ is at least $c/2$ for large $R$. Integrate with respect to $ds/s$. The lower bound grows as $\log R$, while each term contributes at most a constant times $\norm k^{-2}$ by \eqref{decay}. Hence $H(J_R)\ge c'\log R$.
+
+Use $R=(M/\delta)^{1/(2d)}$ in fixed length units. Equation \eqref{wall} bounds the deviation from one in \eqref{trial} by $O_\La(\delta R^{2d}/H(J_R))=o(1)$. The density is feasible and its energy gives the quantitative bound.
+
+This proves Theorem~\ref{rigidity}. Its constants can depend on the shape, in particular as a nonrectangular cell approaches a rectangle.
+
+\section{A planar chart and an exact Fourier formula}
+
+Suppose the planar lattice has no orthogonal basis. If the Voronoi polygon has $q$ sides, the quotient tiling has one face, $q/2$ edges and $q/2-1$ vertices by Euler's formula. Each vertex has degree at least three. Thus $q\le6$ and central symmetry gives $q=4$ or 6. A parallelogram cell must be rectangular, since the vector twice each face center is perpendicular to that face. The two orthogonal neighbors then generate the full lattice by area. Hence $q=6$ and there are two trivalent vertex classes.
+
+They are $g,-g$ by central symmetry. They are distinct since $2g=0$ on the torus would pair the three incident lattice points by central reflection. Every wall joins the two classes, since its endpoints sum to the sum of its incident lattice points.
+
+\subsection{Coordinates on shape space}
+Take the three nearest lattice points at $g$ to be $0,a,b$. They form an empty triangle by the open circumdisk condition. The vectors $a,b$ form a basis. Otherwise their half-open parallelogram would contain another lattice point, which can be reflected about $(a+b)/2$ if needed to lie in the triangle.
+
+Use coordinates in this basis, with $\alpha=2g$. Write $h_1=(1,0),h_2=(0,1),h_3=(1,1)$. The three walls ending at $g$ have displacements $d_i=\alpha-h_i$ from their respective other endpoints. If the Gram matrix has entries $a_0,b_0,c_0$ with $b_0$ off diagonal, equality of the three distances means
+\[
+ a_0\alpha_1+b_0\alpha_2=a_0,\qquad
+ b_0\alpha_1+c_0\alpha_2=c_0 .
+\]
+The other points $a+b,a-b,b-a$ are strictly farther away, so $0<b_0<\min(a_0,c_0)$. Thus we obtain the open shape chart
+\begin{equation}
+ 0<\alpha_i<1,\quad \alpha_1+\alpha_2>1,\quad
+ \frac{a_0}{b_0}=\frac{\alpha_2}{1-\alpha_1},\quad
+ \frac{c_0}{b_0}=\frac{\alpha_1}{1-\alpha_2}. \label{shape}
+\end{equation}
+Conversely choose $b_0=1$ and these entries. For integers $i,j$ the difference of the squared distances from $g$ to $(i,j)$ and zero is
+\[
+ (a_0-1)i(i-1)+(c_0-1)j(j-1)+(i+j)(i+j-1).
+\]
+It is nonnegative and vanishes precisely at the specified three points. The chart and inverse are smooth. Countably many basis changes suffice. Lebesgue null sets are preserved by these coordinate changes, and orthogonal shapes themselves lie in a countable union of null sets.
+
+\subsection{Wall integrals}
+Write $\alpha=(x,y)$, and express $k=(u,v)$ in the dual basis. We use $\norm k$ for physical length and $|k|$ for the Euclidean length of the coordinate pair. They are equivalent for each fixed lattice. Set $D_i=k\cdot d_i$. The normalized masses of the three walls are
+\[
+ w_1=y,\qquad w_2=x,\qquad w_3=2-x-y.
+\]
+Indeed the vectors between the adjoining centers have coordinates $(1,0),(0,1),(1,-1)$, respectively. Each is perpendicular to its wall. Its absolute determinant with $d_i$ in basis coordinates therefore equals the product of the two physical lengths divided by $A$.
+
+\begin{lemma}\label{wallformula}
+If $k\ne0$ and $D_1D_2D_3\ne0$, then
+\begin{align}
+ \widehat\sigma(k)&=\frac{\sin(2\pi k\cdot g)}{\pi}\frac{P(k)}{D_1D_2D_3},\label{poly}\\
+ P(k)&=-x(1-x)u^2+2(1-x)(1-y)uv-y(1-y)v^2<0 .\nonumber
+\end{align}
+If $k\ne0$ and $D_i=0$ then $|\widehat\sigma(k)|=w_i$.
+\end{lemma}
+\begin{proof}
+For general background on polytope transforms see \cite{diaz,robins}. Here we need just a segment centered at $h_i/2$, whose contribution is
+\[
+ w_i(-1)^{k\cdot h_i}\frac{\sin(\pi D_i)}{\pi D_i}
+\]
+with the quotient interpreted as one at zero. When no denominator vanishes, the signed sines all equal $\sin(2\pi k\cdot g)$. Expanding $w_1D_2D_3+w_2D_1D_3+w_3D_1D_2$ gives the displayed form. Its determinant is $(1-x)(1-y)(x+y-1)>0$ and its diagonal entries are negative. If one $D_i$ vanishes, the other two are nonzero integers since the walls have distinct directions and the differences $d_i-d_j$ are integral. Only the normal contribution survives.
+\end{proof}
+
+\subsection{Counting modes}
+Let $m$ be the order of $2g$ on the torus, allowing $m=\infty$, and $\rho=1-1/m$ with $1/\infty=0$. Off the three normal lines the support is exactly the set where $2k\cdot g$ is nonintegral. The subgroup excluded by this test is the kernel of $k\mapsto k\cdot\alpha\bmod 1$. If $\alpha$ has finite order $m$, the image has $m$ elements by reducing both coordinates to a common least denominator. Otherwise two independent elements of the kernel would force both coordinates to be rational. The kernel then has rank at most one.
+
+Counting dual points by bounded fundamental domains gives $\pi A R^2+O_\La(R+1)$ points up to radius $R$. Applying the same count to the kernel in the finite-order case divides the main term by $m$. The three normal lines restore at most $O_\La(R+1)$ points. Thus the count $N(R)$ of modes in $\mathcal S$ is $\pi A\rho R^2+O_\La(R+1)$. Integrating $s^{-2}\,dN(s)$ by parts gives
+\begin{equation}
+ H(\mathcal S\cap\{\norm k\le R\})=(2A\rho/\pi)\log R+O_\La(1).\label{count}
+\end{equation}
+
+\section{Band limitation and finite order}
+\begin{theorem}\label{finite}
+Fix a planar lattice without an orthogonal basis. If $2g$ has finite order $m$, then
+\[
+ \lim_{t\downarrow0}\mathcal C_\La(t)=\frac{\pi}{1-1/m}.
+\]
+In particular the regular hexagonal cell has $g=(1/3,1/3)$ in a sixty-degree basis, $m=3$, and limit $3\pi/2$. For infinite order,
+\[
+ \pi\le\liminf_{t\downarrow0}\mathcal C_\La(t)
+ \le\limsup_{t\downarrow0}\mathcal C_\La(t)\le 3\pi/2 .
+\]
+\end{theorem}
+Every finite order is at least three by \eqref{shape}. Thus for every fixed nonrectangular lattice in the plane, $G(\delta)$ has order $\delta^2/\log(M/\delta)$.
+
+\subsection{One-sided smoothing}
+
+Let $K_R$ be an even nonnegative probability kernel with Fourier support in $\norm k\le R$ and a lift with second moment $O(R^{-2})$. To construct it, inverse transform a nonzero real even smooth bump supported in the half-unit ball, square, normalize, scale in physical space by $R$ and periodize. Keeping the nearest point at $x$ as a candidate at $x-y$ gives
+\[
+ \phi(x-y)\le\phi(x)-2\ip{x-Q(x)}y+\norm y^2.
+\]
+Hence $\phi*K_R\le\phi+C/R^2$ even at corners. Integrate against any feasible $\mu$, then use Cauchy--Schwarz on the finite sum to get
+\begin{equation}
+ \delta\le\sqrt{\mathcal E(\mu)\,H(\mathcal S\cap\{\norm k\le R\})}+C/R^2 . \label{kernel}
+\end{equation}
+Taking $R=M^{-1/2}(M/\delta)^{1/2}\log(M/\delta)$ and using \eqref{count} gives $\liminf_{t\downarrow0}\mathcal C_\La(t)\ge\pi/\rho$. No regularity of the displacement law is used.
+
+\subsection{A general trial polynomial}
+For even weights $0\le w_k\le1$ with finite nonempty support in $\mathcal S$, form the real polynomial
+\begin{equation}
+ p_R(x)=\sum_k\frac{2w_k}{\widehat\sigma(k)}e^{2\pi i k\cdot x},\qquad
+ H_j=\sum_k\frac{w_k^j}{\pi^2\norm k^2}\quad(j=1,2),\label{window}
+\end{equation}
+where only supported frequencies are summed. Then $\int p_R=0$, $\int\phi p_R=H_1$, and $\mathcal E(p_R)=H_2$. The candidate $1-(\delta/H_1)p_R$ has the desired cost if it is nonnegative.
+
+For $m=\infty$, the phases $k\cdot g$ are equidistributed modulo one in expanding disks. For any fixed integer $j\ne0$, translate the disk by a lattice frequency that changes the $j$-th exponential. Only $O(R)$ boundary terms differ, so the normalized sum tends to zero. Trigonometric approximation gives equidistribution. The same conclusion holds for indicators of intervals by continuous approximation from both sides.
+
+Take $0<\zeta<1$ and $w_k=1$ on $0<\norm k\le R$ with $|\sin(2\pi k\cdot g)|\ge\zeta$, zero elsewhere. Then $H_1=H_2=(2A p_\zeta/\pi+o(1))\log R$ where $p_\zeta=1-2\arcsin(\zeta)/\pi$. By \eqref{poly}, $|2/\widehat\sigma(k)|\le C_\La R/\zeta$ there, so $\norm{p_R}_\infty=O_{\La,\zeta}(R^3)$. Taking $R=M^{-1/2}(M/\delta)^{1/3}$ ensures nonnegativity for sufficiently small $\delta$. This bounds the upper limit by $3\pi/(2p_\zeta)$. Sending $\zeta\downarrow0$ gives $3\pi/2$.
+
+\subsection{Restoring positivity at finite order}
+
+For finite $m$ take a smooth even cutoff $0\le\chi\le1$ supported in the unit ball, equal to one on the half ball. In \eqref{window} take $w_k=\chi(k/R)$ on the set $2k\cdot g\notin\Z$ and zero elsewhere. Then $H_j=(2A\rho/\pi)\log R+O(1)$ for $j=1,2$.
+
+Select a nonzero $k_0$ with $k_0\cdot g\in\Z$ off the three normal lines. We can take any frequency off those lines and multiply it by the order of $g$. Then all nonzero multiples of $k_0$ are invisible to the energy and cost by \eqref{poly}. For $a_k=\widehat p_R(k)$ put
+\[
+ S_0=\sum_k|a_k|,\qquad S_2=\sum_k|2a_k-a_{k-k_0}-a_{k+k_0}|.
+\]
+We have $S_0=O(R^3)$ and $S_2=O(R)$. Indeed the coefficients on the supported set are
+\[
+ a_k=\chi(k/R)B(k)/\sin(2\pi k\cdot g),\qquad
+ B(k)=2\pi D_1 D_2 D_3/P(k).
+\]
+The reciprocal sine, set to zero at its poles, is bounded on the finite phase set and constant along the increments $k_0$. The function $B$ is homogeneous of degree one and smooth off zero. Off zero its derivatives of orders $0,1,2$ are bounded by $C\norm k$, $C$ and $C/\norm k$, respectively. The cutoff derivatives have factors $R^{-1}$ and $R^{-2}$ on $\norm k\asymp R$. Integrating the second directional derivative twice on the fixed step $k_0$ thus gives second differences of size $O(1/\norm k)$ outside a bounded neighborhood of zero. Summing proves the estimates.
+
+Multiplying the polynomial by $4\sin^2(\pi k_0\cdot x)$ takes the stated second difference. Thus $|p_R(x)|\le E_R(k_0\cdot x)$ for
+\[
+ E_R(u)=\min\{S_0,S_2/(4\sin^2\pi u)\},\quad
+ \bar E_R=\int_0^1 E_R(u)\,du\le\sqrt{S_0 S_2}.
+\]
+At an integer argument set $E_R=S_0$. For the integral, use $|\sin\pi u|\ge2\dist(u,\Z)$ and extend both half-intervals to infinity after this substitution. The nonzero character $k_0$ pushes Haar measure to uniform measure on the circle. Use the Haar density
+\begin{equation}\label{envelope}
+ f_R=1+\frac{\delta}{H_1}\big(E_R(k_0\cdot x)-\bar E_R-p_R(x)\big).
+\end{equation}
+It is nonnegative whenever $\delta\sqrt{S_0S_2}\le H_1$. This holds at $R=M^{-1/2}(M/\delta)^{1/2}$ for small $\delta$. The added mean-zero term has only invisible frequencies. Thus $f_R$ has mass one, cost $M-\delta$ and energy $\delta^2 H_2/H_1^2$. This proves the upper bound with the same constant $\pi/\rho$ as in \eqref{kernel}.
+
+The step $k_0$ has two functions. It fixes the exact reciprocal sine in the second difference and ensures that the entire mean-zero correction is invisible to the cost and energy. This permits the larger cutoff needed for the finite-order constant.
+
+\section{Almost every planar shape}
+\begin{theorem}\label{typical}
+For Lebesgue almost every shape in \eqref{shape},
+\[
+ \lim_{t\downarrow0}\mathcal C_\La(t)=\pi .
+\]
+\end{theorem}
+
+The lattice is fixed in this limit. Our construction uses translates by multiples of $g$ to dominate the trial polynomial. We need the energy of their sum to be small. For broader context on arithmetic effects in toral translations see \cite{df}.
+
+\subsection{A metric counting bound}
+Write $\theta_k=\dist(k\cdot g,\Z)$. Outside a null set all nonzero frequencies have $2k\cdot g\notin\Z$. For almost every shape, every fixed $\eta>0$ and all dyadic $r\ge1$, $1\le B\le C r$, $0<\tau\le1$, the number of frequencies with
+\begin{equation}
+ r\le|k|<2r,\quad |k\cdot d_i|\le2B,\quad \theta_k\le\tau
+ \quad\text{is at most } C_{\alpha,\eta} r^{1+\eta} B\tau. \label{metric}
+\end{equation}
+To prove it, for a fixed frequency the real number $k\cdot\alpha$ must lie in a fixed interval of length $4B$ and within $2\tau$ of an even integer. The area of such shapes is at most $C' B\tau/r$ by slicing. The integral of the count is $O(rB\tau)$. We take $C$ fixed and large enough to cover all $|k\cdot d_i|$ in the shell. For $\tau\ge r^{-5}$ there are $O((1+\log r)^2)$ dyadic parameter pairs. Markov's inequality with the factor $r^\eta$ gives summable exceptional measures over dyadic shells. For smaller $\tau$ even the expected count ignoring $B$ at $\tau=r^{-5}$ is $O(r^{-3})$. The first Borel--Cantelli lemma and adjustment of finitely many shells give \eqref{metric}. Use a sequence of positive $\eta$ tending to zero for a common full-measure set.
+
+\subsection{Localizing the trial polynomial}
+Fix $0<\zeta<1/2$. Take a smooth even function $b$ of period $1/2$ with values in $[0,1]$, zero for $|\sin 2\pi u|\le\zeta$ and one for $|\sin2\pi u|\ge2\zeta$. Set $\beta_j=\int_0^1 b(u)^jdu$ and in \eqref{window} let $w_k=\chi(k/R)b(k\cdot g)$. Equidistribution gives $H_j=(2A\beta_j/\pi+o(1))\log R$.
+
+The coefficients $c_j$ of $b(u)/\sin(2\pi u)$ decay faster than any power. With $B=2\pi D_1D_2D_3/P$ as above, the inverse Fourier transform of $B\chi$ is $O((1+|x|)^{-3})$. Indeed each dyadic piece at scale $r\le1$ is bounded by $C_N r^3(1+r|x|)^{-N}$ by rescaling and integration by parts. Sum for $N>3$. Periodizing the scaled kernel and summing the translates gives
+\begin{equation}
+ |p_R(x)|\le C R^3\sum_{j\in\Z}|c_j|
+       (1+R\,\dist(x-jg,\La))^{-3}. \label{pulse}
+\end{equation}
+
+Here $B(0)=0$ by continuity. To justify periodization, the scaled inverse kernel in the physical plane is $R^3$ times the inverse transform of $B\chi$ at $Rx$, since $B$ has degree one. Its decay makes its periodization absolutely convergent. Multiplication by $A$ gives the torus function with the desired coefficients, by direct integration over all lattice translates. Expanding the smooth phase factor translates this function by multiples of $g$, with the index sign immaterial in \eqref{pulse} because $|c_{-j}|=|c_j|$.
+
+\subsection{A positive sum of translates}
+
+Choose a nonnegative bandlimited Euclidean probability density $W$ comparable to $(1+|x|)^{-3}$. For instance convolve a normalized $(1+|x|^2)^{-3/2}$ with a nonnegative bandlimited Schwartz probability as in the construction of \eqref{kernel}. The lower bound uses positive mass in a fixed ball. The upper bound follows by splitting the convolution at half the distance and using rapid decay. For $s\ge1$ write $W_s(x)=A\sum_{a\in\La}s^2 W(s(x+a))$, a probability density for normalized Haar measure. The decay exponent $3$ exceeds the dimension, so summing over the translates gives
+\[
+ W_s(x)\asymp s^2(1+s\dist(x,\La))^{-3}.
+\]
+The constants are uniform for $s\ge1$ at each fixed shape. Indeed, the nearest translate gives the lower bound. Outside a fixed ball the sum is $O(s^{-1})$, which the nearest term dominates up to a fixed factor because the torus has bounded diameter. Put $a(u)=(1+u^2)^{-2}$. For $J=R^{1+\varepsilon}$ with $\varepsilon>0$, form
+\[
+ L_R(x)=C_0R\sum_{j\in\Z} a(j/J)W_R(x-jg).
+\]
+Since $|c_j|\le C a(j)\le C a(j/J)$, equation \eqref{pulse} gives $L_R\ge |p_R|$ for sufficiently large $C_0$. Its integral is $O(RJ)$ and its frequencies have $|k|\le CR$. For any integer $N\ge1$,
+\begin{equation}
+ |\widehat L_R(k)|\le C_N RJ (1+J\theta_k)^{-N}.\label{orbit}
+\end{equation}
+Indeed use absolute summation at $\theta_k\le J^{-1}$ and otherwise apply $N$ finite differences to $a(j/J)$. Their absolute sum is $O_N(J^{1-N})$ and the cost of inversion is $|1-e^{2\pi i k\cdot g}|^{-N}$.
+
+In particular this argument bounds the exponential sum $\sum_j a(j/J)e^{-2\pi i j k\cdot g}$ by $C_N J(1+J\theta_k)^{-N}$ for every $J\ge1$. The difference estimate follows by writing each difference as an integral of the derivative over a step of length $1/J$, iterating, and summing over the first step's disjoint intervals.
+
+\subsection{Energy estimate}
+By \eqref{wall} and the segment integrals in Lemma~\ref{wallformula},
+\begin{equation}
+ \mathcal E(L_R)=\sum_{k\ne0}
+ \frac{|\widehat\sigma(k)|^2|\widehat L_R(k)|^2}{4\pi^2\norm k^2},
+ \qquad
+ |\widehat\sigma(k)|^2\le C\sum_i\min\left(1,\frac{\theta_k^2}{|k\cdot d_i|^2}\right).
+ \label{bound}
+\end{equation}
+Estimate the walls separately. Fix $0<\eta<\varepsilon$. At $|k\cdot d_i|<1$, \eqref{metric} gives $\theta_k\gtrsim |k|^{-1-\eta}$, so $J\theta_k\gtrsim R^{\varepsilon-\eta}$ and rapid decay suffices for all these terms. Otherwise split into dyadic blocks as in \eqref{metric}, with $B\le|k\cdot d_i|<2B$ and $\tau/2<\theta_k\le\tau$. A nonempty block satisfies $1/(rB)\le C r^\eta\tau$. Its contribution is at most
+\[
+ C_N R^2J^2(1+J\tau)^{-2N}
+ \frac{\tau^2}{r^2 B^2}r^{1+\eta}B\tau
+ \le C'_N R^2J^2 r^{2\eta}\tau^4(1+J\tau)^{-2N}.
+\]
+Summing dyadic $\tau$ costs $O(J^{-4})$ for the last two factors with $N>2$. Thus $\mathcal E(L_R)=O(R^{2+2\eta}J^{-2}(1+\log R)^2)=o(1)$.
+
+\subsection{Normalization}
+
+For any real trigonometric polynomial $L$ write $\bar L=\int L$ and consider
+\begin{equation}
+ f=1+\gamma(L-\bar L-p_R),\qquad
+ \gamma=\frac{\delta}{H_1-\int\phi(L-\bar L)} .\label{density}
+\end{equation}
+For $L=L_R$ as just constructed, finite support and Cauchy--Schwarz give $|\int\phi(L-\bar L)|\le\sqrt{O(\log R)\mathcal E(L)}=o(\sqrt{\log R})$.
+Choose $R=(M/\delta)^{1/(2+2\varepsilon)}$. Then $\gamma>0$ for small $\delta$ and $\gamma\bar L=O(\delta R J/\log R)=o(1)$. Since $L\ge|p_R|$, the density is positive, has mass one and costs precisely $M-\delta$.
+
+The triangle inequality for the energy seminorm gives
+\[
+ G(\delta)\le\mathcal E(f)\le
+ \gamma^2\big(\sqrt{H_2}+\sqrt{\mathcal E(L)}\big)^2 .
+\]
+As $\log R=\log(M/\delta)/(2+2\varepsilon)$, the normalized upper limit is at most $\pi(1+\varepsilon)\beta_2/\beta_1^2$. Let $\varepsilon\downarrow0$ and then $\zeta\downarrow0$. Both $\beta_j$ tend to one. The lower bound from \eqref{kernel} is $\pi$, proving Theorem~\ref{typical}.
+
+\section{A wall of rational direction}
+
+The almost everywhere argument for \eqref{metric} gives no guarantee at a specified exceptional shape. Suppose one wall is parallel to a lattice vector. One transverse family of frequencies is then fully visible, even though the sine in \eqref{poly} vanishes on it. Its effect can be quantified.
+
+\begin{theorem}\label{resonance}
+Fix a planar lattice without an orthogonal basis. Suppose one wall displacement is $d_i=\lambda v$ with $v$ a primitive lattice vector and $\lambda$ badly approximable, in the sense that
+\begin{equation}
+ \dist(j\lambda,\Z)\ge c/|j|\qquad(0\ne j\in\Z)\label{bad}
+\end{equation}
+for some $c>0$. Then $\displaystyle\lim_{t\downarrow0}\mathcal C_\La(t)=5\pi/4$.
+\end{theorem}
+
+For example, take $\alpha=(1/\sqrt2,1/\sqrt2)$ in \eqref{shape}. Then $d_3=(1-1/\sqrt2)(-1,-1)$ and the angle between the equal-length basis vectors has cosine $\sqrt2-1$. Any quadratic irrational $\lambda$ satisfies \eqref{bad}. Evaluate its integral quadratic polynomial at the closest rational $p/j$ of that denominator. Its nonzero absolute value is at least $1/j^2$. Now use the mean value theorem on a bounded interval.
+
+The direction alone does not determine the limit. In the regular hexagon $d_3=(-1,-1)/3$, and Theorem~\ref{finite} gives $3\pi/2$.
+
+\subsection{Concentration of a minimizing law}
+
+Relabel so $i=3$. Use a unimodular change sending $v$ to the second axis. In torus coordinates $(z,y)$ with integer frequencies $k=(m,l)$ (here $m$ is a coordinate) we have $2g=(0,\lambda)$ modulo the lattice, $k\cdot d_3=\lambda l$, and $k\cdot d_1,k\cdot d_2$ have nonzero slopes in $m$.
+
+For $l\ne0$, \eqref{poly} and negative definiteness imply
+$|\widehat\sigma(k)|\ge c_\La|\sin(2\pi k\cdot g)|/|l|$.
+Indeed $D_3=\lambda l$ and $|D_1D_2|\le C|k|^2$, while $l\lambda$ is nonintegral for $l\ne0$. For $l=0,m\ne0$, $|\widehat\sigma(k)|$ is a fixed positive constant. By the energy identity in \eqref{bound} and Cauchy--Schwarz, for smooth functions $F$ and $B$,
+\begin{align}
+ \left|\int F\,d(\mu-\tau_{2g}\mu)\right|&\le C\sqrt{\mathcal E(\mu)}\,
+             \norm{\partial_y\nabla F}_2,\nonumber\\
+ \left|\int B(z)\,d\mu-\int_0^1 B(z)\,dz\right|&\le C\sqrt{\mathcal E(\mu)}\,
+             \norm{B'}_2.\label{weak}
+\end{align}
+Here $\tau$ denotes translation. The first line uses $|1-e^{4\pi i k\cdot g}|=2|\sin(2\pi k\cdot g)|$. The second uses only the transverse frequencies.
+
+Take a minimizing $\mu$ in \eqref{energy}. Mixing Haar probability with mass $\delta/M$ at zero gives $\mathcal E(\mu)\le\delta^2/M$. Set
+\[
+ w=\delta^{2/5},\quad N=\lfloor\delta^{-1/5}\rfloor,\quad b=c_0/N .
+\]
+With $c_0$ small enough, the $N$ shifts by $j(2g)$ for $0\le j<N$ are separated on the $y$-circle by at least $8b$, by \eqref{bad}.
+
+Take a smooth cutoff between zero and one at an arbitrary center. It equals one on a rectangle with half-width $w$ and half-height $b$, and vanishes outside twice that rectangle. Put $F_j(x)=F(x+2jg)$ for the cutoff $F$, and write $a_j=\int F_j d\mu$. Their supports are disjoint. Bound their sum by a smooth cutoff in $z$ only and apply the second half of \eqref{weak}. This yields $\sum a_j\le C(w+\delta/\sqrt w)$.
+
+Since $w\le b$, a scaled product cutoff has $\norm{\partial_y\nabla F}_2\le C/\sqrt{wb}$. Take the signed sum of $F_j$ matching the signs of $a_j-a_{j+1}$. Apply the first half of \eqref{weak} once, using disjoint supports, to obtain
+\[
+ \sum_{j=0}^{N-2}|a_j-a_{j+1}|\le C\delta\sqrt{N/(wb)} .
+\]
+Bound $a_0$ by the average plus total variation. We obtain uniformly in the center
+\begin{equation}
+ \sup_x\mu(B(x,\delta^{2/5}))\le C\delta^{3/5}. \label{mass}
+\end{equation}
+A fixed factor in the radius is absorbed by a finite covering.
+
+In fact the two main terms in this estimate are $w/N$ and $\delta\sqrt{N/(wb)}$, each of order $\delta^{3/5}$. The signed sum retains a square root of the number of translates because the derivatives have disjoint supports.
+
+\subsection{A shorter effective range of frequencies}
+
+Fix a small $\epsilon>0$. Use $R=\delta^{-2/5-\epsilon}$ and $U=\delta^{-1/2-\epsilon}$. Smooth the law $\mu$ with the nonnegative kernel of \eqref{kernel} at cutoff $U$, denoting the result by $\mu_U$. This preserves the bound \eqref{mass} by averaging, does not increase energy and gives
+\[
+ \delta\le-\int(\phi-M)d\mu_U+O(U^{-2}).
+\]
+Take a smooth cutoff $\chi_0$ equal to one on the unit ball and zero outside radius two. Choose a smooth angular cutoff $\Theta$ equal to zero within angle $\epsilon$ of the three lines $k\cdot d_i=0$, and one beyond angle $2\epsilon$. Both range from zero to one. Split the tested function using the multiplier $(1-\chi_0(k/R))\Theta(k)$ and its complement.
+
+\textbf{High frequencies away from the lines.} By \eqref{wall} and \eqref{poly}, the coefficients of $\phi$ there are $\sin(2\pi k\cdot g)$ times a smooth homogeneous symbol of degree $-3$. A dyadic piece at scale $s\ge R$ has an inverse transform before the sine factor bounded by $C_{\epsilon,L}s^{-1}(1+s|x|)^{-L}$, by integration by parts. Periodizing and summing gives an absolute bound
+\[
+ C_{\epsilon,L}R^{-1}\sum_\pm(1+R\,\dist(x\pm g,\La))^{-L}.
+\]
+Using \eqref{mass} on balls of radius $1/R$ and a covering of successive annuli, integration against $\mu_U$ costs $O_\epsilon(\delta^{3/5}/R)=o(\delta)$ for $L>3$.
+
+\textbf{Remaining frequencies.} They lie in the disk of radius $2R$ or in narrow sectors inside the disk of radius $U$. The corresponding weight $H$ is at most
+\[
+ (2A/\pi)\log R+O_\La(\epsilon\log U)+O_{\La,\epsilon}(1).
+\]
+Indeed a sector up to radius $s$ contains $O_\La(\epsilon s^2+s+1)$ lattice frequencies by covering with fundamental parallelograms. Apply partial summation. By Cauchy--Schwarz the remaining integral is at most the square root of this weight times $\sqrt{\mathcal E(\mu)}$. Let $\delta$ and then $\epsilon$ tend to zero. It follows that
+\begin{equation}
+ \liminf_{t\downarrow0}\mathcal C_\La(t)\ge\pi/(2\cdot 2/5)=5\pi/4 .\label{sharp}
+\end{equation}
+
+The mass estimate therefore reduces the exponent of the effective cutoff from $1/2$ to $2/5$. To reach the lower bound we construct a density using essentially all frequencies up to the latter cutoff.
+
+\subsection{A sum over scales}
+
+Keep $W_s,a,\chi,b,\zeta,p_R,H_j$ from the proof of Theorem~\ref{typical}. The equidistribution calculation applies since $2g$ has infinite order. We will construct a real trigonometric polynomial $L$ with
+\begin{equation}
+ \begin{gathered}
+ \int L=0,\quad L(x)\ge|p_R(x)|-C R^{5/2}\log R,\\
+ \mathcal E(L)=O(1),\qquad \widehat L(k)=0\quad (|k|>CR).
+ \end{gathered}\label{background}
+\end{equation}
+Take $R=2^{4n}$ and dyadic $r$ from $r_0=R^{3/4}$ to $R$. Put
+\[
+ J=J_r=R^{3/2}/r,\qquad
+ L_r(x)=C_0 R\sum_{j\in\Z} a(j/J_r)(W_r-W_{r/2})(x-jg).
+\]
+Here $1\le J\le r$. The original Euclidean kernel has finite moment of order $3/4$, so its Fourier transform is H\"older of order $3/4$ by $|e^{iu}-1|\le C|u|^{3/4}$.
+
+At fixed $j$, summing the scales gives nonnegative coefficients for intermediate $W_r$, since $a(j/J_r)\ge a(j/J_{2r})$. The top scale dominates $|p_R|$ by \eqref{pulse} with $C_0$ large. Only the bottom negative term remains, of size $O(R r_0^2)$ as shown below.
+
+\subsection{Removing the three normal directions}
+Let $B_{i,J}$ average translations by $s d_i$ for uniform $s\in[-1/(2J),1/(2J)]$. Define
+\[
+ \widetilde L_r=(I-B_{1,J})(I-B_{2,J})(I-B_{3,J})L_r,\qquad
+ L=\sum_r\widetilde L_r .
+\]
+These terms are real, bandlimited and have zero mean. By \eqref{bad}, in any block of $J$ consecutive labels the points $jg$ are separated by at least $c'/J$, using the separation of their doubles. The maximum weights $a(j/J)$ on successive blocks are summable uniformly.
+
+In one block, $O(1)$ points are within distance $O(1/J)$ of $x$. The $k$-th annulus of width $1/J$ contains $O(k+1)$ points by packing. Since $J\le r$, summing the translates of $W_r$ costs $O(r^2)$, also for $W_{r/2}$ up to a fixed factor. This proves the bottom bound $O(R^{5/2})$. After a line average each near point contributes $O(Jr)$ by integrating the cubic decay along the segment. For annuli beyond a fixed multiple of the averaging length, summing $C(k+1)r^2(1+rk/J)^{-3}$ gives $O(J^3/r)=O(Jr)$. Consequently
+\[
+ \norm{B_{i,J}L_r}_\infty\le C R r J=C R^{5/2}.
+\]
+Further averages preserve this bound. Expanding the three factors costs at most $O(R^{5/2}\log R)$ over all scales, proving the pointwise part of \eqref{background}.
+
+\subsection{Energy of the correction}
+
+Put $D_i=k\cdot d_i$ and $\vartheta_l=\dist(l\lambda,\Z)$. The multiplier of $I-B_{i,J}$ is $1-\sin(\pi D_i/J)/(\pi D_i/J)$, defined by continuity at zero, with modulus at most $C\min(1,|D_i|/J)$. At $l=0$ the third multiplier vanishes. Otherwise, multiply each of the three terms of the wall integral by its corresponding difference. Since $|\sin(2\pi k\cdot g)|=|\sin(\pi l\lambda)|$,
+\[
+ |\widehat\sigma(k)|\prod_i|1-\widehat B_{i,J}(k)|
+ \le C\vartheta_l\sum_i(J+|D_i|)^{-1}.
+\]
+By the difference estimate following \eqref{orbit} and the H\"older bound, on a dyadic shell $s\le|k|<2s$, $1\le s\le Cr$,
+\[
+ |\widehat L_r(k)|\le C_q R J(s/r)^{3/4}(1+J\vartheta_l)^{-q},
+\]
+because $\vartheta_l\le2\dist(k\cdot g,\Z)$. Absorbing $J\vartheta_l$ into the rapid decay and squaring gives, for any sufficiently large fixed $q$,
+\begin{equation}
+ \mathcal E(\widetilde L_r)\le
+ C_q R^2\sum_{s\le Cr}
+ \frac{(s/r)^{3/2}}{s^2}
+ \sum_{\substack{|m|,|l|\le2s\\ l\ne0}}
+ (1+J\vartheta_l)^{-q}\sum_i(J+|D_i|)^{-2}. \label{dyadic}
+\end{equation}
+The outer sum is dyadic. The phases $l\lambda$ for $0<|l|\le2s$ are separated from each other and from zero by at least $c''/s$ on the circle by \eqref{bad}. Therefore
+\[
+ \sum_{0<|l|\le2s}(1+J\vartheta_l)^{-q}
+ \le C\sum_{h\ge1}(1+c''Jh/s)^{-q}\le C's/J .
+\]
+For $i=1,2$, sum $(J+|D_i|)^{-2}$ in $m$ first, using the nonzero slopes to get $O(1/J)$. The bound follows by comparing the sum to the integral of $(J+|x|)^{-2}$ plus its maximum. For $D_3=\lambda l$, the preceding estimate inside $|l|\le J$ and on dyadic shells beyond gives
+$\sum_{l\ne0}(1+J\vartheta_l)^{-q}(J+|\lambda l|)^{-2}=O(J^{-2})$.
+Thus the inner sum of \eqref{dyadic} is $O(s/J^2)$. Since $\sum_{s\le Cr}s^{1/2}=O(r^{1/2})$ over dyadic scales, it follows that
+\[
+ \mathcal E(\widetilde L_r)\le C R^2/(rJ_r^2)=C r/R .
+\]
+Summing square roots over dyadic $r$ gives \eqref{background}.
+
+Choose $R=2^{4n}$ within a factor 16 of $\delta^{-2/5}/\log(M/\delta)$. In \eqref{density}, $|\int\phi L|=O(\sqrt{\log R})$ by bandlimiting. Thus $f\ge1-O(\delta R^{5/2})>0$, with cost $M-\delta$. Its energy is at most
+\[
+ \delta^2\,\frac{(\sqrt{H_2}+O(1))^2}{(H_1+O(\sqrt{\log R}))^2}.
+\]
+Now $\log R/\log(M/\delta)\to2/5$. Let $\zeta\downarrow0$ to obtain $5\pi/4$ as an upper limit, matching \eqref{sharp}.
+
+\section{Failure of convergence}
+\begin{theorem}\label{category}
+In the open shape chart \eqref{shape} there is a dense $G_\delta$ set on which
+\[
+ \liminf_{t\downarrow0}\mathcal C_\La(t)=\pi,\qquad
+ \limsup_{t\downarrow0}\mathcal C_\La(t)\ge5\pi/4 .
+\]
+For each such fixed shape every value in $[\pi,5\pi/4]$ is a cluster point.
+\end{theorem}
+
+\subsection{Continuity at a fixed budget fraction}
+Use common basis coordinates on the standard torus. Near an invertible basis the functions $\phi$ converge uniformly as the bases converge, since only finitely many integer candidates need be compared on a fixed fundamental domain. Thus $M$ varies continuously. In physical coordinates the periodic error fields converge pointwise away from ties in the limit cell tiling. They stay bounded and hence converge in $L^2$. Averaging against any torus probability increases none of the $L^2$ differences. At a fixed basis the averaged field depends continuously on the law in the weak topology as proved for \eqref{game}.
+
+Given converging shapes and fixed $0<t<1$, take minimizing laws in \eqref{energy}. A subsequence along a lower limit converges weakly to a feasible law, which proves lower semicontinuity. Conversely mix a minimizing law at the limit shape with an arbitrarily small positive mass at zero. The budget $(1-t)M$ is positive, so the mixture is strictly feasible and remains feasible in a neighborhood. Let the mixing fraction tend to zero. This proves upper semicontinuity. The same argument gives continuity in $t$ for a fixed shape.
+
+\subsection{Two dense sets}
+Theorem~\ref{typical} holds on a dense set by full measure. Theorem~\ref{resonance} also applies on a dense set. Indeed rays of primitive integer direction from $h_3$ are dense in angle, and along each ray quadratic irrational parameters are dense. The converse construction after \eqref{shape} realizes each admissible parameter.
+
+For integers $j,N\ge2$, each of the following sets of shapes is open and dense,
+\[
+ \bigcup_{n\ge N}\{\mathcal C_\La(1/n)<\pi+1/j\},\qquad
+ \bigcup_{n\ge N}\{\mathcal C_\La(1/n)>5\pi/4-1/j\}.
+\]
+Intersect over all $j,N$ and apply the Baire category theorem. The universal planar lower limit from \eqref{kernel} is at least $\pi$, giving the two assertions on limits. Continuity for positive $t$ gives the cluster interval.
+
+This dense $G_\delta$ has measure zero by Theorem~\ref{typical}. Every shape in it has infinite order by Theorem~\ref{finite} and therefore also has upper limit at most $3\pi/2$. The endpoint behavior cannot be read from a continuous function of the lattice shape alone.
+
+\section{Explicit enclosures for the triangular lattice}
+
+Set the nearest-neighbor distance to one and take a sixty-degree basis. Then $A=\sqrt3/2$ and $M=5/36$. For the latter value split the regular hexagon into six triangles with common apex zero. A uniform point on a triangle spanned by consecutive vertices $p,q$ has mean squared length $(\norm p^2+\norm q^2+p\cdot q)/6$, by integration on the unit simplex. Here both squared lengths are $1/3$ and $p\cdot q=1/6$.
+For $k=(u,v)$ put $D=u^2-uv+v^2$, $a=2v-u$, $b=2u-v$, $c=u+v$. By \eqref{poly}, for $3\nmid c$,
+\[
+ \norm k^2=4D/3,\qquad
+ \widehat\sigma(k)=\frac{6}{\pi}\sin(2\pi c/3)\frac{D}{abc}.
+\]
+For $3\mid c$ the only visible nonzero modes have $abc=0$. Table~\ref{enclosures} gives two-sided inequalities at six budgets. The density bound is uniform on the torus. In this section $d=1/\delta$ denotes the reciprocal budget gap.
+
+\begin{table}[ht]
+\centering
+\caption{Enclosures $L\le 10^{21}G(1/d)\le U$ and a lower bound $q$ on the trial density.}\label{enclosures}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & $n$ & $L$ & $U$ & $q$ \\
+\midrule
+10000 & 24 & 2981359339584 & 7931223490763 & 0.5362\\
+40000 & 48 & 172262841451 & 413035414071 & 0.5994\\
+160000 & 96 & 10017047581 & 22114953355 & 0.6525\\
+640000 & 192 & 585322410 & 1208646610 & 0.6953\\
+2560000 & 384 & 34347071 & 67105513 & 0.7296\\
+10240000 & 768 & 2023071 & 3772532 & 0.7575\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Upper bound and positivity}
+In \eqref{window} choose $k_0=(3,0)$ for the second difference and put
+\[
+ w_k=\mathbf 1_{\{3\nmid c\}}(1-u^2/n^2)_+^2(1-v^2/n^2)_+^2.
+\]
+Then $a_k=\widehat p_R(k)$ on the support equals $2\pi/(3\sqrt3)$ times the rational number $w_k abc/D$ with sign factor $+1$ at $c\equiv1\bmod 3$ and $-1$ at $c\equiv2\bmod3$. Use zero off the support. For these finite sums \eqref{envelope} gives
+\[
+ f_R\ge 1-\delta\sqrt{S_0S_2}/H_1,\qquad G(\delta)\le\delta^2H_2/H_1^2
+\]
+whenever the first bound is nonnegative. Compute the rational part of each second difference before taking absolute values, including shifts just outside the square. Round both absolute sums upward term by term in units of $10^{-16}$. For $H_j=(3/(4\pi^2))\sum w_k^j/D$ round the rational summands down for $j=1$ and up for $j=2$.
+
+\subsection{Lower bound}
+Use $m=\lfloor\sqrt{12d}\rfloor+1$ as kernel parameter in this subsection.
+
+Take independent kernels proportional to $(\sin(m\pi x)/\sin(\pi x))^4$ on the two basis coordinates. The zero Fourier coefficient before normalization is $m(2m^2+1)/3$ and the adjacent coefficient is less by $m$. Thus $\E x^2\le\E\sin^2(\pi x)/4=3/[8(2m^2+1)]$ on $[-1/2,1/2]$. The total second moment is at most twice this by symmetry. All frequencies satisfy $\max(|u|,|v|,|u-v|)\le4m$.
+
+Indeed the coefficients of the squared sine ratio are $(m-|j|)_+$, and their convolution gives the coefficients of its square. The two coordinates have zero cross moment. Thus \eqref{kernel} gives
+\[
+ G(\delta)\ge\frac{(\delta-3/[4(2m^2+1)])^2}{H_{\rm hex}},
+\]
+where $H_{\rm hex}$ is the weight of the visible frequencies in the stated hexagon. The numerator before squaring is positive for our choice of $m$.
+
+The sixfold symmetry of the lattice preserves the visibility test.
+
+On the shell $\max(|u|,|v|,|u-v|)=n$ one sixth of the points are $(n,j)$ for $0\le j<n$. Retain a point when $3\nmid n+j$ or $2j=n$. Its full shell contribution to $H$ is $18/(4\pi^2 n^2)$ times the retained sum of $f(j/n)=1/(1-j/n+(j/n)^2)$. Sum directly through shell $\min(1536,4m)$. For larger shells the retained sum is at most $2nI/3+8$, where $I=\int_0^1 f=2\pi/(3\sqrt3)$. Indeed $f$ has variation $2/3$ and maximum $4/3$. The full left sum is at most $nI+2/3$. The sum of the removed residue class before restoring the normal point is at least $nI/3-4$ by the same variation estimate and the omitted initial interval.
+
+In detail, for the deleted residue class take intervals of mesh $3/n$ starting at its first point, truncating the final interval at $1$. The integral missed at the start is at most $(2/n)(4/3)$, and the quadrature error on the rest is at most $(3/n)(2/3)$. Counting the final sample with full weight can only increase the sum. Restoring the possible normal point adds at most $4/3$. This proves the stated bound with room to spare.
+
+To reproduce the arithmetic, sum $1/(n^2-nj+j^2)$ over retained points in one sixth through $K=\min(1536,4m)$, rounding each term upward in units of $10^{-16}$. Add
+\[
+ \frac{2I}{3}\sum_{n=K+1}^{4m}\frac1n+\frac8K
+\]
+if $4m>K$, rounding each harmonic summand upward as well. The last term uses $\sum_{n>K}n^{-2}\le1/K$. Multiply by $9/(2\pi^2)$ for an upper bound on $H_{\rm hex}$. Integer square roots and the alternating series in $\pi=16\arctan(1/5)-4\arctan(1/239)$ enclose all remaining constants. The enclosures quantify finite gains independently of the limiting arguments.
+
+\begin{thebibliography}{9}
+\bibitem{diaz} R. Diaz, Q.-N. Le and S. Robins,
+\emph{Fourier transforms of polytopes, solid angle sums, and discrete volume},
+\href{https://arxiv.org/abs/1602.08593}{arXiv:1602.08593}, 2016.
+\bibitem{df} D. Dolgopyat and B. Fayad, \emph{Limit theorems for toral translations},
+\href{https://arxiv.org/abs/2006.11748}{arXiv:2006.11748}, 2020.
+\bibitem{gray} R. M. Gray and D. L. Neuhoff,
+\href{https://doi.org/10.1109/18.720541}{\emph{Quantization}},
+IEEE Trans. Inform. Theory \textbf{44} (1998), 2325--2383.
+\bibitem{robins} S. Robins,
+\emph{A friendly introduction to Fourier analysis on polytopes},
+\href{https://arxiv.org/abs/2104.06407}{arXiv:2104.06407}, 2021.
+\bibitem{zamir} R. Zamir and M. Feder,
+\href{https://doi.org/10.1109/18.508838}{\emph{On lattice quantization noise}},
+IEEE Trans. Inform. Theory \textbf{42} (1996), 1152--1159.
+\end{thebibliography}
+\end{document}

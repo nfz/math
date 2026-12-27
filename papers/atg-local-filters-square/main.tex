@@ -1,0 +1,787 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Local filters at the square in arithmetic tensor geometry},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Local filters at the ATG square]%
+  {Local filters at the square in arithmetic tensor geometry}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\cube}{\{0,1\}}
+\newcommand{\fnorm}[1]{\lVert #1\rVert_F}
+\begin{document}
+\begin{abstract}
+Two binary labels cross a square. We ask how many direct copies of a
+perturbed tensor suffice to recover the crossing by restricted local
+maps. For diagonal maps with a fixed period and fixed relative Frobenius
+tolerance, a divisibility test distinguishes logarithmic from linear
+cost in selector bits. At perturbation \(2\), period \(48\) and tolerance \(1\%\), changing
+the retained grid from six to seven binary fractional places changes the
+cost from linear to \(5\log_2 n+O(1)\). For perturbation \(2^a\), period
+\(2^{cn}\) and maximum entry error \(1/2^{cn}\), we determine the cost
+up to a bounded additive term under separate magnitude and denominator
+bounds. With dyadic maps of height \(O(n)\) the limiting rate is binary entropy at
+\(\min(c/(2a),1/2)\). The same rate holds when the local maps mix words
+within Hamming distance \(o(n)\). For \(a=c=1\), a positive rate persists
+through radius \(3n/40\).
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Local filters at the ATG square}
+
+\section{The square and the cost of a selector}
+
+Place four terminals at \((-1,0),(0,-1),(1,0),(0,1)\), in that order.
+Write \(e_{xyzt}=e_x\otimes e_y\otimes e_z\otimes e_t\) in the binary
+coordinate bases. For an integer \(w\ge2\) consider
+\begin{equation}\label{eq:square}
+ X=\sum_{x,y\in\cube}e_{xyxy},
+ \qquad W_w=X+w(e_{0110}+e_{1001}).
+\end{equation}
+In \(X\) each antipodal pair carries its own label. In \(W_w\) two
+unequal labels can also emerge on the opposite sides in reverse order.
+The coefficient of each such exchange is \(w\).
+
+In arithmetic tensor geometry (ATG), the supply at \(w=2\) has a geometric description. Add the two products
+of opposite edge pairs in \cite[Remark 7.14]{Eto}. Their coefficient
+at \((a,b,c,d)\) is
+\([a=b][c=d]+[a=d][b=c]\), where brackets denote indicators.
+The change of coordinates
+\((x,y,z,t)=(a,1-b,1-c,d)\) gives \eqref{eq:square} by substitution.
+We fix these bases throughout. The square test in
+\cite[Problem 7.13]{Eto} concerns the values assigned to tensors by
+geometric functionals. Here we measure the multiplicity needed to
+perform a specified local operation. Our lower bounds apply only to
+the stated classes of maps.
+
+At power \(n\ge1\), all four indices range over \(\cube^n\).
+Use \(K\ge1\) direct copies of \(W_w^{\otimes n}\), sum their images
+under local maps, and call the result \(P\). A common index with \(K\)
+values selects a summand. We charge \(\bits(K)=\lceil\log_2 K\rceil\)
+extra bits. This count excludes the supply and the cost of evaluating
+the maps. All logarithms below are binary.
+
+\subsection{Diagonal maps and the support}
+With diagonal maps on each copy we have the entrywise product
+\begin{equation}\label{eq:mask}
+ P=W_w^{\otimes n}\odot A,\qquad
+ A(x,y,z,t)=\sum_{i=1}^K f_i(x)g_i(y)h_i(z)\ell_i(t).
+\end{equation}
+The local coefficients may be complex. The conditions on \(P\) below
+apply after summation. In particular, cancellation between summands is
+allowed.
+
+The support of the supply is given by \(x+y=z+t\), with coordinatewise
+integer addition. Fixing this ternary sum \(s\) defines a matrix, called
+a fiber. Its rows are indexed by \(x\) with \(y=s-x\) binary, and its
+columns by \(z\) with \(t=s-z\) binary. If \(s\) has \(j\) ones the
+free positions form a \(j\)-cube. On this cube the target, supply and
+retained tensor have entries
+\[
+ [x=z],\qquad w^{d(x,z)},\qquad w^{d(x,z)}A_s(x,z),
+\]
+respectively, where \(d\) is Hamming distance and \(A_s\) is the
+restriction of \(A\). Each summand in \eqref{eq:mask} separates into
+a row and a column factor. Thus \(\rk A_s\le K\). There are \(4^n\)
+diagonal entries across the fibers, one for every pair \(x,y\).
+For a uniformly sampled diagonal entry, the number \(J\) of free
+positions has distribution \(\operatorname{Bin}(n,1/2)\), since a
+position is free exactly when \(x\) and \(y\) differ.
+
+The filter \([x=z]\) is a sum of \(2^n\) products, one per common word.
+It gives \(P=X^{\otimes n}\) exactly. Conversely, exact equality forces
+\(A_s=I\) on the full fiber \(s=(1,\ldots,1)\), so \(n\) bits are
+necessary. We next allow two errors simultaneously.
+
+\section{A threshold at a fixed period}
+
+Fix integers \(H\ge1\), \(M\ge2\) and a tolerance \(0\le\eps<1\).
+The number \(b_n\) is the least selector cost in \eqref{eq:mask}
+subject to
+\begin{equation}\label{eq:fixed}
+ X^{\otimes n}=P+F+E,\qquad
+ HP\in\Z,\quad F\in M\Z,\quad \fnorm E\le\eps\,2^n .
+\end{equation}
+Membership of an array in a lattice is entrywise. Here
+\(\fnorm{X^{\otimes n}}=2^n\). The term \(F\) may be arbitrarily large.
+
+An economical filter would give each diagonal entry the same value
+\(\alpha\) near one and allow that value off the diagonal wherever
+\(w^d\alpha\) is a multiple of \(M\). To test this possibility put
+\[
+ B=HM,\quad B_d=\frac{B}{\gcd(B,w^d)},\quad
+ \delta_d=\dist\bigl(1,(B_d/H)\Z\bigr),\quad
+ D=\min\{d\ge1:\delta_d\le\eps\},
+\]
+with \(D=\infty\) for an empty set. Indeed \(H\alpha\in\Z\) and
+\(w^d\alpha\in M\Z\) together are equivalent to \(H\alpha\in B_d\Z\).
+We have \(\delta_0=1\). The iteration
+\(B_{d+1}=B_d/\gcd(B_d,w)\) follows by comparing prime exponents.
+It stabilizes at \(B_\infty\) coprime to \(w\). In particular the test
+for \(D\) terminates.
+
+\begin{theorem}\label{thm:fixed}
+For fixed \(w,M,H,\eps\), if \(D<\infty\) then
+\[
+ b_n=\lfloor(D-1)/2\rfloor\log n+O(1).
+\]
+If \(D=\infty\), then \(n/2-O(\sqrt n)\le b_n\le n\). In this case
+\(\eps=0\) implies \(b_n=n\).
+\end{theorem}
+
+\subsection{Two families on the cube}
+Write \(V(j,q)=\sum_{i=0}^{q}\binom ji\) with out-of-range binomials
+zero. For finite \(D\) put \(q=\lfloor(D-1)/2\rfloor\).
+In a \(j\)-cube with \(j\ge1\), define the size
+\begin{equation}\label{eq:size}
+ L(j,D)=
+ \begin{cases}
+ V(j,q) & D=2q+1,\\
+ 2V(j-1,q) & D=2q+2,\\
+ 2^j & D=\infty .
+ \end{cases}
+\end{equation}
+There is a set of this size with pairwise distances strictly less
+than \(D\). Take a ball of radius \(q\) for odd \(D\), leave one
+position free and use such a ball in the remaining positions for even
+\(D\), and take the entire cube for \(D=\infty\). These sets will
+give the lower bounds.
+
+For the upper bound with finite \(D\), take \(\alpha\in(B_D/H)\Z\)
+with \(|1-\alpha|\le\eps\). At \(D=1\) use \(A=\alpha\). Otherwise set
+\begin{equation}\label{eq:parity}
+ A(x,y,z,t)=\alpha p_q(d(x,z)),\qquad
+ p_q(d)=\frac{1+(-1)^d}{2}
+              \prod_{i=1}^q\left(1-\frac{d}{2i}\right).
+\end{equation}
+Before scaling, the value at zero is one. At positive even distance
+\(2h\) the value is \((-1)^q\binom{h-1}{q}\). Thus \(p_q\) is
+integer-valued and vanishes at all distances \(1,\ldots,D-1\).
+Any other off-diagonal value becomes a multiple of \(M\) after
+multiplication by \(\alpha w^d\). Taking \(F=-P\) off the diagonal
+and zero on it leaves the required error on the diagonal alone.
+
+For \(S\subseteq\{1,\ldots,n\}\) put
+\(\chi_S(x)=\prod_{i\in S}(-1)^{x_i}\). Each summand of the distance
+is \((1-\chi_{\{i\}}(x)\chi_{\{i\}}(z))/2\). Expanding the polynomial
+part of \eqref{eq:parity} uses only products
+\(\chi_S(x)\chi_S(z)\) with \(|S|\le q\), since squares of signs
+cancel. The parity factor adds at most their complements. Consequently
+\begin{equation}\label{eq:upper}
+ K\le \min\{2^n,2V(n,q)\}\le 2L(n,D)
+\end{equation}
+is achievable. The last inequality uses Pascal's identity for even \(D\).
+
+\subsection{A local determinant test}
+Set \(B_*=B_{D-1}\) for finite \(D\) and \(B_*=B_\infty\) otherwise.
+Then \(\delta_*=\dist(1,(B_*/H)\Z)>\eps\).
+Write \(v_p\) for the exponent of the prime \(p\) in a nonzero rational,
+with \(v_p(0)=+\infty\). All the \(A_s\) are rational because their
+entries are obtained by dividing the gridded \(P\) by powers of \(w\).
+
+\begin{lemma}\label{lem:minor}
+In one fiber take a set of indices with pairwise distances less than
+\(D\). Suppose both off-diagonal errors \(E_{il},E_{li}\) vanish for
+each distinct pair. If some prime \(p\mid B_*\) satisfies
+\(v_p(H(A_s)_{ii})<v_p(B_*)\) at every selected index, then \(K\)
+is at least the size of the set.
+\end{lemma}
+\begin{proof}
+At distance \(d>0\) in this submatrix the entry of \(HA_s\)
+belongs to \((B/w^d)\Z\). Since
+\[
+ \max\{0,v_p(B)-d\,v_p(w)\}=v_p(B_d)\ge v_p(B_*)>0,
+\]
+its valuation exceeds that of the diagonal in the same row.
+Divide each row by its diagonal. All resulting entries have denominators
+prime to \(p\), and reduction modulo \(p\) gives the identity. Hence
+the rational determinant is nonzero. The rank bound on \(A_s\) proves
+the assertion.
+\end{proof}
+
+When \(\eps=0\), \(B_*\nmid H\), since \(\delta_*>0\). Choose a prime
+with \(v_p(H)<v_p(B_*)\). Each diagonal of \(HA_s\) equals \(H\)
+modulo \(B\), hence has valuation \(v_p(H)\). On the full fiber
+Lemma~\ref{lem:minor} gives \(K\ge L(n,D)\).
+
+\subsection{Positive tolerance}
+The error may concentrate on a particular fiber. We first select
+many diagonal entries across fibers, then make a translation inside
+a single fiber.
+
+\begin{proposition}\label{prop:density}
+Let \(1\le j_0\le n\), \(\pi=\Pr(J\ge j_0)\), and
+\(\eta=(\eps/\delta_*)^2<\pi\). If \(\omega\) is the number of distinct
+prime divisors of \(B_*\), then
+\begin{equation}\label{eq:density}
+ K\ \ge\ L(j_0,D)\,
+ \frac{(\pi-\eta)^2}{\omega\,\pi(\pi+2H^2\eps^2)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Among the \(\pi4^n\) diagonal indices in the eligible fibers retain
+those with \(|E_{ii}|<\delta_*\). At most \(\eta4^n\) indices are
+lost by \eqref{eq:fixed}. At a retained index,
+\(B_*\nmid H(A_s)_{ii}\), for otherwise \(1-E_{ii}\) would belong to
+\((B_*/H)\Z\). In particular that diagonal is nonzero. Also \(B_*>1\)
+by \(\delta_*>0\).
+
+Within each fiber join two retained vertices if either directed
+off-diagonal error between them is nonzero. Each such error costs at
+least \(1/H^2\) in squared norm because \(HE\) is integral. The disjoint
+union has \(v\ge(\pi-\eta)4^n\) vertices and \(e\le H^2\eps^2 4^n\)
+edges. A random ordering selects an independent set by keeping the
+vertices first among their neighbors and themselves. The expected
+size is \(\sum_i(1+\deg i)^{-1}\ge v^2/(v+2e)\) by Cauchy--Schwarz.
+
+In an independent set at least this large assign each vertex a prime
+witnessing the failure of divisibility by \(B_*\). Keep the largest
+prime class, losing a factor at most \(\omega\). Dividing the resulting
+count by \(\pi4^n\) and using \(v\le\pi4^n\) gives at least the fraction
+in \eqref{eq:density}. Some eligible fiber therefore attains this
+density. Embed the set of \eqref{eq:size} on \(j_0\) free positions
+of that fiber. Under a uniform translation by bitwise addition modulo
+two, each point is uniform on the whole fiber. Some translate meets
+the prime class in at least the right side of \eqref{eq:density} points.
+Lemma~\ref{lem:minor} applies to this intersection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+For large \(n\) put \(j_0=\lfloor n/2-C\sqrt n\rfloor\). The variance
+of \(J\) is \(n/4\), so \(\pi\ge1-1/(4C^2)\). Choose \(C\) to make
+this greater than \(\eta\) by a fixed positive amount. The fraction in
+\eqref{eq:density} is then bounded below by a positive constant. For
+finite \(D\), \(L(j_0,D)\) has order \(n^q\), matching \eqref{eq:upper}
+up to constants. For infinite \(D\) it is \(2^{j_0}\), and the exact
+filter supplies the upper bound. The zero-tolerance determinant test
+gives the asserted equality.
+\end{proof}
+
+\begin{example}[Removing the grid]\label{ex:nogrid}
+With \(\eps>0\), dropping the condition on \(HP\) while allowing
+unbounded coefficients permits \(K=1\) for every \(M\). Number the
+words injectively by integers \(i(x)\). Choose a positive integer \(p\)
+so large that \(w^nM^{-p}\le\eps\,2^{-n}\), and take the single product
+\(A=M^{p i(x)}M^{-p i(z)}\). The diagonal is exact. On the support,
+entries with \(i(x)>i(z)\) are multiples of \(M\) and can be canceled
+by \(F\). Each remaining off-diagonal entry is at most \(\eps\,2^{-n}\).
+Even counting all \(16^n\) tensor positions gives the required norm.
+\end{example}
+
+\section{What changes between periods 16 and 48}
+
+\subsection{A distance-three test}
+Number positions \(0,\ldots,n-1\) and use the tag
+\[
+ T(x)=\left(\sum_i x_i\bmod 2,\ \bigoplus_{i:x_i=1} i\right),
+\]
+where the second coordinate is the bitwise exclusive-or of the binary
+indices. This parity check is a shortened extended Hamming construction
+\cite{Hamming}. Distances one and three change parity, and distance
+two changes the second component. There are at most
+\(2^{1+\lceil\log n\rceil}\) tags. Equality of tags is a sum of one
+product of indicators per tag.
+
+\begin{corollary}\label{cor:tag}
+For \(w=2,M=16,\eps=0\) and every \(H\ge1\), the optimum is
+\(b_n=\lceil\log(2n)\rceil\).
+\end{corollary}
+\begin{proof}
+The only exact diagonal coefficient in the threshold test is one, so
+\(D=4\). The lower bound is \(K\ge L(n,4)=2n\). With
+\(A=[T(x)=T(z)]\), any surviving off-diagonal entry is divisible
+by \(16\). The resulting bit count matches the lower bound.
+\end{proof}
+
+The ratio \(n/\lceil\log(2n)\rceil\) first reaches \(100\) at
+\(n=1200\). Through \(1024\) it is maximized at a right dyadic
+endpoint and bounded by \(1024/11\). From \(1025\) through \(2048\)
+the denominator is \(12\).
+
+The same tag is optimal in a related one-way question. A sender who
+knows \(x\) but does not see \(z\) must enable a receiver holding \(z\)
+to decide equality under the promise \(d(x,z)\le3\). Distinct words
+at distance at most three must give different deterministic messages,
+since either can be the receiver's input. The diameter-three set of
+size \(2n\) gives the same lower bound on fixed message length.
+The promise matters. Flips at positions \(0,1,2,3\) leave both tag
+components unchanged. The corresponding off-diagonal weight is \(16\),
+which also shows why the same filter fails at period \(48\).
+
+\subsection{Two further lower bounds}
+For real \(\lambda\) let \(\lambda_+=\max(\lambda,0)\).
+If \(F=0\), then
+\begin{equation}\label{eq:tail}
+ \EE(1-K2^{-J})_+\le\eps^2.
+\end{equation}
+In fact the squared error on a fiber is at least \(\fnorm{I-A_s}^2\),
+since off-diagonal weights have magnitude at least one. On the kernel
+of \(A_s\) the difference acts as the identity, giving at least
+\((2^j-K)_+\) by extending an orthonormal basis of the kernel.
+Summing over fibers and normalizing by \(4^n\) proves \eqref{eq:tail}.
+This argument requires no grid.
+
+If \(p\mid M\) for a prime \(p\nmid Hw\), the same left side is at
+most \(H^2\eps^2\) even with \(F\) present. Indeed \(HA_s\) has
+denominators prime to \(p\), and its reduction agrees with \(HI\)
+wherever \(E\) is zero. Vanishing minors give rank at most \(K\)
+after reduction. Since each entry change increases rank by at most
+one, at least \((2^j-K)_+\) errors on this fiber are nonzero. Each
+costs at least \(H^{-2}\) in squared norm.
+
+\subsection{A determinant estimate for a fine grid}
+We use the following bound here and again for growing periods.
+
+\begin{lemma}\label{lem:small}
+Suppose \(J_0=A_0+E_0\) is an invertible integral \(L\times L\)
+matrix, \(R=\rk A_0<L\) and \(N A_0\) is integral for a positive
+integer \(N\). Put \(s=L-R\). Some \(s\times s\) minor of \(E_0\)
+has magnitude at least \(N^{-R}\), and
+\[
+ N^{-2R}\le \left(\fnorm{E_0}^2/s\right)^s .
+\]
+\end{lemma}
+\begin{proof}
+By subadditivity of rank, \(\rk E_0\ge s\). Choose a nonzero minor of
+order \(s\) and expand its columns using \(E_0=J_0-A_0\). Terms with
+more than \(R\) columns of \(A_0\) vanish. Each remaining determinant
+lies in \(N^{-R}\Z\). For the upper bound use Hadamard's inequality
+and the arithmetic-geometric mean inequality on the squared column
+norms of the minor.
+\end{proof}
+
+\subsection{Finite bounds}
+Take \(w=2\), \(n=4096\) and \(\eps=1/100\).
+The following intervals count selector bits in the diagonal model.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Divisible term & Grid for \(P\) & Lower & Upper\\
+\midrule
+\(F=0\) & unrestricted & 2166 & 4096\\
+\(M=16\) & \(\Z\) & 13 & 13\\
+\(M=16\) & \(2^{-16}\Z\) & 10 & 13\\
+\(M=48\) & \(2^{-6}\Z\) & 2054 & 4096\\
+\(M=48\) & \(2^{-7}\Z\) & 44 & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first and fourth rows evaluate the left side of
+\eqref{eq:tail} at \(K=2^b\) using
+\[
+ 2^{-2n}\sum_{j>b}\binom nj(2^n-2^{b+n-j}).
+\]
+At \(b=2165\) it exceeds \(1/10000\), and at \(b=2053\) it exceeds
+\(64^2/10000\). The latter comparison uses \(p=3\).
+
+For period \(16\) the tag still suffices. To see the two lower bounds,
+consider the event \(J\ge j_0\) of probability \(\pi\).
+In some eligible fiber the squared error per row is at most
+\(\eps^2/\pi\). Translate a diameter-three set of size \(L=2j_0\)
+uniformly in it. Each row is included with probability \(L/2^j\).
+Even before discarding columns outside the set, the expected squared
+error on the selected rows is at most \(L\eps^2/\pi\). Thus some
+principal submatrix has this bound.
+
+For \(j_0=2049\) we have
+\(\pi=(1-2^{-4096}\binom{4096}{2048})/2>0.49\), so
+\(4098\eps^2/\pi<1\). When \(H=1\) integrality makes that entire
+submatrix error-free with respect to \(E\), forcing \(K\ge4098\)
+by Lemma~\ref{lem:minor}. For \(H=2^{16}\) take \(j_0=2048\), so
+\(L=4096\) and \(\pi\ge1/2\). Divide each entry by \(2^d\). Since
+\(d\le3\), the divided \(F\) is even integral and the divided \(P\)
+has denominator dividing \(2^{19}\). Subtract the former from \(I\)
+to obtain an integral matrix invertible modulo two. For the divided
+\(P\) of rank \(R<L\), Lemma~\ref{lem:small} now gives
+\[
+ 2^{-38R}\le (2L\eps^2/(L-R))^{L-R}.
+\]
+If \(R\le L/8\) the right side is at most \(50^{-2(L-R)}\).
+This contradicts \(50^7>2^{19}\). Hence \(K>512\).
+
+Finally at \(M=48\) and \(H=2^h\) the limiting spacing is \(3/2^h\),
+at distance \(2^{-h}\) from one. Thus \(D=\infty\) for \(h\le6\).
+For \(h\ge7\), \(129/128\) qualifies at distance \(11\), whereas
+\(2^d\alpha\in48\Z\) at \(d\le10\) forces \(\alpha\in(3/64)\Z\).
+This proves \(D=11\) and the logarithmic coefficient \(5\).
+For \(h=7\), use \eqref{eq:density} with \(j_0=1960\), \(B_*=6\),
+\(\omega=2\) and \(\delta_*=1/64\). The right side exceeds \(2^{43}\).
+The upper bound uses \(2V(4096,5)\le 2^{55}\).
+
+\section{Growing periods and separate coefficient budgets}
+
+Fix positive integers \(a,c\) and set \(w=2^a\), \(k=cn\).
+Replace the relative norm condition by the entrywise requirements
+\begin{equation}\label{eq:growing}
+ X^{\otimes n}=P+F+E,\qquad
+ F\in2^k\Z,\qquad \max_i |E_i|\le2^{-k}.
+\end{equation}
+Bound the absolute value of every local coefficient in \eqref{eq:mask}
+by \(2^u\) and require \(2^vP\) integral. Here \(u,v\ge2n\) are
+integers. Denote the least possible number of summands by \(K_{\min}\).
+
+\begin{theorem}\label{thm:growing}
+Put \(D=\lceil k/a\rceil\), \(q=\lfloor(D-1)/2\rfloor\), \(L=L(n,D)\)
+and
+\[
+ B'=\min\{u,v\},\qquad U=\min\{v+k,4(u+n)\},\qquad
+ m=1+\left\lfloor\frac{B'-2n}{(a+c+4)n}\right\rfloor .
+\]
+Then
+\begin{equation}\label{eq:bounds}
+ \frac{kL}{k+2U}\le K_{\min}\le
+ \left\lceil\frac{\min\{2^n,2V(n,q)\}}{m}\right\rceil
+ \le\left\lceil\frac{2L}{m}\right\rceil .
+\end{equation}
+Uniformly over both budgets,
+\begin{equation}\label{eq:asymp}
+ \bits(K_{\min})=
+ \bigl[\log L-\log(1+B'/n)\bigr]_++O_{a,c}(1).
+\end{equation}
+With \(E=0\) the optimum lies between \(\bits(L)\) and \(\bits(L)+1\).
+\end{theorem}
+
+\begin{proof}
+Restrict the full fiber to the set in \eqref{eq:size}. Divide each
+entry by \(2^{ad}\). Since \(ad<k\) there, this gives
+\[
+ J_0=I-2Z=A_0+E_0,\qquad Z\text{ integral},\quad
+ 2^{v+k}A_0\text{ integral},\quad |(E_0)_{ij}|\le2^{-k}.
+\]
+Here \(A_0\) is the restricted mask. The matrix \(J_0\) has odd
+determinant and \(1\le R=\rk A_0\le K\), since its odd diagonal
+cannot be supplied by \(E_0\) alone. Each error column has norm at
+most \(2^{-k}\sqrt L\le2^{-k/2}\), using \(L\le2^n\) and \(c\ge1\).
+If \(R<L\), a minor as in Lemma~\ref{lem:small} has magnitude between
+\(2^{-(v+k)R}\) and \(2^{-k(L-R)/2}\), the latter by Hadamard's
+inequality. Thus \(k(L-R)\le2(v+k)R\), also valid for \(R=L\).
+
+For a separate bound using only magnitudes we may suppose \(K\le2^n\),
+by the exact filter. A column of \(A_0\) has norm at most
+\(\sqrt L\, K2^{4u}\le 2^{2n+4u}\). Expand \(\det J_0\) in columns
+of \(A_0\) and \(E_0\). At most \(R\) columns can come from \(A_0\)
+in a nonzero term. The number of choices is at most
+\((L+1)^R\le2^{2nR}\) by listing their increasing indices with zero
+padding. Consequently
+\[
+ 1\le|\det J_0|\le 2^{(4u+4n)R-k(L-R)/2}.
+\]
+Taking the stronger of the two inequalities proves the lower bound.
+If \(E=0\), then \(R=L\) directly.
+
+For the upper bound start with \eqref{eq:parity} at \(\alpha=1\),
+or the constant filter for \(D=1\). Off-diagonal entries of \(P\)
+are divisible by \(2^k\). This construction has \(E=0\).
+The character expansion gives \(K_0\le\min\{2^n,2V(n,q)\}\) terms
+\(f_i(x)h_i(z)\) with \(h_i\) a sign, \(2^nf_i\) integer-valued
+and \(|f_i|\le2^n\). Indeed the kernel on the difference word is
+integer-valued of magnitude at most \(2^n\), by the binomial formula
+following \eqref{eq:parity}. Its character coefficients are averages
+against signs by orthogonality. The other two local factors are one.
+
+Group this list into blocks of at most \(m\) terms and number terms
+within each block from zero. Write \(p=(a+c+4)n\). Replace each
+block by one product
+\begin{equation}\label{eq:pack}
+ \left(\sum_i2^{pi} f_i(x)\right)
+ \left(\sum_j2^{-pj}h_j(z)\right).
+\end{equation}
+Terms with \(i=j\) recover the original sum. For \(i>j\), the cross
+term is an integer multiple of \(2^{p-n}\), hence can be canceled
+by \(F\) after multiplication by the integral supply. For \(i<j\),
+there are at most \(K_0^2\le2^{2n}\) terms over all blocks. Their
+total magnitude after multiplication by the supply is at most
+\(2^{2n+n+an-p}\le2^{-k}\). Each local factor in \eqref{eq:pack}
+has magnitude at most \(2^{2n+p(m-1)}\) since a block has at most
+\(2^n\) terms. The product has denominator dividing
+\(2^{n+p(m-1)}\). Both bounds fit the stated budgets.
+For the zero-error variant, leave the original terms ungrouped.
+
+Finally \(m\) and \(1+2U/k\) are each within constant factors of
+\(1+B'/n\) for fixed \(a,c\). Applying logarithms to
+\eqref{eq:bounds} and using \(K_{\min}\ge1\) gives \eqref{eq:asymp}.
+\end{proof}
+
+\subsection{Entropy and the order of quantifiers}
+Let \(h_2(t)=-t\log t-(1-t)\log(1-t)\) with \(0\log 0=0\).
+When \(B'=O(n)\), Theorem~\ref{thm:growing} gives
+\begin{equation}\label{eq:rate}
+ \bits(K_{\min})=
+ \begin{cases}
+ n h_2(c/(2a))-\tfrac12\log n+O(1)& c<a,\\
+ n+O(1)& c\ge a .
+ \end{cases}
+\end{equation}
+Indeed for \(c<a\), \(q=cn/(2a)+O(1)\), and the ratio of successive
+binomials moving down from \(q\) is bounded away from one. Stirling's
+formula for the last term of the sum yields the first line, with the
+same estimate after replacing \(n\) by \(n-1\) in the even case.
+For \(c=a\) we have \(D=n\) and \(L=2^{n-1}\) by symmetry of the
+binomial coefficients. In this case the test that \(x,z\) are equal
+or complementary uses exactly \(2^{n-1}\) products, one per antipodal
+pair. For \(c>a\), \(D>n\) and \(L=2^n\). More generally, if
+\(\log(1+B'/n)/n\to\rho\) then the rate is
+\[
+ \bigl[h_2(\min\{c/(2a),1/2\})-\rho\bigr]_+ .
+\]
+
+A dyadic coefficient has height at most \(h\) if both its magnitude
+and its reduced denominator are at most \(2^h\).
+The comparison in \cite[Section 5]{ATG} asks, for each \(\xi>0\)
+and each positive integer \(c\), for maps of height \(O_{c,\xi}(n)\)
+on at most \(2^{\xi n}\) copies satisfying \eqref{eq:growing} for all
+sufficiently large \(n\), with the tensors fixed. Such a height bound
+gives a retained denominator dividing \(2^{O(n)}\), since only four
+local entries multiply and all denominators are dyadic. Thus the lower
+bound applies for every fixed linear height bound, enlarging the
+budgets to \(2n\) if necessary. The ungrouped character construction
+attains the rate with height at most \(n\). We make no assertion of
+attainability for each smaller prescribed height. Already \(c=a\)
+forces \(n-O(1)\) selector bits in the diagonal class, excluding its
+use for all \(\xi>0\).
+
+\begin{example}[Finite versus limiting rates]
+With \(c=1\), \(n=4096\), \(u=v=2n\), the lower bound with both
+errors is \(L/7\). Using the antipodal test for \(a=1\) and
+\eqref{eq:upper} otherwise gives the following intervals in bits.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\(a\) & 1 & 2 & 4 & 8 & 16 & 581 & 582\\
+\midrule
+\(E=0\) & 4095 & 3317 & 2219--2220 & 1374 & 813--814 & 35 & 35\\
+Both errors & 4093--4095 & 3314--3317 & 2217--2220 & 1371--1374 &
+811--814 & 32--35 & 32--35\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns agree even though the limiting rates straddle
+\(1/100\). For \(x=2a\), the inequality \(h_2(1/x)<1/100\) is
+equivalent to \(x^{100x}<2^x(x-1)^{100(x-1)}\).
+Integer comparison gives the reverse strict inequality at \(1162\)
+and the displayed strict inequality at \(1164\). Monotonicity of
+\(h_2\) on \([0,1/2]\) makes \(582\) the first such \(a\).
+\end{example}
+
+At the same \(n,c\) and \(a=2\), raising just one of \(u,v\) to
+\(2^{300}\) while keeping the other at \(8192\) still requires at least
+\(3312\) bits. Setting both budgets to \(2^{300}\) gives the interval
+\(3028\)--\(3032\) by \eqref{eq:bounds}. Raising both to \(2^{3300}\)
+gives \(28\)--\(32\), and \(2^{3400}\) suffices for a single product.
+These budgets measure coefficient sizes in bits.
+
+\section{Local maps that mix nearby words}
+
+In each of \(K\) copies choose four linear maps \(A_i,B_i,C_i,D_i\)
+on words and now set
+\[
+ P=\sum_{i=1}^K (A_i\otimes B_i\otimes C_i\otimes D_i)
+                         W_w^{\otimes n}.
+\]
+Use \eqref{eq:growing} and require \(2^vP\) integral for an integer
+\(v\ge0\), with no magnitude cap. Each map \(T\) has radius at most
+\(r\) if \(T_{u,x}=0\) whenever \(d(u,x)>r\), where \(0\le r\le n\)
+is an integer. Inside the ball its entries can depend on both complete
+words.
+
+Consider the normalized output matrix, with bars denoting bitwise
+complement,
+\[
+ Y(u,z)=w^{-d(u,z)}P(u,\bar u,z,\bar z).
+\]
+For \(n=1,w=2\), flipping the first two inputs of a single copy and
+leaving the last two fixed gives
+\(\left(\begin{smallmatrix}2&1/2\\1/2&2\end{smallmatrix}\right)\)
+for \(Y\). It has rank two. To replace the diagonal rank bound, define
+\[
+ Q(n,r)=\sum_{j=0}^{\min(n,2r)}
+       \binom nj 4^j V(n-j,r-\lceil j/2\rceil)^2 .
+\]
+
+\begin{theorem}\label{thm:mix}
+If all four maps of every copy have radius at most \(r\), then
+\begin{equation}\label{eq:mix}
+ KQ(n,r)\ \ge\ \frac{kL(n,\lceil k/a\rceil)}{3k+2v}.
+\end{equation}
+For \(r=o(n)\) the optimal rate at linear dyadic
+height is \(h_2(\min\{c/(2a),1/2\})\). For \(a=c=1\), \(v\le Cn\)
+and \(40r\le3n\) one has
+\[
+ \log K>n/1000-1-\log(3+2C).
+\]
+\end{theorem}
+
+\begin{proof}
+At one site use row state \(S=(u,x,y)\), with output pair
+\((u,1-u)\) and input pair \((x,y)\). Its cost is
+\([x\ne u]+[y\ne1-u]\). Use column state \(T=(z,x',y')\) with the
+analogous cost. The one-site matrix to factor is
+\[
+ G_{S,T}=w^{-[u\ne z]}W_w(x,y,x',y').
+\]
+States with equal input bits and those with opposite input bits
+form separate blocks. We express each block as a sum of four rank-one
+terms, extending its factors by zero off the block. For each term
+record the minimum row cost and minimum column cost on the supports
+of the two factors.
+
+In the opposite-bit block let \(i,j\in\{0,1\}\) be half the row and
+column costs, respectively. Here \(x=u\) if \(i=0\) and \(x=1-u\)
+otherwise, with the analogous rule for \(x'\). Put
+\(b=(w+w^{-1})/2\), \(e=(w-w^{-1})/2\). For \(i=j\) the entry of
+\(G\) is one. For \(i\ne j\) it is \(w\) when \(u=z\) and \(w^{-1}\)
+otherwise. Thus the four terms are
+\[
+ b^i b^j+(1-b^2)ij
+   +e(-1)^u i\,(-1)^z(1-j)
+   +e(-1)^u(1-i)\,(-1)^z j .
+\]
+Their cost pairs are \((0,0),(2,2),(2,0),(0,2)\). In the equal-bit
+block the entry is \([x=x']w^{-[u\ne z]}\). Use one term for each
+of its four rows, all with cost pair \((1,1)\).
+
+Write the resulting factors as \(l_h(S),r_h(T)\) for \(1\le h\le8\).
+In one copy with maps \(A,B,C,D\), a word \(\sigma\in\{1,\ldots,8\}^n\)
+of terms contributes a row factor
+\[
+ \sum_{x,y} A_{u,x} B_{\bar u,y}
+                  \prod_{\nu=1}^n l_{\sigma_\nu}(u_\nu,x_\nu,y_\nu)
+\]
+and a column factor given by the corresponding expression for \(C,D\)
+and \(r_{\sigma_\nu}\). Their products sum to \(Y\) for that copy by
+distributing all input sums. This expansion includes inputs outside
+the output fiber. If the sum of minimum row costs exceeds \(2r\),
+the displayed factor vanishes since \(d(u,x)+d(\bar u,y)\le2r\)
+is necessary for a nonzero summand. The column constraint is identical.
+
+Counting the remaining words gives the sum of coefficients with both
+degrees at most \(2r\) in
+\[
+ (1+s^2+t^2+4st+s^2t^2)^n
+       =\bigl((1+s^2)(1+t^2)+4st\bigr)^n .
+\]
+Selecting \(4st\) at \(j\) sites leaves degree at most \(2r-j\)
+in each variable. The two remaining choices are independent, giving
+exactly \(Q(n,r)\). We conclude that \(\rk Y\le KQ(n,r)\).
+On the diameter set of Theorem~\ref{thm:growing}, \(Y\) replaces
+\(A_0\) in the denominator argument without changing the estimates for
+\(E_0\) or \(J_0\). This proves \eqref{eq:mix}.
+
+For \(0<z\le1\), setting both polynomial variables equal to \(\sqrt z\)
+and using nonnegative coefficients gives
+\begin{equation}\label{eq:radius}
+ Q(n,r)\le z^{-2r}(1+6z+z^2)^n .
+\end{equation}
+If \(r=o(n)\), take the upper limit of \(n^{-1}\log Q(n,r)\) for fixed
+\(z\), then let \(z\downarrow0\). The result is zero. Linear dyadic
+height implies \(v=O(n)\), and the diagonal maps of height at most
+\(n\) remain admissible. This proves the rate.
+
+Finally \(z=1/34\) gives \(34^{2n-2r}Q(n,r)\le1361^n\).
+The integer inequality \(1361^{1000}<2^{999}34^{1850}\), together
+with \(40r\le3n\), yields \(Q(n,r)^{1000}<2^{999n}\). At \(a=c=1\)
+we have \(L=2^{n-1}\). Substitution in \eqref{eq:mix} proves the
+last assertion.
+\end{proof}
+
+\subsection{Finite radius bounds}
+For \(a=c=1\), \(n=4096\) and \(v=8192\), the least nonnegative
+integer \(b\) satisfying \(7\cdot2^bQ(4096,r)\ge2^{4095}\) gives
+the following lower bounds.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\(r\) & 0 & 1 & 40 & 128 & 256 & 304 & 305 & 307 & 308 & 309\\
+\midrule
+Bits & 4093 & 4066 & 3325 & 2058 & 551 & 46 & 36 & 15 & 5 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Monotonicity of \(Q\) rules out a \(40\)-bit selector through radius
+\(304\). The inequality no longer rules one out at \(305\).
+The zero at \(309\) conveys no information about existence. The
+fraction \(3/40\) in Theorem~\ref{thm:mix} is a sufficient range.
+
+\subsection{Truncation and stability}
+Suppose the original local maps have linear dyadic height and
+truncating them to radius \(r\) changes \(P\) by at most
+\(2^{-\gamma n}\) entrywise, where
+\(\gamma>\tfrac12\log(1+w^{-2})\). The asymptotic rate lower bounds
+survive this change. Indeed the truncated tensor still has denominator
+dividing \(2^{O(n)}\). After division by \(w^{d(u,z)}\), the extra
+error in a column has norm at most
+\[
+ 2^{-\gamma n}\left(\sum_u w^{-2d(u,z)}\right)^{1/2}
+       =2^{-\gamma n}(1+w^{-2})^{n/2}.
+\]
+Including the original error leaves a bound \(2^{-\beta n}\) for
+some \(\beta>0\) and large \(n\). The minor argument then gives
+\(\beta n(L-R)\le O(n)R\), so \(R\) still exceeds a fixed positive
+fraction of \(L\).
+
+For instance, if every absolute row sum is at most \(A\) and every
+discarded absolute row sum at most \(\delta\), the change is at most
+\(4Kw^n A^3\delta\). To see this, telescope the replacement of the
+four maps one at a time and use the maximum input entry \(w^n\).
+This condition depends on the mass discarded. A count of discarded
+entries alone gives no such estimate. Neither this stability statement
+nor the exact radius bound treats unrestricted dense maps.
+
+\begin{thebibliography}{9}
+\bibitem{Eto}
+T. Eto, \emph{The integers we thought we knew. Arithmetic tensor
+geometry through the proofs of Alp\"oge and OpenAI},
+\href{https://hexagonmath.org/pdf/2612.04265v1}{Hexagon 2612.04265v1}
+(2026), pp.~35--36.
+
+\bibitem{Hamming}
+R. W. Hamming, \href{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}
+{\emph{Error detecting and error correcting codes}},
+Bell System Technical Journal \textbf{29} (1950), 147--160.
+
+\bibitem{ATG}
+OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L935-L949}
+{\emph{Arithmetic tensor geometry}}, preprint (2026), Section~5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+All 120 maximal minors, lattice index: 46656
+Depth sums, 14 tests. Degree 6 ordinary/distinct: 92 70 Weighted repeat: 22/15
+Walsh q=1 j=2 k=1: D=3, r=3, e^2=0
+Walsh q=2 j=1 k=2: D=8, r=7, e^2=1/8
+Walsh q=1 j=2 k=3: D=144, r=63, e^2=9/32
+Walsh q=1 j=3 k=2: D=112, r=63, e^2=7/64
+Weight 5, true zero, decoded from 5/8
+Walsh q=2 j=2 k=2: D=288, r=207, e^2=9/128
+Broken isolating subspace rejected on an identity block
+Formula only, M=2: D/r=100.997, e=0.007774
+Formula only, M=16: D/r=100.404, e=0.003650
+Formula only, M=256: D/r=100.334, e=0.002286
+Exact two-copy triangle restriction: 2 labels. Grid ratio > 117.30
+All finite checks passed.
+PASS P03 | n=1..5, six relays | odd n excludes direct equality, sampled stars stay 3n/j above 3n

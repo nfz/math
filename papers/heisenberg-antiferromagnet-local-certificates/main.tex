@@ -1,0 +1,525 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exact local certificates for the square-lattice Heisenberg antiferromagnet},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Local certificates for the Heisenberg antiferromagnet]%
+  {Exact local certificates for the square-lattice Heisenberg antiferromagnet}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\avg}{\mathcal A}
+\newcommand{\up}{\uparrow}
+\newcommand{\dn}{\downarrow}
+\hypersetup{pdfsubject={Revised manuscript, version 1.1}}
+\begin{document}
+\begin{abstract}
+We certify a lower bound on the energy per site of the spin-one-half
+Heisenberg antiferromagnet on every square torus of side at least eleven.
+A local polynomial on a diamond of 61 sites has twenty positive Gram
+blocks. On averaging the polynomial, only the constant and three
+nearest-neighbor Pauli coefficients survive. Integer arithmetic gives
+a lower bound of approximately {\small $-0.6819001663$}, with an explicit
+positive correction from one row of the Gram decomposition.
+We also give a direct sector reduction for bipartite clusters and
+explain why an upper estimate on a cluster ground energy can fail
+after averaging. The two methods use the same normalization of bonds.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Local certificates for the Heisenberg antiferromagnet}
+
+\section{Introduction}
+
+A local operator may contain many interactions absent from a lattice
+Hamiltonian. If these interactions cancel upon averaging over the lattice,
+a lower bound for the local operator can still give a bound for the
+Hamiltonian. We use this observation twice. For a polynomial in Pauli
+matrices the cancellation is the main computation. For a cluster of
+ordinary bonds it is enough to count horizontal and vertical edges.
+
+Write $T_L=(\Z/L\Z)^2$ for $L\geq3$, and let $e_1,e_2$ denote the
+coordinate unit vectors. On $\bigotimes_{p\in T_L}\C^2$ let
+$\sigma^1_p,\sigma^2_p,\sigma^3_p$ denote the Pauli matrices $X,Y,Z$
+on factor $p$, with $XY=\mathrm i Z$. Set
+\begin{equation}\label{eq:model}
+ h_{pq}=\frac14\sum_{j=1}^3\sigma^j_p\sigma^j_q,\qquad
+ H_L=\sum_{p\in T_L}\sum_{a=1}^2 h_{p,p+e_a},\qquad
+ e_L=L^{-2}\lambda_{\min}(H_L).
+\end{equation}
+Thus the coupling is one, each bond appears once, and there are two
+bonds per site. Energy bounds for this model have a long history
+\cite{TV}. Semidefinite relaxations use positivity of moment matrices
+to bound ground energies \cite{BH,BP}. We work on the dual side of this
+idea, where the task is to exhibit a positive operator with specified
+coefficients. This permits a separate check of the finite certificate
+without any assumptions on how a numerical search was terminated.
+
+\begin{mainthm}
+Let $D=844424930131968$, $B=2^{20}$ and $m=1276947068409234$.
+For every integer $L\geq11$,
+\begin{equation}\label{eq:main}
+ L^{-2}H_L\ \succeq\ 
+ \left(-\frac{2999028647361}{4398046511104}
+             +\frac{m}{DB^2}\right)\id .
+\end{equation}
+The same scalar lower bound holds for the limiting ground energy per
+site, with either open or periodic square boundaries.
+\end{mainthm}
+
+Here $A\succeq C$ means $A-C$ is positive semidefinite. The first
+term in \eqref{eq:main} is approximately $-0.6819001663100$.
+The correction, about $1.38\times10^{-12}$, illustrates how to retain
+a scalar contribution that a positivity test would usually discard.
+The proof uses a finite integer calculation with the data and program
+specified in Section~\ref{sec:finite}. It applies to all states, including
+states that break translation or spin symmetry.
+
+\section{Averaging local operators}
+
+A Pauli word is a finite set of distinct sites in $\Z^2$, each carrying
+one label in $\{1,2,3\}$. It denotes the product of the indicated matrices.
+The empty word is $\id$. Multiplication reduces to the one-site rule
+\[
+ \sigma^a\sigma^b=\delta_{ab}\id
+            +\mathrm i\sum_c\varepsilon_{abc}\sigma^c,
+ \qquad \varepsilon_{123}=1,
+\]
+since different sites commute. An orbit of words is taken under translations
+and the eight signed permutations of the two spatial coordinates, denoted
+by $D_4$. The action moves sites and leaves each spin label intact.
+
+Let $F$ have support in a finite set $U\subset\Z^2$ whose spans in both
+coordinates are less than $L$. Every $gU$ for $g\in D_4$ then embeds
+injectively into $T_L$. Write $\tau_{t,g}F$ for relabeling by
+$p\mapsto t+gp\pmod L$ and set
+\[
+ \avg_L(F)=\frac1{8L^2}\sum_{t\in T_L}\sum_{g\in D_4}\tau_{t,g}F.
+\]
+Each relabeling extends the local operator by identities on the remaining
+sites, so the average preserves positivity. This span hypothesis suffices
+to multiply words on the original support before relabeling. For instance,
+the support
+\begin{equation}\label{eq:diamond}
+ U=\{(x,y)\in\Z^2: |x|+|y|\leq5\}
+\end{equation}
+contains 61 sites and has span ten in each direction. At $L=10$ the
+opposite tips on each coordinate axis coincide, leaving only 59 sites.
+At $L=11$ all 61 survive.
+
+\begin{lemma}\label{lem:transfer}
+For $F=\sum_w f_w w$, let $c_{\orb}=\sum_{w\in\orb}f_w$ in the
+infinite lattice. Suppose the only nonzero sums are the constant $C$
+and the three orbits of $\sigma_0^j\sigma_{e_1}^j$, each with sum $D/2$.
+Then
+\begin{equation}\label{eq:transfer}
+ \avg_L(F)=C\id+\frac{D}{L^2}H_L .
+\end{equation}
+If in addition $F\succeq\eta\id$ and $D>0$, then
+$e_L\geq(\eta-C)/D$.
+\end{lemma}
+
+\begin{proof}
+Words in the same orbit have the same average by reindexing the sum.
+The average of one bond word with label $j$ is
+\[
+ \frac1{2L^2}\sum_{p\in T_L}\sum_{a=1}^2
+        \sigma_p^j\sigma_{p+e_a}^j .
+\]
+Indeed all four directions occur equally often, and reversing a direction
+gives the same sum after translation. Multiplying by $D/2$ and summing
+over $j$ gives \eqref{eq:transfer}. Distinct infinite-lattice orbits
+may have identical torus averages. Such further identifications preserve
+the stated equality. Apply the positive averaging map to
+$F-\eta\id$ to conclude.
+\end{proof}
+
+For completeness, the thermodynamic limit in the main theorem follows
+from a boundary estimate. The two-site identity
+$h_{pq}=\tfrac12 P_{pq}-\tfrac14\id$, where $P_{pq}$ interchanges the
+factors, follows by acting on the four basis vectors. Thus
+$\|h_{pq}\|=3/4$. Let $f_n$ be the ground energy per site of an open
+$n\times n$ square. For $N$ a multiple of $n$, cutting the open $N$-square
+into open $n$-squares removes at most $2N^2/n$ bonds. The disconnected
+ground energy is $N^2 f_n$ by tensor products. The variational principle
+gives $|f_N-f_n|\leq3/(2n)$. Choosing a common multiple for any two
+side lengths proves the Cauchy property. Closing an open square into a
+torus adds $2L$ bonds, whence $|e_L-f_L|\leq3/(2L)$.
+
+\section{Constructing the positive polynomial}\label{sec:polynomial}
+
+For a real symmetric integer matrix $G$ and an integer upper triangular
+matrix $R$ of the same size define
+\begin{equation}\label{eq:margin}
+ E=B^2G-R^{\top}R,\qquad
+ m_i=E_{ii}-\sum_{j\ne i}|E_{ij}|.
+\end{equation}
+For any complex vector $z$, direct expansion gives
+\begin{equation}\label{eq:dd}
+ B^2z^*Gz=\|Rz\|^2+\sum_i m_i |z_i|^2+
+   \sum_{i<j}|E_{ij}|\,|z_i+\operatorname{sgn}(E_{ij})z_j|^2.
+\end{equation}
+This identity also holds with vectors in a common Hilbert space as entries,
+using inner products and squared norms. In particular if every $m_i\geq0$,
+then for a column $Q$ of operators
+\begin{equation}\label{eq:positivity}
+ \sum_{i,j}G_{ij}Q_i^*Q_j\succeq B^{-2}\sum_i m_i Q_i^* Q_i .
+\end{equation}
+One applies \eqref{eq:dd} to the column with entries $Q_i\psi$ and varies
+$\psi$. The matrices $R$ need not be exact Cholesky factors.
+
+We now specify the operators for the diamond \eqref{eq:diamond}.
+Use $u,v,w$ for the three-component Pauli vectors at distinct sites
+in a specified order. A dot or cross product uses component indices only.
+For $u,v$ define the five components
+\begin{align*}
+ T(u,v)=\big(&2u_3v_3-u_1v_1-u_2v_2,\ u_1v_1-u_2v_2,\ u_1v_2+u_2v_1,\\
+             &u_2v_3+u_3v_2,\ u_3v_1+u_1v_3\big).
+\end{align*}
+Write $[abc]$ for the sum of $u_d v_e w_f$ over the distinct permutations
+$(d,e,f)$ of $(a,b,c)$. Define
+\begin{align*}
+ W(u,v,w)=\big(&2[333]-[113]-[223],\ 4[331]-3[111]-[221],\\
+               &4[332]-3[222]-[112],\ [111]-[221],\ [112]-[222],\\
+               &[113]-[223],\ [123]\big).
+\end{align*}
+Table~\ref{tab:ops} gives the complete dictionary of primitive columns.
+The integer labels $s$ index families of equal component count. Positivity
+will use just the explicit positive component weights $w_{s\ell}$.
+
+\begin{table}[ht]
+\caption{Operators in the order of their site arguments. The names in
+upright type identify entries in the finite data.}\label{tab:ops}
+\centering
+\begin{tabular}{cll}
+\toprule
+$s$ & Primitive columns & Weights\\
+\midrule
+0 & $\mathrm{I}=\id,\quad \mathrm{s2}=u\cdot v,\quad
+       \mathrm{chi3}=\mathrm i\,u\cdot(v\times w)$ & $(1)$\\
+1 & $\mathrm{s1}=u,\quad \mathrm{c2}=\mathrm i(u\times v),\quad
+       \mathrm{t3}=(u\cdot v)w$ & $(1,1,1)$\\
+2 & $\mathrm{T2}=T(u,v),\quad \mathrm{T3}=\mathrm i T(u\times v,w)$
+       & $(2,6,6,6,6)$\\
+3 & $\mathrm{W3}=W(u,v,w)$ & $(6,1,1,15,15,10,10)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each family has five blocks indexed by $b=1,\ldots,5$ with multipliers
+$\mu_b=1,1,1,1,2$, respectively. Write $P_{s,p,\ell}$ for component
+$\ell$ of primitive $p$ in that family. The sparse integer matrix
+$C^{sb}$ specifies the linear combinations
+\[
+ Q_{i\ell}^{sb}=\sum_p C^{sb}_{ip} P_{s,p,\ell}.
+\]
+Use the associated Gram matrix $G^{sb}$ to form the single local operator
+\begin{equation}\label{eq:polynomial}
+ F=\sum_{s,b}\mu_b\sum_{\ell}w_{s\ell}
+       \sum_{i,j}G^{sb}_{ij}(Q^{sb}_{i\ell})^*Q^{sb}_{j\ell}.
+\end{equation}
+The imaginary phases in Table~\ref{tab:ops} are part of the operators.
+For instance, the adjoint of $\mathrm i(u\times v)$ introduces a minus
+sign. The term with $i,j$ interchanged supplies the adjoint of a
+cross term. Expanding both orders accounts for noncommuting factors at
+shared sites.
+
+\section{The finite calculation}\label{sec:finite}
+
+The three data files in \textnormal{checks/certs/} share the stem
+\textnormal{R4\_d61\_d2\_8\_3x3all\_d13c}.
+The JSON file orders the sites and the blocks. In each block
+\textnormal{prim\_ops} lists a key from Table~\ref{tab:ops} and its ordered
+site indices. Each row in \textnormal{basis} lists pairs of a primitive index
+and its sign in $C^{sb}$. Both kinds of indices start at zero.
+The two binary files contain the upper triangles of the matrices $G$
+and $R$ respectively. After headers of 16 and 24 bytes, respectively,
+each triangle begins with its dimension as an unsigned 32-bit integer.
+Rows start at the diagonal and run to the last column, with signed
+64-bit integer entries. All fields are little-endian. The lower triangle
+of $G$ is supplied by symmetry, that of $R$ by zeros.
+
+\begin{table}[ht]
+\centering
+\caption{Dimensions, smallest residual margin within each family,
+and number of nonzero ordered primitive pair classes.}\label{tab:dimensions}
+\begin{tabular}{crrrrrrr}
+\toprule
+$s$ & $b=1$ & $2$ & $3$ & $4$ & $5$ & $\min m_i$ & Pairs \\
+\midrule
+0 & 86 & 69 & 80 & 74 & 154 & 1276947068409234 & 54504 \\
+1 & 122 & 96 & 115 & 102 & 217 & 1303388667056832 & 117508 \\
+2 & 103 & 76 & 93 & 86 & 177 & 295932606023150 & 88483 \\
+3 & 18 & 7 & 13 & 12 & 23 & 142339046602110 & 6548 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:check}
+For the supplied matrices and primitive columns, $F\succeq (m/B^2)\id$.
+The orbit sums of \eqref{eq:polynomial} are
+\[
+\begin{array}{lr}
+\id & 575813500293312\\
+\sigma^j_0\sigma^j_{e_1}\quad (j=1,2,3),\ \text{each} & 422212465065984\\
+\text{all others} & 0 .
+\end{array}
+\]
+All imaginary coefficients vanish after orbit summation.
+\end{lemma}
+
+\begin{proof}[Proof by integer computation]
+The following steps describe the full enumeration implemented in
+\textnormal{checks/verify.py}. The fixed input dimensions in
+Table~\ref{tab:dimensions} give 104632 entries per collection of
+triangles and 1723 residual margins. For each $i\le j$ compute
+\[
+ E_{ij}=B^2G_{ij}-\sum_{k=1}^i R_{ki}R_{kj}.
+\]
+Charge $|E_{ij}|$ to both rows for $i<j$. The resulting minima are
+in Table~\ref{tab:dimensions}. Row one in the first block of family
+zero consists solely of $+\id$, with multiplier and weight one.
+Its diagonal residual is $1535168725361415$, and its off-diagonal
+absolute sum is $258221656952181$. The difference is $m$.
+Retaining this row in \eqref{eq:positivity} and dropping the remaining
+nonnegative terms proves the stated inequality.
+
+For the coefficient calculation form, in each family, the matrix
+\[
+ M^s=\sum_b \mu_b (C^{sb})^{\top}G^{sb} C^{sb}.
+\]
+Visit every ordered pair $p,q$ with $M^s_{pq}\ne0$. Concatenate the
+two lists of sites in order, subtract the first site from all entries
+when the list is nonempty, and take the least of the eight transformed
+tuples in lexicographic order. Sum the entries with this same tuple
+and the same ordered pair of primitive keys. The procedure preserves
+each eventual orbit sum because the group action commutes with taking
+adjoints and products. The last column in Table~\ref{tab:dimensions}
+counts nonzero classes after this summation.
+
+For each class expand $\sum_\ell w_{s\ell}P_{s,p,\ell}^* P_{s,q,\ell}$
+using Table~\ref{tab:ops}. In every product of monomials the first
+phase is conjugated. At a common site equal axes cancel. Unequal axes
+leave the third axis and contribute $\mathrm i$ for cyclic order or
+$-\mathrm i$ for reverse order. Accumulate the phase exponent modulo
+four and multiply the signed integer coefficients by the class sum.
+
+Finally, for each surviving word, transform its support by all eight
+spatial maps. Subtract the two coordinate minima, then sort the sites.
+Use the least resulting support and, among maps realizing that support,
+the least list of labels in sorted site order. Two words give the same
+key exactly when a translation and a spatial map identify them, since
+each normalization itself consists of such operations. Accumulate the
+real and imaginary parts separately at these keys. Removing zero sums
+leaves the four real entries displayed in the lemma and an empty
+imaginary list.
+\end{proof}
+
+\begin{proof}[Proof of the main theorem]
+The three equal entries in Lemma~\ref{lem:check} are $D/2$.
+Apply Lemma~\ref{lem:transfer} with $\eta=m/B^2$ and
+$C=575813500293312$. Reducing $-C/D$ gives the fraction in
+\eqref{eq:main}. The boundary estimate in Section~2 proves the limit
+statement.
+\end{proof}
+
+The calculation can be repeated by running
+\textnormal{python3 -I -B -O checks/verify.py}.
+The program uses arbitrary-precision integers and a final rational
+comparison. It tests the margin condition after making one Gram
+diagonal negative. Three separate tests perturb the algebra by an
+identity square, an extra bond polynomial, and a directed product of
+two disjoint primitives carrying a relative phase $\mathrm i$. Each
+must fail its respective check. These tests occur after input decoding,
+so a checksum alone cannot account for the rejections.
+
+\section{A complementary certificate for bipartite clusters}
+
+Consider a finite bipartite graph with parts $A,V$ of sizes $a\geq b$
+and nonnegative edge strengths. Write $H_C$ for the corresponding sum
+of the operators $h_{pq}$ times the strengths. Fix the sector of $k$
+up spins and conjugate $4H_C$ by the diagonal signs
+$(-1)^{\#\{\text{up spins in }V\}}$. Call the resulting real symmetric
+matrix $K_k$. Each unit edge adds $+1$ on a parallel configuration and
+$-1$ on an antiparallel one. In the latter case it also contributes
+$-2$ to the entry that exchanges the two spins. Thus the off-diagonal
+entries are nonpositive.
+
+\begin{lemma}\label{lem:sector}
+The minimum of $4H_C$ on the full space equals
+$\lambda_{\min}(K_a)$. For any vector $x$ with strictly positive real
+entries in that sector,
+\begin{equation}\label{eq:ratio}
+ \min_i\frac{(K_ax)_i}{x_i}
+ \ \leq\ 4\lambda_{\min}(H_C)\ \leq\
+ \max_i\frac{(K_ax)_i}{x_i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the sector argument explicitly, in the spirit of spin ordering
+for bipartite systems \cite{LM}. Let $J^\pm$ be the sums of one-site
+raising and lowering operators. They commute with $H_C$ by the swap
+identity, and $[J^+,J^-]=2J^z$ with $J^z$ equal to $k-(a+b)/2$ on
+sector $k$. For $k>a$, the identity
+$\|J^-v\|^2-\|J^+v\|^2=2\langle v,J^zv\rangle$
+allows an eigenvector to be lowered repeatedly to sector $a$
+without vanishing. A global spin flip treats $k<b$.
+
+Suppose $b\leq k\leq a$. A lowest eigenvector $v$ of $H_C$ in sector
+$k$ can be chosen nonnegative after the diagonal sign change. Indeed,
+taking absolute values in the changed basis cannot increase the Rayleigh
+quotient. Construct a vector $u$ in sector $a$ by summing over all
+injections from $V$ to $A$. For each injection put the unnormalized
+singlet
+$|\up_A\dn_{V}\rangle-|\dn_A\up_{V}\rangle$
+on every matched pair and put up spins on the unmatched sites.
+The pairs need not be edges. Each singlet is killed by its pair lowering
+operator. Thus $(J^-)^{a-k}u$ sums all choices of $a-k$ unmatched spins
+to turn down, each with the same positive factorial weight.
+
+After the sign change every surviving contribution is positive.
+Every configuration in sector $k$ occurs. In fact, if $j$ of its up
+spins lie in $V$, there are $k-j\ge b-j$ up spins and
+$a-k+j\ge j$ down spins in $A$, enough to match all spins in $V$
+with opposite spins. Hence
+$\langle u,(J^+)^{a-k}v\rangle=\langle (J^-)^{a-k}u,v\rangle\ne0$.
+The eigenvalue of $v$ also occurs in sector $a$. This proves the sector
+claim even for disconnected graphs.
+
+For $K=K_a$ and any complex column $z$, expansion gives
+\[
+ z^*Kz-\sum_i \frac{(Kx)_i}{x_i}|z_i|^2
+ =\sum_{i<j}(-K_{ij})x_i x_j
+             \left|\frac{z_i}{x_i}-\frac{z_j}{x_j}\right|^2 .
+\]
+This proves the lower estimate. The Rayleigh quotient at $x$ is a
+weighted average of the ratios and proves the upper estimate.
+\end{proof}
+
+Now take $C$ to consist of exactly $r>0$ horizontal and $r$ vertical
+nearest-neighbor bonds, all with coupling one. Averaging its translates
+alone gives $rH_L/L^2$ on any torus where its vertices embed. Consequently
+\begin{equation}\label{eq:cluster}
+ e_L\geq\lambda_{\min}(H_C)/r.
+\end{equation}
+An upper bound in \eqref{eq:ratio} controls a local minimum only.
+
+\begin{example}[A star and a failure of upper-bound transfer]
+The four-arm star has $a=4,b=1$. In the sector with $1\le k\le4$
+up spins assign $x=5-k$ when the center is up and $x=k$ otherwise.
+The two row types give
+\[
+ (2k-6)(5-k)-2(5-k)k=-6(5-k),\qquad
+ (4-2k)k-2k(5-k)=-6k .
+\]
+Thus $K_k x=-6x$. The polarized sectors have eigenvalue $4$.
+The star ground energy is $-3/2$ and \eqref{eq:cluster} gives
+$e_L\ge -3/4$ for $L\ge3$. To see why the opposite transfer fails,
+take a single bond. Its exact ground energy is $-3/4$, and averaging
+over directions and translations gives $H_L/(2L^2)$. Transferring its
+upper estimate would give $e_L\le -3/2$, contradicting the star.
+\end{example}
+
+\begin{example}[Nine stars]\label{ex:nine}
+Place one star at each $(u+v,u-v)$ with $0\le u,v\le2$ integral.
+The centers are even sites and each bond has a unique even endpoint.
+The cluster has nine centers, sixteen other sites, and $18$ edges of
+each orientation. The sector in Lemma~\ref{lem:sector} has $16$ up
+spins, $J^z=7/2$, and dimension $\binom{25}{16}=2042975$.
+
+The translations by $\Lambda=\langle(6,0),(3,3)\rangle$ partition
+the bonds of $\Z^2$. Indeed every even site has unique integer coordinates
+$(u,v)$ in the basis $(1,1),(1,-1)$, and $\Lambda$ adds multiples of
+three independently to both. Reducing these coordinates modulo three
+selects a unique center and the bond determines its arm. For $6\mid L$, both period vectors belong to $\Lambda$,
+so taking one translate per class in $\Lambda/L\Z^2$ still partitions
+the bonds. At $L=6$ the translates represented by $(0,0)$ and $(3,3)$
+have eighteen distinct centers in total, exhausting the even sites.
+Each of the $72$ bonds occurs once, although the two pairs of opposite
+tips in each cluster coincide modulo six, leaving only $23$ sites.
+To apply the $25$-site operator bound by this partition we also need
+the vertices of each cluster to embed injectively. Both coordinate
+spans are six, so multiples of six with $L\ge12$ suffice. Averaging
+over all translations as in \eqref{eq:cluster} works for every $L\ge7$.
+
+For an additional numerical illustration, the separate program
+\textnormal{checks/witness.py} accepts an external vector with the data
+specification in the supplement. For this vector the minimum and
+maximum ratios are respectively
+\[
+ -114675293/2249087\qquad\text{and}\qquad -74071882/1452751 .
+\]
+As an arithmetic example the minimizing row has six antiparallel bonds,
+entry $4498174$ and neighbor sum $168653381$. Its numerator is therefore
+$24\cdot4498174-2\cdot168653381=-229350586$.
+The full row test gives the lower bound $-114675293/161934264$ after
+division by $4\cdot18$. The other endpoint divided by $72$ is less
+than $-0.708$, below the lower bound in \eqref{eq:main} for $L\ge11$.
+The main theorem uses only the diamond data and is independent of
+this separate vector.
+\end{example}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BH}
+T. Barthel and R. H\"ubener,
+\emph{Solving condensed-matter ground-state problems by semidefinite relaxations},
+Phys. Rev. Lett. \textbf{108} (2012), 200404.
+\href{https://doi.org/10.1103/PhysRevLett.108.200404}{doi:10.1103/PhysRevLett.108.200404}.
+\bibitem{BP}
+T. Baumgratz and M. B. Plenio,
+\emph{Lower bounds for ground states of condensed matter systems},
+New J. Phys. \textbf{14} (2012), 023027.
+\href{https://doi.org/10.1088/1367-2630/14/2/023027}{doi:10.1088/1367-2630/14/2/023027}.
+\bibitem{LM}
+E. Lieb and D. Mattis,
+\emph{Ordering energy levels of interacting spin systems},
+J. Math. Phys. \textbf{3} (1962), 749--751.
+\href{https://doi.org/10.1063/1.1724276}{doi:10.1063/1.1724276}.
+\bibitem{TV}
+R. Tarrach and R. Valent\'i,
+\emph{Exact lower bounds to the ground-state energy of spin systems:
+The two-dimensional S=1/2 antiferromagnetic Heisenberg model},
+Phys. Rev. B \textbf{41} (1990), 9611--9613.
+\href{https://doi.org/10.1103/PhysRevB.41.9611}{doi:10.1103/PhysRevB.41.9611}.
+\end{thebibliography}
+\end{document}

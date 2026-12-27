@@ -1,0 +1,584 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A binary axis in the square test for arithmetic tensor geometry},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[A binary axis in the square test]%
+  {A binary axis in the square test for arithmetic tensor geometry}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\Delta}
+\begin{document}
+\begin{abstract}
+A horizontal wire with two states crosses a vertical wire with $v$ states.
+We prove that every rational perturbation of the identity reducing to the
+identity at a prime retains the full geometric value of the two wires
+for every translation-invariant preflat. This settles the binary case
+of Eto's square test for all four classes in its statement. The proof
+assigns a value to a long row after deducting the vertical wires.
+Stacking rows gives a product inequality, and copying a common label
+from the two ends gives a sum inequality for invariant subspaces.
+Symmetric quotients of an ordered sequence of operators then produce
+a concave sequence. A finite version bounds the loss using the number
+of defined iterates in each direction.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{A binary axis in the square test}
+
+\section{The crossing}
+
+Two independent wires of dimensions $h$ and $v$ have geometric value
+$2\alpha\log h+2\beta\log v$ when their lengths are $2\alpha$ and
+$2\beta$. We use logarithms to base two, so that a wire with two states
+has value equal to its length. At an intersection, a linear operator
+may mix the states carried by the wires. The question is when the
+resulting four-leg tensor still has the value of both wires.
+
+For positive integers $h,v$ let $H=\Q^h$ and $V=\Q^v$ with their standard bases. For
+$U\in\End(H\otimes V)$ use the convention
+\[
+ T(U)_{a b c d}=U_{cd,ab}.
+\]
+The first two legs are inputs. For linearly independent unit vectors
+$e,f\in\R^2$, fix the placement
+\[
+ y_{\alpha,\beta}=(-\alpha e,-\beta f,\alpha e,\beta f),
+ \qquad \alpha,\beta>0.
+\]
+We abbreviate $F(T(U);y_{\alpha,\beta})$ to $F(U;y_{\alpha,\beta})$.
+In the square test of Eto \cite[Problem~7.13]{Eto}, $e,f$ are the coordinate
+vectors, $\alpha=\beta=1$, $h=v=q$ and $X_q=T(I_{q^2})$.
+The question asks for equality with $4\log q$ whenever the tensor is
+integral and congruent to $X_q$ modulo two.
+
+\begin{mainthm}
+Suppose $h=2$, $v\ge 1$ and all entries of $U$ belong to
+$\Z_{(p)}$ for some prime $p$, where denominators in $\Z_{(p)}$ are
+prime to $p$. If $U\equiv I_{2v}\pmod p$, then every
+translation-invariant preflat satisfies
+\begin{equation}\label{eq:main}
+ F(U;y_{\alpha,\beta})=2\alpha+2\beta\log v .
+\end{equation}
+The same assertion holds with the roles of the axes exchanged.
+In particular, if $q=2$, the answer to the square test is affirmative
+for each of its four classes.
+\end{mainthm}
+
+The geometric hypotheses are listed in Section~\ref{sec:preflat}.
+Translation invariance is the only invariance under motions that we
+use. All algebraic operations take place over $\Q$. The prime supplies
+a sequence of invertible operators through $U$. Theorem~\ref{thm:chain}
+gives the result for any such two-sided sequence, together with an
+estimate for a finite sequence.
+
+The main difficulty is visible already at $v=2$. If a perturbation
+has entries outside the support of $X_2$, the two horizontal endpoints
+need no longer carry a common state. We concatenate copies horizontally.
+A common invariant subspace for all the vertical matrix coefficients
+then provides a branch label at the two ends of the row. The cost of
+giving every vertical leg this label is bounded independently of row
+length. We will obtain the required invariant subspaces by stacking
+rows in a prescribed order.
+
+\section{Placed tensors and local selection}\label{sec:preflat}
+
+A placed tensor is a rational array with finitely many indices, each
+having a finite nonempty alphabet and a position in the plane. Following
+\cite[Definitions~3.1 and 3.2]{Eto}, we use the following laws for a
+preflat $F$, expressed in binary units.
+\begin{enumerate}
+\item The value is real, with value zero on the zero tensor. Applying a
+rational linear map to each leg cannot increase the value of a nonzero
+output.
+\item On nonzero inputs the value is additive under tensor product
+with corresponding legs paired. Regrouping legs at the same position,
+reindexing them and inserting trivial legs leave the value unchanged.
+\item For two sites $P,Q$ the tensor $\sum_{i=1}^2 e_i\otimes e_i$
+has value $|P-Q|$, the Euclidean distance.
+\end{enumerate}
+We further assume $F(T;y+c)=F(T;y)$ for a common translation $c$.
+Every flat has this property by \cite[Theorem~A.11(c)]{Eto}.
+The additional flat law bounds the value of a nonzero entrywise sum by
+the larger summand value plus the value of a common binary label at
+all legs, for two nonzero summands of the same format. Our argument
+uses translation invariance directly. By \cite[Proposition~3.10]{Eto},
+the other three classes in Problem~7.13 are contained in the flats on
+nonzero rational inputs, after normalization.
+
+A simple nonzero tensor has value zero by local equivalence with the
+one-entry tensor and additivity. Extracting any nonzero entry gives
+$F\ge 0$. At a single site all legs can be grouped, so every nonzero
+tensor there has value zero. Products of tensors on arbitrary sets of
+sites have additive value by padding with trivial legs, even if some
+sites coincide. We suppress the positions in $F$ when they are fixed.
+
+For a nonempty set of sites $S$, write
+\[
+ \D_d(S)=\sum_{i=1}^d\bigotimes_{P\in S}e_i,\qquad
+ w(S)=F(\D_2(S)).
+\]
+We have $F(\D_d(S))=w(S)\log d$. Indeed, $d\mapsto F(\D_d(S))$
+is nondecreasing by restriction and turns products into sums.
+Comparing $d^n$ with $2^{\lfloor n\log d\rfloor}$ and
+$2^{\lceil n\log d\rceil}$ proves the formula. In particular a
+$d$-dimensional wire from $P$ to $Q$ costs $|P-Q|\log d$.
+Contracting a leg at $P$ against one end of such a wire moves it to $Q$.
+Preparing $T(U)$ at the origin and moving its four legs gives
+\begin{equation}\label{eq:star}
+ F(U;y_{\alpha,\beta})\le 2\alpha\log h+2\beta\log v
+ \qquad (U\ne 0).
+\end{equation}
+
+\begin{lemma}[Selecting a level]\label{lem:select}
+Suppose an integer weight on the support of $T$ is a sum of integer-valued
+functions of the local indices at the sites in $S$. If $a,b$ are integers and the values lie in
+$[a,b]\cap\Z$, keeping just one level, with nonzero result $T'$, gives
+\[
+ F(T')\le F(T)+w(S)\log(b-a+1).
+\]
+Keeping the minimum level costs nothing.
+\end{lemma}
+\begin{proof}
+For $t\in\Q\setminus\{0\}$ multiply each local coordinate by $t$ to
+the power of its local weight. Negative powers are allowed here.
+After multiplication by $t^{-a}$ the
+result is a polynomial of degree at most $b-a$. A coefficient can be
+interpolated from $b-a+1$ distinct nonzero rational parameters. To
+sum the images, attach $\D_{b-a+1}(S)$, choose the maps according to
+its common index, put the interpolation coefficient at one site and
+sum out the indices. This implements the interpolation by local linear
+maps. For the minimum, take $n$ copies with the sum of the weights.
+The minimum part is $(T')^{\otimes n}$ and the extra cost is at most
+$w(S)\log(n(b-a)+1)$. Divide by $n$ and let $n$ tend to infinity.
+\end{proof}
+
+\section{Sharing a branch along a row}\label{sec:label}
+
+We need an upper bound on $w(S)$ and a lower bound for a direct sum.
+Both follow by short arguments specific to the placement. These are
+versions of the shared-label and direct-sum estimates in
+\cite[Theorems~3.4 and 3.5(a), Appendix~A]{Eto}.
+
+\begin{lemma}[A cycle of wires]\label{lem:cycle}
+If $r\ge 3$ distinct sites form a closed polygonal path of length $P$,
+then $w(S)\le P/2$ for the set of its vertices.
+\end{lemma}
+\begin{proof}
+Put a wire of dimension $D$ on each edge, with independent indices
+$x_0,\dots,x_{r-1}$ in $\{0,\dots,D-1\}$ in cyclic order. At each
+vertex the indices of the two incident edges are available together.
+Consequently the following expression is a sum of local weights,
+including the last term at the closing vertex,
+\[
+ (r-1)\sum_{i=1}^{r-1}(x_i-x_{i-1})^2-(x_{r-1}-x_0)^2 .
+\]
+Cauchy--Schwarz gives minimum zero, attained exactly on arithmetic
+progressions. Lemma~\ref{lem:select} keeps them at no extra cost.
+Each incident pair determines the whole progression, including at
+the closing vertex where it determines the two extremes. Local
+reindexing thus gives a common label of size $M_D$, the number of
+these progressions. For fixed $r$ one has
+\[
+ \lfloor D/2\rfloor\lfloor D/(2r)\rfloor\le M_D\le D^2,
+\]
+by taking a small nonnegative first term and common difference for
+the lower bound. Hence $w(S)\log M_D\le P\log D$. Letting $D$ grow
+proves the lemma.
+\end{proof}
+
+\begin{lemma}[Copying from two sites]\label{lem:copy}
+Let $S$ consist of sites $P,Q$ at distance $L>0$ and $m$ further
+sites. Suppose the coordinates of a nonzero tensor $T$ at $P,Q$
+carry the same binary label on its support. All other coordinates
+and all coefficients may depend on this label. Write $\hat T$
+for $T$ with a copy of that label appended at each further site. Then
+\begin{equation}\label{eq:copy}
+ F(\hat T)\le F(T)+w(S)-L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In $T^{\otimes n}$ combine the $n$ binary labels into a number
+$h\in\{0,\dots,D-1\}$, $D=2^n$. Attach independent all-ones vectors of
+dimension $D$ at every site, with indices $u$ at $P$, $v'$ at $Q$
+and $z_1,\dots,z_m$ at the other sites. They have zero cost.
+Select the level
+\[
+ u-v'-mh+\sum_{i=1}^m z_i=0 .
+\]
+The left side is a sum of local weights in
+$[-(m+1)D,(m+1)D]$. On this level we have
+\[
+ -mh^2+2hu-2hv'+\sum_{i=1}^m z_i^2
+    =\sum_{i=1}^m(z_i-h)^2 .
+\]
+The left side again splits into local weights, since both $P$ and $Q$
+know $h$. Its minimum keeps exactly $z_i=h$ for all $i$ and
+$u=v'$. Each value of the common index $u=v'$ occurs once with
+every surviving original entry. Thus the output is
+$\hat T^{\otimes n}$ times an independent $D$-dimensional wire
+between $P$ and $Q$. Lemma~\ref{lem:select} gives
+\[
+ nF(\hat T)+nL
+   \le nF(T)+w(S)\log\bigl(2(m+1)D+1\bigr).
+\]
+Keeping $S$ fixed, divide by $n$ and take the limit.
+\end{proof}
+
+\begin{lemma}[Two summands]\label{lem:sum}
+Let $D_0,D_1$ be nonzero tensors on $S$ with the same alphabets away
+from $P,Q$. Form $T$ by using disjoint blocks for the two summands
+only at $P,Q$, leaving their other alphabets shared. Then
+\[
+ 2^{(F(T)+w(S)-L)/L}\ge
+      2^{F(D_0)/L}+2^{F(D_1)/L}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:copy}, it suffices to give the lower bound for
+$2^{F(\hat T)/L}$. Now every site can distinguish the two
+summands. In $\hat T^{\otimes n}$ retain the branch words with
+exactly $k$ occurrences of zero. Each site can use the word to
+permute its coordinates into the same order, keeping the word as
+a separate label. This gives
+\[
+ D_0^{\otimes k}\otimes D_1^{\otimes(n-k)}
+ \otimes\D_M(S),\qquad M=\binom nk .
+\]
+Erasing the label everywhere except at $P,Q$ leaves a wire.
+Writing $a_i=2^{F(D_i)/L}$ gives
+$2^{nF(\hat T)/L}\ge\binom nk a_0^k a_1^{n-k}$ for each $k$.
+Summation yields $(n+1)2^{nF(\hat T)/L}\ge(a_0+a_1)^n$.
+Take $n$th roots and pass to the limit.
+\end{proof}
+
+\section{A value for a long row}\label{sec:row}
+
+Fix $e,f,\alpha,V$ and allow the horizontal space $H$ to vary.
+Throughout this section $A\in\End(H\otimes V)$ is invertible.
+Form $R_{g,b}(A)$ from $g\ge1$ copies at half-lengths $\alpha,b$,
+with centers at $(2i-1)\alpha e$, $1\le i\le g$. Contract horizontal
+neighbors where their legs meet. The endpoints are $0$ and $2g\alpha e$.
+Each vertical pair remains separate, at $(2i-1)\alpha e\pm bf$.
+On $H\otimes V^{\otimes g}$ the resulting operator is
+$A_{0g}\cdots A_{01}$, where the first register is numbered zero.
+It is invertible.
+
+Put $L_g=2g\alpha$, write $S_{g,b}$ for this set of $2g+2$ sites
+and set $w_{g,b}=w(S_{g,b})$. Erasing labels except at the two
+endpoints gives the lower bound below. For the upper bound traverse
+the upper row of sites from left to right, the right endpoint, the
+lower row from right to left, and the left endpoint. The perimeter
+is at most $4(g-1)\alpha+4(\alpha+b)$ by the triangle inequality.
+Lemma~\ref{lem:cycle} gives
+\begin{equation}\label{eq:width}
+ L_g\le w_{g,b}\le L_g+2b .
+\end{equation}
+
+Define
+\begin{equation}\label{eq:rate}
+ c_{g,b}(A)=F(R_{g,b}(A))-2gb\log v,\qquad
+ \Phi_b(A)=\inf_{g\ge1} 2^{c_{g,b}(A)/L_g},\qquad
+ \Phi(A)=\inf_{b>0}\Phi_b(A).
+\end{equation}
+At every fixed $b$, the infimum defining $\Phi_b$ is a limit as
+$g\to\infty$. Indeed, concatenating translated rows by a single
+horizontal contraction makes $c_{g,b}$ subadditive in $g$.
+It is bounded below by $-2gb\log v$. Writing $g=qk+r$ with
+$0\le r<k$, subadditivity gives
+$c_{g,b}\le q c_{k,b}+c_{r,b}$ with $c_{0,b}=0$. This proves the limit
+by first holding $k$ fixed and then taking its infimum.
+
+For $A$ on $H\otimes V$ and $B$ on $K\otimes V$, their ordered
+product $B*A$ acts on $K\otimes H\otimes V$ by applying $A$ first
+and $B$ second, both on the same $V$. Using the vertical matrix units
+$E_{ij}$, this reads
+\[
+ A=\sum_{i,j} A_{ij}\otimes E_{ij},\qquad
+ (B*A)_{ij}=\sum_k B_{ik}\otimes A_{kj}.
+\]
+We call a subspace of $H$ invariant if it is invariant under every
+$A_{ij}$. Such a subspace $H_0$ gives a restriction $D$ and a
+quotient $E$ on horizontal spaces $H_0$ and $H/H_0$. Both operators
+are invertible, since $A$ maps $H_0\otimes V$ onto itself.
+
+\begin{proposition}\label{prop:phi}
+Let $\one$ have a one-dimensional horizontal space and act as $I_V$.
+Then $\Phi(\one)=1$ and
+\begin{align}
+ 0\le\Phi(A)&\le 2^{(F(A;y_{\alpha,b})-2b\log v)/(2\alpha)}
+ \le h ,\label{eq:cap}\\
+ \Phi(B*A)&\le\Phi(B)\Phi(A),\label{eq:times}\\
+ \Phi(A)&\ge\Phi(D)+\Phi(E)\label{eq:plus}
+\end{align}
+where the last inequality assumes $0<\dim H_0<h$.
+\end{proposition}
+\begin{proof}
+The row of $\one$ consists of $g$ vertical wires. For \eqref{eq:cap}
+use $g=1$, translation invariance and \eqref{eq:star}.
+
+Translate the row $R_{g,b}(A)$ by $-cf$ and $R_{g,c}(B)$ by $bf$.
+The intermediate vertical legs coincide and can be contracted.
+Move both horizontal ends of each row to the corresponding ends
+on the axis $\R e$ and group them there. The new row is
+$R_{g,b+c}(B*A)$. In the product of the two rows one may commute
+a $B$ at one column past an $A$ at a different column, since those
+two operators use disjoint registers. At a common column their order
+is fixed. This gives
+\[
+ c_{g,b+c}(B*A)\le c_{g,b}(A)+c_{g,c}(B)
+            +2c\log\dim H+2b\log\dim K.
+\]
+The last two terms are independent of $g$. Divide by $L_g$ and take
+$g\to\infty$ at fixed $b,c$ to obtain
+$\Phi(B*A)\le\Phi_{b+c}(B*A)\le\Phi_b(A)\Phi_c(B)$.
+Independent infima over $b,c$ give \eqref{eq:times}.
+
+Choose a rational basis adapted to $H_0$. For any list of vertical
+input and output indices the horizontal matrix of the row is the word
+$A_{i_gj_g}\cdots A_{i_1j_1}$. It is upper block triangular and its
+diagonal blocks are the corresponding words in $D$ and $E$.
+Give the first block weight one at the output and minus one at the
+input, with the complementary block of weight zero at both ends.
+All occupied entries have total weight zero or one. The minimum
+keeps the two diagonal blocks for every word simultaneously.
+By Lemma~\ref{lem:select} the resulting tensor has value at most
+$F(R_{g,b}(A))$. Its branch is visible at the two horizontal ends.
+
+Apply Lemma~\ref{lem:sum}, subtract the vertical cost in each
+exponent and use \eqref{eq:width} to get
+\[
+ 2^{(c_{g,b}(A)+2b)/L_g}
+       \ge 2^{c_{g,b}(D)/L_g}+2^{c_{g,b}(E)/L_g}.
+\]
+All selections and powers used so far are at fixed $g,b$.
+Now let $g\to\infty$ at fixed $b$. The result is
+$\Phi_b(A)\ge\Phi_b(D)+\Phi_b(E)\ge\Phi(D)+\Phi(E)$.
+Taking the infimum over $b$ proves \eqref{eq:plus}.
+\end{proof}
+
+\section{The binary recurrence}\label{sec:binary}
+
+Take $H=\Q^2$, with basis $x,y$. Write an operator as a two-by-two
+matrix of endomorphisms of $V$. The partial transpose $t_H$ exchanges
+the off-diagonal blocks without transposing their contents. Define
+\begin{equation}\label{eq:sigma}
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \Sigma(A)=(J\otimes I_V)A^{t_H}(J^{-1}\otimes I_V).
+\end{equation}
+In block notation
+$\Sigma\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+=\left(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\right)$.
+In particular $\Sigma^2=\id$.
+
+\begin{definition}
+A chain through $U$ is a sequence of rational invertible operators
+$A_i$ indexed by an interval of integers containing zero, such that
+\begin{equation}\label{eq:step}
+ A_0=U,\qquad A_{i+1}=\Sigma(A_i^{-1})
+\end{equation}
+whenever both indices occur.
+\end{definition}
+
+The elementary relation underlying the argument is
+\[
+ A_i(J\otimes I_V) A_{i+1}^{t_H}=J\otimes I_V .
+\]
+Indeed $A_i\Sigma(A_{i+1})=I$. If $A_{rs}^{[H]}$ denotes a
+horizontal block with entries in $\End(V)$, the coefficient at
+horizontal output $(r,s)$ on applying $A_i*A_{i+1}$ to
+$(x\otimes y-y\otimes x)\otimes z$ is
+\[
+ \sum_{u,k} J_{uk}(A_i)_{ru}^{[H]}
+                   (A_{i+1})_{sk}^{[H]}z=J_{rs}z .
+\]
+Thus the alternating vector is fixed with the vertical data unchanged.
+The order of the two factors in each block product is essential.
+
+\subsection{Symmetric quotients}
+For a consecutive interval $[a,b]$ of length $n$ consider the product
+$A_a*\cdots*A_b$. Its horizontal space is $H^{\otimes n}$.
+Multiplying the $n$ letters as commuting variables maps this space
+onto $\Sym^n H$, identified with the homogeneous polynomials of degree
+$n$ in $x,y$. The kernel is spanned by insertions of
+$x\otimes y-y\otimes x$ at adjacent positions. Indeed, adjacent
+interchanges allow every word to be sorted and the sorted words map
+to distinct monomials.
+
+Each subspace with such an insertion is invariant under all vertical
+coefficients. In the full product the adjacent pair acts as the
+identity on the inserted vector and $V$, and the remaining operators
+leave the two positions alone. The entire kernel is therefore
+invariant. Denote the invertible quotient operator by $S_{a,b}$ and
+put $S_{b+1,b}=\one$ for the empty interval.
+
+\begin{lemma}\label{lem:seq}
+For $a<b$ there is an exact sequence of horizontal spaces intertwining
+all vertical coefficients of the indicated operators,
+\begin{equation}\label{eq:sequence}
+ 0\longrightarrow S_{a+2,b}
+   \xrightarrow{\ \iota\ } A_a*S_{a+1,b}
+   \xrightarrow{\ \mu\ } S_{a,b}\longrightarrow 0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the spaces $\Sym^{n-2}H$, $H\otimes\Sym^{n-1}H$ and $\Sym^n H$
+the maps are
+\[
+ \iota(q)=x\otimes yq-y\otimes xq,\qquad
+ \mu(u\otimes q)=uq .
+\]
+To see the intertwining property of $\iota$, lift $q$ to a tensor
+word or a linear combination of words, insert the alternating vector
+at the front and pass to the symmetric quotient on the last $n-1$
+positions. This gives the displayed formula independently of the lift.
+Before taking the quotient the first pair acts trivially on the
+insertion and on the vertical output of the suffix. Passing to the
+quotient therefore gives the required intertwiner. The map $\mu$ is
+the further quotient to commuting words in all $n$ positions.
+It is surjective. Multiplication by $y$ is injective on polynomials,
+so $\iota$ is injective. Finally $\mu\iota=0$ and
+$\dim\ker\mu=2n-(n+1)=n-1=\dim\Sym^{n-2}H$.
+\end{proof}
+
+\subsection{A bound from a finite chain}
+
+\begin{theorem}\label{thm:chain}
+If a chain through $U$ exists for $-r\le i\le s$ with $r\ge0$ and
+$s\ge1$, then
+\begin{equation}\label{eq:finite}
+ \Phi(U)\ge 2-\frac{1}{s+1}-\frac{1}{r+1}.
+\end{equation}
+In particular a chain on all of $\Z$ implies \eqref{eq:main}.
+\end{theorem}
+\begin{proof}
+Fix the right endpoint $s$, put $N=r+s+1$ and define
+\[
+ t_j=\Phi(S_{s-j+1,s}),\qquad 0\le j\le N.
+\]
+Thus $t_0=1$ and $0\le t_j\le j+1$ by \eqref{eq:cap}.
+For $1\le j<N$ use \eqref{eq:sequence} at $a=s-j$, $b=s$.
+Proposition~\ref{prop:phi} gives
+\begin{equation}\label{eq:concave}
+ t_{j-1}+t_{j+1}\le \Phi(A_{s-j})t_j\le 2t_j .
+\end{equation}
+The differences $t_j-t_{j-1}$ are nonincreasing. Equivalently the
+sequence lies above its chords, since the average of an initial
+segment of consecutive differences is at least the average over
+the full segment. In particular $t_s\ge 1-s/N>0$. On the two
+segments meeting at $s$ this yields
+\[
+ t_{s-1}\ge \frac{1}{s}+\frac{s-1}{s}t_s
+                 \ge \frac{s}{s+1}t_s,\qquad
+ t_{s+1}\ge \frac{r}{r+1}t_s+\frac{1}{r+1}t_N
+                 \ge \frac{r}{r+1}t_s .
+\]
+In the first estimate we used $t_s\le s+1$. Insert the two estimates
+in \eqref{eq:concave} at $j=s$, where $A_{s-j}=U$, and divide by $t_s$.
+This gives \eqref{eq:finite}. If the chain is two-sided we may take
+$r=s$ arbitrarily large. The sequences $t_j$ may change with $s$,
+but $\Phi(U)$ is fixed. Hence $\Phi(U)=2$ by \eqref{eq:cap}. The
+same inequality at $b=\beta$ forces \eqref{eq:main}.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+A matrix over $\Z_{(p)}$ reducing to the identity has determinant a
+unit. Its inverse has entries in the same ring and still reduces to
+the identity. The block formula for $\Sigma$ preserves these properties.
+Starting with $U$, we can therefore iterate \eqref{eq:step} forward
+and $A_{i-1}=\Sigma(A_i)^{-1}$ backward indefinitely.
+Theorem~\ref{thm:chain} applies. To exchange the axes draw the rows
+along $f$, group the corresponding factors in this order and use
+$e$ for the other direction. This uses no rotation of the functional.
+For $v=2$ and $\alpha=\beta=1$ we obtain the value $4$. The class
+inclusions and translation invariance recalled in
+Section~\ref{sec:preflat} give the square assertion.
+\end{proof}
+
+\section{Examples and boundaries}
+
+\begin{example}[An off-support perturbation]
+In the input order $(a,b)$ and output order $(c,d)$, the tensor
+$W'_2$ in \cite[Remark~7.14]{Eto} has the form
+$X_2+2e_{0011}+2e_{1100}$, where $e_{a b c d}$ denotes a
+coordinate tensor. Eto lists the legs in the order $(a,c,b,d)$.
+Exchanging the two states at both vertical ends preserves $X_2$ and
+gives $X_2+2e_{0110}+2e_{1001}$. Its matrix in lexicographic order is
+\[
+ U=\begin{pmatrix}
+ 1&0&0&0\\0&1&2&0\\0&2&1&0\\0&0&0&1
+ \end{pmatrix},\qquad \det U=-3 .
+\]
+Reduction at two suffices, and both representatives have value $4$
+on the unit square. For comparison, just the seven operators
+$A_{-3},\ldots,A_3$ give $\Phi(U)\ge 3/2$ and hence the lower bound
+$2+2\log(3/2)$ there.
+\end{example}
+
+\begin{example}[Invertibility alone]
+For $H=V=\Q^2$ let $P(x\otimes y)=y\otimes x$. This matrix is
+invertible over the integers. Its partial transpose is the rank-one
+matrix $zz^{\mathrm T}$ with $z=\sum_{i=0}^1 e_i\otimes e_i$,
+so the next term of \eqref{eq:step} is singular.
+Geometrically $T(P)$ consists of two wires joining adjacent sites
+on the square. Their total value is $2\sqrt{2}<4$.
+\end{example}
+
+The binary assumption enters in \eqref{eq:sequence}. For $h>2$ the
+kernel of $H\otimes H\to\Sym^2 H$ has dimension $h(h-1)/2$, and
+fixing one alternating vector no longer controls this kernel.
+The proof gives no general conclusion for the square test with
+$q\ge3$. It also uses translated copies, auxiliary wires and
+arbitrarily large tensor powers. Equality of geometric values here
+does not produce a four-site restriction of a single input copy.
+
+\begin{thebibliography}{1}
+\bibitem{Eto}
+T.~Eto, \emph{The integers we thought we knew. Arithmetic tensor
+geometry through the proofs of Alp\"oge and OpenAI},
+\href{https://hexagonmath.org/pdf/2612.04265v1}{Hexagon 2612.04265v1}
+(2026).
+\end{thebibliography}
+\end{document}

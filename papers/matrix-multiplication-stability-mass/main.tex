@@ -1,0 +1,1421 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Stability and coefficient mass in matrix multiplication},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title[Stability and coefficient mass]%
+  {Stability and coefficient mass in matrix multiplication}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathcal C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\D}{D_G}
+% Keep Computer Modern Symbols at the requested size with cached designs.
+\ifXeTeX
+  \DeclareFontShape{OMS}{cmsy}{m}{n}{<-8.5>cmsy8<8.5->cmsy10}{}
+\fi
+\begin{document}
+\begin{abstract}
+Let $G$ denote the ratio of the classical product count to the number
+of terms in a bilinear matrix multiplication formula. Let $\Gamma$ and $\mu$ be the sums of the products
+of the three coefficient norms, divided by the classical count, using
+respectively Frobenius norms and entrywise absolute sums.
+We prove three finite inequalities including
+$2\Gamma+(\mu/G^3)^{1/4}\ge3$, and an integrated version for inexact
+formulas. At the opposite extreme, $\mu=O(GD_G^2)$ forces
+$\Gamma\ge(6-o(1))D_G$, where $D_G=\log G/\log\log G$.
+We give matching constructions in a fractional counting model that
+preserves the full tensor identity and every common isometric compression
+of every finite amplification in three orientations.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Stability and coefficient mass}
+
+\section{How much can a single product contribute?}
+
+A formula can replace many scalar products by a single multiplication
+of two linear forms. Large coefficients may then occur in the forms or in
+the recombination of their products. Two natural ways of measuring these
+coefficients lead to different optimization problems. The Euclidean norm
+governs the second moment of a linear form on isotropic inputs. The sum
+of absolute values gives the exact width factor of a real linear form on a
+box. We ask how small both costs can be at a fixed product count.
+
+Dai and Lim~\cite{DL} study the growth factor of a bilinear decomposition
+and its minimum, the tensor nuclear norm. Dumas, Pernet and
+Sedoglavic~\cite{DPS} optimize stability bounds and operation counts
+for recursive formulas, including changes of basis. Here we fix the
+input and output coordinates, allow arbitrary aspect ratios and
+derive necessary conditions on each decomposition. The proofs use the
+same term in three rearrangements of the coefficient tensor.
+A single rearrangement loses information about which of its three
+coefficient arrays is large.
+
+\subsection{Normalization}
+Let $\FF$ be $\mathbb R$ or $\mathbb C$, and put $V=MKN$ for positive
+integers $M,K,N$. Array sizes in cyclic order are $M\times K$,
+$K\times N$, $N\times M$. Write $P(X)=\sum_{i,j}P_{ij}X_{ij}$
+without conjugation. An exact formula is an identity
+\begin{equation}\label{identity}
+ \tr(XYZ)=\sum_\alpha w_\alpha t_\alpha
+ P_\alpha(X)Q_\alpha(Y)R_\alpha(Z)
+\end{equation}
+on all three input spaces. For ordinary formulas $w_\alpha=1$.
+In the fractional model defined below we allow a finite list of
+nonnegative real weights. The coefficient arrays have Frobenius norm
+one, with their original norms absorbed into $t_\alpha\ge0$ and phases
+kept in the arrays. A zero term has $t_\alpha=0$ and arbitrary unit arrays.
+Let $L=\sum w_\alpha>0$, $G=V/L$ and use probabilities $w_\alpha/L$
+when sampling terms. Suppressing the term index, write
+\[
+ \ell_P=\sum_{ij}|P_{ij}|,\quad
+ \ell=\ell_P\ell_Q\ell_R,\quad \xi=t\ell,\qquad
+ (\Gamma,\mu,\nu)=G^{-1}\E(t,\xi,t^2).
+\]
+The three quantities inside the expectation can equivalently be computed
+from unnormalized arrays as the product of Frobenius norms, the product
+of entrywise absolute sums, and the square of the first product.
+The classical coordinate formula has $G=\Gamma=\mu=\nu=1$.
+For $z=\operatorname{Re}\tr(PQR)$, pairing \eqref{identity} with the
+target tensor gives
+\begin{equation}\label{traces}
+ \E(tz)=G,\qquad |z|\le 1,\qquad
+ \Gamma\ge1,\qquad \nu\ge G\Gamma^2.
+\end{equation}
+Indeed $\sum |P_{ij}Q_{jk}R_{ki}|\le1$ by Frobenius
+Cauchy--Schwarz and submultiplicativity. The last inequality is the
+second moment bound for $t$.
+
+For an ordinary formula, suppose the two vectorized inputs are independent,
+centered and have identity covariance. Perturb each product by a factor
+$1+\delta_\alpha$ with centered, pairwise uncorrelated errors independent
+of the inputs and of common variance $\sigma^2$. Keep all other operations
+exact. The cross terms vanish in the mean squared output error. Each term
+then contributes $\sigma^2 t_\alpha^2$, since both input forms have
+second moment one and the output array is a unit vector. As
+$\E\|XY\|_F^2=V$, the relative mean squared error equals $\sigma^2\nu$.
+Correlated rounding calls for a separate model.
+
+\subsection{Rearrangements and fractional counts}
+In direction $R$ the matrix of one term is
+\begin{equation}\label{rearrange}
+ A_{(i,j,k),(i',j',k')}=t P_{ij}R_{ki'}Q_{j'k'} .
+\end{equation}
+Thus $L\E A=I_V$. Cyclically rotate the arrays and coordinates for
+directions $P,Q$. For a square matrix $U$, let $H(U)=(U+U^*)/2$ and
+\[
+ \C_a(U)=\sum_i\min\{a,\lambda_i(H(U))_+\},
+ \qquad \C=\C_1,\qquad a>0.
+\]
+Here $x_+=\max(x,0)$ and functions on Hermitian matrices act spectrally.
+
+\begin{lemma}\label{clip}
+The function $\C_a$ is subadditive, decreases under congruence by a
+contraction, and satisfies
+$|\C_a(U)-\C_a(W)|\le\|U-W\|_*$, where $\|\cdot\|_*$ is trace norm.
+For $\rank U\le1$,
+$\C_a(U)\le\min\{a,(\|U\|_*+\operatorname{Re}\tr U)/2\}$.
+\end{lemma}
+\begin{proof}
+For subadditivity project away the span of the eigenvectors of each
+summand's Hermitian part above $a$. By interlacing the deleted dimensions
+cost at most $a$ each for the sum. On the complement use
+$\tr B_+=\max_{0\le D\le I}\tr DB$ to bound the remaining positive
+trace by the sum of the surviving positive traces. For contractive
+congruence, a subspace on which the compressed form is at least
+$\lambda I$ for $\lambda>0$ maps injectively to one on which the
+original form is at least $\lambda I$. Apply the min--max principle.
+The perturbation bound follows from subadditivity and
+$\C_a(U)\le\|H(U)\|_*\le\|U\|_*$. Finally $H(U)$ has at most one
+positive eigenvalue when $U$ vanishes on a subspace of codimension one.
+Use $2\tr H(U)_+=\|H(U)\|_*+\operatorname{Re}\tr U$.
+\end{proof}
+
+A fractional formula must satisfy \eqref{identity} and, in all three
+directions, for every finite $d,r$ and isometry
+$Z\colon\mathbb C^r\to\mathbb C^V\otimes\mathbb C^d$,
+\begin{equation}\label{compression}
+ L\E\,\C\big(Z^*(A\otimes I_d)Z\big)\ge r.
+\end{equation}
+All terms in a test use the same $Z$. A weight multiplies the result of
+clipping. For ordinary formulas Lemma~\ref{clip} applied to the compressed
+sum proves \eqref{compression}. With fractional weights the test adds
+a real restriction. For example, on the scalar target one term of
+weight $1/2$ and scale $2$ reconstructs exactly but gives only $1/2$
+in the identity test. Charged mass and support size can differ greatly.
+
+\subsection{Results}
+Throughout, logarithms are natural and
+$\D=\log G/\log\log G$ is used only as $G\to\infty$.
+
+\begin{theorem}[Finite bounds]\label{finite}
+Ordinary and fractional exact formulas satisfy
+\begin{align}
+ 2\Gamma+(\mu/G^3)^{1/4}&\ge3,\label{cubic}\\
+ \Gamma+(\mu/G^2)^{1/3}&\ge2,\label{quad}\\
+ \Gamma+2(\mu/G^{3/2})^{2/5}&\ge3.\label{halves}
+\end{align}
+\end{theorem}
+\begin{theorem}[Low absolute mass]\label{low}
+For any sequence of such formulas with $G\to\infty$,
+\[
+ \liminf\frac{\mu}{G\D^2}\ge9.
+\]
+If $\mu=O(G\D^2)$, then also
+$\displaystyle\liminf\Gamma/\D\ge6$ and
+$\displaystyle\liminf\nu/(G\D^2)\ge36$.
+\end{theorem}
+\begin{theorem}[Fractional attainment at low mass]\label{lowup}
+For all sufficiently large real $G$ and integer $n>\exp((\log G)^2)$
+there are real fractional formulas in dimensions $n,n,n$ with
+\[
+ \mu\sim9G\D^2,\qquad \Gamma\sim6\D,\qquad \nu\sim36G\D^2 .
+\]
+\end{theorem}
+\begin{theorem}[Fractional attainment at low growth]\label{highup}
+For $G\to\infty$ with each dimension at least $\lfloor G^{4/3}\rfloor$,
+there are real fractional formulas with
+\[
+ \Gamma\longrightarrow1,\qquad \nu/G\longrightarrow1,\qquad
+ \mu/G^3\longrightarrow1.
+\]
+\end{theorem}
+
+Theorem~\ref{finite} gives $\mu\ge(1-o(1))G^3$ when
+$\Gamma\to1$. Theorem~\ref{highup} matches this constant even for a
+square of order $n$ and $L=n^{9/4}$, by taking $G=n^{3/4}$.
+Both constructions use finite support and retain all of
+\eqref{compression}. Attainment with integer counts remains open here.
+Section~\ref{sec:inexact} derives the corresponding finite error bound
+without an exactness assumption.
+
+\section{Three estimates on coordinate slices}\label{sec:slices}
+
+For one nonzero term set
+\[
+ \alpha_{ijk}=|P_{ij}Q_{jk}R_{ki}|,\qquad
+ Z_0=\sum_{ijk}\alpha_{ijk}\le1,\qquad x_i=\sum_{jk}\alpha_{ijk}.
+\]
+Call the three axes $A,B,C$ in order. Write $p_i,r_i,q_j$ for the
+Euclidean norms of row $i$ of $P$, column $i$ of $R$, and row $j$ of
+$Q$. Since the matrix of absolute values of $Q$ has operator norm at most
+one, $x_i\le p_i r_i$. Define
+\[
+ C_A(t)=\sum_i\min\{1/t,(p_i r_i+x_i)/2\}
+\]
+and rotate to define $C_B,C_C$. Each lies in $[0,1]$. Fixing $i=i'$
+in \eqref{rearrange} gives a rank at most one matrix of trace norm
+$t p_i r_i$ and real trace at most $t x_i$. Apply
+Lemma~\ref{clip} and \eqref{compression} to each of these coordinate
+slices. Summing over $i$ and rotating gives
+\begin{equation}\label{slices}
+ \E(t C_A)\ge G,\qquad \E(t C_B)\ge G,\qquad \E(t C_C)\ge G.
+\end{equation}
+Products $t C_A$ and their rotations are zero at $t=0$.
+
+\begin{lemma}\label{caps}
+Suppose $0\le m_{ij}\le\sum_k\alpha_{ijk}$ has every row and column
+sum at most $1/t$. For $m=\sum_{ij}m_{ij}$ one has
+$m^2\le\ell_P/t$ and $m^3\le\ell/t^2$.
+\end{lemma}
+\begin{proof}
+Use $m_{ij}\le |P_{ij}|r_iq_j$ on one square root of $m_{ij}$.
+Cauchy--Schwarz gives
+\[
+ m^2\le\ell_P\sum m_{ij}r_iq_j
+ \le\ell_P\bigg(\sum m_{ij}r_i^2\sum m_{ij}q_j^2\bigg)^{1/2}
+ \le\ell_P/t.
+\]
+Using one cube root and H\"older instead gives
+\[
+ m^3\le\ell_P\bigg(\sum m_{ij}\sqrt{r_i q_j}\bigg)^2
+ \le\ell_P\bigg(\sum m_{ij}r_i\bigg)\bigg(\sum m_{ij}q_j\bigg)
+ \le\ell/t^2
+\]
+since $\sum r_i\le\ell_R$ and $\sum q_j\le\ell_Q$.
+\end{proof}
+
+\subsection{Excess over the cap}
+Write $e_A=\sum_i(x_i-1/t)_+$ and $e=e_A+e_B+e_C$ with cyclic
+notation. The loss to clipping is at least $e_A$, so
+$C_A\le(1+Z_0)/2-e_A$. In the marginal $\sum_k\alpha_{ijk}$,
+shrink rows over the cap proportionally and then do the same for
+columns. No sum increases, so at least $(Z_0-e_A-e_B)_+$ remains.
+Apply the square estimate of Lemma~\ref{caps} in every direction to get
+\[
+ (\ell/t^3)^{1/4}\ge
+ \bigg(\prod_{J=A,B,C}(Z_0-e+e_J)_+\bigg)^{1/2}
+ \ge\sqrt{Z_0}(Z_0-e)_+ .
+\]
+For $Z_0\ge e$ the last inequality keeps the constant and linear terms
+of the product in the $e_J$. Since
+$Z_0^{3/2}\ge1+\tfrac32(Z_0-1)$ and $\sqrt{Z_0}\le1$, we conclude that
+\begin{equation}\label{slot3}
+ C_A+C_B+C_C\le2+(\ell/t^3)^{1/4}.
+\end{equation}
+
+\subsection{Marking the vertices}
+Mark coordinate $i$ with probability $u_i=\min(1,1/(tx_i))$,
+using one when $x_i=0$. Use $v_j,w_k$ on the other axes. Then
+$2 C_A\le\sum_i u_i(p_i r_i+x_i)$ because $p_i r_i\ge x_i$.
+The mass $b_{AB}=\sum_{ijk}\alpha_{ijk}u_i v_j$ has both marked
+marginals capped, so $b_{AB}\le(\ell/t^2)^{1/3}$.
+
+Split each vertex into marked and unmarked copies, multiplying each
+incident coefficient by the square root of its copy probability.
+The triangle mass now splits according to independent vertex marks and
+the Frobenius norms are unchanged. Let $a_P,b_P,c_P,d_P$ denote the
+norms on blocks $11,10,01,00$, with the first digit referring to the
+row. Summing $2p_i r_i\le p_i^2+r_i^2$ with the marking weights gives
+\[
+ \sum_{\cyc}\sum_i u_i p_i r_i
+ \le 3-\tfrac12\sum_{U=P,Q,R}(b_U^2+c_U^2)-\sum_{U=P,Q,R}d_U^2 .
+\]
+A triangle with $h$ marks contributes $h-\binom h2$ times its mass
+to $\sum_{\cyc}(\sum_i u_i x_i-b_{AB})$. This multiplier is one for
+mixed triangles and zero otherwise. By the Frobenius product bound
+on each of the six mixed blocks, the difference is at most
+\[
+ \sum_{\cyc}(a_P b_Q c_R+d_P c_Q b_R)
+ \le\tfrac12\sum_{U=P,Q,R}(b_U^2+c_U^2)+\sum_{U=P,Q,R}d_U^2 .
+\]
+Indeed bound the two summands by
+$(a_P^2 b_Q^2+c_R^2)/2$ and $d_P^2+c_Q^2 b_R^2/4$.
+After cycling, the unused part $(1-a_Q^2)b_R^2/2$ covers
+$c_Q^2 b_R^2/4$. Adding the estimates proves
+\begin{equation}\label{slot2}
+ C_A+C_B+C_C\le\tfrac32+\tfrac12\sum_{\cyc} b_{AB}
+ \le\tfrac32+\tfrac32(\ell/t^2)^{1/3}.
+\end{equation}
+
+\subsection{Ordering the slices}
+Bound $C_A$ by $\sum_i\min(1/t,p_i r_i)$. Interpolating the two
+arguments of the minimum with powers $1/2$ and $2/3$ yields
+\[
+ C_A\le(\ell_P\ell_R/t)^{1/2},\quad
+ C_A\le(\ell_P^2/t)^{1/3},\quad C_A\le(\ell_R^2/t)^{1/3}.
+\]
+For example,
+$\sum p_i^{2/3}r_i^{2/3}\le(\sum p_i)^{2/3}(\sum r_i^2)^{1/3}$.
+Let $b\ge c\ge d$ be the ordered values. The two arrays incident to the
+largest have product of absolute sums at least $tb^2$. The remaining
+array is incident to the second, so its absolute sum is at least
+$\sqrt t\,c^{3/2}$. Thus
+\[
+ (\ell/t^{3/2})^{2/5}\ge b^{4/5}c^{3/5}\ge(b+2c-1)/2 .
+\]
+For the last inequality the difference is concave in $c\in[0,b]$.
+At zero it is nonnegative, and at $b$ use the tangent
+$2b^{7/5}\ge2+\tfrac{14}5(b-1)\ge3b-1$. Hence
+\begin{equation}\label{slot15}
+ C_A+C_B+C_C\le1+2(\ell/t^{3/2})^{2/5}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Multiply \eqref{slot3}, \eqref{slot2} and \eqref{slot15} by $t$, take
+expectations and use \eqref{slices}. For each $s>0$, Jensen gives
+\[
+ G^{-1}\E\big[t(\ell/t^s)^{1/(s+1)}\big]
+ =G^{-1}\E\,\xi^{1/(s+1)}
+ \le(\mu/G^s)^{1/(s+1)} .
+\]
+The three choices $s=3,2,3/2$ give the claimed inequalities.
+\end{proof}
+
+\section{Logarithmic averaging over rectangles}\label{sec:log}
+
+We prove Theorem~\ref{low}. Work along any sequence with
+$\mu=O(G\D^2)$. This suffices even for the unconditional claim by
+passing to a subsequence realizing a finite lower limit. Write
+$u=\log G$, $v=\log u$, so $\D=u/v$. We keep the signed trace
+$z$ of \eqref{traces}.
+
+\subsection{The cost of an intersection}
+In direction $R$, let $a_i,d_k$ be the Euclidean norms of row $i$ of $P$
+and column $k$ of $Q$, and $r_i,s_k$ their absolute sums divided by
+$\ell_P,\ell_Q$, respectively. Put
+\[
+ B_{ik}=\tfrac12\bigg(|R_{ki}|a_i d_k+
+           \operatorname{Re}\bigg(R_{ki}\sum_jP_{ij}Q_{jk}\bigg)\bigg).
+\]
+Cauchy--Schwarz gives
+\begin{equation}\label{signed}
+ 0\le B_{ik}\le|R_{ki}|a_i d_k,\qquad
+ \sum_{ik}B_{ik}\le(1+z)/2 .
+\end{equation}
+Retain each $i$ and each $k$ independently with probabilities $1/b,1/c$,
+keeping every middle coordinate. Write $h=bc$. The resulting coordinate
+subspace has mean dimension $V/h$, so \eqref{compression} requires
+the expected clipped contribution per term, multiplied by $h$, to be
+at least $G$.
+
+For a fixed entry $R_{ki}$ keep only that entry in \eqref{rearrange}.
+Its compression vanishes unless $i,k$ are both retained. Conditional on
+this event, its rank is at most one and the trace is
+$tR_{ki}\sum_jP_{ij}Q_{jk}$. The two restricted input norms in its
+trace norm are independent with conditional means at most
+$a_i+\ell_P/b$ and $d_k+\ell_Q/c$. This follows by retaining the
+distinguished row or column and bounding the rest by the sum of
+absolute values. Multiplication by $h$ cancels the inclusion probability.
+Using Lemma~\ref{clip}, concavity of truncation, $a_i\le\ell_P r_i$
+and $d_k\le\ell_Q s_k$, the resulting upper bound is
+\begin{equation}\label{inter}
+ \min(1,tB_{ik})+
+ \frac{\xi |R_{ki}|}{2h\ell_R}(1+br_i+cs_k).
+\end{equation}
+We may instead group all entries at a fixed $i$ or $k$, since either
+restriction of $R$ has rank at most one and hence so does the associated
+matrix in \eqref{rearrange}. Grouping and splitting are valid upper
+bounds by subadditivity.
+
+\subsection{The interval of aspect ratios}
+Choose
+\[
+ h=Gu^2/v^{3/2},\qquad A_0=u^{64},\qquad T=u,\qquad q_0=u/v^2.
+\]
+Average in $d\log b$ over $A_0\le b\le h/A_0$, setting $c=h/b$.
+The length $\Lambda=u-126v-\tfrac32\log v\sim u$ is positive for
+sufficiently large $G$. These choices are asymptotic. For example,
+$\Lambda$ changes sign between $u=853$ and $u=854$. The stronger
+sufficient condition $G>A_0^2$ for a nonempty interval holds once
+$u>128\log u$, whose large equality point lies between $865$ and $866$.
+These thresholds only describe the interval.
+They yield no estimate at modest $G$.
+
+Remove the groups with $br_i>T$ and then those with $cs_k>T$.
+For a fixed $i$ the cost is at most $h/b$, integrated from $T/r_i$
+onwards, giving at most $hr_i/T$. The total average for both axes
+is at most $2h/(T\Lambda)=o(G)$. On the remaining interval the
+integrals of $br_i$ and $cs_k$ are each at most $T$. Thus the second
+part of \eqref{inter} costs at most
+$\E\xi(1+2T/\Lambda)/(2h)=o(G)$ since
+$\E\xi=O(G^2u^2/v^2)$.
+
+Put $q=hr_i s_k$. For $q>0$ the available length is at most
+$(\log(T^2/q))_+$, by imposing both upper cutoffs. For $q<q_0$ use
+$tB_{ik}\le\xi |R_{ki}|q/(h\ell_R)$. The first term vanishes at
+$q=0$, and $q\log(T^2/q)$ increases up to $q_0$ for large $G$.
+The average cost here is at most
+$\E\xi\,q_0\log(T^2/q_0)/(h\Lambda)=o(G)$.
+Every remaining intersection has
+$r_i,s_k\le T/A_0=u^{-63}$ and is present for length at most
+$W=\log(T^2/q_0)=v+2\log v$.
+Let $J_R$ be the sum of $\min(1,tB_{ik})$ over intersections with
+$q\ge q_0$ available somewhere on the interval. We have proved
+\begin{equation}\label{window}
+ 3G\le o(G)+\frac W\Lambda\E(J_P+J_Q+J_R),\qquad
+ \frac W\Lambda\sim\frac1{\D}.
+\end{equation}
+
+\subsection{The signed trace and a single surviving direction}
+For every term,
+\begin{equation}\label{threeJ}
+ J_R\le\min\{t(1+z)/2,\sqrt\xi,(t\ell_R)^{2/3}\}.
+\end{equation}
+Use \eqref{signed} for the first bound. For the second use
+$\min(1,x)\le\sqrt x$ and
+$\sum\sqrt{|R_{ki}|a_i d_k}\le
+(\ell_R\sum_i a_i\sum_k d_k)^{1/2}\le\sqrt\ell$.
+For the third use $\min(1,x)\le x^{2/3}$ and H\"older with
+$\sum a_i^2d_k^2=1$.
+
+To prove the growth assertion we can restrict further to
+$\Gamma=O(\D)$, since otherwise any subsequence violating it would
+still have a bounded ratio. We now discard contributions to the
+expectation in \eqref{window} totaling $o(G\D)$ before the factor
+$W/\Lambda$. For $t<G/u^2$ use $J_R\le t$. When $\ell>Gu^8$ use
+$t=\xi/\ell$ and $\E\xi/(Gu^8)=o(G\D)$. If $\ell_P<u^{28}$, then
+over eligible rows
+$\sum a_i^2\le\ell_P^2\sum r_i^2\le u^{-7}$, so
+$J_R\le tu^{-7/2}$ by Cauchy--Schwarz. Apply the same estimate to $Q$.
+Finally if $\ell_R<\sqrt G/u^6$ and $t\ge G/u^2$, the last bound in
+\eqref{threeJ} gives $J_R\le tu^{-10/3}$. The estimates involving $t$
+use $\E t=O(G\D)$.
+
+Two surviving directions would force two absolute sums at least
+$\sqrt G/u^6$ and the third at least $u^{28}$. This gives
+$\ell\ge Gu^{16}>Gu^8$. Since $1+z\ge0$, the sole possible survivor
+contributes at most $t(1+z)/2$. Hence \eqref{traces} gives
+\[
+ 3G\le o(G)+\frac W\Lambda\big\{G(\Gamma+1)/2+o(G\D)\big\}.
+\]
+This proves the constant $6$, and $\nu\ge G\Gamma^2$ proves $36$.
+
+\subsection{Absolute mass with unrestricted growth}
+We now drop the extra bound on $\Gamma$. A separate allocation argument
+lets the three directions share a single $\sqrt{\xi}$ bound.
+Divide each array by its entrywise absolute sum, denoting the resulting
+nonnegative magnitudes by $\widehat P,\widehat Q,\widehat R$.
+Set $\delta=1/u$. At either end of an array call a coordinate light if
+its marginal is at most $\delta$. In array $U$ call an entry dispersed
+if it is positive and at most $\delta$ times each of its two marginals.
+Let $d_U$ be its total dispersed mass in these normalized magnitudes.
+
+Every eligible $i,k$ has $r_i,s_k\ge q_0 A_0/(hT)$ by the product
+cutoff. Thus there are at most $hT/(q_0A_0)$ eligible indices on
+either axis. In each row or column fewer than $1/\delta$ entries exceed
+$\delta$ times the corresponding marginal. Removing nondispersed
+positive entries of $\widehat R$ from $J_R$ costs at most
+$2hT/(q_0 A_0\delta)=o(G)$ per term. On remaining entries use
+\[
+ tB_{ik}\le\xi\widehat R_{ki}D_{ik},\qquad
+ D_{ik}=\tfrac12\left(\|\widehat P_{i,\cdot}\|_2
+ \|\widehat Q_{\cdot,k}\|_2+\sum_j\widehat P_{ij}\widehat Q_{jk}\right).
+\]
+All relevant outer coordinates are light. Cauchy--Schwarz now bounds
+$J_R$ by $o(G)+\sqrt{\xi}\sqrt{d_R\sum_{i,k\ {\rm light}}D_{ik}}$.
+
+For an end $A$ of $P$ let $m_{P,A},s_{P,A}$ be the nondispersed masses
+at light and heavy coordinates, using the original marginals.
+Thus $m_{P,A}+s_{P,A}=1-d_P$, and similarly at end $B$.
+Define
+\[
+ g_{P,A}^2=(m_{P,A}^2+s_{P,B}^2)/2,\qquad
+ g_{P,B}^2=(m_{P,B}^2+s_{P,A}^2)/2.
+\]
+Then $g_{P,A}^2+g_{P,B}^2\le(1-d_P)^2$. In a row the Euclidean norm
+of the dispersed part is at most $\sqrt\delta$ times the row sum,
+by bounding the largest entry. Thus the first product in $2D_{ik}$
+summed over light outer coordinates is at most
+$m_{P,A}m_{Q,C}+O(\sqrt\delta)$. Removing dispersed parts from the
+second product costs $O(\sqrt\delta)$ by the same bound and
+Cauchy--Schwarz. If the middle index is light on either side, summing
+the products of the two marginals costs at most $2\delta$. The remaining
+contribution is bounded by $s_{P,B}s_{Q,B}$. Consequently
+\[
+ \sum_{i,k\ {\rm light}}D_{ik}\le g_{P,A}g_{Q,C}+O(\sqrt\delta).
+\]
+With $d=d_P+d_Q+d_R$, Cauchy--Schwarz and $2xy\le x^2+y^2$ give
+\[
+ \left(\sum_{\cyc}\sqrt{d_Rg_{P,A}g_{Q,C}}\right)^2
+ \le\tfrac d2\sum_{U=P,Q,R}(1-d_U)^2\le1.
+\]
+For fixed $d$ the convex sum is maximal with at most one fractional
+coordinate. On $[0,1]$, $[1,2]$, $[2,3]$ the resulting expressions are
+$d(2+(1-d)^2)/2$, $1+(d-1)^2(d-2)/2$, and $d(3-d)^2/2$.
+The first increases and the last decreases on their respective intervals.
+This proves the last inequality. Hence \eqref{window} implies
+\[
+ 3G\le o(G)+(1+O(\delta^{1/4}))\frac W\Lambda\sqrt{G\mu},
+\]
+using $\E\sqrt{\xi}\le\sqrt{\E\xi}$. This proves the unconditional
+lower limit and completes Theorem~\ref{low}.
+
+\section{Positive rectangles under common compressions}\label{sec:rect}
+
+We prepare the construction for Theorem~\ref{lowup}. Its main terms
+will have a positive rectangle and one compensating column. We first
+estimate the positive part alone, before proving that the column can
+be added with small loss.
+
+Fix a direction and a middle index. Suppress that index, writing
+$x=(i,k)$ for a point of $[n]^2$. In an isometry as in
+\eqref{compression}, write $X_x^*$ for its row block at $x$.
+The blocks of any one layer satisfy $\sum X_x X_x^*\le I_r$.
+For arbitrary $r\times d$ blocks $Y_x$ with $\sum Y_xY_x^*\le I_r$,
+write $Y_f=\sum f_x Y_x$ for real $f$ and
+\[
+ \Phi_Y(H)=\sum_{x,y}H_{xy}Y_xY_y^*,\quad
+ L_x=Y_x^*Y_x,\quad B=n^{-2}\sum L_x,\quad T_Y=\tr B.
+\]
+The map $\Phi_X$ gives exactly the compression for a matrix supported on
+the layer. Our bounds will be proportional to $T_Y$ even if $d,r$
+are arbitrarily large.
+
+Let $u,v$ be as in Section~\ref{sec:log}, $n>\exp(u^2)$, and set
+\begin{equation}\label{rectparams}
+ \begin{aligned}
+ A&=(1+20/\sqrt v)\,3G\D,& l&=\log A,& \sigma&=\sqrt v,\\
+ w&=v-5\log v,& h&=Ae^w,& m&=\lceil64Gv^2h\rceil .
+ \end{aligned}
+\end{equation}
+All parameters here refer to sufficiently large $G$.
+A rectangle of size $a\times b$ uses independent uniform subsets of
+$a$ rows and $b$ columns. Give each selected row and column an
+independent uniform sign, and let $f$ equal their product on the
+rectangle and zero elsewhere. Its matrix is $ff^*$.
+Use the following weighted choices, of total mass $1-1/v$.
+\begin{enumerate}
+\item With mass $p_0=1-2/v-4v/l$, take $x$ uniform on
+$[\sigma,l-\sigma]$ and round $e^x,Ae^{-x}$ down to odd integers
+$a,b$.
+\item With mass $2v/l$ each, use a rectangle with $a=1$ or $b=1$,
+rounding the other side down from $A$ to an odd integer.
+\item With mass $1/v$, take independent uniform $i_0,k_0$ and a
+uniform partial permutation $(i_j,k_j)_{j=1}^m$ on the remaining
+rows and columns. With independent uniform signs $\epsilon_j$ use
+\[
+ 2S=2\sum_{j=1}^m\epsilon_j e_{(i_0,k_j)}e_{(i_j,k_0)}^* .
+\]
+\end{enumerate}
+Rounding leaves only finitely many possible sizes.
+Write $\E_0$ for the weighted sum without renormalization.
+
+\begin{lemma}\label{posrect}
+For the matrices $H$ just specified, uniformly in the blocks,
+\[
+ \E_0\,\C(\Phi_Y(H))\ge(1+2/\sqrt v)\,3G T_Y .
+\]
+\end{lemma}
+
+\subsection{Sampling contractions}
+For $D\ge0$ put $F(D)=\tr\min(I,D)$ and
+$F_\epsilon(D)=\tr\min((1+\epsilon)I,D)$. If $D$ is the sum of
+$b$ matrices sampled uniformly without replacement from
+$0\le Z_j\le I$ for $1\le j\le n$, let $U=\E D$. Then for $0<\epsilon<1$,
+\begin{equation}\label{sample}
+ (1+\epsilon)\E F(D)\ge\E F_\epsilon(D)
+ \ge\tr U(I-U/(4\epsilon))_+ .
+\end{equation}
+Indeed first compress to the space where $U\le4\epsilon I$, which
+can only decrease $F_\epsilon$. On that space concatenate the selected
+$Z_j^{1/2}$ horizontally. The two Gram matrices have the same nonzero
+spectrum. One equals $D$, and the other has diagonal blocks bounded
+by $I$. If $O$ is the off-diagonal part of the latter, then
+\[
+ \tr(D-(1+\epsilon)I)_+\le\tr(O-\epsilon I)_+
+ \le\tr O^2/(4\epsilon),\qquad
+ \E\tr O^2=\frac{b(b-1)}{n(n-1)}
+ \sum_{i\ne j}\tr Z_iZ_j\le\tr U^2 .
+\]
+Here the products have nonnegative trace. Subtraction from $\tr U$
+gives \eqref{sample}.
+
+\subsection{Removing the signs}
+For selected row and column sets $I,J$, let
+$D=\sum_{i\in I,k\in J}L_{ik}$. We have $Y_f^*Y_f=D+O$, where $O$
+collects ordered pairs of distinct positions. Group pairs according
+to row and column signs with odd multiplicity. Distinct classes are
+orthogonal under sign averaging. A pair differing only in columns has
+at most $2a$ representatives, one differing only in rows at most $2b$,
+and one differing on both axes at most four. A first point has selection
+probability $ab/n^2$ and a distinct second point conditional probability
+at most $A/(n-1)$. Therefore Cauchy--Schwarz within each class gives
+\[
+ \E\tr O^2\le\frac{4A^2ab}{n^2(n-1)}
+       \sum_{x,y}\|Y_x^*Y_y\|_F^2
+ \le\frac{4A^2 ab T_Y}{n-1},
+\]
+since the sum equals $\tr[(\sum Y_xY_x^*)^2]\le n^2T_Y$.
+If $P$ projects onto the spectrum of $D+O$ above one, then
+$\E\rank P\le\E\tr(D+O)=abT_Y$.
+Using $\tr P(D-I)\le\tr(D-I)_+$ and Cauchy--Schwarz on
+$\tr PO$ gives
+\begin{equation}\label{signremove}
+ \E F(Y_f^*Y_f)\ge\E F(D)-2AabT_Y/\sqrt{n-1}.
+\end{equation}
+
+\subsection{Sampling first rows, then columns}
+Assume $B\le\beta I$ for $\beta=1/h$, with $T_Y>0$. Set
+$R_i=n^{-1}\sum_k L_{ik}$ and $C_k=n^{-1}\sum_i L_{ik}$. Define
+probability averages on positive eigenvalues by
+\[
+ \langle f\rangle_R=(nT_Y)^{-1}\sum_i\tr R_i f(R_i),\qquad
+ \langle f\rangle_C=(nT_Y)^{-1}\sum_k\tr C_k f(C_k).
+\]
+For this subsection and the next put $\epsilon=1/v$, $\rho=\epsilon^2$,
+and
+\[
+ g(y)=\begin{cases}
+   y^2/\rho^2+3e^{-w}y/\rho^2,&0\le y\le\rho,\\
+   1+\rho/y,&y>\rho,
+ \end{cases}
+ \qquad k(y)=\min(1,y/(4\epsilon)).
+\]
+For every $ab\le A$ we claim
+\begin{equation}\label{twosamples}
+ \frac{\E F(D)}{abT_Y}\ge
+ \frac{1-\rho/(4\epsilon)}{(1+\epsilon)^2}
+ \left(1-\langle g(b\,\cdot)\rangle_R
+          -\langle k(a\,\cdot)\rangle_C-e^{-2w}/\rho^2\right).
+\end{equation}
+
+First fix the rows and write $D_k=\sum_{i\in I}L_{ik}$,
+$Z_k=\min((1+\epsilon)I_d,D_k)$,
+$U=b\sum_{i\in I}R_i$ and $U'=(b/n)\sum_k Z_k\le U$.
+For any projection $Q$ with $QUQ\le\rho Q$, compress the
+$Z_k/(1+\epsilon)$ to $Q$ and sample columns by \eqref{sample}.
+The mean after compression is $QU'Q/(1+\epsilon)\le\rho Q$, whence
+\[
+ \E_J F(D)\ge\frac{1-\rho/(4\epsilon)}{(1+\epsilon)^2}
+          \big(\tr QU-\tr(U-U')\big).
+\]
+For each $k$, apply the middle and right sides of \eqref{sample}
+to row sampling with mean $aC_k$. This gives
+$\E_I\tr(U-U')\le abT_Y\langle k(a\,\cdot)\rangle_C$.
+
+Split each $bR_i$ into its part $W_i$ at eigenvalues at most $\rho$
+and the complementary part. Let $U_l,U_h$ be their sums over selected
+rows. Project onto the intersection of the spectral space of $U_l$
+at most $\rho$ with $\ker U_h$. This $Q$ satisfies the required bound,
+and
+\[
+ \tr QU\ge\tr U_l-\rho^{-2}\tr U_l^3-\rho\rank U_h .
+\]
+Indeed the cubic term covers the high spectrum of $U_l$ and each
+additional dimension removed costs at most $\rho$. Write
+$W=(a/n)\sum_i W_i\le ab B\le e^{-w}I$. Expanding the cube gives
+\[
+ \E\tr U_l^3\le
+ (a/n)\sum_i\tr W_i^3+
+ 3 e^{-w}(a/n)\sum_i\tr W_i^2+e^{-2w}abT_Y.
+\]
+Terms with two equal indices have nonnegative trace and pair inclusion
+probability at most $(a/n)^2$. For three distinct indices individual
+traces can have either sign in real part. Their sum is the full cubic
+trace minus the nonnegative repeated terms. The common triple
+probability is at most $(a/n)^3$, so the total is bounded by
+$\tr W^3\le e^{-2w}abT_Y$ even when the sum is negative.
+Finally bound $\rank U_h$ by the sum of the individual high ranks.
+After division by $abT_Y$ the low terms give the first branch of $g$,
+and the discarded high trace and ranks give the second. This proves
+\eqref{twosamples}.
+
+\subsection{A logarithmic inequality for the two marginals}
+For $t(y)=-\log y$ we need
+\begin{equation}\label{entropy}
+ \langle\min(t,l+w)\rangle_R+
+ \langle\min(t,l+w)\rangle_C\ge l+w-5 .
+\end{equation}
+Let $\widehat R_i=\max(R_i,\beta I)$ and define $\widehat C_k$
+similarly. Put $H=\log\widehat R_i+\log\widehat C_k-(\log\beta)I$.
+The sum of the two spectral spaces above $\beta$ is invariant under
+both floored matrices and has dimension at most
+$(\tr R_i+\tr C_k)/\beta$. On its complement $H=(\log\beta)I\le0$.
+Writing $\tr_0$ for trace on that sum, the Golden--Thompson
+inequality~\cite{GT} gives
+\[
+ \tr L_{ik}H\le\tr_0 e^H
+ \le\beta^{-1}\tr_0\widehat R_i\widehat C_k
+ \le\beta^{-1}\tr R_i C_k+2\tr(R_i+C_k).
+\]
+The first step uses $L_{ik}\le I$ and $x_+\le e^x$. The last expands
+the floors as $\beta I$ plus positive parts and uses the dimension
+bound on the constant term. Averaging gives at most
+$\beta^{-1}\tr B^2+4T_Y\le5T_Y$. The left side averaged and divided
+by $T_Y$ is $l+w$ minus the left side of \eqref{entropy}.
+
+For each eigenvalue $y>0$, integrate over $[\sigma,l-\sigma]$ with
+the rounded sizes. Uniformly in $y$,
+\[
+ \int g(by)\,dx,\quad \int k(ay)\,dx
+ \ \le\ l-\min(t(y),l)+O(\log v).
+\]
+Indeed $by>\rho$ requires $x<l-t(y)-\log\rho$.
+Here $\rho/(by)$ integrates to $O(1)$ since
+$b\ge e^{l-x}/2$. On the other part $e^{l-x}y\le2\rho$ and the
+two small terms integrate to $O(1+e^{-w}/\rho)$. For $k$ split
+at $e^xy=4\epsilon$. Also $l e^{-2w}/\rho^2=o(1)$.
+In \eqref{twosamples} we may first replace a negative bracket by zero
+and then use $ab\ge A(1-O(e^{-\sigma}))$.
+
+At the endpoint $a=1$, apply \eqref{sample} to the columns in one row.
+The part where $t(y)\ge l+\sigma$ has $by\le e^{-\sigma}$. Its
+contribution to the conditional average of $F(D)$ is at least
+\[
+ \frac{AT_Y}{1+\epsilon}
+ (1-O(e^{-\sigma}/\epsilon+A^{-1}))
+ \langle\ind_{\{t\ge l+\sigma\}}\rangle_R .
+\]
+The other endpoint uses $C$. To combine the three pieces, factor out
+\[
+ \frac{AT_Yp_0(1-\rho/(4\epsilon))(1-O(e^{-\sigma}))}
+ {(1+\epsilon)^2(l-2\sigma)} .
+\]
+After division by this factor the interior contributes at least
+$\sum_{J=R,C}\langle\min(t,l)\rangle_J-l-2\sigma-O(\log v)$.
+Each endpoint indicator has coefficient at least $w$ since
+$(2v/l)(l-2\sigma)(1-O(1/v))\ge w$.
+Using
+$\min(t,l)+w\ind_{\{t\ge l+\sigma\}}\ge\min(t,l+w)-\sigma$
+and \eqref{entropy}, then \eqref{signremove}, the weighted rectangle
+contribution is at least
+\begin{equation}\label{recttotal}
+ \frac{AT_Y(1-O(1/v))}{l-2\sigma}
+          \big(w-4\sigma-O(\log v)\big).
+\end{equation}
+The sign loss inside the bracket is $O(lA/\sqrt n)=o(1)$.
+
+\begin{proof}[Completion of Lemma~\ref{posrect}]
+The zero trace case is immediate. Put
+$T_h=\tr B\ind_{\{B\ge\beta\}}$. If $T_h\le T_Y/v$, restrict the
+auxiliary columns to the low spectrum of $B$. For positive rectangles
+this decreases $Y_fY_f^*$ in the positive semidefinite order.
+We can therefore apply \eqref{recttotal} with $T_Y-T_h$. Since
+$l=u+O(v)$, the resulting ratio to $3GT_Y$ is at least
+$1+(16+o(1))/\sqrt v$.
+
+Otherwise use the partial permutation. Put $U=\Phi_Y(S)$ and
+$H=(U+U^*)/2$. The two lists of coordinates are orthonormal within
+each list, so $\|H\|_{\op}\le1$. By sign symmetry,
+\[
+ \E\C(2U)\ge\tfrac12\E\tr H^2
+ =\tfrac14\E\big(\|U\|_F^2+\operatorname{Re}\tr U^2\big).
+\]
+After sign averaging, each ordered pair $(x,y)$ is uniform among
+points differing in both axes. Removing same-row and same-column pairs
+from the independent average of $\tr L_xL_y$ costs at most $2T_Y/n$,
+since $L_y\le I$. The remaining terms are nonnegative. Thus
+$\E\|U\|_F^2\ge m(\tr B^2-2T_Y/n)$.
+For the other trace use
+$|\tr[(Y_y^*Y_x)^2]|\le\|Y_y^*Y_x\|_F^2$ and the sum bound in
+\eqref{signremove} to get
+$|\E\tr U^2|\le mT_Y/(n-1)^2$.
+Since $\tr B^2\ge\beta T_h>\beta T_Y/v$, the contribution with weight
+$1/v$ is at least
+$\frac{m}{4v}(\beta T_Y/v-O(T_Y/n))\ge(16-o(1))GT_Y$.
+This proves the lemma.
+\end{proof}
+
+\section{Signed rectangles and the three leading constants}
+
+\begin{proof}[Proof of Theorem~\ref{lowup}]
+Choose the direction uniformly and then choose a uniform middle
+coordinate $p$. We describe the choice for direction $R$. Use the
+distributions of Section~\ref{sec:rect}, modifying the rectangles
+as follows. Let $a_0,b_0$ be the row and column sign vectors and
+$b_*=\pm\sqrt b\,e_{k_*}$, where $k_*$ is uniform outside the selected
+columns and the sign is independent. Use unnormalized arrays
+\[
+ P=a_0 e_p^\top,\qquad Q=e_p(b_0-b_*)^\top,\qquad
+ R=(b_0+b_*)a_0^\top.
+\]
+For $f=a_0\otimes b_0$ and $g=a_0\otimes b_*$,
+the layer operator is $(f+g)(f-g)^*$ with Hermitian part
+$ff^*-gg^*$. Since $\|f\|^2=\|g\|^2=ab$, its trace is zero.
+The costs are $t=2ab$ and $\xi=(ab)^2(1+b^{-1/2})^2$.
+Keep $2S$ by taking the first two arrays to be coordinate arrays at
+$(i_0,p),(p,k_0)$ and $R_{k_j i_j}=2\epsilon_j$ with all other entries
+zero. This also has trace zero, with $t=2\sqrt m$ and $\xi=2m$.
+Use the remaining probability $1/v$ for a uniform classical term of
+scale $s=Gv$.
+
+Average over independent coordinate permutations and signs on the
+three axes, applying each sign on both incident arrays. Only products
+with matching coordinates survive. Permutations distribute the expected
+trace $G$ uniformly over all $n^3$ triangles, proving
+\eqref{identity} with $L=n^3/G$. This symmetrization acts by signed
+permutation congruences on each rearrangement. It suffices to prove
+the tests before symmetrization for every isometry.
+
+Fix one test direction and its isometry. Write
+$F_x=X_xX_x^*$, $Q_x=\ind_{\{F_x>1/s\}}$, $Y_x=Q_x X_x$ and
+$T_X=n^{-2}\sum_x\tr F_x$ in a layer. We have
+$\sum Y_xY_x^*\le I$. The weighted contribution of classical terms
+conditional on that layer is
+\begin{equation}\label{calibration}
+ G n^{-2}\sum_x\tr\min(F_x,I/s)\ge G(T_X-T_Y).
+\end{equation}
+We next transfer Lemma~\ref{posrect} from $Y$ to the signed
+construction at the original $X$ when the directions agree.
+
+Let $\mathcal S$ be the distinct positions used by the original
+rectangle or partial permutation, excluding the extra column, and
+$q=|\mathcal S|\le\max(A,2m)$. Condition on the sizes and order the
+sampled rows and columns uniformly. Each labeled point is uniform,
+and given any one point every other distinct labeled point has
+probability at most $1/(n-1)$ at any specified location. Thus
+\[
+ \E\sum_{x\ne y\in\mathcal S}\tr Q_y F_x
+ \le q(q-1)s T_Y/(n-1),\qquad
+ \E\sum_{y\in\mathcal S}\tr Q_y\le q s T_Y .
+\]
+We used $\sum F_x\le I$ and $\rank Q_y\le s\tr Y_yY_y^*$.
+Put $\delta=G^{-60}$, $D_0=\sum_{x\in\mathcal S}Q_x$,
+$B_0=D_0(D_0+\delta I)^{-1}$ and $U_x=B_0^{1/2}X_x$.
+Inverse monotonicity gives
+$Q_x/(1+\delta)\le B_0\le I$, and $B_0\le D_0/\delta$. Therefore
+\begin{equation}\label{transfer}
+ \E\sum_{\mathcal S}\|U_x-Y_x\|_F^2
+ \le2q T_Y\left(\delta+\frac{q s}{(n-1)\delta}\right)
+ \le G^{-55}T_Y .
+\end{equation}
+Indeed on $Q_xX_x$ use $(I-\sqrt{B_0})^2\le I-B_0$.
+On $(I-Q_x)X_x$ use the upper bound $D_0/\delta$. The same-coordinate
+term vanishes and $(I-Q_x)F_x(I-Q_x)\le F_x$.
+
+Congruence by $B_0^{1/2}$ only decreases the tested quantity.
+For an original matrix $H$ supported on $\mathcal S$, stack the
+corresponding blocks horizontally as $U,Y$. By subtracting the two
+products with $H\otimes I_d$ and using the trace norm product bound,
+\[
+ \|\Phi_U(H)-\Phi_Y(H)\|_*
+ \le\|H\|_{\op}\|U-Y\|_F(\|U\|_F+\|Y\|_F).
+\]
+Here $\E\|Y\|_F^2=qT_Y$, $q\le G^3$ and $\|H\|_{\op}\le\max(A,2)\le G^2$.
+Cauchy--Schwarz, \eqref{transfer} and Lemma~\ref{clip} bound the
+expected change in clipping by $G^{-20}T_Y$.
+
+Finally condition on the original rectangle. The matrix $B_0$ is
+already fixed when the negative column is drawn. By Cauchy--Schwarz
+on its rows, the squared coefficient sum $ab$ and $\sum F_x\le I$ give
+\[
+ \E_{k_*}\tr B_0 X_g X_g^*\le\frac{ab}{n-b}\tr B_0 .
+\]
+Taking expectation bounds the loss by $A q s T_Y/((n-b)\delta)
+\le G^{-20}T_Y$, using $n>\exp(u^2)$. Both losses vanish when
+$T_Y=0$. Lemma~\ref{posrect} now gives at least $3GT_Y$ for the
+signed rectangles and permutations in the chosen direction.
+
+The classical terms have the same law in every direction. Their full
+weight therefore enters \eqref{calibration}, whereas the other terms
+have matching direction with probability $1/3$. The remaining
+contributions are nonnegative. Averaging over layers gives at least
+$\E_p[G(T_X-T_Y)+3GT_Y/3]=Gr/n^3$, as required. The auxiliary
+congruence above estimates a summand at a fixed common test.
+
+The interior rectangles have probability tending to one, $ab\sim A$
+and $b\to\infty$ uniformly. At the endpoints $\xi\le4A^2$ and
+$t\le2A$. Since $h=A u/v^5$, the permutations contribute
+$2m/v=o(A^2)$ to $\E\xi$, $4m/v=o(A^2)$ to $\E t^2$ and
+$2\sqrt m/v=o(A)$ to $\E t$. Classical terms add $G,G,G^2v$
+to $\E t,\E\xi,\E t^2$, respectively. Hence
+$\E\xi\sim A^2$, $\E t\sim2A$, $\E t^2\sim4A^2$. Dividing by $G$
+proves all three equivalences.
+\end{proof}
+
+\section{Small growth and the cost of clipping}\label{sec:dense}
+
+We turn to Theorem~\ref{highup}. Put $n=\lfloor G^{4/3}\rfloor$,
+$D=n^3$, $u=\log G$, $\epsilon=1/u$. First work on a cube of side $n$.
+For each direction take arbitrary complex blocks $X_x$ indexed by all
+triples in the cube, with $\sum X_x X_x^*\le I$. Retain the notation
+$\Phi_X$ and $X_v$ from Section~\ref{sec:rect}, now on the entire cube.
+Put
+\[
+ F_v=X_vX_v^*,\quad F_x=X_x X_x^*,\quad
+ \bar F=D^{-1}\sum F_x,\quad B=D^{-1}\sum X_x^*X_x,\quad S=\tr B.
+\]
+The target for the distribution on the cube is
+\begin{equation}\label{goal}
+ \E A=G I_D/D,\qquad \E\C(\Phi_X(A))\ge G S.
+\end{equation}
+Indeed in larger dimensions choose an independent uniform set of $n$
+coordinates on each axis and embed the cube. Restriction of an isometry
+to these rows gives a contraction, with mean $S=r/V$ over embeddings.
+Each coordinate triple is included with probability $D/V$. Thus
+\eqref{goal} transfers both the exact identity and all tests without
+changing the normalized costs.
+
+\subsection{Three families}
+Take $h=\lceil(1+8\epsilon)G\rceil$ and let $k$ be the smallest power
+of two at least $2G$. For large $G$ we have $h\le k<4G<n$.
+Under $\mathcal P_j$ let $v=a\otimes b\otimes c$ consist of three
+independent vectors with uniform supports of size $j$ and independent
+uniform signs on the supports divided by $\sqrt j$.
+Then $\E vv^*=I_D/D$.
+
+The main family uses $\mathcal P_h$ and the three arrays
+$ab^\top,bc^\top,ca^\top$ with scale $T$ to be chosen below.
+Every direction gives $Tvv^*$ up to coordinate order, with $\xi=Th^3$.
+For a difference term take two unit product vectors $v,v'$ differing
+in one factor, say $a,a'$. In the two incident arrays replace $a$ by
+$(a+a')/\sqrt2$ and $(a-a')/\sqrt2$, respectively. Multiply the term
+by $T$ and an independent uniform sign. Its Hermitian part in every
+direction is $\pm T(vv^*-v'v'^*)/2$, since the cross terms cancel.
+The two changed vector norms have product
+$\sqrt{1-\langle a,a'\rangle^2}\le1$. For the pairs below all factors
+have supports of size at most $k$ before replacement, hence
+$t\le T$ and $\xi=O(Tk^3)$.
+
+One further list of distributions, one per spectral band in each
+direction, is given in Section~\ref{sec:bands}. Their mean tensors vanish
+and each satisfies $\E t^2=G^2$, $\E\xi\le Gn^2$. The list of
+differences below and all band lists together have $O(u)$ elements.
+Give each distribution weight $u^{-3}$, so their total weight is
+$f=O(u^{-2})$. Use the main family with weight $1-f$ and set
+$T=G/(1-f)$. This proves the first part of \eqref{goal}.
+
+\subsection{Controlling deviations with differences}
+For a matrix $H$ and $a=1/T$ let
+$[H]_a=\sum_i\min(a,s_i(H))$, using singular values. This function is
+subadditive because
+\[
+ [H]_a=\inf_{H=U+W}\{a\rank U+\|W\|_*\}.
+\]
+Splitting the singular values at $a$ attains the right side. Conversely
+$s_{i+\rank U}(H)\le s_i(W)$ by restricting to the kernel of $U$ in
+the min--max principle. For Hermitian $H$ put $d(H)=\tr(H-aI)_+$.
+Define
+\[
+ D_j=\E_{\mathcal P_j}d(F_v),\qquad
+ W_j=\E_{\mathcal P_j}\|F_v-\bar F\|_*,\qquad W=W_1+W_h+W_k .
+\]
+Each difference distribution contributes at least
+$T\E[F_v-F_{v'}]_a/4$ before weighting, by averaging the sign.
+Let $\Upsilon$ be the sum of the expectations
+$\E[F_v-F_{v'}]_a$ over the following distributions.
+
+First, for each $j=1,h,k$ draw two independent $\mathcal P_j$ vectors
+and pass from one to the other by replacing the factors successively.
+Include each of the three steps as a separate pair distribution.
+For $F,F'\ge0$, comparing the positive and negative spectra separately
+gives $\tr(|F-F'|-aI)_+\le d(F)+d(F')$. Jensen applied with the second
+endpoint, followed by subadditivity along the path, gives
+\[
+ W_j\le2D_j+\sum_{\rm path}\E[F_v-F_{v'}]_a .
+\]
+Second, start with singleton supports and double one axis at a time
+until all sizes equal $k$. For each step use two vectors $v,v'$ with
+the other factors identical and with uniformly chosen disjoint support
+halves and independent signs on the changing axis. Both
+$v_\pm=(v\pm v')/\sqrt2$ have the next distribution. With
+$J=(F_v+F_{v'})/2=(F_{v_+}+F_{v_-})/2$, convexity of $d$ gives
+\[
+ \begin{aligned}
+ d(F_v)+d(F_{v'})-d(F_{v_+})-d(F_{v_-})
+ &\le 2[J]_a-[F_v]_a-[F_{v'}]_a\\
+ &\le 2[F_v-F_{v'}]_a .
+ \end{aligned}
+\]
+The first step uses $d(F)=\tr F-[F]_a$ for $F\ge0$, the second
+subadditivity from each endpoint. Taking expectations and telescoping
+gives
+\begin{equation}\label{paths}
+ D_1\le D_k+\Upsilon,\qquad W\le4(D_k+D_h+\Upsilon).
+\end{equation}
+The chain has $3\log_2 k$ steps.
+
+\subsection{A dimension-independent sign estimate}
+\begin{lemma}\label{flip}
+For fixed rectangular matrices $A_i$ of the same size, put
+$X=\sum_i\varepsilon_i A_i$ with independent uniform signs,
+$F=XX^*$ and $b=\sum_i\|A_i\|_{\op}^2$. If $\tau\ge4b$ and
+$\tau>0$, then
+\[
+ \E\tr(F-\tau I)_+\le\frac{48b}{\tau}
+                  \E\tr(F-\tau I/4)_+ .
+\]
+\end{lemma}
+\begin{proof}
+Write $C_0=\sum A_i A_i^*\le bI$ and let $p$ be zero up to $\tau/2$,
+linear up to one at $\tau$ and constant one thereafter. Then
+$\tr(F-\tau I)_+\le\tr(F-C_0)p(F)$.
+Let $F_i$ result from flipping sign $i$ and $\Delta_i=F-F_i$.
+Expansion gives $\sum\Delta_i=4(F-C_0)$, so exchangeability yields
+\[
+ \E\tr(F-C_0)p(F)
+ =\tfrac18\sum_i\E\tr\Delta_i(p(F)-p(F_i))
+ \le\frac1{2\tau}\E\tr Q\sum_i\Delta_i^2,
+ \qquad Q=\ind_{\{F>\tau/2\}}.
+\]
+For the inequality use eigenbases of $F,F_i$. For eigenvalues $x,y$,
+the product $(x-y)(p(x)-p(y))$ is at most
+$(2/\tau)(x-y)^2(\ind_{\{x>\tau/2\}}+\ind_{\{y>\tau/2\}})$.
+Sum with squared overlaps of the eigenvectors and use exchangeability
+once more.
+
+Since $\Delta_i=2\varepsilon_i(XA_i^*+A_i X^*)-4A_i A_i^*$,
+the squared norm inequality for three summands gives
+\[
+ \sum\Delta_i^2\le12bF+12\sum_i A_iX^*XA_i^*+48b^2 I.
+\]
+Let $R=\tr(F-\tau I/4)_+$. We have
+$\tr QF\le2R$, $\tau\rank Q\le4R$. Split $X^*X$ at $\tau/4$ to get
+$\tr Q\sum_i A_iX^*XA_i^*\le b\tau\rank Q/4+bR$,
+using $\sum A_i^*QA_i\le bI$ for the excess.
+The three contributions are at most $24bR,24bR,48bR$.
+Dividing by $2\tau$ proves the estimate.
+\end{proof}
+
+\subsection{The excess of the main family}
+Define
+\[
+ \lambda_0=u^{12}/n,\qquad H=\tr B\ind_{\{B\ge\lambda_0\}} .
+\]
+We show, uniformly in the blocks,
+\begin{equation}\label{recover}
+ D_h\le C_*H+o(u^{-3})\Upsilon
+\end{equation}
+for an absolute $C_*$. Split
+$X_x=Y_x+Z_x$ with $Y_x=\ind_{\{F_x>2/D\}}X_x$. Then
+\[
+ B'=D^{-1}\sum Y_x^*Y_x\le B,\qquad
+ \tr B'\le2W_1,\qquad \|Z_x\|_{\op}^2\le2/D .
+\]
+For the middle bound use $\bar F\le I/D$ and pair
+$F_x-\bar F$ with the high spectral projection.
+For $j=h,k$ and $v\sim\mathcal P_j$,
+\[
+ F_v\le(1+\epsilon)Y_vY_v^*
+                 +(1+1/\epsilon)Z_vZ_v^* .
+\]
+Allocate $(1-\epsilon)a$ of the cutoff to the first term and
+$\epsilon a$ to the second. The positive trace is subadditive, and
+$(1-\epsilon)a/(1+\epsilon)\ge(1+3\epsilon)/j$ for large $G$,
+since $j\ge(1+8\epsilon)G$ and $T/G=1+O(\epsilon^2)$.
+
+\smallskip
+\noindent\emph{Small singular values.}
+Put $\tau=\epsilon a/(1+1/\epsilon)$. Condition on the supports and
+the last two factors' signs. Each remaining sign multiplies a sum of
+$j^2$ signed $Z_x$ divided by $j^{3/2}$. Hence
+$b\le2j^2/D$ in Lemma~\ref{flip}, and
+$b/\tau=O(\epsilon^{-2}G^3/D)=o(1)$. As
+$Z_vZ_v^*\le2F_v+2Y_vY_v^*$ and $\tau/4\ge2/D$,
+\[
+ \E\tr(Z_vZ_v^*-\tau I/4)_+\le2W_j+2\tr B' .
+\]
+Indeed subtract $2\bar F$ from $2F_v$, using the cutoff, and take
+expectations with $\E vv^*=I_D/D$. Applying Lemma~\ref{flip} then
+multiplying by $1+1/\epsilon$ bounds the contribution of this term by
+$O(\epsilon^{-3}G^3 W/D)$.
+
+\smallskip
+\noindent\emph{Low auxiliary spectrum.}
+Split the columns of $Y_v$ at $\lambda_0$ in an eigenbasis of $B'$.
+Bound the high part by its full mean trace, at most $H$ by ordered
+eigenvalue comparison between $B'$ and $B$. For the low projection
+$P$ put $Y'_x=Y_xP$, $L_x=(Y'_x)^*Y'_x\le I$ and $B_l=PB'P$.
+Then $\tr B_l^2\le2\lambda_0 W_1$ and
+$\sum Y'_x(Y'_x)^*\le\sum Y_xY_x^*\le I$.
+Use the Gram matrix on the auxiliary space, with the same nonzero
+spectrum as $Y'_v(Y'_v)^*$. For the sampled product of supports
+$\mathcal S_j$ it is
+\[
+ (Y'_v)^*Y'_v=j^{-3}\sum_{x\in\mathcal S_j} L_x+O_v,
+\]
+where $O_v$ contains the off-diagonal pairs.
+
+As in \eqref{signremove}, group pairs by their odd sign multiplicities.
+A pair differing on $b\ge1$ axes has a class of size at most
+$2^b j^{3-b}$, since equal coordinates are free and each different
+pair has two orders. The first point is sampled with probability
+$j^3/D$ and the conditional probability for the second is at most
+$(j/n)^b$. Thus
+\[
+ \E\|O_v\|_F^2\le\frac8{nD}\sum_{x,y}\|(Y'_x)^*Y'_y\|_F^2
+ \le\frac8n\tr B_l.
+\]
+Here $j^{-6}(j^3/D)(j/n)^b 2^b j^{3-b}\le8/(nD)$.
+Reserving $\epsilon/j$ of cutoff and applying
+$(x-\epsilon/j)_+\le jx^2/(4\epsilon)$ costs
+$O(GW/(\epsilon n))$.
+
+\smallskip
+\noindent\emph{Replacing a product by a matching.}
+Uniformly match the supports into $j$ triples, using each coordinate
+once. The conditional mean of their matrix average is the full product
+average, so convexity of the excess trace permits an upper bound with
+one random matching $\mathcal M$. Concatenate the matched square
+roots $L_x^{1/2}$ horizontally as in \eqref{sample}. The other Gram
+matrix has diagonal bounded by $I$ in block order, so
+\[
+ \begin{aligned}
+ \E\tr\left(j^{-1}\sum_{x\in\mathcal M}L_x
+                          -(1+\epsilon)I/j\right)_+
+ &\le\frac1{4\epsilon j}\E
+       \sum_{x\ne y\in\mathcal M}\tr L_xL_y\\
+ &\le\frac{j}{4\epsilon(1-1/n)^3}\tr B_l^2 .
+ \end{aligned}
+\]
+Two distinct matched triples have the independent uniform law
+conditioned on differing in every coordinate. The event has probability
+$(1-1/n)^3$, and all trace products are nonnegative.
+The two reserved cutoffs together are at most $(1+3\epsilon)/j$.
+Combining the estimates,
+\[
+ D_h+D_k\le C\left[H+
+ (\epsilon^{-3}G^3/D+\epsilon^{-1}G/n+\epsilon^{-1}G\lambda_0)W
+ \right].
+\]
+The coefficient of $W$ is $O(u^{13}G/n)=o(u^{-3})$.
+Substitute \eqref{paths} and absorb the multiple of $D_h+D_k$ on
+the right to obtain \eqref{recover}.
+
+\section{Recovering high eigenvalues with spectral bands}\label{sec:bands}
+
+For each direction prepare one distribution per dyadic interval
+$[\lambda,2\lambda)$ starting at $\lambda_0/2$ and ending at one,
+with the final interval truncated and closed at one. There are $O(u)$
+intervals. These endpoints are fixed independently of the tested
+blocks. In direction $R$ choose a uniform middle coordinate $p$ and set
+\[
+ B_p=n^{-2}\sum_{i,k}X_{ipk}^*X_{ipk},\qquad
+ B=\E_p B_p,\qquad 0\le B_p\le I .
+\]
+Convexity gives
+\begin{equation}\label{bandH}
+ H\le2\tr(B-\lambda_0 I/2)_+
+       \le2\E_p\tr(B_p-\lambda_0 I/2)_+ .
+\end{equation}
+For the interval starting at $\lambda$, put
+$m=\lfloor n\lambda/4096\rfloor$, $\beta=G/\sqrt m$.
+Eventually $m\ge n\lambda/8192\ge u^{12}/16384$.
+Choose $a,c,a_j,c_j$ for $1\le j\le m$ as independent uniform
+sign vectors of length $n$ divided by $\sqrt n$, with independent
+additional signs $\sigma_j$. Take arrays
+\[
+ P=a e_p^\top,\qquad Q=e_p c^\top,\qquad
+ R=\beta\sum_{j=1}^m\sigma_j c_j a_j^\top .
+\]
+Their tensor has mean zero and
+$\E t^2=\E\|R\|_F^2=\beta^2m=G^2$.
+As $\xi\le n^2\|R\|_F$, its expectation is at most $Gn^2$.
+
+\subsection{A block variance estimate}
+Conditional on $p$, suppress its index and set
+\[
+ U_j=X_{a\otimes c_j},\qquad V_j=X_{a_j\otimes c},\qquad
+ J_\pm=[(U_j\pm\sigma_j V_j)/\sqrt2]_{j=1}^m
+\]
+with horizontal concatenation. The Hermitian part of the compressed
+operator is
+\begin{equation}\label{plusminus}
+ H_*=(\beta/2)(J_+J_+^*-J_-J_-^*).
+\end{equation}
+For any labeled block $U$ in the list of $U_j,V_j$ we claim
+\begin{equation}\label{variance}
+ \E U^*U=B_p,\qquad \E(U^*U-B_p)^2\le4B_p/n .
+\end{equation}
+For one axis let $U=n^{-1/2}\sum_i\varepsilon_i A_i$ with
+$\sum_i A_iA_i^*\le I$. Its Gram variance equals
+\[
+ n^{-2}\sum_{i<j}(A_i^*A_j+A_j^*A_i)^2
+ \le2n^{-2}\sum_i A_i^*A_i ,
+\]
+using $(C+C^*)^2\le2(CC^*+C^*C)$ and the contraction bound.
+For two axes condition first on the second vector. The factors
+$A_i=\sum_k c_k X_{ipk}$ still satisfy the contraction bound because
+$c$ has norm one. The conditional mean Gram matrix is the Gram matrix
+of the vertical stack of these $A_i/\sqrt n$. To apply the one-axis
+estimate to that stack, the new coefficients are stacks of
+$X_{ipk}/\sqrt n$ indexed by $k$. Their horizontal concatenation is
+contractive since each of the $n$ block rows before division by
+$\sqrt n$ is contractive. Adding the conditional variance and the
+variance of the conditional mean proves \eqref{variance}.
+
+For distinct labels $U,U'$ at least one vector factor of $U'$ is
+independent uniform after conditioning on the factors of $U$ and the
+other factor of $U'$. Thus $\E U^*U'U'^*U\le B_p/n$, by the same
+contraction bound. Each block $C$ of
+$J_+^*J_+-I_m\otimes B_p$ or $J_+^*J_-$ satisfies
+$\E CC^*\le16 B_p/n$. Indeed expand into four products divided by
+two and use the squared norm bound for four summands. In a diagonal
+block center both same-label products by $B_p$. The means in the
+mixed matrix cancel.
+
+\subsection{Retaining a positive subspace}
+Let $Q$ project onto the band of $B_p$, with rank $q$. Restrict
+$J_+$ to $m$ copies of its range, obtaining $J$, and write
+$D_1=I_m\otimes B_p|_{\operatorname{ran}Q}$. As
+$\tr QB_p\le2\lambda q$, the block estimates give
+\[
+ \E\|J^*J-D_1\|_F^2,\quad \E\|J^*J_-\|_F^2
+ \ \le\ 32m^2\lambda q/n .
+\]
+On every unit eigenvector of $J^*J$ below $\lambda/2$ the norm of
+$(J^*J-D_1)$ applied to that vector is at least $\lambda/2$.
+The expected count of these eigenvectors is at most
+$128m^2q/(n\lambda)$. The projection $P_+$ onto the spectrum of
+$JJ^*$ at least $\lambda/2$ therefore retains the other dimensions.
+Since $P_+\le2JJ^*/\lambda$,
+$\E\tr P_+J_-J_-^*\le64m^2q/n$. Within its range remove the spectral
+space of $P_+J_-J_-^*P_+$ above $\lambda/4$. The expected additional
+loss is at most $256m^2q/(n\lambda)$.
+The remaining expected dimension is at least $mq/2$, by
+$m\le n\lambda/4096$. There $J_+J_+^*\ge JJ^*$ gives a quadratic
+form at least $\lambda/2$, and the subtracted form is at most
+$\lambda/4$. Equation~\eqref{plusminus} and min--max give
+\[
+ \E\C(H_*)\ge(mq/2)\min(1,\beta\lambda/8)
+ \ge c_1 q\min(m,G\sqrt m\,\lambda)
+ \ge c_2 u^6 Gq\lambda
+\]
+with absolute positive constants, since $n/G$ grows faster than $u^6$
+and $m\ge u^{12}/16384$.
+Summing bands, inserting weight $u^{-3}$ and applying
+\eqref{bandH} proves a total contribution of at least $c u^3 G H$
+in this direction, as each band's trace is at most $2q\lambda$.
+The two other lists contribute nonnegatively.
+
+\begin{proof}[Completion of Theorem~\ref{highup}]
+The main family contributes $(1-f)T(S-D_h)=G(S-D_h)$.
+Differences contribute at least $u^{-3}T\Upsilon/4$, and the bands
+at least $cu^3 GH$. For large $G$ these cover $GD_h$ by
+\eqref{recover}. This proves \eqref{goal} with finite support uniformly
+over all auxiliary dimensions. The main contributions to
+$\Gamma,\nu/G,\mu$ are $1,1/(1-f),h^3$. The supplementary terms add
+$O(f)$ to each of the first two by their second moment bounds, and at
+most $O(fk^3+fn^2)=o(G^3)$ to the third. Since $h\sim G$, the claim
+follows.
+\end{proof}
+
+\section{Inexact formulas and a finite range example}\label{sec:inexact}
+
+We return to ordinary product counts and allow a residual tensor $E$,
+the mixed trilinear coefficients of the formula minus the target.
+Put $\eta^2=\|E\|_F^2/V$. For $s=3,2,3/2$ let
+$a_3=2/3$, $a_2=1/2$, $a_{3/2}=1/3$ and define
+\[
+ C_s(x)=a_s\Gamma+(1-a_s)(\mu/G^s)^{1/(s+1)}x^{s/(s+1)}.
+\]
+\begin{proposition}\label{approx}
+For real or complex coefficients with unit counting weights,
+\[
+ \eta^2\ge 2\int_0^1\left[x-\min_s C_s(x)\right]_+\,dx .
+\]
+\end{proposition}
+\begin{proof}
+In each orientation rearrange the formula as in \eqref{rearrange},
+keep only its diagonal coordinate slices used in \eqref{slices},
+and take the Hermitian part. Their direct sum $D$ satisfies
+$\|D-I_V\|_F\le\|E\|_F$, since rearrangement permutes entries and
+both subsequent maps are Frobenius contractions. For every real
+$\lambda$,
+\[
+ (1-\lambda)^2\ge2\int_0^1(x-\min(x,\lambda_+))\,dx .
+\]
+There is equality on $[0,1]$ and the other cases follow immediately.
+Sum over eigenvalues and average the three orientations. At cutoff
+$x>0$, Lemma~\ref{clip} and the slice estimate give an upper bound
+$tC_A(t/x)$ for the total clipped contribution of one term in the
+first orientation. Apply \eqref{slot3}, \eqref{slot2} and
+\eqref{slot15} at scale $t/x$, multiply by $t$, and sum using Jensen
+as in Theorem~\ref{finite}. The average clipped trace divided by $V$
+is at most every $C_s(x)$ and at most $x$. Substitution proves the
+claim.
+\end{proof}
+
+If $C_s(x)\le A+B x^{p/q}$ on $[0,1]$, integrate the untruncated
+difference over $[z^q,1]$ for any rational $0\le z\le1$. This gives
+\begin{equation}\label{rational}
+ \eta^2\ge1-z^{2q}-2A(1-z^q)-2B\frac q{p+q}(1-z^{p+q}).
+\end{equation}
+With independent centered inputs whose covariances are positive
+multiples of identity, the relative mean squared error of the mixed
+part equals $\eta^2$ by expanding in coordinates. The same two
+covariance factors multiply both squared norms. A square-integrable
+correction depending on one input is orthogonal to the mixed error by
+conditioning on that input, so such corrections cannot decrease this
+floor.
+
+\subsection{A conditional width bound}
+Take real affine input encoders on the full signed eight-bit box and
+a fixed linear recombination of their scalar products. Offsets and
+one-sided terms do not affect the mixed coefficients. For slot $j$
+let $e_j,h_j$ be the operand widths and $\Delta_j$ the actual product
+width. The alternating sum of the four products at the endpoint
+pairs equals $e_jh_j$ and is at most $2\Delta_j$. Since the operand
+widths equal $255$ times their respective coefficient absolute sums,
+the additional independent range condition
+\[
+ \sum_j |W_{ji}|\Delta_j\le2^b-1\quad\text{for every output }i
+\]
+on the recombination matrix $W$ implies, by summing over $MN$ outputs,
+\begin{equation}\label{width}
+ \mu\le J_b=\frac{2(2^b-1)}{255^2 K}.
+\end{equation}
+This condition protects the sum even if different products attain
+their extremes separately. Output word size alone does not imply it.
+
+For a numerical example take $G\ge9.99$ and $\Gamma\le1.05$.
+Exactness implies $\mu\ge9.99^3(0.9)^4=654.1336676439$ by
+\eqref{cubic}. At $K=5279$ this exceeds $J_{36}$ and lies below
+$J_{37}$, so independent protection requires at least 37 bits.
+For inexact coefficients use $s=2$ or $3$, $p=s,q=s+1$ in
+\eqref{rational}, with $A=1.05a_s$ and
+$B=(1-a_s)(J_b/9.99^s)^{1/q}$. The following lower bounds round
+down. Each comparison follows by isolating the nonnegative radical
+and raising both sides to $q$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Protected bits $b$ & $s$ & $z$ & Lower bound on $\eta$\\
+\midrule
+32 & 2 & $463/500$ & $0.18028$\\
+33 & 3 & $239/250$ & $0.15158$\\
+34 & 3 & $193/200$ & $0.12132$\\
+35 & 3 & $122/125$ & $0.08430$\\
+36 & 3 & $247/250$ & $0.03857$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One way to obtain this length is an idealized throughput calculation.
+Suppose both methods transfer $Q=MK+KN+4MN$ bytes, or the candidate
+transfers more. Give the classical method time
+$\max(2V/P,Q/W_0)$ and the candidate at least
+$\max(2L/P,Q/W_0)$, with $P=248000$ operations and $W_0=1090$
+bytes per common time unit. For a time ratio $s_0>1$ the classical
+compute term must dominate. Thus $s_0\le G$ and, if $M,N\le16384$,
+\[
+ s_0\le 2V W_0/(P Q)\le
+ \frac{(109/49600)K}{1+K/32768}.
+\]
+At $s_0=9.99$ the least integer satisfying the last inequality is
+$5279$. These are assumptions of the example. The calculation supplies
+no measured speed or existence statement.
+
+\subsection{Limits of the conclusions}
+For square matrices and $G=n^{3/4}$, the low-growth requirement
+$\Gamma\to1$ forces $\mu\ge(1-o(1))n^{9/4}$. Under
+\eqref{width} the necessary width is then at least
+$(13/4)\log_2 n-O(1)$ bits. At the opposite endpoint the dimension
+in Theorem~\ref{lowup} is allowed to grow much faster. The bounds leave
+open the tradeoff at intermediate growth, as well as the attainability
+of the fractional constants by integer decompositions.
+
+\begin{thebibliography}{9}
+\bibitem{DL}
+Z. Dai and L.-H. Lim,
+\emph{Numerical stability and tensor nuclear norm},
+\href{https://arxiv.org/abs/2207.08769}{arXiv:2207.08769} (2022),
+revised 2023.
+
+\bibitem{DPS}
+J.-G. Dumas, C. Pernet and A. Sedoglavic,
+\emph{Towards automated generation of fast and accurate algorithms for
+recursive matrix multiplication},
+\href{https://arxiv.org/abs/2506.19405}{arXiv:2506.19405} (2025).
+
+\bibitem{GT}
+P. J. Forrester and C. J. Thompson,
+\emph{The Golden--Thompson inequality --- historical aspects and
+random matrix applications},
+\href{https://doi.org/10.1063/1.4863477}{J. Math. Phys. \textbf{55}
+(2014), 023503}.
+\end{thebibliography}
+\end{document}

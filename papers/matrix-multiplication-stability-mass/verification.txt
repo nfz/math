@@ -1,0 +1,5 @@
+PASS shapes: 3375 binary, 320 signed rectangular, 11486 positive knot enclosures, 8 binary zero-cap triples
+PASS operator entries: 6400 signed rectangle, 49152 differences
+PASS two logarithmic thresholds, interval widths 1/1000000
+PASS width: K = 5279 bits >= 37 certified error rows = 5
+PASS negative controls: tighter cubic, wrong column sign, wrong clipping order, five increased fixed-cutoff certificates

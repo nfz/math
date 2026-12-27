@@ -1,0 +1,4 @@
+profile_height OK, 64 rectangles, 15 stars, 20532 signings, 197274 cuts, rejected 48 mutations
+bend OK, 64 interval classes, 2 covers, excess 110718, rejected 48 mutations
+digit OK, 4093 moduli, 352 small, 3456 extra, 125536 mixed, rejected 54 mutations
+All three certificates passed with 150 negative controls.

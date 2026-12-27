@@ -1,0 +1,662 @@
+% Standalone manuscript. Compile with Tectonic or twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Powers of overlapping marginals},
+  pdfsubject={Mathematics},
+  pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
+}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\title[Powers of overlapping marginals]%
+  {Powers of overlapping marginals}
+\author{Kevin Cui}
+\date{December 27, 2026}
+\thanks{Working paper.}
+% Use sentence case in the title and running heads.
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering
+  \large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\begin{document}
+\begin{abstract}
+On three tensor factors, trace out one of the first two factors, take
+a power $\alpha$ between zero and one, then trace out the other factor.
+The two orders give positive matrices on the last factor. We bound the
+trace of their product from below in terms of the common linear marginal
+and the second moment of the original matrix. We characterize equality
+and show that {\normalsize$2/(2-\alpha)$} is the largest admissible Schatten exponent
+in a dimension-independent comparison for pure states. A version for
+partial sums of eigenvalues yields a regularized square-root bound whose
+error term scales with the number of eigenvalues retained. We apply
+this bound to compressions by random sign vectors.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Powers of overlapping marginals}
+
+\section{Two orders of partial trace}
+
+Partial traces over distinct factors commute. Inserting a nonlinear
+operation between them can give matrices with
+different eigenspaces. How small can their overlap be if the marginal
+obtained without the insertion is known?
+
+Let $M\ne 0$ be positive semidefinite on
+$\mathcal H_1\otimes\mathcal H_2\otimes\mathcal H_3$, where the spaces are
+finite dimensional and complex. Write $\Tr_i$ for the ordinary partial
+trace over factor $i$ and $\tr$ for the ordinary full trace. Set
+\[
+ R=\Tr_2 M,\qquad C=\Tr_1 M,\qquad
+ B=\Tr_1 R=\Tr_2 C.
+\]
+For $0<\alpha<1$ define
+\[
+ A_\alpha=\Tr_1 R^\alpha,\qquad D_\alpha=\Tr_2 C^\alpha,\qquad
+ N_\alpha=\tr(A_\alpha D_\alpha).
+\]
+The overlap is nonnegative since it is the trace of
+$D_\alpha^{1/2} A_\alpha D_\alpha^{1/2}$. We use the Schatten norms
+$\nn{X}_p=(\tr |X|^p)^{1/p}$, where $|X|=(X^*X)^{1/2}$.
+
+\begin{mainthm}
+With $p_\alpha=2/(2-\alpha)$, one has
+\begin{equation}\label{main}
+ N_\alpha\,(\tr M^2)^{1-\alpha}\ \ge\ \nn{B}_{p_\alpha}^2 .
+\end{equation}
+The constant is sharp. For pure states $M$ (rank-one orthogonal
+projections), the comparison
+\begin{equation}\label{pure}
+ N_\alpha\ \ge\ c\,(\tr B^p)^{\alpha/(p-1)},\qquad p>1,
+\end{equation}
+holds with $c>0$ independent of all three dimensions exactly when
+$p\le p_\alpha$. In this range the best constant is one.
+\end{mainthm}
+
+In particular, the square-root inequality is
+\[
+       N_{1/2}^2\,\tr M^2\ \ge\ (\tr B^{4/3})^3 .
+\]
+The normalization in \eqref{pure} fixes the value of the comparison
+term at $d^{-\alpha}$ for a uniform marginal of rank $d$, for every $p$.
+Under tensor powers both sides without $c$ are multiplicative.
+Consequently even a single strict failure at $c=1$ rules out every
+dimension-independent $c>0$ for the same $p$.
+
+\begin{example}\label{projections}
+For $M=E_1\otimes E_2\otimes E_3$ with orthogonal projections of
+positive ranks $a,b,d$, one has $A_\alpha=a b^\alpha E_3$,
+$D_\alpha=b a^\alpha E_3$, and $B=ab E_3$. Both sides of
+\eqref{main} are $(ab)^2d^{2-\alpha}$. Taking $a=b=d=1$ gives
+equality in \eqref{pure} at $c=1$ for every $p$.
+\end{example}
+
+The two outputs can fail to commute even for a matrix diagonal in
+the first two factors. For instance, let $E,F$ be rank-one projections
+on $\mathbb C^2$ with $0<\tr(EF)<1$. Place $4E$ and $F$ in the
+diagonal blocks indexed by $(1,1)$ and $(1,2)$ of $M$, and set
+all other blocks to zero. Then
+\[
+ B=4E+F,\qquad A_\alpha=B^\alpha,\qquad D_\alpha=4^\alpha E+F.
+\]
+Since $[B,D_\alpha]=(4-4^\alpha)[E,F]\ne0$ and $B$ is a function
+of $A_\alpha$, the outputs cannot commute.
+
+Audenaert \cite{Aud} compares the Schatten norms of a
+bipartite state and its two marginals. Ruskai \cite{Rus} discusses
+entropy inequalities under partial trace and their equality conditions.
+Here each power is followed by a second partial trace, and the two
+outputs enter a single product. Our proof passes to complementary
+marginals and uses a geometric mean to treat the two orders symmetrically.
+For the spectral comparison we use the exterior-power approach to
+log-majorization described in \cite{HKT}. We include the details to
+track equality for singular matrices and to retain only the largest
+$r$ eigenvalues when needed.
+
+\section{Complementary marginals}\label{compl}
+
+Adjoin a fourth factor and choose a vector $\psi$ with
+$\Tr_4|\psi\rangle\langle\psi|=M$. For example, for an orthonormal
+spectral decomposition $M=\sum_i x_i |u_i\rangle\langle u_i|$ take
+$\psi=\sum_i\sqrt{x_i}\,u_i\otimes e_i$ with orthonormal labels $e_i$.
+For a set of retained factors $J$, denote the marginal of
+$|\psi\rangle\langle\psi|$ by $\rho_J$. On the factors $1,2,4$ put
+\begin{equation}\label{HPQ}
+ H=\rho_{124},\qquad P=I_1\otimes\rho_{24},\qquad
+ Q=\rho_{14}\otimes I_2,
+\end{equation}
+reordering factors into the indicated order. All negative powers are
+taken on the support and set equal to zero on the kernel.
+
+\begin{lemma}\label{complement}
+One has $\supp H\subseteq \supp P\cap\supp Q$. The matrices $H$ and $B$
+have the same nonzero eigenvalues with multiplicities, and
+\begin{equation}\label{three}
+ \tr(PQ)=\tr M^2,\qquad
+ N_\alpha=\tr(H P^{-s} H Q^{-s}),\qquad s=1-\alpha .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $v\in\ker \rho_{24}$, then for an orthonormal basis $(e_i)$ of
+factor 1 the nonnegative numbers
+$\langle e_i\otimes v,H(e_i\otimes v)\rangle$ sum to zero.
+Thus $H$ annihilates every $e_i\otimes v$. Interchanging the first
+two factors proves the support assertion. Complementary marginals of
+a vector have the same nonzero spectrum by Schmidt decomposition.
+This applies to $H,B$ and also to $\rho_4,M$. Tracing $PQ$ over factors
+1 and 2 gives $\rho_4^2$ because each of these factors acts
+nontrivially in only one multiplier.
+
+Write $\psi$ as a coefficient matrix $X$ whose rows index factor 3
+and whose columns index $1,2,4$. In fixed orthonormal bases,
+$XX^*=B$ and $X^*X=H^{\top}$. For a real function $g$ on $[0,\infty)$, the Schmidt expansion across $13\mid24$
+gives
+\[
+ \Tr_{24}\bigl[|\psi\rangle\langle\psi|
+       (I_{13}\otimes g(\rho_{24}))\bigr]=R\,g(R),
+\]
+since each positive squared Schmidt coefficient $x$ contributes $xg(x)$.
+Tracing over factor 1 now gives
+\begin{equation}\label{matrixform}
+ \Tr_1(Rg(R))=Xg(P)^{\top} X^*,\qquad
+ \Tr_2(Cg(C))=Xg(Q)^{\top} X^* ,
+\end{equation}
+where the second formula uses $23\mid14$ and the corresponding
+spectral domain. These are ordinary transposes, including for complex
+$\psi$. Take $g(x)=x^{-s}$ on positive eigenvalues. Multiply the
+formulas, cycle the trace, and transpose the product to obtain
+the second identity of \eqref{three}.
+\end{proof}
+
+\section{A trace inequality with partial sums}
+
+Write $\lambda_i(L)$ for eigenvalues of a positive matrix and
+$\sigma_i(X)$ for singular values, in decreasing order with
+multiplicities. Set $\tr_r L=\sum_{i=1}^r\lambda_i(L)$.
+
+\begin{theorem}\label{weighted}
+Let $H,P,Q$ be positive semidefinite matrices of order $m$, with
+$\supp H\subseteq\supp P\cap\supp Q$. For $0<s<1$, put $p=2/(1+s)$.
+For every $1\le r\le m$,
+\begin{equation}\label{partial}
+ (\tr_r H^p)^{2/p}
+ \le \tr(H P^{-s} H Q^{-s})\,\bigl(\tr_r(P^{1/2} Q P^{1/2})\bigr)^s .
+\end{equation}
+For $H\ne0$ and $r=m$, equality holds exactly when
+\begin{equation}\label{criterion}
+ PQ=QP,\qquad H=c(PQ)^{1/p}\quad\text{for some }c>0.
+\end{equation}
+\end{theorem}
+
+We first give the spectral estimate used to control the weight.
+
+\begin{lemma}\label{interpolation}
+Let $P,Q\ge0$ and $F(x)=P^{x/2}Q^{x/2}$. For $0<s<1$ and
+$1\le r\le m$,
+\begin{equation}\label{moment}
+ \sum_{i=1}^r \sigma_i(F(s))^{2/s}\ \le\
+ \sum_{i=1}^r \sigma_i(F(1))^2 .
+\end{equation}
+Equality for $r=m$ holds exactly when $P$ and $Q$ commute.
+\end{lemma}
+
+\begin{proof}
+For $x>0$ the rank of $F(x)$ equals the rank $\ell$ of the product of
+the two support projections. Indeed, the powers are invertible on the
+respective supports. If $\ell=0$ the supports are orthogonal and the
+claim follows. For complex $z$ on $0\le\Re z\le1$ set the powers to
+zero on the kernels, including at $z=0$. Then $F(z)$ is bounded and
+analytic in the strip and continuous on its boundary.
+
+Fix $1\le j\le\ell$ and put
+$b_j=\prod_{i=1}^j\sigma_i(F(1))>0$. The operator norm of the $j$th
+exterior power of a matrix is the product of its $j$ largest singular
+values, by singular value decomposition. For unit vectors $u,v$ in
+the exterior space the scalar function
+\[
+ b_j^{-z}\,u^*\bigl(\textstyle\bigwedge^j F(z)\bigr)v
+\]
+has modulus at most one on both boundaries. On the left the two
+powers are contractions. On the right the imaginary powers act
+unitarily on their supports, preserving the nonzero singular values
+of $F(1)$. The three-lines theorem and maximization over $u,v$ give
+\begin{equation}\label{prefix}
+ \prod_{i=1}^j\sigma_i(F(s))\ \le\ b_j^s .
+\end{equation}
+
+Here is the passage from products to sums, including strictness.
+For two decreasing real lists $x,y$ of length $l$, suppose
+$\sum_{i\le j}x_i\le\sum_{i\le j}y_i$ for every $j\le l$. Then
+\[
+ \sum_i(x_i-a)_+
+   =\max_{0\le j\le l}\left(\sum_{i=1}^j x_i-ja\right)
+   \le \sum_i(y_i-a)_+.
+\]
+Integrate against $e^a\,da$ on the real line to obtain
+$\sum_i e^{x_i}\le\sum_i e^{y_i}$. Equality forces the two continuous
+piecewise linear functions to coincide everywhere, so their slope
+changes recover identical ordered lists. Apply this argument to the
+first $\min(r,\ell)$ terms of
+$x_i=(2/s)\log\sigma_i(F(s))$ and $y_i=2\log\sigma_i(F(1))$.
+This proves \eqref{moment}.
+
+Full equality forces equality in every \eqref{prefix}. For each $j$
+choose unit vectors attaining the norm at $s$. The corresponding
+scalar function has modulus one at an interior point and is constant
+by the maximum modulus principle. Hence \eqref{prefix} is also an
+equality at $s=1/2$ for every $j$. Dividing consecutive products gives
+$\sigma_i(F(1/2))^4=\sigma_i(F(1))^2$. In particular,
+\[
+ 0=\tr(PQ)-\tr(P^{1/2} Q^{1/2} P^{1/2} Q^{1/2})
+   =\tfrac12\nn{P^{1/2}Q^{1/2}-Q^{1/2}P^{1/2}}_2^2 .
+\]
+This implies commutation. Simultaneous diagonalization proves the
+converse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+Assume first that $P,Q$ are positive definite. For positive definite
+$L,U$ their geometric mean
+\[
+ L\# U=L^{1/2}(L^{-1/2} U L^{-1/2})^{1/2} L^{1/2}
+\]
+is the unique positive solution of $ZL^{-1}Z=U$ by uniqueness of
+the positive square root. Rewriting the equation as $ZU^{-1}Z=L$
+gives symmetry. Taking inverses, transposes, or tensor products in the
+defining equation shows that the mean respects these operations.
+The scalar inequality $\sqrt{x}\le(1+x)/2$ applied to
+$L^{-1/2} U L^{-1/2}$ gives $L\# U\le (L+U)/2$.
+
+Let $Z=P^s\# Q^s$ and $\mathcal D=\tr(H P^{-s} H Q^{-s})$.
+On the vector formed by stacking the columns of $H$, the matrices
+\[
+ (Q^{-s})^{\top}\otimes P^{-s},\qquad
+ (P^{-s})^{\top}\otimes Q^{-s}
+\]
+both have quadratic form $\mathcal D$, by cyclicity of trace and
+$H=H^*$. Their geometric mean is $(Z^{-1})^{\top}\otimes Z^{-1}$.
+Its quadratic form thus satisfies
+\begin{equation}\label{form}
+       \tr(H Z^{-1} H Z^{-1})\le\mathcal D .
+\end{equation}
+
+In an orthonormal eigenbasis $(v_i)$ of $H$, in decreasing order, put
+$h_i=\lambda_i(H)$ and $z_i=v_i^*Z v_i$. Since
+$(v_i^*Z^{-1}v_i)z_i\ge1$, retaining the first $r$ diagonal terms in
+\eqref{form} gives
+\[
+ \mathcal D\ \ge\
+ \sum_{i,j} h_i h_j |v_i^*Z^{-1}v_j|^2
+ \ \ge\ \sum_{i=1}^r h_i^2/z_i^2 .
+\]
+Apply scalar H\"older to $h_i^p=(h_i/z_i)^p z_i^p$ with exponents
+$2/p$ and $2/(2-p)$. Since $2/p-1=s$, we get
+\begin{equation}\label{holder}
+ (\tr_r H^p)^{2/p}
+ \le \mathcal D\left(\sum_{i=1}^r z_i^{2/s}\right)^s
+ \le \mathcal D\bigl(\tr_r Z^{2/s}\bigr)^s .
+\end{equation}
+The last step follows from scalar Jensen in an eigenbasis of $Z$
+and the variational formula
+$\tr_r L=\max_{\rank E=r}\tr(EL)$ over orthogonal projections.
+Indeed, the diagonal entries of $E$ in an eigenbasis of $L$ lie in
+$[0,1]$ and sum to $r$.
+
+To bound the last factor, the matrix $Y=P^{s/2}ZP^{-s/2}$ is similar
+to $Z$ and satisfies
+\[
+ YY^*=P^{s/2}Q^s P^{s/2}=F(s)F(s)^* .
+\]
+The spectral radius of $\bigwedge^j Y$ is at most its operator norm.
+Thus $\prod_{i\le j}\lambda_i(Z)\le\prod_{i\le j}\sigma_i(F(s))$.
+The logarithm and positive-part argument in Lemma~\ref{interpolation},
+followed by \eqref{moment}, gives
+\begin{equation}\label{retain}
+ \tr_r Z^{2/s}\le \sum_{i=1}^r\sigma_i(F(s))^{2/s}
+       \le \tr_r(P^{1/2} Q P^{1/2}).
+\end{equation}
+This proves \eqref{partial} in the positive definite case.
+
+For singular weights, add $\varepsilon I$ to each of $P,Q$.
+Combine \eqref{holder} and \eqref{retain} before taking the limit.
+The adjacent $H$ annihilates each kernel, so $\mathcal D$ converges
+to the stated expression. Positive powers and singular values are
+continuous. In particular we retain
+\[
+ (\tr_r H^p)^{2/p}\le
+ \mathcal D \left(\sum_{i=1}^r\sigma_i(F(s))^{2/s}\right)^s
+ \le \mathcal D\,\bigl(\tr_r(P^{1/2} Q P^{1/2})\bigr)^s .
+\]
+
+If $H\ne0$ then $\mathcal D>0$ by this inequality. For $r=m$,
+equality therefore forces $PQ=QP$ by Lemma~\ref{interpolation}.
+Restrict now to the intersection of the supports, which reduces both
+weights and contains the support of $H$. The product $PQ$ vanishes
+on its orthogonal complement. On the intersection $Z=(PQ)^{s/2}$
+is positive definite. Equality in the Jensen step of \eqref{holder}
+forces each $v_i$ there to be an eigenvector of $Z$ by strict
+convexity. Equality in scalar H\"older makes $h_i^2/z_i^2$
+proportional to $z_i^{2/s}$ with the same positive constant for all
+$i$. Hence $h_i^p$ is proportional to $z_i^{2/s}$ and
+\eqref{criterion} follows. Conversely, simultaneous diagonalization
+and substitution give equality.
+\end{proof}
+
+\begin{remark}
+The range condition is essential. With $H$ a nonzero orthogonal
+projection and $P=Q=I-H$, the right side of \eqref{partial} vanishes.
+Also, equality for the full sum requires commutation on the whole
+space. In an orthonormal basis $e_0,e_1,e_2$ let $H$ project onto $e_0$
+and let $P,Q$ project onto the spans of $e_0$ with $e_1$ and with
+$(e_1+i e_2)/\sqrt2$, respectively. The weights agree on the
+intersection of their supports, but $\tr(PQ)=3/2$, $\mathcal D=1$, and
+the full estimate is strict.
+\end{remark}
+
+\section{Equality and the critical power}\label{critical}
+
+\begin{proof}[Proof of the main theorem]
+Apply Theorem~\ref{weighted} with the full sum to \eqref{HPQ}.
+Lemma~\ref{complement} gives \eqref{main}. Equality is equivalent to
+\eqref{criterion} with $p=p_\alpha$ for any one purification, hence for
+every purification. Example~\ref{projections} proves sharpness.
+
+For a pure state, $\tr M^2=\tr B=1$ and
+$2/p_\alpha=\alpha/(p_\alpha-1)$. This proves \eqref{pure} at the
+endpoint with $c=1$. For smaller $p$ the comparison term decreases
+by monotonicity of power means, using the eigenvalues of $B$ both as
+the values and as the probability weights, with order $p-1$.
+
+To rule out larger exponents let $(w_{ij})$ be a probability array
+with row and column sums $r_i,c_j$. Take
+\[
+ \psi=\sum_{w_{ij}>0}\sqrt{w_{ij}}\,e_i\otimes e_j\otimes f_{ij},
+ \qquad M=|\psi\rangle\langle\psi|,
+\]
+where the $f_{ij}$ are orthonormal. Here $B$ has positive eigenvalues
+$w_{ij}>0$. There is no need for a fourth factor, so $H$ is diagonal
+with entries $w_{ij}$ and $P,Q$ are diagonal with entries $c_j,r_i$.
+Thus
+\begin{equation}\label{array}
+             N_\alpha=\sum_{w_{ij}>0}\frac{w_{ij}^2}{(r_i c_j)^{1-\alpha}} .
+\end{equation}
+Put $\delta=1/k$ for integers $k\ge2$ and $m=\lceil k^{3/\alpha}\rceil$.
+In an $(m+1)$-by-$(m+1)$ array put mass $\delta$ in the top left
+corner, mass $t=(1-\delta)/(2m)$ in the remaining entries of its row
+and column, and zero elsewhere. The first row and column have mass
+$r=(1+\delta)/2$. Consequently
+\[
+ N_\alpha=\delta^2r^{-2(1-\alpha)}+2m\,t^{1+\alpha}r^{\alpha-1}
+   = O(\delta^2)+O(m^{-\alpha})=O(\delta^2).
+\]
+The comparison term in \eqref{pure} is at least
+$\delta^{p\alpha/(p-1)}$ before multiplication by $c$. Its exponent
+is strictly below two whenever $p>p_\alpha$, so the ratio tends
+to zero.
+\end{proof}
+
+\begin{corollary}
+For a pure state, equality in \eqref{main} holds exactly when its
+marginal on factors 1 and 2 is the tensor product of two normalized
+orthogonal projections.
+\end{corollary}
+\begin{proof}
+Here $PQ=\rho_1\otimes\rho_2$ and $H=\rho_{12}$. The equality
+criterion reads $H=c\,\rho_1^{1/p_\alpha}\otimes\rho_2^{1/p_\alpha}$.
+Taking each partial trace makes $\rho_i$ proportional to its own
+$1/p_\alpha$ power, so its positive eigenvalues are equal.
+Normalization gives $H=\rho_1\otimes\rho_2$. The converse follows
+from the same criterion.
+\end{proof}
+
+\begin{example}[Failure at $p=3/2$]\label{small}
+For $\alpha=1/2$, the array
+$\tfrac18\left(\begin{smallmatrix}6&1\\1&0\end{smallmatrix}\right)$
+uses only three orthogonal labels. Formula \eqref{array} gives
+\[
+ N_{1/2}=\frac{18+\sqrt7}{28}
+    <\frac{6\sqrt3+\sqrt2}{16}=\tr B^{3/2}.
+\]
+The difference exceeds $0.000559$ by substituting
+$\sqrt7<2.6457514$, $\sqrt3>1.7320508$, and $\sqrt2>1.4142135$,
+each verified by squaring. The failure persists with all four
+entries positive. For
+$\tfrac1{100}\left(\begin{smallmatrix}63&17\\17&3\end{smallmatrix}\right)$
+the overlap is $5161/8000$, whereas
+$(63\sqrt{63}+34\sqrt{17}+3\sqrt{3})/1000>0.64542$ by rounding each
+root down to five decimal places. In both examples $A_{1/2}$ and
+$D_{1/2}$ are diagonal in the label basis.
+\end{example}
+
+\section{Normalized traces and regularization}\label{regularized}
+
+Write $n_i=\dim\mathcal H_i$ for $i=1,2$, $L=n_1n_2$,
+$\EE_i=\Tr_i/n_i$, and $\tau(X)=\tr(X)/L$ on all three factors.
+Indicate normalized versions of $B,A_\alpha,D_\alpha,N_\alpha$
+by bars, using $\EE_i$ at both steps and the ordinary final trace.
+Then $\bar B=B/L$ and $\bar N_\alpha=N_\alpha/L^{1+\alpha}$.
+Dividing \eqref{main} by $L^2$ gives
+\begin{equation}\label{normalized}
+ \bar N_\alpha\,\tau(M^2)^{1-\alpha}\ge \nn{\bar B}_{p_\alpha}^2 .
+\end{equation}
+
+Suppose throughout the rest of the paper that $0\le M\le I$, $M\ne0$.
+Put $T=\tr\bar B=\tau(M)>0$. Since $\tau(M^2)\le T$, the power-mean
+argument with weights $\lambda_i(\bar B)/T$ gives
+\begin{equation}\label{normp}
+ \bar N_\alpha\ \ge\ T
+ \left(\frac{\tr\bar B^p}{T}\right)^{\alpha/(p-1)}
+       \qquad(1<p\le p_\alpha).
+\end{equation}
+Equality at $p_\alpha$ holds exactly when \eqref{main} is an
+equality and $M$ is a projection, since $\tr(M-M^2)=0$ forces
+$M=M^2$. For rank-one projections both sides of \eqref{pure} at
+$c=1$ acquire the factor $L^{-1-\alpha}$, so the exponent cannot
+increase under this normalization. For example, the weaker bound
+$T\bar N_{1/2}\ge(\tr\bar B^{5/4})^2$ follows by taking $p=5/4$.
+
+For $u,v>0$ let
+\[
+ f_u(x)=\frac{x}{\sqrt{x+u}},\qquad
+ A'_u=\EE_1 f_u(\EE_2 M),\qquad D'_v=\EE_2 f_v(\EE_1 M).
+\]
+The dimensions and regularizations may differ. Let $T_r=\tr_r\bar B$
+for $1\le r\le\rank\bar B$.
+
+\begin{theorem}\label{local}
+With $\eta=u+v+uv$,
+\begin{equation}\label{reg}
+ \tr(A'_u D'_v)\ \ge\
+ \frac{(\tr_r\bar B^{4/3})^{3/2}}{\sqrt{\tau(M^2)+\eta r}}
+ \ \ge\ \frac{T_r^2}{\sqrt{r(\tau(M^2)+\eta r)}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Keep the ordinary-trace definitions in \eqref{HPQ} and put
+$P_u=P+n_2uI$, $Q_v=Q+n_1 vI$. The nonzero spectra of $\rho_{24}$
+and $\rho_{14}$ are those of $R$ and $C$, respectively, so
+$\nn{P}_{\op}\le n_2$ and $\nn{Q}_{\op}\le n_1$. Since
+$f_u(x/n_2)=x/(\sqrt{n_2}\sqrt{x+n_2u})$, formula \eqref{matrixform}
+gives $A'_u=X(P_u^{-1/2})^{\top}X^*/(n_1\sqrt{n_2})$ and the
+corresponding expression for $D'_v$. Therefore
+\[
+ \tr(H P_u^{-1/2} H Q_v^{-1/2})=L^{3/2}\tr(A'_u D'_v).
+\]
+For the second factor of \eqref{partial}, the variational formula
+for $\tr_r$ implies subadditivity. Also $W^*W$ and $WW^*$ have
+identical spectra for square $W$. Expanding first $Q_v$, exchanging
+the order of the factors in the remaining product, and then expanding
+$P_u$ yields
+\begin{align*}
+ \tr_r(P_u^{1/2}Q_vP_u^{1/2})
+ &\le \tr_r(Q^{1/2}P_u Q^{1/2}) +n_1 v r \nn{P_u}_{\op}\\
+ &\le \tr(PQ)+n_2u r\nn{Q}_{\op}
+       +n_1 v r(\nn{P}_{\op}+n_2u)\\
+ &\le L\bigl(\tau(M^2)+\eta r\bigr).
+\end{align*}
+The left side of \eqref{partial} at $s=1/2$ equals
+$L^2(\tr_r\bar B^{4/3})^{3/2}$. Cancel $L^2$ to obtain the first
+bound, and use scalar H\"older on the $r$ eigenvalues for the second.
+\end{proof}
+
+For $M=I_1\otimes I_2\otimes E$ with $E$ a rank-$r$ projection,
+both inequalities in \eqref{reg} are equalities with value
+$r/\sqrt{(1+u)(1+v)}$. In particular, when $u=v=t$, the full term
+$2t+t^2$ is necessary. For fixed $r$, additional small eigenvalues of
+$\bar B$ introduce no extra dimension factor in \eqref{reg}.
+
+For any orthogonal projection $E$ of rank $k>0$ on the last factor,
+set $x=\tr(E\bar B)$. Taking $r=\min(k,\rank\bar B)$ gives
+$x\le T_r\le T$. Letting $u,v$ decrease to zero in \eqref{reg}
+and using $\tau(M^2)\le T$ gives the local comparison
+\[
+ \bar N_{1/2}\ \ge\ \frac{x^2}{\sqrt{k\tau(M^2)}}
+            \ \ge\ \frac{x^{5/2}}{T\sqrt{k}} .
+\]
+This estimate permits $E$ to be chosen independently of both outputs.
+
+\begin{corollary}\label{threshold}
+For $0<\beta\le1$, let $T(\beta)$ denote the sum of the eigenvalues
+of $\bar B$ at least $\beta$, with an empty sum interpreted as zero.
+Then
+\begin{equation}\label{beta}
+ \tr(A'_u D'_v)\ \ge\
+ T\left(\frac{T(\beta)}{T}\right)^{3/2}
+        \frac{\sqrt\beta}{\sqrt{1+\eta/\beta}} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+If $T(\beta)=0$ use positivity. Otherwise let $r$ count the retained
+eigenvalues. Then $r\le T(\beta)/\beta$ and
+$\tau(M^2)+\eta r\le T(1+\eta/\beta)$. Substitute these bounds into
+\eqref{reg}.
+\end{proof}
+
+\section{Random sign compressions}
+
+In factor $i=1,2$ insert a random vector of $n_i$ independent
+uniform signs divided by $\sqrt{n_i}$. Denote this isometric insertion
+by $U_i$ and put $Y_i=U_i^* M U_i$. Form the two averaged matrices
+\[
+ \widetilde A=\EE_1\E\sqrt{Y_2},\qquad
+ \widetilde D=\EE_2\E\sqrt{Y_1}.
+\]
+We bound the overlap of these expectations. The proof uses a
+second moment estimate before the square root is taken.
+
+\begin{proposition}\label{sign}
+With $u=2/n_2$ and $v=2/n_1$, one has
+$\widetilde A\ge A'_u$ and $\widetilde D\ge D'_v$. In particular,
+if $n_1=n_2=n$ and $T(\beta)\ge\delta T$ for $0<\delta\le1$, then
+\[
+ \tr(\widetilde A\widetilde D)
+ \ \ge\ T\delta^{3/2}\sqrt\beta
+         \left(1+\frac{4/n+4/n^2}{\beta}\right)^{-1/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Work on one factor of dimension $n$, write $Y$ for the compression,
+and put $S=\E Y$, the normalized partial trace over that factor.
+In block notation for $M$ the centered variable is
+$n^{-1}\sum_{i<j}\epsilon_i\epsilon_j(M_{ij}+M_{ji})$.
+Distinct unordered pairs are orthogonal in expectation. Thus
+\begin{align*}
+ \E(Y-S)^2
+ &=n^{-2}\sum_{i<j}(M_{ij}+M_{ji})^2\\
+ &\le 2n^{-2}\sum_{i,j} M_{ij}M_{ji}\le 2S/n .
+\end{align*}
+The first inequality uses
+$(X+X^*)^2\le2(XX^*+X^*X)$, obtained by expanding
+$(X-X^*)^*(X-X^*)\ge0$. The second follows by summing diagonal
+blocks of $M^2\le M$. Hence $S^2\le \E Y^2\le S^2+2S/n$.
+
+Every sample annihilates $\ker S$ by positivity. Work on $\supp S$
+and write $Y_j$ for the samples of probabilities $p_j>0$.
+The block column $V$ with blocks $\sqrt{p_j}\,Y_j^{1/2}S^{-1/2}$
+is an isometry. For $K=\bigoplus_j Y_j$ one has
+\[
+ V^* K V=S^{-1/2}(\E Y^2)S^{-1/2}=:J,\qquad S\le J\le S+2I/n .
+\]
+For every $a>0$ the inequality
+$(V^* K V+aI)^{-1}\le V^*(K+aI)^{-1} V$ follows from the Schur
+complement after extending $V$ to a unitary. Apply it first to
+$K+\varepsilon I$ and integrate using
+\[
+ x^{-1/2}=\frac1\pi\int_0^\infty\frac{a^{-1/2}}{x+a}\,da
+ \qquad(x>0).
+\]
+Conjugate by $S^{1/2}$ and let $\varepsilon\downarrow0$. The sample
+terms $Y_j(Y_j+\varepsilon I)^{-1/2}$ tend to $\sqrt{Y_j}$, and
+$J\ge S$ is invertible on this support. It follows that
+\[
+ \E\sqrt Y\ \ge\ S^{1/2}J^{-1/2}S^{1/2}
+        \ \ge\ S^{1/2}(S+2I/n)^{-1/2}S^{1/2}=f_{2/n}(S).
+\]
+The second inequality follows from the same integral and order
+reversal under inversion. Extend by zero on the kernel and take
+the other normalized partial trace. This proves the two asserted
+operator bounds. Finally,
+\[
+ \tr(\widetilde A\widetilde D)-\tr(A'_u D'_v)
+ =\tr((\widetilde A-A'_u)\widetilde D)
+    +\tr(A'_u(\widetilde D-D'_v))\ge0.
+\]
+Corollary~\ref{threshold} now gives the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Aud}
+K.~M.~R. Audenaert,
+\emph{Subadditivity of $q$-entropies for $q>1$},
+J. Math. Phys. \textbf{48} (2007), 083507.
+\href{https://arxiv.org/abs/0705.1276}{arXiv:0705.1276}.
+
+\bibitem{HKT}
+F. Hiai, R. K\"onig, and M. Tomamichel,
+\emph{Generalized log-majorization and multivariate trace inequalities},
+Ann. Henri Poincar\'e \textbf{18} (2017), 2499--2521.
+\href{https://arxiv.org/abs/1609.01999}{arXiv:1609.01999}.
+
+\bibitem{Rus}
+M.~B. Ruskai,
+\emph{Inequalities for quantum entropy: A review with conditions for equality},
+J. Math. Phys. \textbf{43} (2002), 4358--4375.
+Erratum, \textbf{46} (2005), 019901.
+\href{https://arxiv.org/abs/quant-ph/0205064}{arXiv:quant-ph/0205064}.
+\end{thebibliography}
+\end{document}
