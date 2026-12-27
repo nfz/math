@@ -3,6 +3,7 @@ message: "If you use or cite papers or verification code from this repository, p
 type: software
 title: "The asymptotic seed entropy of exact causal channel realizations (nfz/math)"
 version: "2026.12.27"
+doi: "10.5281/zenodo.25680006"
 date-released: "2026-12-27"
 license: Apache-2.0
 authors:
@@ -25,5 +26,6 @@ preferred-citation:
       given-names: "Kevin"
   year: 2026
   month: 12
-  url: "https://github.com/nfz/math/tree/main/papers/exact-causal-channels"
+  doi: "10.5281/zenodo.25680006"
+  url: "https://zenodo.org/records/25680006"
   notes: "Working paper, version 2. Companion verification suite included."

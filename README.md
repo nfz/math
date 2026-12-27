@@ -1,5 +1,7 @@
 # math
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25680005.svg)](https://doi.org/10.5281/zenodo.25680005)
+
 Independent mathematical working papers and reproducible verification suites by **Kevin Cui**.
 
 Each paper directory is self-contained: standalone LaTeX source (`main.tex`), compiled PDF, exact/reproducible verification scripts (standard-library Python or Lean 4), revision notes, and SHA-256 manifests.
@@ -10,7 +12,7 @@ Each paper directory is self-contained: standalone LaTeX source (`main.tex`), co
 
 | Date | Paper | Summary | Artifacts | Verification |
 | --- | --- | --- | --- | --- |
-| 2026-12-27 | **[The asymptotic seed entropy of exact causal channel realizations](papers/exact-causal-channels/)** | Proves $\lim_{n\to\infty} C_n(W)/n = \max_x H(W_x)$ for every finite memoryless channel $W$, resolving the asymptotic rate open problem in [Maniches (arXiv:2612.27484v1)](https://arxiv.org/abs/2612.27484v1). For $W_0 = ((1/4,3/4),(1/2,1/2))$, proves $n \le C_n(W_0) \le n + \log_2 e$ and bounds the limiting total excess strictly in $(1.0666928,\ 1.3656151)$ bits. | [PDF (v2, 10 pp.)](papers/exact-causal-channels/output/pdf/Exact-Causal-Channels-v2.pdf) · [LaTeX](papers/exact-causal-channels/main.tex) · [Revision notes](papers/exact-causal-channels/REVISION.md) | `cd papers/exact-causal-channels && python3 -I -B checks/run.py` (5/5 scripts, 1,364 equations, 16 manuscript mutation tests) |
+| 2026-12-27 | **[The asymptotic seed entropy of exact causal channel realizations](papers/exact-causal-channels/)** | Proves $\lim_{n\to\infty} C_n(W)/n = \max_x H(W_x)$ for every finite memoryless channel $W$, resolving the asymptotic rate open problem in [Maniches (arXiv:2612.27484v1)](https://arxiv.org/abs/2612.27484v1). For $W_0 = ((1/4,3/4),(1/2,1/2))$, proves $n \le C_n(W_0) \le n + \log_2 e$ and bounds the limiting total excess strictly in $(1.0666928,\ 1.3656151)$ bits. | [PDF (v2, 10 pp.)](papers/exact-causal-channels/output/pdf/Exact-Causal-Channels-v2.pdf) · [LaTeX](papers/exact-causal-channels/main.tex) · [Revision notes](papers/exact-causal-channels/REVISION.md) · [DOI `10.5281/zenodo.25680006`](https://doi.org/10.5281/zenodo.25680006) | `cd papers/exact-causal-channels && python3 -I -B checks/run.py` (5/5 scripts, 1,364 equations, 16 manuscript mutation tests) |
 
 ---
 
