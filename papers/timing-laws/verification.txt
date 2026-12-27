@@ -1,0 +1,125 @@
+
+[discrete.py]
+n=4 schedules=24 mixed objectives=360 recoveries=24 pairs=576 ordered=180
+n=5 schedules=120 mixed objectives=4200 recoveries=120 pairs=14400 ordered=2700
+n=6 schedules=720 mixed objectives=50400 recoveries=720 pairs=518400 ordered=56700
+quarters=1 n=4 cube(A,B)=(3,3) entropy(A,B)=(9/8,9/8)
+quarters=2 n=8 cube(A,B)=(15/2,15/2) entropy(A,B)=(409/256,209/128)
+quarters=4 n=16 cube(A,B)=(177/8,87/4) entropy(A,B)=(35607/16384,9183/4096)
+quarters=8 n=32 cube(A,B)=(32745/512,15825/256) entropy(A,B)=(198792869/67108864,3302319713/1073741824)
+PASS finite mixed moments and four blocks
+
+[entropy.py]
+One-based times 1 2 1 3 2 excesses 35/512 5/64 35/512 3/32 5/64
+n=1 single=1 binary=0 intervals=0 ordered=1 max residual=0
+n=2 single=4 binary=2 intervals=2 ordered=3 max residual=0
+n=3 single=18 binary=18 intervals=30 ordered=18 max residual=5/512
+n=4 single=96 binary=144 intervals=360 ordered=180 max residual=77/4096
+n=5 single=600 binary=1200 intervals=4200 ordered=2700 max residual=3501/131072
+PASS finite entropy
+
+[terminal.py]
+n=1 recovered=1 terminal classes=1 complete cubic trees=1
+  parity permutation pairs=1 denominator=2 count histogram=[(2, 1)]
+n=2 recovered=2 terminal classes=2 complete cubic trees=4
+  parity permutation pairs=4 denominator=4 count histogram=[(2, 1), (4, 3)]
+n=3 recovered=6 terminal classes=5 complete cubic trees=18
+  parity permutation pairs=36 denominator=8 count histogram=[(2, 1), (4, 14), (8, 21)]
+n=4 recovered=24 terminal classes=15 complete cubic trees=0
+  parity permutation pairs=576 denominator=16 count histogram=[(2, 1), (4, 24), (8, 290), (16, 261)]
+n=5 recovered=120 terminal classes=53 complete cubic trees=0
+n=6 recovered=720 terminal classes=217 complete cubic trees=0
+PASS terminal classification and parity gap
+
+[loss.py]
+M=2 n=1 pairs=1 denominator=2 k histogram=[(0, 1)]
+M=2 n=2 pairs=4 denominator=4 k histogram=[(0, 3), (1, 1)]
+M=2 n=3 pairs=36 denominator=8 k histogram=[(0, 21), (1, 13), (2, 2)]
+M=2 n=4 pairs=576 denominator=16 k histogram=[(0, 261), (1, 234), (2, 75), (3, 6)]
+M=3 n=1 pairs=1 denominator=3 k histogram=[(0, 1)]
+M=3 n=2 pairs=4 denominator=9 k histogram=[(0, 3), (1, 1)]
+M=3 n=3 pairs=36 denominator=27 k histogram=[(0, 21), (1, 13), (2, 2)]
+PASS optimum of adaptive full-history event
+
+[fixed.py]
+  n=4 count bounds exact, illustrative KL=0.70392, log2(n)=2.00000
+  n=8 count bounds exact, illustrative KL=1.42644, log2(n)=3.00000
+  n=16 count bounds exact, illustrative KL=2.24855, log2(n)=4.00000
+  n=32 count bounds exact, illustrative KL=3.05966, log2(n)=5.00000
+  n=64 count bounds exact, illustrative KL=3.93312, log2(n)=6.00000
+  n=32 bins=3 exact cap/survival checks, numerical event gap=0.62953
+  n=64 bins=4 exact cap/survival checks, numerical event gap=0.73439
+PASS fixed three-symbol action in Q(cuberoot(2))
+
+[groups.py]
+  n=1 comparisons=1 matching sizes=[(1, 1)] sequential-to-lag score 1.0000000000
+  n=2 comparisons=4 matching sizes=[(1, 1), (2, 3)] sequential-to-lag score 0.7071067812
+  n=3 comparisons=36 matching sizes=[(1, 1), (2, 14), (3, 21)] sequential-to-lag score 0.6666666667
+  n=4 comparisons=576 matching sizes=[(1, 1), (2, 44), (3, 270), (4, 261)] sequential-to-lag score 0.6035533906
+PASS finite-date matching, distinct cut graphs=918
+
+[matching.py]
+  alpha=1/2 beta=2/3 bins=3 units=20 states=199 score=0.9128709292
+  alpha=3/5 beta=2/3 bins=3 units=20 states=264 score=0.9884956331
+  alpha=2/3 beta=2/3 bins=3 units=24 states=424 score=1.0000000000
+  alpha=1/8 beta=1/2 bins=4 units=32 states=81 score=0.5000000000
+  alpha=1/4 beta=2/5 bins=5 units=52 states=981 score=0.8062257748
+  alpha=3/8 beta=2/5 bins=5 units=32 states=836 score=0.9870481593
+  alpha=1/2 beta=3/5 bins=5 units=18 states=1221 score=0.9486832981
+  alpha=4/7 beta=3/5 bins=5 units=28 states=5346 score=0.9971095222
+  alpha=1/4 beta=2/7 bins=7 units=100 states=7008 score=0.9449111825
+  alpha=1/3 beta=3/8 bins=8 units=66 states=44460 score=0.9574271078
+  alpha=1/6 beta=1/3 bins=6 units=24 states=181 score=0.7071067812
+  alpha=1/8 beta=1/7 bins=7 units=32 states=120 score=0.9354143467
+window grid identities=1750, delay permutations n<=8, record levels N<=64
+PASS matching checks
+
+[reserve.py]
+rational Gaussian reserves: words=1254 splits=5016
+discrete round-robin reserves: words=7137 choices=42822
+PASS covariance and discrete reserves
+
+[budget.py]
+compressed reserves: words=2496 conditional splits=11392
+m=0 prefixes=1538 schedules=65536 with conflicts=382 deleted=382
+m=1 prefixes=1284 schedules=65536 with conflicts=280 deleted=280
+m=2 prefixes=1032 schedules=65536 with conflicts=0 deleted=0
+crossing partitions=6144 with earlier assignments delivered later=3016
+rational upper bounds at D=2^48: e_D < 1/16, combined < 1/4, scalar and planar pass
+PASS finite checks for budget bounds
+
+[certificate.py]
+Machin pi [3.141592653589793, 3.141592653589794]
+phi(0) [0.398942280401432, 0.398942280401433]
+Phi(-1) [0.158655253931457, 0.158655253931458]
+half window lower, 256 time intervals [0.419416312574, 0.419416312599]
+half window upper, 192 variance intervals [0.482064556180, 0.482064556181]
+unequal lengths, lower bound on B minus A [0.000298742815, 0.000298742816]
+PASS integer enclosures
+
+[diagnostics.py]
+exact split/bridge covariance cases=150 including zero rates and E=0
+numerical ONLY, four cells with endpoint actions, target 1.03867513
+  eta=0.25 steps 1/24,1/48,1/96 1.03871092 1.03873401 1.03872703 extrap 1.03872470
+  eta=0.025 steps 1/24,1/48,1/96 1.03875511 1.03869428 1.03867907 extrap 1.03867401
+  eta=0.0025 steps 1/24,1/48,1/96 1.03875713 1.03869562 1.03868025 extrap 1.03867512
+numerical ONLY, continuum first-variation target 1.08578644
+  m=4 left sum 1.03867513
+  m=16 left sum 1.07313945
+  m=256 left sum 1.08497859
+  m=4096 left sum 1.08573588
+  m=65536 left sum 1.08578328
+PASS declared diagnostics
+
+[boundary.py]
+PASS nested grids | 256 cases, reverse-refinement right side -21/50
+PASS timing atom | right-shifted knot retains the limiting rectangle
+PASS stopping | 5 of 8 paths cross the barrier, none hits it exactly
+
+[extract_distance.py]
+PASS distance.tex matches the Timing-Laws v1.0 Section 6 reading copy
+
+[check_quantile.py]
+PASS P38 v2.0 Lemma 3.2 and proof | excerpt digest matches
+
+PASS 14 checks for Timing-Laws

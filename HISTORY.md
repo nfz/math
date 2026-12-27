@@ -2,6 +2,24 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
+## December 28, 2026 — P38 Series: Exact Sampling v2.0, Timing-Laws & Gaussian Decision Regularity (`v2026.12.28-p38-series`, 23 Papers)
+
+### Updated
+
+- **P38** — **[The second-order cost of exact sampling with input preview](papers/exact-sampling-input-preview/)** (`v1.0` 9 pp. → `v2.0` 20 pp., Kevin Cui)
+  - Adds bounded full-preview remainder $L\sqrt{n} + O_W(1)$, exact sequential logarithmic correction $2L\sqrt{n} + \kappa\ln n + O_W(1)$ determined by the spread of third moments at extreme standard deviations, the equal-variance boundedness criterion ($\Delta_a = 0$ iff uniform boundedness across all schedules when $a = b > 0$), and strict linear-window bounds inside $(L, 2L)$.
+  - Expands bibliography to 16 references and expands verification to 3 suites (`checks/run_all.py`: `verify.py`, `verify_local.py`, `boundary.py`), rebuilt deterministically with Tectonic `0.17.0`.
+
+### Added
+
+- **P38b** — **[Decision times, attainable martingale laws and exact sampling](papers/timing-laws/)** (`v1.0`, 59 pp., Kevin Cui)
+  - Separates path recovery from terminal recovery for deterministic decision schedules, proves an exact matching formula for the worst directed quadratic Wasserstein distance (plus dimension/action budget bounds), classifies finite terminal laws via cubics, and derives general-schedule second-order exact sampling prices with the certified half-window interval $(0.4194, 0.4821)$.
+  - Includes standalone Section 6 reading excerpt (`distance.tex`), verbatim P38 Lemma 3.2 excerpt (`quantile.tex`), 17 references, and 14 standalone verification checks (`checks/run_all.py`, including cross-paper digest check `checks/check_quantile.py`).
+- **P38c** — **[Two regularity thresholds for Gaussian decisions](papers/gaussian-decision-regularity/)** (`v1.0`, 41 pp., Kevin Cui)
+  - Proves sharp summability ($\sum r_j < \infty \iff$ bounded densities) and square-summability ($\sum r_j^2 < \infty \iff$ absolute continuity) thresholds for controlled Gaussian timing laws, extends both to positive-definite covariance matrices in fixed dimension, and constructs an explicit singular law on $[0,1)$ with fair individual binary digits and normality in every integer base, together with a five-bit threshold for short digit blocks.
+  - Includes 16 references and 6 standalone verification checks (`checks/run_all.py`).
+- Total collection now comprises **23 papers and 475 main-text pages** (Track I: 11 papers; Track II: 12 papers).
+
 ## December 28, 2026 — P03 Version 2.0: Weighted Diagonal Profiles, Cut Entropy & Gaussian Fluctuations (`v2026.12.28-p03-v2`, 21 Papers)
 
 ### Updated

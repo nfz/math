@@ -1,0 +1,3593 @@
+% Regularity version 1.0. TeX Live or Tectonic.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.94in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+ \usepackage[T1]{fontenc}
+ \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={Two regularity thresholds for Gaussian decisions},
+ pdfsubject={Regularity version 1.0, December 28, 2026. Bounded densities, absolute continuity and delayed Gaussian decisions},
+ pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title[Two thresholds for Gaussian decisions]{Two regularity thresholds for Gaussian decisions}
+\author{Kevin Cui}
+\date{Regularity version 1.0, December 28, 2026}
+\thanks{Working paper P38c (Regularity), version 1.0. Self-contained companion to \emph{Decision times, attainable martingale laws and exact sampling} (P38b / Timing-Laws version 1.0, December 28, 2026).}
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering\large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\iid}{\mathrm{iid}}
+\newcommand{\lhs}{\mathrm L}
+\newcommand{\rhs}{\mathrm R}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{mesh}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{8}{10}{8}{6}
+% Scalable cmex10 outlines for displayed mathematics.
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cG}{\mathcal P}
+\newcommand{\tP}{\widetilde P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Ssq}{\mathcal S}
+\newcommand{\tG}{\gamma}
+\newcommand{\bg}{g}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\union}{\bigcup}
+\begin{document}
+
+\begin{abstract}
+A controller chooses variance rates in a fixed interval
+\([a^2,b^2]\), \(0<a<b<\infty\), for a Gaussian sum.
+For a prescribed schedule let \(r_j\) be the fraction of the last
+\(2^{-j}\) units of output decided strictly after \(1-2^{-j}\).
+We prove two thresholds for the weak closure of the attainable
+terminal laws. Every law has a bounded density precisely when
+\(\sum r_j<\infty\). All laws are absolutely continuous precisely
+when \(\sum r_j^2<\infty\). In the latter case they are equivalent
+to Lebesgue measure with uniform density bounds in each finite
+\(L^p\). When \(\sum r_j^2=\infty\) we construct a singular
+continuous law. This can happen even with uniform Fourier decay and full
+Hausdorff dimension. The two series converge precisely when
+the corresponding powers of the maximal characteristic modulus
+are integrable over logarithmic frequencies. The thresholds extend
+to nonsingleton compact convex sets of uniformly positive definite
+covariance matrices in fixed dimension, without commutativity.
+Partial sums control smoothed density growth and dimension loss.
+One deterministic policy attains the growth estimates at every
+dyadic resolution. Against each coarser dyadic delay, the sum of
+\(r_j^2\) between the two scales, plus one, is comparable to both
+\(1+\mathrm{KL}\) and \(1+\log(1/(1-\mathrm{TV}))\), each minimized
+over delayed laws after smoothing. Fourier samples of this same law
+recover both summability criteria.
+For an explicit singular law, after skipping the first
+\(l\) binary digits of a rescaled sum, blocks of length
+\(o(l)\) approach fair bits in relative entropy. Blocks of
+length growing faster than \(l\) have total variation
+distance tending to one. Each single digit is exactly fair.
+For this policy five is the shortest block length giving
+matching orders uniformly in the starting position, and the
+normalized bias of adjacent pairs oscillates.
+At the square-summability threshold a walk on two probability
+rows converges to a singular law from a separate construction. Its lattice entropy is
+\(\tfrac12\log_2 n-\Theta(\log\log n)\) bits.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{Two thresholds for Gaussian decisions}
+
+\section{Which terminal laws have densities?}
+
+Adding a last independent normal of positive variance smooths
+any distribution. A different question arises when every
+increment has a strictly positive variance rate, but its size
+can be chosen using earlier observations, all the way up to
+the terminal time. Even a single real coordinate can then
+have a singular terminal law. We identify how much late
+choice is needed and distinguish it from the amount needed
+to produce an unbounded density.
+
+\subsection{The experiment}
+A timing law \(\mu\) is a probability measure on
+\(\{(s,t):0\le s\le t\le1\}\) with uniform second marginal.
+The point \((s,t)\) specifies when a variance is decided and
+when the corresponding output arrives. Let \(\nu\) be the
+first marginal. These times are prescribed and may include
+simultaneous decisions and decisions out of output order.
+Fix \(0<a<b<\infty\). All variance rates are in \([a^2,b^2]\),
+the convex hull of two strictly positive rates.
+
+Partition \([0,1]\) into finitely many successive intervals
+\(I_i=(t_{i-1},t_i]\), including zero in the first.
+At the start of \(I_i\) choose \(q_{ij}\in[a^2,b^2]\) for
+every \(j\ge i\), measurably using the previous independent
+standard normals \(G_1,\ldots,G_{i-1}\) and an independent
+private seed. Reveal \(G_i\) after those choices. The terminal
+sum is
+\begin{equation}\label{eq:model}
+ X=\sum_j\sqrt{V_j}\,G_j,\qquad
+ V_j=\sum_{i\le j}\mu(I_i\times I_j)q_{ij}.
+\end{equation}
+We call the closure of these laws over all grids and strategies
+\(\cG_\mu\). Weak closure and quadratic Wasserstein closure
+agree here. Indeed iterating conditional Gaussian moments gives
+\(\E\exp(uX)\le\exp(b^2u^2/2)\) for every real \(u\), so
+the squared tails are uniformly integrable. The family is
+weakly compact by tightness. It is convex, since one can
+randomize at the start and refine grids. To refine, copy each
+old choice on its smaller rectangles and recover an old normal
+by dividing the sum of the new increments in its interval by
+the old conditional standard deviation. This also justifies
+cutting a grid at extra deterministic times.
+
+The closure is essential. A finite experiment always ends in
+a normal mixture with a positive lower variance bound depending
+on its last interval. Our singular laws will be limits of such
+experiments. The framework is the scalar Gaussian limit of
+the prescribed-decision experiments in the accompanying notes
+\cite{timing}. We work directly with \eqref{eq:model} here. Section~\ref{sec:vector}
+gives a matrix extension and a second, finite proof of the
+entropy comparison. Section~\ref{sec:dimension} gives quantitative
+results at finite resolution and a criterion for full dimension.
+Section~\ref{sec:lattice} gives a finite walk converging to
+the singular example. Finally Section~\ref{sec:single} shows
+that one deterministic policy simultaneously realizes the bounds
+for peaks, finite powers, dimension loss and delay costs.
+Section~\ref{sec:digits} characterizes the detectability of
+that policy from a block of digits without observing its prefix.
+Section~\ref{sec:rates} gives sharp orders for small deficits.
+Section~\ref{sec:pairs} resolves the role of individual pairs.
+
+\subsection{Two series}
+For \(0<h\le1\) put
+\[
+ m(h)=\nu((1-h,1]),\quad r(h)=m(h)/h,\qquad
+ S_p(H)=\sum_{j\ge0} r(H2^{-j})^p,\quad S_p=S_p(1).
+\]
+Thus \(0\le r(h)\le1\), and throughout this paper the endpoint
+\(1-h\) is excluded. All constants may depend on \(a,b\).
+Write \(\tG_v=\Normal(0,v)\) and \(\bg_v\) for its density.
+All logarithms are natural unless the base is shown.
+We use \(U\asymp V\) when each side is bounded by a positive
+constant times the other, allowing infinity.
+
+\begin{theorem}[Two regularity thresholds]\label{thm:two}
+The following statements hold for every timing law.
+\begin{enumerate}
+\item If \(S_1<\infty\), every \(P\in\cG_\mu\) has a bounded
+continuous density satisfying
+\[
+       \e^{-C(1+S_1)} \bg_{a^2}\le f_P\le \e^{C(1+S_1)}\bg_{b^2}.
+\]
+If \(S_1=\infty\), the family contains an absolutely continuous
+law with unbounded density.
+\item If \(S_2<\infty\), every member is equivalent to Lebesgue
+measure. For each \(1<p<\infty\), \(\sup_P\|f_P\|_p<\infty\).
+Moreover, in terms of relative entropy,
+\begin{equation}\label{eq:klmain}
+  1+\sup_{P\in\cG_\mu}\KL(P\Vert\tG_{b^2})\asymp 1+S_2 .
+\end{equation}
+If \(S_2=\infty\), the family contains a singular continuous law.
+\item If \(r(h)\to0\) as \(h\downarrow0\), for each \(0<s<1\)
+there is \(C_{\mu,s}<\infty\) such that
+\(P(I)\le C_{\mu,s}|I|^s\) for all intervals \(I\) and all
+members. In particular every set of positive probability then
+has Hausdorff dimension one, including for the singular examples
+when \(S_2=\infty\).
+\end{enumerate}
+\end{theorem}
+
+Examples already show both transitions in a one-parameter
+family. Take \(t\) uniform and choose an increasing function
+\(s=s(t)\le t\) with
+\begin{equation}\label{eq:logexample}
+ m(h)=\frac{h}{(1+\log_2(1/h))^\theta},\qquad\theta\ge0.
+\end{equation}
+This is feasible by quantiles since \(m(h)\) increases from
+zero to one and \(m(h)\le h\). Then \(r(2^{-j})=(1+j)^{-\theta}\).
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Exponent & Consequence for the attainable family\\
+\midrule
+\(\theta>1\) & Uniformly bounded continuous densities\\
+\(1/2<\theta\le1\) & All finite \(L^p\) bounds, some densities unbounded\\
+\(0<\theta\le1/2\) & Singular continuous laws of full dimension occur\\
+\(\theta=0\) & A singular law lives on a set of dimension below one\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A single bounded variance range, for example \([1/4,1]\),
+works in every row. The last row is immediate feedback.
+Theorem~\ref{thm:two} concerns properties shared by the family
+and examples within it. A fixed variance always gives a normal law.
+
+\smallskip
+\noindent\textit{Relation to earlier work.}
+With immediate feedback, controlled volatility and weak closure
+appear in the representation of \(G\)-expectation by Denis,
+Hu and Peng \cite[Props.~48--49 and \S3.2]{dhp}. Hu and Sun
+\cite[Thm.~4.2]{hs} bound the capacity of a small centered
+interval, with an enlarged interval in their lower bound.
+Armstrong and Zeitouni \cite[Cor.~1.1]{az} estimate local mass
+for martingales with bounded jumps, a restriction that excludes
+Gaussian steps. Our small-ball bound \eqref{eq:ball} is elementary.
+The question here concerns every measurable strategy subject to
+a given schedule, including schedules with out-of-order decisions.
+
+Singular parabolic measures already occur with continuous
+coefficients in the example of Fabes and Kenig \cite{fk}.
+Kaufman and Wu \cite{kw} give, for each \(\delta>0\), an operator
+whose parabolic measure is concentrated on a set of dimension
+below \(\delta\). For these two historical statements we rely on
+Wu's account \cite[pp.~949--950]{wu}, the abstract of \cite{kw}
+and the discussion in \cite[p.~3]{dkl}. We have not checked the
+two original proofs. The operator can depend on \(\delta\).
+Indeed Wu's null-set bound on the initial line gives a positive
+dimension lower bound at fixed ellipticity ratio. Kr\"oger
+\cite[pp.~374--376]{kr94} also relates the Fabes--Kenig example
+to transition probabilities and shows that at a nondegenerate
+boundary limit of the coefficients the local logarithmic
+small-ball exponent equals the spatial dimension. Our converse
+constructions keep \(a,b\) fixed and must implement each choice
+at the prescribed decision date. The full-dimension criterion
+in Theorem~\ref{thm:smoothing} uses the schedule alone.
+
+Dini conditions provide a related distinction for parabolic
+equations. Fabes, Sroka and Widman \cite[p.~306]{fsw} use
+\(\int_0^1\omega(t)^2\dd t/t<\infty\) for estimates on the
+solution operator. Kr\"oger \cite{kr} gives counterexamples
+to \(L^1\) estimates for certain moduli failing the Dini condition.
+For Gaussian kernel bounds under spatial Dini conditions see
+Dong, Kim and Lee \cite[Thm.~1.4]{dkl} and the two-sided bounds
+under spatial Dini mean oscillation in Kim, Lee and Sakellaris
+\cite[Thm.~1.6]{kls}. Here \(r(h)\) measures the remaining freedom
+to choose rates. It imposes no spatial continuity on a strategy.
+Even \(r\equiv1\) permits constant coefficients. Our series
+classify terminal laws uniformly over the scheduled family.
+
+\subsection{What is observable}
+For \(z\in\R\) let \(\wh P(z)=\int \exp(izx)\,P(\dd x)\)
+and define
+\[
+       \Psi_\mu(z)=\sup_{P\in\cG_\mu}|\wh P(z)|.
+\]
+The strategy may differ with the frequency.
+
+\begin{theorem}[Spectral test]\label{thm:spectral}
+For each \(1\le p<\infty\), with constants also depending on \(p\),
+\begin{equation}\label{eq:spectral}
+ 1+\int_1^\infty\Psi_\mu(z)^p\,\frac{\dd z}{z}
+                  \asymp 1+S_p.
+\end{equation}
+Uniform decay \(\Psi_\mu(z)\to0\) as \(z\to\infty\) is equivalent
+to \(r(h)\to0\) as \(h\downarrow0\). For each individual law we also have the following uniform
+bound, even when the envelope fails to decay.
+\[
+       \sup_{P\in\cG_\mu}\int_1^\infty|\wh P(z)|^2
+                              \frac{\dd z}{z}<\infty .
+\]
+\end{theorem}
+
+For the sliding law \(\mu_\beta=\Law((t-\beta)_+,t)\)
+with uniform \(t\), write \(\cG^{(\beta)}=\cG_{\mu_\beta}\).
+This is feedback delayed by \(\beta\). Set
+\[
+  K_\beta(\mu)=\sup_{P\in\cG_\mu}\inf_{Q\in\cG^{(\beta)}}
+                        \KL(P\Vert Q),\qquad 0<\beta\le1.
+\]
+Use \(K_\beta^\pm\) for the same expression with the sum of
+the two directions of relative entropy and \(V_\beta\) with
+total variation in place of entropy.
+
+\begin{theorem}[Imposing a delay]\label{thm:delay}
+For \(0<\beta\le1\),
+\begin{equation}\label{eq:delay}
+ 1+\log\frac{1}{1-V_\beta(\mu)}\asymp
+                  1+K_\beta(\mu)\asymp 1+S_2(\beta).
+\end{equation}
+If \(S_2<\infty\), then \(K_\beta^\pm(\mu)\to0\)
+as \(\beta\downarrow0\), and \(\cG_\mu\) is compact in total
+variation. If \(S_2=\infty\), a single \(P\in\cG_\mu\)
+has total variation distance one from every positive-delay law.
+In that case \(\cG_\mu\) is not compact in total variation.
+\end{theorem}
+
+For \(0<\alpha\le\beta\), the sliding source has
+\(r(h)=(1-\alpha/h)_+\), giving
+\[
+  1+K_\beta(\mu_\alpha)\asymp 1+\log(\beta/\alpha).
+\]
+This is a comparison up to an additive scale of one. It gives
+no near-equality rate when \(\alpha/\beta\to1\).
+At \(\alpha=0\) we will see that the terminal sets can converge
+in quadratic Wasserstein distance while the worst total variation
+distance stays equal to one.
+
+Chhaibi and Ekren \cite[Thm.~1.5]{ce} obtain smooth densities
+for delayed diffusions with smooth vector fields and a
+H\"ormander-type spanning condition. Our sliding schedule allows
+measurable decisions. Its last interval supplies conditional
+Gaussian smoothing. Proposition~\ref{prop:factor} quantifies the
+largest common Gaussian factor, and \eqref{eq:delay} compares
+whole families after imposing a delay.
+
+\subsection{A concrete law and its binary digits}
+The following case can be specified without any optimization.
+It uses \eqref{eq:logexample} at \(\theta=1/2\). Set
+\[
+ h_i=2^{-i},\quad u_i=1-h_i,\quad v_i=1-h_i/\sqrt{1+i},
+ \quad I_i=(u_i,u_{i+1}],\quad J=\{8,16,24,\ldots\}.
+\]
+Start with \(X_0=0\) and independent standard normals \(G_i\).
+At \(j\in J\), until the first check at which
+\(|X_j|>4(j+1)\sqrt{h_j}\), set
+\(\sigma_j=\1_{\{|X_j|\le\sqrt{h_j}/4\}}\).
+At that check and every later check use
+\(\sigma_j=\sgn(\cos(2^{j/2}X_j))\), with sign \(+1\) at zero.
+For all \(i\ge0\) take
+\begin{equation}\label{eq:critical}
+ X_{i+1}=X_i+\sqrt{V_i}\,G_i,\qquad
+ V_i=\tfrac58 |I_i|-\tfrac38\!
+    \sum_{\substack{j\in J\\j\le i}}\!
+            \sigma_j |I_i\cap(v_j,v_{j+2}]|.
+\end{equation}
+The intervals are disjoint and \(v_j\ge u_j\), so
+\(|I_i|/4\le V_i\le |I_i|\) and only earlier observations
+are used. The limit \(X\) exists almost surely and in \(L^2\),
+with \(\E|X-X_i|^2\le h_i\). Indeed the increments are
+orthogonal and the squared maximal inequality on a tail is
+bounded by \(4h_i\).
+
+\begin{corollary}[One explicit law]\label{cor:headline}
+Let \(U\) be the fractional part of \(X/(2\pi)\) in
+\eqref{eq:critical}. Its law is singular continuous and every
+set of positive probability has Hausdorff dimension one.
+Almost surely \(U\) is normal in every integer base. Each binary
+digit is exactly fair. Let \(T\) be the total variation distance
+of digits \(\ell+1,\ldots,\ell+q\) from \(q\) independent
+fair bits, and \(H\) their joint entropy in bits.
+For all sufficiently large \(\ell\), uniformly over \(q\ge5\),
+\[
+       q-H\asymp\log(1+q/\ell),\qquad
+       T\asymp \min\{1,\sqrt{q/\ell}\}.
+\]
+If \(q/\ell\to\infty\), then \(T\to1\).
+Four consecutive digits do not suffice for these uniform
+orders. For the particular block of digits 5 through 20,
+\(T>3/32768\).
+\end{corollary}
+\begin{proof}
+The specialization in Section~\ref{sec:digits} identifies
+\eqref{eq:critical} with the law of Theorem~\ref{thm:single}.
+Reduction modulo one preserves singularity and atomlessness
+here, since null sets have null images under each affine piece
+and points have countable preimages. Preimages of sets of
+dimension below one still have dimension below one.
+For the assertions on digits use
+Theorems~\ref{thm:digits}, \ref{thm:shortbits} and
+\ref{thm:adjacent}, together with \eqref{eq:finitesixteen}
+and the normality argument in Section~\ref{sec:digits}.
+Here \(\sum_{2\ell\le j<2(\ell+q)}(1+j)^{-1}\) is comparable
+to \(\log(1+q/\ell)\) by integral comparison.
+\end{proof}
+
+\smallskip
+\noindent\textit{A comparison for digits.}
+Freedman and Pitman \cite[Thm.~1.2 and \S3]{fp} construct a
+singular measure whose rescaled restrictions to small intervals
+approach the uniform law weakly. Growing blocks require control
+of increasingly fine partitions. For Fourier decay along
+subsequences of coin-tossing measures see Gao and Wen \cite{gw}.
+
+A product construction illustrates why the number five can arise.
+Take independent groups of four signs. In group \(n\ge1\) give
+the first two signs \(u,v\) mass \((1+\delta_n uv)/4\) per pair,
+where \(\delta_n=1/(2\sqrt n)\), and take the remaining signs
+independent and fair. All individual signs are fair. Five
+successive signs contain a complete correlated pair, whereas
+four starting at the second sign of a group are independent.
+Each complete pair becomes two independent signs under
+\((u,v)\mapsto(u,uv)\), with respective means zero and
+\(\delta_n\). Incomplete pairs contribute only fair signs.
+For the set \(I\) of complete pairs in a block, entropy additivity
+and the binary entropy bounds give a deficit comparable to
+\(\sum_{n\in I}\delta_n^2\). For \(q\ge5\) and large \(\ell\)
+this is comparable to \(\log(1+q/\ell)\) by harmonic summation.
+Pinsker's inequality and the product lower bound of
+Kontorovich \cite[Thm.~1]{ko} give
+\(T\asymp\min(1,\sqrt{\sum_{n\in I}\delta_n^2})\). The affinity with fair signs
+is at most \(\prod_{n\in I}\exp(-\delta_n^2/8)\), by the
+two-point formula, so \(T\to1\) when \(q/\ell\to\infty\).
+The full sequence law is therefore singular relative to fair
+signs, since its total variation distance dominates every block
+distance. We make no assertion of Gaussian attainability for
+this product example. For \eqref{eq:critical} we derive the rates from
+a single scheduled strategy and compute its oscillating
+first-order pair bias in Section~\ref{sec:pairs}.
+
+
+\section{Variance left to choose and observable frequencies}
+
+\subsection{Every law is atomless}
+Write \(s_0=a^2/b^2>0\). For \(\epsilon>0,\ w=b^2t+\epsilon^2\)
+put
+\[
+ U(t,x)=(\epsilon^2/w)^{s_0/2}\exp(-x^2/(2w)).
+\]
+For \(a^2\le q\le b^2\) direct differentiation gives
+\[
+ U_t-\tfrac q2 U_{xx}
+      =\tfrac U2\left(\frac{q-a^2}{w}
+                         +\frac{(b^2-q)x^2}{w^2}\right)\ge0 .
+\]
+Thus \(\E U(t-h,x+\sqrt{qh}\,G)\le U(t,x)\) for a standard
+normal \(G\) and \(0\le h\le t\). Differentiate in \(h\)
+and integrate by parts in the normal density. Apply this one
+column at a time backwards, using the conditional variance
+rate for \(q\). For any \(y\) this bounds \(\E U(0,X-y)\)
+by \(U(1,-y)\), including after closure. Consequently
+\begin{equation}\label{eq:ball}
+      \sup_{P\in\cG_\mu,\,y\in\R}P([y-\epsilon,y+\epsilon])
+                    \le \e^{1/2}(\epsilon/b)^{s_0}.
+\end{equation}
+
+For independent \(X,X'\) with law \(P\), the Gaussian integral
+identity gives, for \(R\ge1\),
+\[
+ \int_{\R}\e^{-z^2/(2R^2)}|\wh P(z)|^2\dd z
+     =\sqrt{2\pi}\,R\,\E\e^{-R^2(X-X')^2/2}
+     \le C R^{1-s_0}.
+\]
+For the bound sum over the strips \(k\le R|X-X'|<k+1\)
+and use \eqref{eq:ball}. Dividing by \(R\) and summing on
+dyadic frequency bands proves the single-law assertion of
+Theorem~\ref{thm:spectral}. The same calculation gives a
+uniform bound for the integral for any fixed positive power,
+using Cauchy--Schwarz or H\"older on each band for powers
+below two.
+
+\subsection{A forecast of the terminal law}
+In a finite experiment temporarily assign every outstanding
+decision the same default rate \(q_*\in[a^2,b^2]\).
+After any observed prefix let \(x\) be its sum and \(V\)
+the variance of all future outputs, using the decisions
+already made and the default elsewhere. The forecast law
+is \(\Normal(x,V)\). Observing the next output with its
+already chosen variance leaves the expected forecast unchanged,
+by Gaussian addition. A decision changes only \(V\). At a row
+starting at \(u\) with mass \(p\), its change has size at most
+\((b^2-a^2)p\), both before and after variances being at least
+\(a^2(1-u)\). The expected forecast after all observations is
+the actual law.
+
+For the characteristic function, the forecast at frequency \(z\)
+is \(\exp(izx-z^2V/2)\). Hence
+\begin{equation}\label{eq:fupper}
+ \Psi_\mu(z)\le \e^{-a^2 z^2/2}
+  +\tfrac12(b^2-a^2)z^2
+      \int_{[0,1]}\e^{-a^2z^2(1-s)/2}\nu(\dd s).
+\end{equation}
+Indeed \(u\le s\) for every point of the row. The estimate
+persists under weak convergence.
+
+For the converse put \(q_*=(a^2+b^2)/2,\ \rho=(b^2-a^2)/2\).
+For \(0<h\le1\) choose rate \(q_*\) everywhere except on
+\(s>1-h\). The sum \(x\) through \(1-h\) is then known by the
+time those decisions are made. On this last set use the rate
+\[
+                  q_*-\rho\cos(zx+\theta).
+\]
+For \(h<1\) a two-cell grid suffices. The bound at \(h=1\)
+follows by taking \(h\uparrow1\), since the mass then tends
+to \(m(1)\).
+Average the resulting expectation of \(\cos(zX+\theta)\) over
+\(\theta\in\{0,\pi/2,\pi,3\pi/2\}\). For
+\(v=\cos(zx+\theta)\) and \(c\ge0\) this average uses
+\(\E_\theta v\e^{cv}\ge c/2\), by pairing opposite signs and
+using \(\E_\theta v^2=1/2\). Therefore
+\begin{equation}\label{eq:flower}
+ \Psi_\mu(z)\ge \tfrac14\rho z^2m(h)\e^{-q_*h z^2/2}.
+\end{equation}
+In this argument the maximizing phase can be fixed before play.
+
+\subsection{Summing the estimates}
+Write \(r_j=r(2^{-j})\). On \(2^k\le z^2\le2^{k+1}\),
+\eqref{eq:flower} with \(h=2^{-k}\) gives
+\(\Psi_\mu(z)\ge c r_k\). For \eqref{eq:fupper}, the positive
+decision dates in
+\((1-2^{-j},1-2^{-j-1}]\) have mass at most \(2^{-j}r_j\).
+The contribution to the upper bound is therefore at most
+\[
+              C\,2^{k-j}\e^{-c2^{k-j}} r_j.
+\]
+The contribution of \(s=0\) and the initial term are bounded
+by \(C(1+2^k)\e^{-c2^k}\). The kernel \(2^l\e^{-c2^l}\)
+is summable for \(l\in\mathbb Z\). The triangle inequality
+in \(\ell^p\), summed over shifts of this kernel, now proves
+\eqref{eq:spectral}. A summable kernel takes sequences tending
+to zero to sequences tending to zero. Since \(r(h)\le2r_j\)
+when \(2^{-j-1}\le h\le2^{-j}\), this proves the decay assertion.
+
+\subsection{The last decision time}
+The supremum of the decision times, up to null sets, has a
+direct interpretation. Put \(\sigma=\esssup_\nu s\).
+
+\begin{proposition}\label{prop:factor}
+Every member of \(\cG_\mu\) is a convolution with
+\(\tG_{a^2(1-\sigma)}\), with zero variance denoting a point mass.
+No larger common normal variance is possible. In fact
+\[
+            \lim_{z\to\infty}\frac{-2\log\Psi_\mu(z)}{z^2}
+                            =a^2(1-\sigma).
+\]
+\end{proposition}
+\begin{proof}
+Cut at \(\sigma\), when all remaining variances are known.
+Their total is at least \(a^2(1-\sigma)\). Splitting off this
+constant variance gives the convolution. The factors left over
+are tight by their bounded second moments, giving the assertion
+under closure. This yields the lower bound on the logarithmic
+limit. If \(\sigma=0\), use the constant rate \(a^2\). Otherwise
+fix \(0<u<\sigma\). Use rate \(a^2\) except for decisions with
+\(s>u\), on which we choose either \(a^2\) or \(b^2\).
+Given the sum \(x\) at \(u\), choose the lower rate with
+probability \((1+\cos(zx+\theta))/2\), the upper rate otherwise.
+Averaging the rotated real part over the same four phases gives
+\[
+ \Psi_\mu(z)\ge \tfrac14\e^{-a^2(1-u)z^2/2}
+                 \big(1-\e^{-\rho m(1-u)z^2}\big).
+\]
+The mass is positive. Let \(z\to\infty\) and then \(u\uparrow\sigma\).
+\end{proof}
+
+In particular a fixed nondegenerate scalar interval detects
+delays on the square-root scale. For \(z=L/\sqrt\beta\),
+\eqref{eq:flower} at \(h=1/z^2\) gives a constant lower bound
+under immediate feedback, whereas any delay-\(\beta\) law has
+modulus at most \(\exp(-a^2 L^2/2)\). Choose \(L>1\) sufficiently
+large. The Lipschitz constant of \(\exp(izx)\) is \(|z|\), so
+the worst directed quadratic Wasserstein distance is at least
+\(c_{a,b}\sqrt\beta\). The matching upper bound follows from
+the coupling constructed in Section~\ref{sec:delayupper}.
+
+
+\section{The threshold for bounded densities}
+
+\subsection{Multiplicative comparison}
+For a finite grid, use the forecast with default rate \(b^2\).
+At a decision row starting at \(u\) with mass \(p\), the
+variance decreases from \(V\) to \(V'\). At every point the
+new forecast density is at most
+\[
+ (V/V')^{1/2}\le\exp\!\left(\frac{(b^2-a^2)p}{2a^2(1-u)}\right)
+\]
+times the old one. The reverse lower estimate with a negative
+exponent holds with default \(a^2\), since the variance increases.
+Between decisions the expected forecast is unchanged.
+The sum of \(p/(1-u)\) over rows is bounded by
+\(\int(1-s)^{-1}\nu(\dd s)\). The mass at zero can change
+the peak even when \(S_1=0\), giving a constant term in the
+uniform estimate
+\begin{equation}\label{eq:sandwich}
+ \e^{-C(1+S_1)}\bg_{a^2}
+       \le f_P\le \e^{C(1+S_1)}\bg_{b^2}.
+\end{equation}
+Indeed the integral is at most \(1+2S_1\) by dyadic grouping.
+The inequalities pass to the closure as measure inequalities.
+
+Here is why continuity follows as well. Cut at \(u=1-h\)
+with \(h=2^{-j}\), \(j\ge1\), using the same previous history
+in both forecasts. Consider the two forecast densities \(f_-,f_+\)
+at that cut with rates \(a^2,b^2\) on decisions still to be made.
+They are mixtures of translated normal densities with variances
+in \([a^2h,b^2h]\). Only mass with \(s>u\) can remain undecided
+if all decisions through the preceding row have been made.
+At \(u>0\) the right-closed cells assign a knot to the preceding
+row. The two future variances differ by at most \(2\rho m(h)\).
+This argument needs a positive cut. At time zero the first row
+could still be unchosen even when \(m(1)=0\).
+For \(v_-\le v\le v_+\) in that variance range,
+\[
+       |\partial_v\bg_v(y)|\le C h^{-1}\bg_{v_++b^2h}(y).
+\]
+This follows by differentiating and absorbing the quadratic
+factor into the wider Gaussian. Hence
+\(\|f_--f_+\|_\infty\le C r(h)\|f_+\|_\infty\),
+using convolution with \(\bg_{b^2h}\) for the wider mixture.
+The upper forecast \(f_+\) is uniformly bounded by the same
+argument as \eqref{eq:sandwich}. The actual density lies between
+\(\e^{-C\sum_{l\ge j}r_l}f_-\) and
+\(\e^{C\sum_{l\ge j}r_l} f_+\) by the remaining row comparisons.
+Thus it is uniformly approximable as \(j\to\infty\) by the
+upper forecasts. For a fixed cut these have a common Lipschitz
+bound by Gaussian differentiation. Refinement at the cut is
+always possible. The finite densities are therefore uniformly
+equicontinuous, and a locally uniform subsequential limit supplies
+a continuous version in the closure.
+
+\subsection{Increasing the density at zero}
+For \(h_j=2^{-j},\ u_j=1-h_j\), define
+\[
+ d_j=\nu((u_j,u_{j+1}])/h_j=r_j-r_{j+1}/2.
+\]
+Then \(r_j=\sum_{l\ge0}2^{-l}d_{j+l}\). In particular for
+\(1\le p<\infty\),
+\begin{equation}\label{eq:shell}
+              \sum_j d_j^p\le S_p\le2^p\sum_j d_j^p .
+\end{equation}
+We can ignore \(j=0\) for divergence. Choose a large integer
+spacing \(K\) below and a residue class modulo \(K\) whose
+positive indices satisfy \(\sum d_j=\infty\) when \(S_1=\infty\).
+Use any finite initial segment of those indices. In the
+following experiment take default rate \(b^2\), with the only
+changes made at the selected times \(u_j\). At \(u_j\) assign
+rate \(a^2\) to the decisions in \((u_j,u_{j+1}]\) if
+\(|x|\le a\sqrt{h_j}/2\), where \(x\) is the observed sum.
+All other rates are \(b^2\). This is a grid strategy by including
+the endpoints of the chosen intervals. If a grid also contains
+zero in its first decision cell, the unselected mass there simply
+uses the default.
+
+Just before a selected decision, give each history weight
+\(\bg_V(x)\) where \(V\) is the remaining forecast variance.
+Its expectation is the forecast density at zero. On the indicated
+central region, the change of variance to \(V'=V-2\rho h_jd_j\)
+multiplies this weight by at least \(1+c d_j\) for some
+\(c>0\). Indeed
+\[
+      -\partial_v\log\bg_v(x)=(1-x^2/v)/(2v)
+                             \ge 3/(8b^2 h_j)
+\]
+between the two variances. The multiplier is always in
+\([1,b/a]\), and equals one off the central region.
+
+We check that this region has probability bounded below under
+the normalized weights, uniformly in the stage. Between updates
+from \(j\) to \(l=j+K\), conditional on the history after
+the first decision, the remaining variance \(W\) at \(u_l\)
+is already fixed under the default. In the normalized weighted
+law the next sum has conditional mean \(Wx/V'\) and variance
+\(W(1-W/V')\). This follows by multiplying the normal density
+of the increment by the next weight and completing the square.
+The total weight is preserved in expectation. Since
+\(W/V'\le(b^2/a^2)2^{-K}\), the normalized weighted second
+moment of \(x/\sqrt{h_j}\) before the updates satisfies
+\[
+        M_l\le b^2+(b/a)^5 2^{-K} M_j .
+\]
+Here the factor \(b/a\) accounts for the change of weight at
+the update. The first such moment is at most \(b^2\) by the
+same calculation from zero. Take \(K\) large enough that the
+coefficient and the bound on \(W/V'\) are both at most \(1/2\).
+All these moments are then at most \(2b^2\). After reweighting,
+at least half the mass has \(|x|/\sqrt{h_j}\) bounded by
+a constant depending only on \(a,b\). From there the next
+normalized conditional mean is bounded and the variance lies in
+\([a^2/2,b^2]\). This gives a uniform positive probability of
+the central region, also at the first update by the initial
+Gaussian calculation.
+
+The expected weight thus grows by a factor at least \(1+c'd_j\)
+at each selected index. With no further changes its final value
+in expectation is the density at zero. These finite experiments
+give densities with arbitrarily high peaks. Choose one with
+peak at least \(2^{2l}\) at zero for each \(l\ge1\), and mix
+with probabilities \(2^{-l}\). The countable mixture belongs
+to the closure by truncation and the common second moment bound.
+It is absolutely continuous and has infinite essential supremum
+by continuity of the component densities. This proves the first
+threshold.
+
+
+\section{An entropy bound from the variance already decided}
+\label{sec:delayupper}
+
+For probability measures \(P,Q\) use natural relative entropy
+\(\KL(P\Vert Q)=\int\log(\dd P/\dd Q)\dd P\), set to infinity
+unless \(P\ll Q\). We recall the facts used below. By multiplying
+conditional density ratios, the entropy of a finite sequence is
+the sum of expected conditional entropies. Projection can only
+decrease it by Jensen's inequality for \(x\log x\).
+The same argument applied with a common mixing variable bounds
+the entropy of mixtures by the average entropy. These facts hold
+in either direction when the corresponding expectations are used.
+Entropy is lower semicontinuous under joint weak convergence,
+as follows from
+\[
+ \KL(P\Vert Q)=\sup_f\{\E_P f-\log\E_Q \exp(f)\}
+\]
+over bounded continuous functions. For the identity, Jensen gives
+one direction. Truncate the log density ratio, or test a null set
+of positive \(P\)-mass in the singular case, then approximate
+bounded measurable tests in \(L^1(P+Q)\) by uniformly bounded
+continuous ones.
+
+\subsection{Observing a Gaussian sum on its variance clock}
+First work on a finite grid. Fix \(0<H\le1\) and condition
+on all history through \(1-H\), including the independent seed.
+Refine the grid there if needed. We study the remaining sum
+starting from zero, using the notation
+\[
+ h_j=H2^{-j},\quad u_j=1-h_j,\quad R_j=r(h_j),
+                 \qquad j\ge0 .
+\]
+Let \(q(s,t)\) be the rate assigned to the rectangle containing
+\((s,t)\). The remaining sum is \(W_\tau\) for a standard Brownian
+motion on variance time, with
+\[
+ A(u)=\int_{1-H<t\le u}q(s,t)\,\mu(\dd s,\dd t),\qquad
+ \tau=A(1).
+\]
+Indeed each next clock increment on a grid column is known
+at its start. Run \(W\) for that length and recover the
+column's standard normal by division by its positive standard
+deviation. Inside a column interpolate the clock at the
+corresponding rate. All \(A(u)\) are bounded stopping times.
+Here and below the clock filtration contains the initial seed.
+The only Brownian property needed beyond independent increments
+and continuity is that the future after a bounded stopping time
+is fresh Brownian motion. This follows first for finite-valued
+times by splitting over their values and then by rounding
+up to dyadic times and using continuity. In particular if a
+later time is known at the current stopping time, the increment
+is conditionally normal of the specified variance. We also use
+the conditional second moment identity for two bounded stopping
+times, from the martingales \(W_t,W_t^2-t\) by the same rounding
+argument.
+
+Let \(c=a^2/2,\ L=b^2-a^2\). Define the forecast total variance
+at \(u_j\) with default \(a^2\) and an earlier clock time by
+\begin{equation}\label{eq:clock}
+ B_j=a^2 H+\int_{\{t>1-H,\ s\le u_j\}}(q-a^2)\dd\mu,\qquad
+ T_i=B_{i-1}-c h_i\quad(i\ge1).
+\end{equation}
+The first variable is known at \(A(u_j)\), and
+\(0\le\tau-B_j\le Lh_jR_j\).
+Call \(i\) good if \(R_{i-1}\le\theta_0\), where
+\(\theta_0=\min(1/2,a^2/(8L))\). Then
+\[
+ c h_i\le\tau-T_i\le(3a^2/4)h_i,\qquad
+       A(u_i)\le T_i\le\tau.
+\]
+Thus \(T_i\) on a good index is a stopping time, known by
+\(A(u_{i-1})\) and lying beyond \(A(u_i)\).
+This separation lets us compare successive Gaussian increments
+even when the decisions depend on previous outputs.
+
+\subsection{An upper bound including gaps}
+Suppose \(S_2(H)<\infty\). All but finitely many indices
+are good. Observe \(W\) at good \(T_i\)'s, starting at
+\(T_0=0\). As reference take Brownian motion observed at
+deterministic times
+\[
+              U_0=0,\qquad U_i=b^2 H-c h_i
+\]
+on these same indices. For each finite prefix of the good indices
+\(i_1,\ldots,i_n\), compare only the vectors
+\[
+ (W_{T_{i_1}},\ldots,W_{T_{i_n}}),\qquad
+ (W'_{U_{i_1}},\ldots,W'_{U_{i_n}})
+\]
+where \(W'\) is a standard Brownian motion. The times themselves
+are excluded. Recording them would give singular joint laws even
+with all rates fixed to \(a^2\) and all decisions at zero, since
+\(U_i-T_i=(b^2-a^2)H\) in that case.
+
+If \(i\ge1\) and \(i,i+1\) are both good, the conditional
+law of \(W_{T_{i+1}}-W_{T_i}\) given the full clock history
+through \(T_i\) is centered normal. Its variance is
+\[
+       c(h_i-h_{i+1})+B_i-B_{i-1}.
+\]
+The first term is the reference variance. The second is
+nonnegative and at most \(L h_{i-1}R_{i-1}\).
+The variance ratio is in \([1,1+C R_{i-1}]\).
+For normals of equal means and variance ratio \(x\), the
+entropy is \((x-1-\log x)/2\). Both directions cost at most
+\(C R_{i-1}^2\). Given earlier observed values, mix the
+true kernels over the conditional distribution of the hidden
+history under the true law. By convexity in either argument,
+both bounds persist against the fixed reference kernel. Every
+finite observation vector has a strictly positive density under
+both laws, by these Gaussian transitions and the gap transitions
+below. Thus the bounds hold almost everywhere under both laws.
+
+For successive retained indices \(i<l\) including the initial
+step \(i=0\) or a gap \(l>i+1\), condition further at
+\[
+                   V=\max\{T_i,A(u_{l-1})\}.
+\]
+At \(V\), \(T_l\) is known, and
+\[
+                 c h_l\le T_l-V\le b^2 h_i.
+\]
+For the lower inequality use \(T_l-T_i\ge c(h_i-h_l)\)
+when \(i>0\), \(T_l\ge a^2H-c h_l\) at the initial step,
+and \(T_l-A(u_{l-1})\ge a^2 h_{l-1}-c h_l\).
+For the last bound, \(B_{l-1}\) includes the observed
+variance and at least the minimum rate on all remaining outputs.
+For the upper inequality use \(T_i\ge A(u_i)\).
+The increment has now a normal mixture law with component
+variance in that range and component mean \(W_V-W_{T_i}\).
+Conditionally on the history at \(T_i\) the expected squared
+mean is at most \(b^2h_i\). The reference variance is between
+constant multiples of \(h_i\). The formula
+\[
+ 2\KL(\Normal(m,v)\Vert\Normal(0,w))
+                 =(m^2+v)/w-1-\log(v/w)
+\]
+therefore bounds the forward cost by \(C(1+l-i)\) and the
+reverse cost by \(C2^{l-i}\), again uniformly after mixing.
+
+There are \(M\le\theta_0^{-2}S_2(H)\) omitted indices. The
+initial step and the gaps together span at most \(2M+1\) indices,
+each step spanning at most \(M+1\). Apply the entropy chain rule
+to the observed vectors in the appropriate direction.
+Summing the costs up to any good index, projecting to the last
+value and letting this index tend to infinity gives
+\begin{equation}\label{eq:entclock}
+ \KL(\Law(W_\tau)\Vert\tG_{b^2H})\le C(1+S_2(H)).
+\end{equation}
+The reverse cost is also finite, with a bound depending only
+on \(a,b,S_2(H)\), for example \(C\exp(C(1+S_2(H)))\).
+Indeed \(T_i\to\tau\) and \(U_i\to b^2H\), so lower
+semicontinuity applies. For \(H=1\) mix over the seed and
+take the closure. This proves equivalence to Lebesgue measure
+and the upper bound in \eqref{eq:klmain}.
+
+\subsection{Finite powers of the densities and small intervals}
+Assume just \(r(h)\to0\), and fix \(p>1\).
+Take \(H=1\) and \(J\) large enough that all \(i\ge J\)
+are good, with \(C R_{i-1}\le1/(2p)\) in the variance
+ratio estimate. Condition through \(A(u_{J-1})\), so the
+first observation \(W_{T_J}\) is a normal of known mean with
+variance at least \(c h_J\). Match that law exactly in the
+reference process and use the same reference increments as
+above from \(J\) onward. For a centered normal with variance
+ratio \(x\) to the reference, the \(p\)-th moment of the
+density ratio under the reference is
+\[
+                   x^{-p/2}(1-p+p/x)^{-1/2}.
+\]
+On \(1\le x\le1+1/(2p)\) its logarithm is bounded by
+\(C_p(x-1)^2\), by two derivatives at and near one.
+Conditional Jensen preserves this bound for the mixture
+transition. Multiplying the bounds gives for the observations
+through \(T_l\) a \(p\)-th moment at most
+\[
+                 \exp\!\left(C_p\sum_{i=J}^l R_{i-1}^2\right).
+\]
+Projection to the last coordinate decreases this moment.
+The reference marginal density is bounded by
+\((2\pi c h_J)^{-1/2}\), so the true density has an
+\(L^p\) bound with a fixed factor times the displayed exponential,
+uniformly also after removing the conditioning.
+
+When \(S_2<\infty\) this proves the asserted \(L^p\) bound
+by taking limits. For example test against continuous compactly
+supported functions and use duality. When only \(R_i\to0\)
+is known, the exponent is \(o(l)\), uniformly over the grid
+laws. For an interval of small length \(x\) take
+\(l=\lceil4\log_2(1/x)\rceil\). The probability that
+\(|W_\tau-W_{T_l}|>x\) is at most \(b^2h_l/x^2=O(x^2)\)
+by the second moment identity. Enlarge the interval by \(x\)
+at each end and apply H\"older's inequality to \(W_{T_l}\).
+The result is at most \(C_{\mu,p}x^{1-1/p}\exp(o(l))+O(x^2)\).
+Taking \(1-1/p>s\) proves the asserted interval bound,
+first on grids and then on open intervals under closure.
+Enlarging any interval arbitrarily slightly suffices for its
+endpoints. Applying the estimate to countable interval covers
+gives the dimension statement in Theorem~\ref{thm:two}.
+
+
+\subsection{A delayed experiment with the same earlier history}
+Here is a coupling that works for every finite old grid. Take
+\(H\ge\beta>0\), refine at \(1-H\) and write \(X_*\) for
+the old sum through \(1-H\). Given the history there, one
+may choose any measurable \(w\) with
+\begin{equation}\label{eq:allowed}
+         a^2H+L\beta\le w\le b^2 H.
+\end{equation}
+Then the mixture of \(\Normal(X_*,w)\) belongs to
+\(\cG^{(\beta)}\).
+
+To see this, a delay-\(\beta\) experiment uses variance rate
+\(b^2\) up to \(\beta\). It then copies the old column rates
+shifted by \(\beta\) until time \(1-H+\beta\). The old rate on
+a column is \(V_j/|I_j|\), known at the start of the old column.
+Use a grid containing the old and shifted knots, so a copied
+decision for output time \(t+\beta\) can use the simulated
+history through the start of the old cell containing \(t\).
+For the copy to work the new experiment must be able to
+generate the old prefix through each old knot by that knot.
+
+Maintain the sum of new increments received minus the simulated
+old increments as a reserve. At an old knot \(t\le1-H\) the
+variance supplied so far is
+\[
+ b^2\min(t,\beta)+\int_0^{(t-\beta)_+} q_{\rm old}(v)\dd v
+                    \ \ge\ \int_0^t q_{\rm old}(v)\dd v,
+\]
+where \(q_{\rm old}\) is the old column rate.
+Here the simulated past consists of the old seed and the old
+innovations generated so far. It excludes the new path and the
+extra independent seed coordinates used for splitting.
+Conditionally on this past, the reserve before the next
+old draw is centered normal of variance equal to the supplied
+variance minus what has already been used. If its value is \(Z\),
+variance \(v\), and the required variance is \(l\le v\), use
+\[
+         (l/v)Z+\sqrt{l-l^2/v}\,G
+\]
+as the old draw with an independent standard normal \(G\),
+taking zero at \(v=0\). The remainder is conditionally independent
+of this draw by joint normality and zero covariance. Revealing
+the splitting noise as well would determine the remainder given
+the draw when \(0<l<v\). The next increments up to the next knot have
+known rates given the updated old history. This proves the
+conditional assertion by induction. After the copies finish
+the remaining variance is exactly \(b^2\beta\) given the simulated
+prefix. Fill the final \(H-\beta\) units with rate
+\((w-b^2\beta)/(H-\beta)\) if that length is positive.
+It is an allowed rate by \eqref{eq:allowed}, known in time.
+This proves the desired mixture representation. It also gives
+the elementary Wasserstein bound \(\sqrt{2b^2\beta}\) by taking
+\(H=\beta\) and using a conditionally independent old continuation
+and new remainder with the same old prefix.
+
+For \(H=\beta\), mix \eqref{eq:entclock} over the prefix.
+This proves the upper bound in \eqref{eq:delay} on grids.
+For weak limits choose a convergent subsequence of the comparing
+laws in the compact family \(\cG^{(\beta)}\) and use lower
+semicontinuity. For total variation let \(A=\int\sqrt{pq}\)
+with densities relative to a common dominating measure.
+Jensen's inequality gives \(A\ge\exp(-\KL(P\Vert Q)/2)\).
+By Cauchy--Schwarz on the difference and sum of square roots,
+\(\TV(P,Q)\le\sqrt{1-A^2}\), hence
+\(1-\TV(P,Q)\ge\exp(-\KL(P\Vert Q))/2\).
+This proves the corresponding upper bound for the logarithm
+in \eqref{eq:delay}.
+
+\subsection{Vanishing relative entropy under small delays}
+Suppose \(S_2<\infty\). For \(H\downarrow0\) also
+\(S_2(H)\to0\). Indeed compare each argument of \(r\) with
+the next larger dyadic scale, losing at most a factor two.
+Take \(H=\sqrt\beta\) and condition on the prefix as before.
+All indices are good for small \(\beta\). Instead of using
+\(b^2 H\) as final reference variance, use
+\(w=\max(B_0,a^2H+L\beta)\), known at the cut. This satisfies
+\eqref{eq:allowed} and differs from \(B_0\) by at most \(L\beta\).
+The first variance in the observed sequence is \(B_0-c h_1\).
+Compare with \(w-c h_1\), so both directions of the first
+entropy cost are \(O((\beta/H)^2)\). From then on the former
+consecutive-step estimates apply unchanged. Mixing and taking
+limits as above gives
+\begin{equation}\label{eq:vanish}
+       K_\beta^\pm(\mu)\le C\big((\beta/H)^2+S_2(H)\big)
+                                  \longrightarrow0.
+\end{equation}
+
+For every fixed \(\beta>0\), Proposition~\ref{prop:factor}
+gives a common Gaussian convolution of variance \(a^2\beta\)
+for \(\cG^{(\beta)}\). Its densities have a common Lipschitz
+bound and are uniformly tight, so the family is compact in
+total variation by local uniform subsequences. We use
+\(\TV(P,Q)=\sup_A|P(A)-Q(A)|\). Projection onto a set and
+its complement, followed by the second derivative bound for
+binary entropy, gives \(2\TV(P,Q)^2\le\KL(P\Vert Q)\).
+Thus \eqref{eq:vanish} implies total boundedness of
+\(\cG_\mu\) in total variation. It is closed in that complete
+metric by weak closedness. This proves the compactness assertion.
+
+
+\section{An explicit experiment on separated scales}
+
+We prove simultaneous lower bounds for relative entropy and
+total variation, and construct the singular laws. No optimization
+over phases or private seeds is needed for this construction.
+Fix \(H\in(0,1]\), set \(h_j=H2^{-j},\ u_j=1-h_j\), and put
+\[
+ d_j=\nu((u_j,u_{j+1}])/h_j,\qquad \omega_j=h_j^{-1/2}.
+\]
+As in \eqref{eq:shell}, \(\sum d_j^2\) is between
+\(S_2(H)/4\) and \(S_2(H)\).
+
+\subsection{A deterministic choice}
+Choose indices \(J\subseteq\{0,1,\ldots\}\) spaced at least
+\(K\) apart, with \(K\) specified below.
+Use the default rate \(q_*=(a^2+b^2)/2\) except for
+these decisions. At \(u_j\) for \(j\in J\), let \(x\) be
+the observed sum and assign the following rate to every
+position with \(u_j<s\le u_{j+1}\).
+\begin{equation}\label{eq:phase}
+ q_*-\rho\sgn(\cos(\omega_j x)),\qquad
+           \rho=(b^2-a^2)/2,\quad \sgn(0)=1 .
+\end{equation}
+The two values are \(a^2,b^2\). The rule sees only the prefix
+at the start of the interval, even for much later outputs.
+A finite set of choices is realized on a grid containing all
+the interval endpoints. When \(u_0=0\), combine the default
+on an atom at zero and the positive-date rate by their rectangle
+masses in each affected column. Both are known at zero and
+their average is an allowed rate.
+
+For an infinite set use successive Gaussian increments on the
+countable partition at all \(u_j\). Its terminal sum exists in
+\(L^2\) and almost surely, by the summable increment variances
+and the martingale maximum inequality. The law belongs to
+\(\cG_\mu\). Indeed keeping only the choices before \(u_j\)
+reproduces the same prefix, and each remaining sum has second
+moment at most \(b^2 h_j\).
+
+For a nonempty finite initial part \(I\) of \(J\) set
+\[
+       F_I(x)=\sum_{j\in I}d_j\cos(\omega_j x),\qquad
+                 E_I=\sum_{j\in I}d_j^2 .
+\]
+We prove that for constants \(c_1,c_2>0,\ C<\infty\),
+\begin{align}
+ \E F_I(X)&\ge c_1 E_I &&\text{if }I=J\text{ is finite},
+                                            \label{eq:mean}\\
+ \Pr(F_I(X)<c_1 E_I/2)&\le C\exp(-c_2 E_I)
+                                      &&\text{in general}.\label{eq:signal}
+\end{align}
+
+\subsection{What one variance decision changes}
+Track the forecast of \emph{all} terms of \(F_I\) from the
+start. Its initial value is nonnegative. Just before imposing
+the decision at \(u_j\), \(j\in I\), write \(V\) for the
+remaining variance with the default on unassigned positions.
+The change in the term at its own frequency equals
+\[
+ d_j v\e^{-V/(2h_j)}\big(\exp(\rho d_j\sgn(v)/2)-1\big)
+       \ge c_0 d_j^2 v^2,\qquad v=\cos(\omega_j x),
+          \quad c_0=(\rho/2)\e^{-(b^2+\rho)/2}.
+\]
+This uses \(V\le b^2h_j\), the mean value theorem and
+\(|v|\ge v^2\).
+Conditionally at the preceding grid time \(u_{j-1}\) the new
+sum at \(u_j\) has normal variance at least \(a^2 h_j\).
+For \(j\ge1\) it follows from the double-angle identity that
+\[
+             \E[v^2\mid\text{preceding history}]
+                   \ge \lambda_0=(1-\e^{-2a^2})/2>0.
+\]
+At \(j=0\) the sum has a centered normal law, possibly degenerate,
+so the unconditional bound holds there too.
+
+For a different frequency \(i\in I\), the absolute change at
+\(u_j\) is at most
+\[
+       (\rho/2)d_i d_j\,2^{i-j}\exp(-a^2 2^{i-j}/2).
+\]
+Indeed differentiate the Gaussian multiplier in the remaining
+variance, which is at least \(a^2 h_j\) throughout the change.
+Take \(K\ge4\) large enough that
+\begin{equation}\label{eq:spacing}
+ \frac{\rho}{2}\sum_{|l|\ge K}2^l\e^{-a^2 2^l/2}
+                        \le \frac{c_0\lambda_0}{2}.
+\end{equation}
+Within \(I\) the total absolute contribution across different
+frequencies is at most \(c_0\lambda_0 E_I/2\) by
+\(2d_i d_j\le d_i^2+d_j^2\). Later choices beyond \(I\)
+can affect these terms by at most a constant, using \(d_j\le1\)
+and the double geometric sum across a cut. Set
+\(c_1=c_0\lambda_0/2\).
+
+\subsection{Concentration of the test}
+Between decisions the forecast changes by centered martingale
+increments. In addition, replace each \(c_0 d_j^2v^2\) in the
+lower bound by its conditional expectation given the preceding
+grid time and the centered fluctuation. These fluctuations also
+have conditional mean zero and are bounded by \(c_0 d_j^2\).
+Let \(Z_I\) be the sum of all centered terms. Thus
+\[
+ F_I(X)\ge c_1 E_I-C+Z_I,\qquad
+      \E Z_I=0,\qquad \E\e^{tZ_I}\le\exp(C't^2 E_I),
+\]
+where the subtracted constant can be omitted when \(I=J\).
+
+Here are details for the exponential estimate. For any
+\(L\)-Lipschitz function of a normal of variance \(v\), the
+centered exponential moment at \(t\) is at most
+\(\exp(t^2 L^2 v)\). Subtract an independent copy inside the
+exponential by Jensen's inequality. The difference is symmetric,
+so use the hyperbolic cosine and the Lipschitz bound. The same
+argument for a variable of range length \(b_0\) gives
+\(\exp(t^2 b_0^2/2)\) by \(\cosh(y)\le\exp(y^2/2)\).
+These bounds apply conditionally. Combining two centered terms
+on the same interval costs a factor two in the exponent by
+Cauchy--Schwarz.
+
+Up to \(u_0\), the absolute value of the forecast at \(u_0\)
+before the first decision is bounded by
+\(\sum_{i\in I}d_i\e^{-a^2 2^i/2}\le C\sqrt{E_I}\).
+On \((u_j,u_{j+1}]\) the variance of the observed increment
+is at most \(b^2 h_j\). The forecast before the next decision,
+as a function of the new sum, has Lipschitz constant at most
+\[
+     \sum_{i\in I} d_i\omega_i
+                      \exp(-a^2 2^{i-j}/4).
+\]
+Its remaining variance is known at the start of this interval
+under the outstanding default choices, and is at least
+\(a^2 h_{j+1}\). The sum over \(j\) of \(h_j\) times the
+squared Lipschitz bounds is at most \(C E_I\), by the
+\(\ell^2\) triangle inequality for shifts with summable weights
+\(2^{l/2}\exp(-a^2 2^l/4)\), \(l\in\mathbb Z\).
+Also \(\sum d_j^4\le E_I\) on \(I\). Iterated conditioning
+and Fatou's lemma give the asserted bound. The centered sums
+converge in \(L^2\) by the same summable variance estimates,
+and the forecast converges to \(F_I(X)\). Exponential Markov
+inequality proves \eqref{eq:mean}--\eqref{eq:signal}, increasing
+\(C\) to include bounded \(E_I\).
+
+\subsection{Testing against every delayed policy}
+Uniformly for \(0<\lambda\le1/2\) and \(Q\in\cG^{(H)}\),
+\begin{equation}\label{eq:mgf}
+         \log\E_Q \exp(\lambda F_I)\le C+\lambda^2 E_I .
+\end{equation}
+For \(|x|\le1/2\) use \(\exp(x)\le(1+x)\exp(x^2)\).
+Expand the product of the factors \(1+\lambda d_i\cos\).
+A nonconstant term with largest index \(j\) has frequencies
+of absolute value at least \(\omega_j/2\), since the
+successive frequency ratios are at least four. The sum of the
+absolute coefficients of each product of cosines is at most
+one. By Proposition~\ref{prop:factor} all those frequencies
+have expectation in modulus at most \(\exp(-a^2 2^j/8)\).
+There are at most \(2^j\) subsets with largest index \(j\).
+The resulting series is summable, proving \eqref{eq:mgf}.
+
+Choose a finite prefix of the integers and a residue class
+modulo \(K\) carrying at least \(1/K\) of its squared weights.
+Let \(I=J\) be this finite set, with old law \(P\).
+Using \(\lambda=\min(1/2,c_1/4)\), the entropy formula and
+\eqref{eq:mean}, \eqref{eq:mgf} yield
+\[
+            \inf_{Q\in\cG^{(H)}}\KL(P\Vert Q)
+                              \ge c E_I-C .
+\]
+The test \(F_I\ge c_1 E_I/2\) has failure probability at most
+\(C\e^{-cE_I}\) under \(P\) and success probability at most
+\(C\e^{-cE_I}\) under every such \(Q\), by
+\eqref{eq:signal} and \eqref{eq:mgf}.
+Letting the prefix grow proves both lower bounds in
+\eqref{eq:delay} with \(H=\beta\). At \(H=1\) the constant
+variance law \(\tG_{b^2}\) is among the comparisons, so
+\eqref{eq:klmain} follows as well.
+
+\subsection{One singular law}
+Assume \(S_2=\infty\) and use \(H=1\). Fix a single residue
+class \(J\) with \(\sum_{j\in J}d_j^2=\infty\) and apply
+\eqref{eq:phase} at all its dates. Take deterministic initial
+parts \(I_l\) with \(E_{I_l}\ge l^2\). By \eqref{eq:signal}
+and summability of the failure probabilities,
+\begin{equation}\label{eq:sing}
+        F_{I_l}(X)\ge(c_1/2) E_{I_l}
+                            \quad\text{eventually almost surely}.
+\end{equation}
+The same event has \(\tG_{b^2}\)-probability zero by
+\eqref{eq:mgf} and exponential Markov inequality. The normal
+density is strictly positive, so the event defines a Lebesgue-null
+set. Atomlessness follows from \eqref{eq:ball}. The constructed
+law is therefore singular continuous. All positive-delay laws
+have densities by Proposition~\ref{prop:factor}. This gives the
+asserted total variation distance one. Total variation compactness
+would force a subsequence of the finite approximations to converge
+in that metric to the singular law, impossible for absolutely
+continuous approximations. This finishes the proofs of the three
+theorems.
+
+\subsection{Dimension below one with immediate feedback}
+For immediate feedback, \(d_j=1/2\) for every \(j\).
+Use all multiples of \(K\) and take \(I_l\) with \(4 l^2\) terms,
+so \(E_{I_l}=l^2\). Write \(j_l\) for the largest index.
+By \eqref{eq:sing} the eventual event has probability one. On each bounded interval
+the set \(\{x:F_{I_l}(x)\ge(c_1/4)E_{I_l}\}\) has length
+at most \(C\exp(-c j_l)\). Indeed, use \eqref{eq:mgf} with
+\(\lambda=\min(1/2,c_1/8)\), so that
+\(\lambda c_1/4-\lambda^2>0\), and the positive lower bound
+of the normal density on that interval. The Lipschitz
+constant of \(F_{I_l}\) is at most \(C2^{j_l/2}\).
+Consequently every grid interval of length \(2^{-j_l/2}\)
+meeting the set with threshold \((c_1/2)E_{I_l}\) lies in the
+larger set with the smaller threshold for large \(l\).
+At most \(C2^{j_l/2}\exp(-c j_l)\) such intervals are needed
+on any fixed bounded interval, enlarging the latter by one
+for the count. For some \(s<1\) the sum over \(l\) of these
+counts times \(2^{-s j_l/2}\) is finite. The limsup thus has
+Hausdorff dimension at most \(s\). Taking a countable union
+of bounded intervals gives the claim on the line.
+
+
+\section{An extension to covariance matrices}\label{sec:vector}
+
+The thresholds persist without a common eigenbasis. We give
+a second proof of the entropy estimates which also works in
+the scalar setting and uses only finite Gaussian splittings.
+
+Fix \(d\ge1\) and a nonsingleton compact convex set \(\K\) of
+symmetric matrices with \(a^2 I\preceq Q\preceq b^2 I\)
+for all \(Q\in\K\), in the positive semidefinite order.
+Use \eqref{eq:model} with \(q_{ij}\in\K\), the symmetric
+positive definite square root \(V_j^{1/2}\) and standard
+\(d\)-dimensional normals. Keep the notation
+\(\cG_\mu,\cG^{(\beta)}\) with this fixed \(\K\).
+For scalar \(v>0\) write \(\tG_v,\bg_v\) for the law and density
+with covariance \(v I\) here, and use a matrix subscript when
+the covariance is specified directly.
+
+\begin{theorem}[Fixed dimension]\label{thm:vector}
+Theorems~\ref{thm:two} and \ref{thm:delay} hold in this setting,
+with constants allowed to depend on \(d,\K,a,b\). In the
+dimension assertion use balls of radius \(x\) and the bound
+\(C_{\mu,s} x^s\) for every \(0<s<d\). Every positive-probability
+set then has dimension \(d\). With immediate feedback one can
+obtain a singular law on a set of dimension less than \(d\).
+Theorem~\ref{thm:spectral} holds for the supremum over laws and
+unit directions at radius \(z\). The single-law integral bound
+holds uniformly for each fixed direction, with the supremum
+over directions \emph{outside} that integral.
+\end{theorem}
+
+\subsection{Projections}
+For a unit vector \(e\) the projected family is exactly the
+scalar one with endpoints
+\(\min_{Q\in\K} e^\top Qe,\ \max_{Q\in\K} e^\top Qe\) for
+the variance rates. In one direction, given a scalar standard
+normal, multiply it by the unit vector
+\(V_j^{1/2}e/|V_j^{1/2}e|\) and add an independent standard
+normal on the orthogonal complement. This recovers a whole
+standard vector while respecting the scalar projected increment.
+In the other direction use convex combinations of two endpoint
+matrices and apply the scalar strategy to the normalized
+projections. These constructions work on every grid, and
+compactness passes the equality to the closure. Some direction
+has distinct endpoints, since the matrices are symmetric
+and the set is nonsingleton.
+
+Hence the scalar lower bounds for entropy, the construction of
+a singular law, and the spectral tests apply. For \eqref{eq:klmain} the projected
+normal reference need only satisfy \eqref{eq:mgf}, which holds
+for variance \(b^2\) even if \(b^2 I\notin\K\). For the upper
+spectral estimates the constants in \eqref{eq:ball} and
+\eqref{eq:fupper} for each projection can use the common \(a,b\).
+The inverse image of a null set on the line is null in the
+ambient space. For immediate feedback the inverse image of
+the set of dimension less than one in Section~5 has dimension
+less than \(d\). Indeed on each bounded box a covering interval
+of length \(x\) in the projection needs at most \(C x^{1-d}\)
+balls of radius \(C x\) for its inverse image. Atomlessness
+follows already from a single projection.
+
+\subsection{Bounded densities}
+The upper bound uses forecasts with default \(b^2 I\), the
+lower with \(a^2 I\). The covariance change has fixed sign
+in the matrix order. The determinant ratio contributes at most
+\(\exp(Cp/(1-u))\) in the required direction for a row of
+mass \(p\) at \(u\), by differentiating the log determinant.
+The quadratic exponential part has the favorable sign because
+matrix inversion reverses order. This proves \eqref{eq:sandwich}.
+The continuity proof also applies. On the segment between the
+two remaining covariances \(V_-\preceq V_+\), the derivative
+of the density in a symmetric matrix direction \(E\) is bounded
+in absolute value by
+\(C\|E\| h^{-1}\bg_{V_++b^2h I}\) by differentiating the
+normal density. Indeed the determinant derivative is bounded
+by \(C\|E\|/h\) in relative value, and the term involving
+\(|x|^2/h\) is absorbed by the larger covariance, with all
+eigenvalues before enlargement between \(a^2h\) and \(b^2h\).
+
+For unboundedness we cannot assume that two choices are ordered.
+Choose a segment in \(\K\) with distinct endpoints. There is an
+interior point \(Q_0\) on the segment and a direction \(E\)
+along it with \(\tr(Q_0^{-1}E)<0\). Indeed the log determinant
+is strictly concave along the segment, its second derivative
+being \(-\tr((Q^{-1/2}E Q^{-1/2})^2)<0\). At a point with
+nonzero derivative orient the direction accordingly.
+Take \(\epsilon>0\) small so \(Q_0+[0,\epsilon]E\subset\K\)
+and the derivative stays strictly negative on this subsegment.
+
+Use \(Q_0\) as default and switch to \(Q_0+\epsilon E\)
+on the chosen decision intervals of Section~3 when
+\(|x|\le c\sqrt{h_j}\), for a sufficiently small \(c>0\).
+The remaining covariance divided by \(h_j\) stays on the
+subsegment. At \(y=x/\sqrt{h_j}\) and normalized covariance \(Q\)
+the derivative of the log density in direction \(E\) is
+\[
+         -\tfrac12\tr(Q^{-1}E)+\tfrac12 y^\top Q^{-1}E Q^{-1}y .
+\]
+This is bounded below by a positive constant for \(|y|\le c\).
+The normalized covariance changes by \(\epsilon d_j E\),
+so the weight increases there by a factor at least \(1+c'd_j\)
+and the multiplier is uniformly bounded everywhere.
+
+The same weighted second moment argument applies to the vector
+bridge. Given the current sum \(x\) and remaining covariance
+\(V'\), the next weighted sum with remaining covariance \(W\)
+has mean \(W(V')^{-1}x\) and covariance \(W-W(V')^{-1}W\).
+The norm of the multiplier of \(x\) is at most
+\((b^2/a^2)2^{-K}\), and the covariance is between \(W/2\)
+and \(W\) for large spacing \(K\). After normalizing by the
+square root of remaining time, the second moment recursion is
+bounded by \(db^2+C2^{-K}M_j\), with the bounded reweighting
+factor included in \(C\). Thus a positive fraction of the
+weighted histories lie in the required ball, as in Section~3.
+This proves the first threshold by the same mixture construction.
+
+
+\subsection{Comparing terminal laws without a scalar clock}
+Use the cut \(1-H\) and condition on its old history as in
+Section~\ref{sec:delayupper}. Work on a finite grid, refining
+at the finitely many additional cut points needed in any one
+calculation. For a terminal limit one can also keep the coarse
+choices and split each output increment into independent Gaussian
+parts on the subintervals, reconstructing the old innovation
+at its original endpoint. In this description retain the
+original rectangle rate \(Q(s,t)\).
+Use the matrices
+\[
+ A_i=\int_{1-H<t\le u_i}Q\,\dd\mu,\qquad
+ B_j=a^2 H I+\int_{\{t>1-H,\ s\le u_j\}}(Q-a^2 I)\dd\mu,
+          \qquad T_i=B_{i-1}-c h_i I .
+\]
+Here \(c=a^2/2\) and the same good indices as in
+\eqref{eq:clock} give \(A_i\preceq T_i\preceq A_\infty\).
+The matrix \(T_i\) is known from old history through \(u_{i-1}\).
+Use as reference any fixed \(R\) with
+\(a^2 I\preceq R\preceq b^2 I\), and cumulative covariances
+\(U_i=H R-c h_i I\) at good indices, starting with zero.
+
+We construct auxiliary observations \(Y_i\) at good indices.
+If \(X_i\) is the actual old sum from \(1-H\) through \(u_i\),
+the required invariant is
+\[
+       \Law(Y_i-X_i\mid\text{old history through }u_i)
+                        =\Normal(0,T_i-A_i).
+\]
+Old history consists only of the original seed and old
+innovations through the cut, excluding the auxiliary observations
+and all extra splitting randomness.
+The following operation will be used repeatedly. If a reserve
+has this type of conditional law with covariance \(V\), and a
+known covariance \(0\preceq D\preceq V\) is to be extracted, use
+\(D V^{-1}Z\) plus independent noise of covariance
+\(D-DV^{-1}D\) from a reserve value \(Z\). The extracted vector
+and the remainder are conditionally independent centered normals
+with covariances \(D,V-D\), by matrix multiplication. If \(V\)
+is singular use its inverse on its range and zero on its kernel.
+Indeed \(\ker V\subseteq\ker D\), and whitening on the range
+gives \(0\preceq C=V^{-1/2}DV^{-1/2}\preceq I\) there. Hence
+\(D-DV^{-1}D=V^{1/2}(C-C^2)V^{1/2}\succeq0\), and the noise
+can be drawn with its symmetric nonnegative root. In particular future
+old increments can be generated successively from the reserve
+whenever the successive covariance subtractions stay positive
+semidefinite.
+
+For a first good index \(l\), or after a gap from \(i\) to
+\(l>i+1\), continue the actual old history with fresh increments
+through \(u_{l-1}\), leaving any previous reserve unused. Form
+\[
+       Y_l=X_{l-1}+Z,\qquad
+       \Law(Z\mid\text{history})
+                         =\Normal(0,T_l-A_{l-1})
+\]
+using fresh noise. Split \(Z\) to generate the old observations
+through \(u_l\). This is possible since \(T_l\succeq A_l\)
+pathwise. Each next requested covariance is known from the
+already simulated old history, and its subtraction leaves
+a positive semidefinite matrix because it is part of the
+total remaining old demand through the cut. After each split
+the old standard innovation is recovered by inverse square root.
+This verifies the invariant. At consecutive good indices \(i,i+1\),
+instead take
+\[
+              Y_{i+1}=Y_i+Z,\qquad
+              \Law(Z\mid\text{history})
+                       =\Normal(0,T_{i+1}-T_i)
+\]
+with fresh noise. The conditional law of \(Y_{i+1}-X_i\)
+given just the old history now has covariance \(T_{i+1}-A_i\)
+and mean zero, so the same splitting works again. No auxiliary
+information is used by the old decision rules.
+
+Compare the joint law of the retained \(Y\)'s alone with that of
+partial sums of independent normals on the reference covariance
+grid \(U_i\). The covariance matrices and old histories are
+integrated out. At consecutive good steps the covariance ratio
+matrix relative to the reference increment has
+eigenvalues in \([1,1+C R_{i-1}]\), with \(R_{i-1}=r(h_{i-1})\)
+as in Section~\ref{sec:delayupper}. Diagonalizing gives the
+sum of the scalar entropy bounds and the product of the
+normal density moment bounds, in the latter case for sufficiently
+small \(R_{i-1}\). At consecutive good steps the reference
+increment covariance is a scalar multiple of \(I\), so only
+the current ratio is diagonalized. Conditioning
+just on previous \(Y\)'s mixes the true kernels, preserving the
+bounds by convexity. The entropy chain rule therefore adds the
+costs for the full vector. For density moments, iterated
+conditioning under the reference law multiplies the uniform
+one-step bounds. These comparisons use the full joint density,
+independently of the projection argument above.
+
+Across a gap or initially, put \(Y_0=X_0=0\) when \(i=0\).
+The conditional law of \(Y_l-Y_i\) given the auxiliary past is
+a mixture with component covariance \(T_l-A_{l-1}\) between
+\(c h_l I\) and \(2b^2 h_l I\). Its component means satisfy
+\[
+ \E|X_{l-1}-Y_i|^2\le
+       2\E|X_{l-1}-X_i|^2+2\E|X_i-Y_i|^2\le C h_i .
+\]
+The expectation here averages over past histories, sufficient
+for the forward entropy. The reference covariance increment has
+eigenvalues comparable to \(h_i\). The normal formula after
+diagonalization yields an average forward cost at most \(C(1+l-i)\).
+Thus summing as before proves \eqref{eq:entclock} with
+\(\Normal(0,H R)\) as reference. At the last good cut \(i\),
+\(\E|Y_i-X_{\rm terminal}|^2\le C h_i\), by the invariant
+and the bound on the true remaining covariance. In particular
+the limit uses only finite constructions.
+
+For equivalence when \(S_2<\infty\), start at a first index
+after all gaps, discarding earlier auxiliary observations and
+using the first-step construction again. Its reverse entropy
+is uniformly finite for this fixed index. Indeed, by convexity
+it suffices to average the reverse normal formula over the
+unconditional old history. The component covariances have a
+common positive lower bound and the means have bounded second
+moment. All subsequent transition densities are strictly positive,
+so the uniform reverse estimates conditional on the retained
+values apply also under the reference law. Their sum is finite.
+Projection to the final observation and joint lower semicontinuity
+give the reverse terminal bound, also in the closure. This avoids
+a reverse cost estimate at a gap conditional on the auxiliary past.
+For \(L^p\) estimates start sufficiently far out and match the
+first law conditionally on the old history through \(u_{J-1}\).
+The reference marginal densities are uniformly bounded for this
+fixed \(J\). The proof in Section~\ref{sec:delayupper} applies
+with the moment estimates just obtained. For the dimension
+assertion take \(h_l\le x^{d+3}\) with \(l=O(\log(1/x))\).
+The remaining squared error is \(O(h_l)\), and the enlarged
+ball has volume \(O(x^d)\). This gives every exponent below \(d\).
+
+\subsection{Imposing a delay in the matrix experiment}
+Take \(R\in\K\) and \(\kappa=b^2/a^2\), so \(Q\preceq\kappa R\)
+for every \(Q\in\K\). Put \(v=\kappa\beta\). If \(v\le H\le1\),
+a delayed experiment can couple the old sum \(X_*\) through
+\(1-H\) to a mixture of
+\[
+         \Normal\big(X_*,vR+(H-v)Q_*\big)
+\]
+for any \(Q_*\in\K\) chosen from that prefix.
+Use \(R\) for the first \(v\) units and copy old rates with
+shift \(v\). Simulate the old prefix through each old knot \(t\)
+by new time \(v+t-\beta\), in time for the next copied decision.
+The supplied covariance by then is
+\[
+    \min(v,v+t-\beta)R
+             +\int_0^{(t-\beta)_+} Q_{\rm old}(z)\dd z .
+\]
+It covers the total old covariance through \(t\). For
+\(t\le\beta\) use \(v+t-\beta\ge\kappa t\), and for later
+times the reserve \(vR\) covers the last \(\beta\) units.
+The grid can include every copied output knot and every shifted
+decision knot. All decisions for a copied interval can use the
+history through its shifted decision knot. As in the scalar
+simulation, condition only on the old seed and simulated old
+innovations. After all copies arrive, the conditional law of
+the remainder is \(\Normal(0,vR)\), independently of that prefix.
+Fill the final \(H-v\) units with \(Q_*\).
+
+Taking \(H=v\) gives the desired comparison bound, since
+\(1+S_2(v)\le C_\kappa(1+S_2(\beta))\) by dyadic grouping.
+If \(v>1\), use \(H=1\) and a constant normal with covariance
+\(R\), with the same series comparison. Finally take
+\(H=\sqrt\beta\) at small delays and use for \(Q_*\) the
+average forecast rate for the suffix, with default \(R\).
+This average lies in \(\K\). The comparison covariance differs
+from \(B_0\) in operator norm by at most \(C(m(H)+v)\).
+When \(S_2<\infty\) the initial entropy costs in both
+directions are thus at most \(C(r(H)^2+(\beta/H)^2)\),
+by the eigenvalue ratios. This proves \eqref{eq:vanish}
+in the matrix case. Splitting off \(a^2\beta I\) gives the same
+compactness argument. This completes Theorem~\ref{thm:vector}.
+
+
+\section{Finite resolution and loss of dimension}\label{sec:dimension}
+
+The thresholds have a finite-scale version. Use the scalar
+experiment or the matrix experiment of Theorem~\ref{thm:vector},
+and set
+\[
+ A_p(n)=\sum_{j=0}^{n-1}r(2^{-j})^p,\qquad
+      f_{P,n}=\frac{\dd(P*\tG_{2^{-n}})}{\dd x},\qquad
+ \Lambda=\limsup_{n\to\infty}\frac{A_2(n)}{n}.
+\]
+Thus the resolution is a Gaussian standard deviation of
+\(2^{-n/2}\). We use \(\log^+ x=\max(0,\log x)\).
+
+\begin{theorem}[Smoothed densities and dimension]\label{thm:smoothing}
+For all \(n\ge1\),
+\begin{equation}\label{eq:smoothed}
+ 1+\sup_{P\in\cG_\mu}\log^+\|f_{P,n}\|_p
+  \ \asymp\
+ \begin{cases}
+   1+A_2(n),&1<p<\infty,\\
+   1+A_1(n),&p=\infty .
+ \end{cases}
+\end{equation}
+Constants for finite \(p\) can depend on \(p\).
+Every Borel set of positive probability under any member has
+Hausdorff dimension at least \(d-C\Lambda\). There is one member
+giving probability one to a set of dimension at most
+\(d-c\Lambda\), for some \(c>0\).
+In particular all positive-probability sets have full dimension
+for every member exactly when \(A_2(n)=o(n)\).
+\end{theorem}
+
+\subsection{The peak}
+Adding independent terminal noise of covariance \(2^{-n} I\)
+in the multiplicative forecast proof replaces \(1-u\) by
+\(1-u+2^{-n}\) in the row bound, up to a constant.
+On the last \(2^{-n}\) units the total decision mass after the
+cut is at most \(2^{-n}\). The earlier bands thus give
+\(\log^+\|f_{P,n}\|_\infty\le C(1+A_1(n))\).
+This applies also in the closure by convolution.
+
+For the lower bound take \(H=1\) and \(d_j\) as in
+\eqref{eq:shell}. Truncating the inverse relation at \(n\)
+gives
+\begin{equation}\label{eq:trunc}
+ A_p(n)\le C_p\left(1+\sum_{j<n} d_j^p\right),\qquad p=1,2,
+\end{equation}
+because the remainder at \(j<n\) is \(2^{j-n}r(2^{-n})\).
+Choose the residue class of positive \(j<n\) with largest
+sum of \(d_j\) for the spacing used in Section~3 or
+Section~\ref{sec:vector}. The product estimate for the peak
+then gives a log density at zero at least \(c A_1(n)-C\)
+before smoothing, since \(\log(1+c'd_j)\ge c''d_j\).
+After the last update the remaining conditional covariance
+is at least \(a^2 2^{-n} I\). Adding \(2^{-n}I\) reduces the
+conditional density at zero by at most a factor
+\((1+1/a^2)^{d/2}\), by the determinant ratio and the favorable
+exponent. This proves the peak bounds.
+
+\subsection{An upper bound at every finite power}
+Fix \(p>1\). In the finite construction of
+Section~\ref{sec:vector} take \(H=1,\ h_i=2^{-i}\).
+Retain only indices \(i\le n\) with
+\(r(h_{i-1})\le\theta_p\), where \(\theta_p>0\) is at most
+\(\theta_0\) and small enough for the \(p\)-th density ratio
+moment bound. There are at most \(\theta_p^{-2}A_2(n)\)
+omitted indices.
+
+For consecutive retained indices, let \(f_i\) be the density of
+\(Y_i\) and \(k_x(y-x)\) the conditional transition density
+given \(Y_i=x\). Let \(g\) be the centered normal density of
+the reference increment. The conditional estimate proved above
+is
+\[
+      \int \left(\frac{k_x(z)}{g(z)}\right)^p g(z)\dd z
+                        \le \exp(C_p r(h_{i-1})^2).
+\]
+Jensen's inequality in \(x\) with probability density \(g(y-x)\)
+for each \(y\), followed by integration in \(y\), yields
+\[
+ \|f_{i+1}\|_p^p
+   \le\iint f_i(x)^p\left(\frac{k_x(y-x)}{g(y-x)}\right)^p
+                         g(y-x)\dd x\dd y
+   \le \exp(C_p r(h_{i-1})^2)\|f_i\|_p^p .
+\]
+Thus the estimate can be restarted following a gap.
+
+For a gap from \(i\) to \(l>i+1\), the new observation \(Y_l\)
+is the actual sum through \(u_{l-1}\) plus a conditionally
+normal increment of covariance between \(c h_l I\) and
+\(C h_l I\). Given the old history through \(u_i\), the
+intervening true increment has subgaussian tails on scale
+\(\sqrt{h_i}\), by the exponential moment bound on each
+coordinate. Consequently
+\begin{equation}\label{eq:gapdensity}
+ f_l(y)\le C h_l^{-d/2}\E\exp\big(-c|y-X_i|^2/h_i\big).
+\end{equation}
+Indeed separate the histories on which the intervening increment
+has length at least \(|y-X_i|/2\) and use the Gaussian density
+bound on the others. By the reserve invariant,
+\(Y_i\) given the old history has mean \(X_i\) and normal
+covariance between zero and \(b^2h_i I\). Thus for large
+enough constant \(C_0\) the right side of
+\eqref{eq:gapdensity} is bounded by
+\[
+       C(h_i/h_l)^{d/2}(f_i*\bg_{C_0 h_i})(y).
+\]
+This follows by taking the conditional expectation of the
+last Gaussian kernel, which has covariance after addition
+between \(C_0 h_i I\) and \((C_0+b^2) h_i I\).
+Convolution cannot increase the \(L^p\) norm, so the logarithmic
+cost of a gap is at most \(C(1+l-i)\). The first retained
+index \(l\) costs at most \(C(1+l)\), by its covariance lower
+bound. After the last retained index \(i\), the same argument
+with the actual remaining sum and independent terminal noise
+\(h_n I\) gives cost \(C(1+n-i)\), also for \(i=n\).
+If there is no retained index use just the Gaussian noise bound.
+
+All costs together are \(O_p(1+A_2(n))\), by charging the first
+and last intervals and the gaps to omitted indices and using
+the consecutive estimates on the others. Convolution densities
+converge pointwise under weak convergence, so Fatou's lemma
+proves the upper bound in the closure.
+
+\subsection{A lower bound at every finite power}
+Use the experiment in Section~5 with \(H=1\) and \(J=I\)
+the best residue class for the squared weights through
+index \(n-1\), using one varying scalar projection if needed.
+By \eqref{eq:trunc} and \eqref{eq:mean} the expected test
+is at least \(c A_2(n)-C\). Smoothing costs at most
+\[
+        \sum_{j<n} d_j(1-\e^{-2^{j-n}/2})\le1.
+\]
+Its exponential moment under a fixed normal reference of
+covariance \(b^2 I\) satisfies \eqref{eq:mgf}.
+The entropy test as before gives
+\(\KL(P*\tG_{h_n}\Vert\tG_{b^2})\ge c A_2(n)-C\).
+The reference cross entropy is uniformly bounded since
+the second moments are bounded. For any smoothed density \(f\),
+\[
+        \int f\log f\le (p-1)^{-1}\log\int f^p
+\]
+by Jensen. This proves the required lower bound.
+
+\subsection{Dimension}
+Write \(z_n=2^{-n/2}\). For half-open grid cubes \(B\)
+of side \(z_n\), the Gaussian kernel shows that on each such
+cube \(f_{P,n}\ge c z_n^{-d}P(B)\). Consequently
+\[
+         \sum_B P(B)^2\le C z_n^d
+                             \exp(C A_2(n)).
+\]
+For \(s<d-C'\Lambda\) with sufficiently large \(C'\), the
+probability of belonging to a cube of mass above \(z_n^s\)
+is summable in \(n\), by dividing this bound by \(z_n^s\).
+Take \(s>0\) in this range whenever the lower bound is positive. In every positive-probability set we can
+restrict to a subset of positive probability on which the
+cube bounds hold for all \(n\) beyond one fixed index.
+Any small ball meets only a bounded number of cubes of comparable
+size. The restricted measure therefore gives every ball mass
+at most a constant times the radius to the power \(s\).
+The covering definition of Hausdorff dimension gives the
+lower bound by letting \(s\) increase.
+
+For the converse assume \(\Lambda>0\). Use \eqref{eq:trunc}
+and the finitely many residue classes of Section~5 to choose
+one infinite class \(J\) for which
+\(\sum_{j\in J,\ j<n}d_j^2\ge c\Lambda n\)
+along an increasing sequence of integers \(n\). Apply the
+single infinite strategy on this class. The failure probabilities
+in \eqref{eq:signal} are summable along the sequence, and
+\eqref{eq:mgf} bounds the length of the enlarged test set
+in a bounded interval by \(C\exp(-c'\Lambda n)\).
+The Lipschitz constant is at most \(C2^{n/2}\).
+The interval covering argument at the end of Section~5
+then gives dimension at most \(1-c''\Lambda\) for a set of
+probability one in the scalar projection. Lifting to bounded
+boxes adds at most \(d-1\). This proves the theorem.
+
+For example let \(s=t\) on the output bands
+\((1-2^{-j},1-2^{-j-1}]\) with \(j=1,4,9,16,\ldots\)
+and \(s=0\) elsewhere. Then \(d_j=1/2\) on those indices and
+zero elsewhere. Equation~\eqref{eq:trunc} gives
+\(A_2(n)=O(\sqrt n)\), yet \(S_2=\infty\) and \(r_j\)
+does not tend to zero. Singular laws exist and all
+positive-probability sets have full dimension, even though
+the characteristic functions do not decay uniformly.
+
+
+\section{Scope and examples}
+
+The two series depend only on the distribution of decision
+dates. The dependence between a decision date and its output
+date still matters for other questions, including the whole
+family of terminal laws and the cost of a common seed in
+\cite{timing}. The thresholds here do not identify that
+dependence. Relative entropy here compares probability laws
+in natural units and is distinct from a sampler's seed entropy.
+
+Each test has a fixed pair \(0<a<b\). If \(a=b>0\) the only
+terminal law is Gaussian at every schedule. With \(a=0\) a
+point mass is already possible when all choices are fixed at
+zero. The proof of the thresholds uses the positive lower bound
+both for density estimates and for the gap in variance time.
+There is no claim for random announcement times, a noiseless
+action, or dimension growing with the number of grid cells.
+
+For example, with \(a=1/2,\ b=1\), take
+\(\theta=1/2\) in \eqref{eq:logexample}. Then
+\(r(2^{-j})=1/\sqrt{1+j}\), giving uniform decay of the
+characteristic functions. Every set of positive probability
+for any member has dimension one. Nevertheless the series
+of squares is harmonic, so one member is singular with no
+atoms. For \(\theta=1\) every member has a density in every
+finite \(L^p\), yet one such density is unbounded. One can make the singular example fully explicit.
+For \(a=1/2,b=1\), take \(J=\{0,8,16,\ldots\}\) and
+\(H=1\) in \eqref{eq:phase}. Indeed \(c_0\ge\rho/8\) and
+\(\lambda_0\ge1/6\). In \eqref{eq:spacing} at \(K=8\)
+the negative-index sum is at most \(1/128\), and the positive
+one at most \(2^{-23}\) using \(\e>2\) and a geometric bound.
+For \(\theta=1/2\), \(d_j\ge 1/(2\sqrt{1+j})\) at every index,
+so this one subsequence carries divergent square sum.
+All choices use the observed prefix and the prescribed
+deterministic rule. This is a property of a limiting law and
+gives no finite-sample identification guarantee.
+
+
+\subsection{A recursive example and a finite certificate}
+For \(\theta=1/2\) the quantile schedule gives particularly
+simple output intervals. Define
+\[
+ u_j=1-2^{-j},\quad v_j=1-2^{-j}/\sqrt{1+j},\quad
+ I_i=(u_i,u_{i+1}],\quad B_j=(v_j,v_{j+1}] .
+\]
+The decisions in \((u_j,u_{j+1}]\) correspond precisely to
+outputs in \(B_j\), up to null endpoints. With independent
+standard normals \(G_i\) the preceding singular example can
+be written without any optimization.
+\begin{align*}
+ X_0&=0,\qquad
+     \epsilon_j=\sgn\big(\cos(2^{j/2}X_j)\big)\quad(8\mid j),\\
+ V_i&=\tfrac58 |I_i|-\tfrac38
+            \sum_{\substack{0\le j\le i\\8\mid j}}\epsilon_j |I_i\cap B_j|,
+                \qquad X_{i+1}=X_i+\sqrt{V_i}\,G_i .
+\end{align*}
+Here \(X_i\) denotes the sum through time \(u_i\). Indeed
+\(v_j\ge u_j\) and the \(B_j\)'s are disjoint, so the recursion
+is adapted and \(|I_i|/4\le V_i\le |I_i|\). The \(L^2\) error
+after \(i\) steps is at most \(2^{-i/2}\).
+
+Even a single frequency provides a finite check on this law.
+Stop changing decisions after \(j=8\), retaining the default
+elsewhere. The sum \(X_8\) is centered normal, since the only
+previous change was deterministic at zero. Also \(B_0\) ends
+before \(u_8\). Thus for \(z=16\), \(v=\cos(16 X_8)\) and
+\(c=3d_8/16\), the expected cosine of the terminal sum of this
+truncated policy equals
+\[
+ \e^{-5/16}\E[v\e^{c\sgn(v)}]
+  =\e^{-5/16}\big(\cosh(c)\E v+\sinh(c)\E|v|\big)
+  \ge \e^{-5/16}\,3d_8/32 .
+\]
+Use \(\E v\ge0\), \(\E|v|\ge\E v^2\ge1/2\) and
+\(d_8=1/3-1/(2\sqrt{10})>7/40\).
+By the forecast derivative bound, all future changes combined
+cost at most \((3/16)\sum_{l\ge1}2^{-8l}=3/(16\cdot255)\).
+For the actual infinite law \(P\), this proves
+\begin{equation}\label{eq:check}
+ \int\cos(16x)P(\dd x)
+       \ \ge\ \frac{11}{16}\frac{3}{32}\frac7{40}
+                    -\frac3{16\cdot255}
+       \ >\ \frac{1}{100}.
+\end{equation}
+Every law with delay at least \(1/4\) has characteristic
+modulus there at most \(\e^{-8}<1/256\).
+This frequency separates the particular law \(P\) from every
+such delayed law. The two families share all constant-rate
+normal laws.
+Singularity requires the sequence of tests in \eqref{eq:sing}.
+
+
+\section{A finite experiment with two probability rows}
+\label{sec:lattice}
+
+The singular example can be reached by a specific sequence of
+integer-valued experiments. We give rates for the entropy of
+the resulting scalar sum. In this section \(H_2\) denotes
+Shannon entropy in bits. Differential entropy and \(\log\)
+use natural units unless a base is shown.
+
+\subsection{A table and a feedback rule}
+Consider a common output alphabet of size 20 where the entries
+under each probability are counts of symbols.
+\[
+\begin{array}{c|rrrr|rr}
+ &1/8&1/16&1/32&0&\text{entropy in bits}&
+                             \text{variance of information}\\ \hline
+ A&1&12&4&3&4&1/4\\
+ B&4&0&16&0&4&1
+\end{array}
+\]
+For each draw from the chosen row put
+\(\xi=-\log_2 p(\text{output})-4\) and let \(S_k\) be the
+sum of the first \(k\) such increments. Row \(A\) has probabilities
+\(1/8,3/4,1/8\) on \(-1,0,1\), and row \(B\) gives fair signs.
+Both are centered.
+
+Fix \(\theta\ge0\) in \eqref{eq:logexample}. Write
+\[
+ u_j=1-2^{-j},\qquad v_j=1-2^{-j}(1+j)^{-\theta},\quad
+ I_i=(u_i,u_{i+1}],\qquad B_j=(v_j,v_{j+1}].
+\]
+The letter \(B_j\) denotes an interval here, distinct from the
+row \(B\). For \(n\ge2\) let \(L\) be the largest positive
+integer with \(L2^L\le n\). Make the final
+\(m=n-\lfloor n u_L\rfloor=\lceil n2^{-L}\rceil\) draws
+from \(B\), independent of the prefix. In particular
+\(L\le m\le2(L+1)\). At the other positions \(k\), use
+the following rule.
+\begin{itemize}
+\item If \(k/n\in B_j\) with \(8\mid j\), use \(A\) when
+\(\cos(2^{j/2}S_{\lfloor n u_j\rfloor}/\sqrt n)\ge0\)
+and \(B\) otherwise.
+\item At the remaining positions alternate rows by the parity
+of \(k\), using \(A\) at even positions.
+\end{itemize}
+This is a permitted feedback test with announcement just
+before output \(\max(1,\lceil n s(k/n)\rceil)\), where \(s\)
+is the quantile schedule from \eqref{eq:logexample}.
+Indeed \(k/n\in B_j\) implies \(s(k/n)>u_j\), so the requested
+prefix is already available. A rule using a deterministic
+row needs no observations.
+
+\begin{theorem}[Entropy of a single controlled walk]\label{thm:walk}
+The laws of \(S_n/\sqrt n\) converge in quadratic Wasserstein
+distance to the law in \eqref{eq:phase} with
+\(a=1/2,\ b=1,\ H=1,\ J=\{0,8,16,\ldots\}\)
+and the quantile schedule of exponent \(\theta\).
+In particular the limit is singular continuous for
+\(0\le\theta\le1/2\). Moreover,
+\begin{equation}\label{eq:walk}
+ \tfrac12\log_2 n-H_2(S_n)=
+  \begin{cases}
+    \Theta_\theta((\log n)^{1-2\theta}),&0\le\theta<1/2,\\
+    \Theta(\log\log n),&\theta=1/2,\\
+    O_\theta(1),&\theta>1/2 .
+  \end{cases}
+\end{equation}
+\end{theorem}
+
+This measures the distribution of the accumulated information
+of one deterministic feedback experiment. The information of
+the entire realized output word is \(4n+S_n\) bits, by multiplying
+its conditional probabilities. The output word itself has
+entropy \(4n\) bits. The entropy in \eqref{eq:walk} is that of
+the scalar \(S_n\). The minimum entropy of a discrete seed
+required to answer all fixed input words is a further problem
+studied in \cite{timing}.
+
+For \(\theta=1/2\) and \(n=8\) the first six rows are \(A\),
+the last two \(B\), with maximum sum probability
+\(110411/524288\) at zero. Hence \(H_2(S_8)>2\) and the
+deficit is negative here. The orders in \eqref{eq:walk} are
+asymptotic. At \(n=10240\) the second active choice observes
+\(S_{10200}\) and controls positions \(10227\) through \(10230\).
+Both 0 and 10 are possible observed sums. They have opposite
+cosine signs, as \(16\cdot10/\sqrt{10240}\) lies strictly
+between \(\pi/2\) and \(\pi\). The remaining sums have conditional
+variances \(109/4\) and \(121/4\), respectively.
+
+\subsection{A bounded coupling error for one block}
+We include a short proof for these two rows. A centered binomial
+of parameters \(k\ge1\) and fixed \(0<p<1\) can be coupled
+to a normal of the same variance with root mean square error
+bounded by \(C_p\) independently of \(k\).
+Add an independent uniform variable on \([-1/2,1/2]\) to the
+centered binomial, obtaining \(Y\) of density \(f\), and write
+\(v=kp(1-p)\). On the cell \(x=j-kp+u,\ |u|<1/2\), put
+\[
+ \tau(x)=\frac{\int_x^\infty y f(y)\dd y}{f(x)}
+         =p(k-j)+(j-kp)(1/2-u)+1/8-u^2/2 .
+\]
+Indeed for the uncentered binomial \(N\),
+\(\E[(N-kp)\1_{N>j}]=p(k-j)\Pr(N=j)\) by the consecutive
+mass ratios. Thus \(\E(\tau(Y)-v)^2\le C(v+1)\), and
+integration by parts gives
+\(\E[Yg(Y)]=\E[\tau(Y)g'(Y)]\) for smooth \(g\).
+
+For a fresh standard normal \(G\) let
+\(Y_t=tY+\sqrt{v(1-t^2)}G\), \(0<t<1\), with quantile
+function \(Q_t\). Differentiating the Gaussian mixture
+distribution function and then its inverse gives
+\[
+ \partial_t Q_t(u)=
+ \E\!\left[Y-\frac{t\sqrt v\,G}{\sqrt{1-t^2}}
+                                    \,\middle|\,Y_t=Q_t(u)\right]
+ =\frac{t}{\sqrt{v(1-t^2)}}\,
+      \E[(\tau(Y)-v)G\mid Y_t=Q_t(u)] .
+\]
+For the second equality test against smooth functions of \(Y_t\)
+and use both integration by parts identities, for \(Y\) and
+\(G\). The \(L^2(0,1)\) norm of the derivative is at most
+\(t\|\tau(Y)-v\|_2/\sqrt{v(1-t^2)}\).
+Integrate in \(t\) and take limits at both endpoints to get
+the asserted bounded distance, removing the added uniform at
+cost at most \(1/2\). Endpoint convergence of the quantiles
+in \(L^2\) follows from convergence in law and the common fourth
+moment bound for this fixed \(k\).
+
+A sum of \(k\) independent fair signs is twice a centered
+binomial. A sum of \(l\) independent draws from \(A\) is a
+difference of two independent binomials with parameter \(l\)
+and success probability satisfying \(p(1-p)=1/8\).
+Couple these at most three pieces independently, omitting
+empty pieces. Hence every block of prescribed row counts
+admits a coupling with a normal of the same variance with
+an absolute root mean square error bound.
+
+\subsection{Coupling the prefix and identifying the limit}
+Compare with a Gaussian policy on \(\mu\) through \(u_L\).
+At \(u_j\), \(8\mid j\), \(j<L\), let the Gaussian policy
+use the same sign chosen by the discrete walk. Elsewhere it
+uses rate \(5/8\), including all decisions later than \(u_L\).
+Past discrete block sums can be simulated by the old Gaussian
+innovations and independent private randomization as follows.
+Write the seed as independent coordinates and reveal one new
+coordinate per block for this coupling. All conditional means
+and variances of block errors below use the filtration generated
+by earlier Gaussian innovations and previously used coordinates.
+Although the whole seed is available to a controller, this
+strategy ignores unused coordinates.
+
+On \(I_i\), \(i<L\), the discrete row pattern is fixed from
+previous blocks, since every active \(B_j\) intersecting it
+has \(j\le i\). At most one such active interval intersects
+\(I_i\). Indeed in remaining-time coordinates active intervals
+are separated by factors at least \(2^7\), whereas the endpoints
+of \(I_i\) have ratio two. The unnormalized discrete variance
+differs from \(n V_i\) by a bounded constant, where \(V_i\)
+is the Gaussian variance on \(I_i\). Counts on a subinterval
+differ from \(n\) times its length by at most one and parity
+imbalance is at most one on each of the at most two remaining
+pieces. Apply the block coupling conditionally. Equivalently,
+draw the prescribed Gaussian first and conditionally sample
+the block sum from that coupling. The discrepancy of the two
+standard deviations in unnormalized units is bounded, even
+for a short block. The normalized error in each block is
+conditionally centered and has second moment at most \(C/n\).
+This construction uses no future observation.
+
+Let \(X_i^*\) be the Gaussian sum through \(u_i\) in this coupling.
+Conditional orthogonality gives
+\begin{equation}\label{eq:walkcouple}
+        \E|S_{\lfloor n u_i\rfloor}/\sqrt n-X_i^*|^2
+                                  \le C i/n,\qquad i\le L .
+\end{equation}
+For each fixed number of blocks, the joint Gaussian simulation
+approaches the stated limiting recursion. Indeed use common
+standard normals for that recursion and for the Gaussian part
+of each coupling. The first sign is deterministic. Inductively
+the signs for each fixed subsequent index agree in probability
+by \eqref{eq:walkcouple} and continuity off the countable set
+of cosine zeros. At a positive cut the limiting partial sum
+has a density by its last positive normal variance. When all
+previous signs agree, the corresponding Gaussian increments
+agree exactly. The remaining second moments beyond a fixed
+cut \(u_i\) are at most \(2^{-i}+1/n\) for the normalized walk
+and \(2^{-i}\) for the limit. This proves convergence, using
+the uniform fourth moment bound on each fixed prefix.
+For \(0\le\theta\le1/2\), \(d_j\ge(1+j)^{-\theta}/2\), so
+the explicit spacing of Section~8 yields the singular limit.
+
+\subsection{A lower bound for the lattice entropy}
+Complete the above Gaussian strategy to time one using fresh
+innovations independent of the last \(m\) discrete signs.
+Add independent \(\Normal(0,2^{-L})\) noise and call the
+continuous result \(Y\). Write \(T=S_n-S_{n-m}\).
+Its independent fair signs give
+\[
+       H(T)\ge -\log\max_x\Pr(T=x)\ge\tfrac12\log m-C,
+\]
+by the central binomial bound, using nats in this proof.
+The pair \((Y,S_{n-m})\) is independent of \(T\).
+Theorem~\ref{thm:smoothing} at \(p=2\) and Jensen's inequality
+give differential entropy \(h(Y)\ge -C(1+A_2(L))\).
+From \eqref{eq:walkcouple} and the second moment bounds on both
+tails, \(\E|Y-S_n/\sqrt n|^2\le C m/n\).
+The Gaussian maximum entropy bound therefore gives
+\(h(Y\mid S_n)\le\tfrac12\log(Cm/n)\). This follows also by
+nonnegativity of relative entropy to a normal centered at
+\(S_n/\sqrt n\) with that variance.
+Using the mutual information identity and conditioning further,
+\[
+ \begin{split}
+ H(S_n)&=h(Y)-h(Y\mid S_n)+H(S_n\mid Y)\\
+       &\ge -C(1+A_2(L))-\tfrac12\log(Cm/n)+H(T)
+        \ \ge\ \tfrac12\log n-C'(1+A_2(L)).
+ \end{split}
+\]
+The independent last block offsets the cost of the coupling
+at lattice resolution.
+
+\subsection{The deficit}
+Take \(I=\{j:8\mid j,\ 0\le j<L/2\}\) and the cosine test
+of Section~5. In the Gaussian simulation each decision uses
+the discrete sign. For the term at its own frequency, changing
+the correct sign can lose at most
+\[
+ C d_j^2|\cos(\omega_j X_j^*)|
+       \1_{\{\text{signs differ}\}}
+ \ \le\ C d_j^2\omega_j |X_j^*-S_{\lfloor n u_j\rfloor}/\sqrt n|.
+\]
+This follows from the forecast change formula and the Lipschitz
+bound for cosine. The expected total error is
+\(O(2^{L/4}\sqrt{L/n})=o(1)\) by \eqref{eq:walkcouple}
+and a geometric sum. All other cross-frequency bounds still
+hold, including the bounded cost of later decisions. The lower
+bound on the conditional cosine square still holds because
+the Gaussian increment is fresh given previous observations.
+Thus the expected test at the Gaussian terminal value is at
+least \(c_1 E_I-C-o(1)\).
+
+Let \(U\) be independent uniform on \([-1/2,1/2]\) and
+\(Z=(S_n+U)/\sqrt n\). Its root mean square difference from
+the coupled Gaussian terminal sum is at most \(C\sqrt{m/n}\).
+Since the test is \(C2^{L/4}\)-Lipschitz, its expected change
+is \(o(1)\). Applying \eqref{eq:mgf} with a standard normal
+reference and the variational formula gives
+\(\KL(\Law(Z)\Vert\tG_1)\ge c E_I-C\).
+The reference cross entropy is bounded since \(\E Z^2\le2\),
+and \(h(Z)=H(S_n)-\tfrac12\log n\) by disjoint unit cells.
+Hence
+\[
+ c E_I-C\le \tfrac12\log n-H(S_n)\le C'(1+A_2(L)).
+\]
+For the stated schedules,
+\(A_2(L)=\sum_{j<L}(1+j)^{-2\theta}\).
+The sum \(E_I\) is bounded below by a constant times this
+quantity for large \(L\), by monotonicity and the lower
+bound on \(d_j\). Since \(L\) is of order \(\log n\),
+conversion to bits proves \eqref{eq:walk}.
+
+\section{One law for every resolution and delay}\label{sec:single}
+
+The estimates above optimize different quantities separately.
+For instance the largest characteristic function at each
+frequency can use a different policy. We now construct a single
+law for which the estimates hold simultaneously, even on
+intervals of scales that start arbitrarily late. The same law
+can have tall density peaks after smoothing and still distinguish
+itself from \emph{every} delayed policy with exponentially
+small testing errors.
+
+Use the setting of Theorem~\ref{thm:vector}, including the scalar
+case. Write \(h_j=2^{-j}\), \(r_j=r(h_j)\), and for integers
+\(0\le m<n\) put
+\[
+ D_p(m,n)=\sum_{m\le j<n} r_j^p,\qquad
+ P_n=P*\tG_{h_n},\qquad
+ \wh P(z)=\E_P\exp(\mathrm i\,z^\top X),\quad z\in\R^d.
+\]
+The smoothing variance is \(h_n\) and the feedback delay is
+\(h_m\). For the latter comparison let
+\begin{align*}
+ k(P;m,n)&=\inf_{Q\in\cG^{(h_m)}}\KL(P_n\Vert Q_n),\\
+ v(P;m,n)&=\inf_{Q\in\cG^{(h_m)}}\TV(P_n,Q_n).
+\end{align*}
+The comparison policy can vary with \(P,m,n\).
+Constants below may depend on \(\K,a,b,d\), and on \(p\)
+in estimates involving \(p\).
+
+\begin{theorem}[A single law]\label{thm:single}
+For every timing law there is one deterministic strategy on
+the countable grid \(u_j=1-h_j\), with terminal law
+\(P_*\in\cG_\mu\), and a fixed unit vector \(e\), such that the
+following hold for all \(m,n\).
+\begin{enumerate}
+\item For every \(1\le p<\infty\),
+\begin{equation}\label{eq:onefreq}
+ 1+\sum_{m\le j<n}|\wh P_*(2^{j/2} e)|^p\asymp 1+D_p(m,n).
+\end{equation}
+Moreover
+\(\limsup_{j\to\infty}|\wh P_*(2^{j/2}e)|\asymp
+\limsup_{j\to\infty} r_j\).
+\item For this same law,
+\begin{equation}\label{eq:onecost}
+ 1+\log\frac1{1-v(P_*;m,n)}
+        \asymp 1+k(P_*;m,n)\asymp 1+D_2(m,n).
+\end{equation}
+\item With \(f_{P,n}\) as in Theorem~\ref{thm:smoothing},
+\begin{align}
+ 1+\log^+ f_{P_*,n}(0)&\asymp 1+D_1(0,n),\label{eq:onepeak}\\
+ 1+\log^+\|f_{P_*,n}\|_p&\asymp 1+D_2(0,n)
+                         \qquad(1<p<\infty).\label{eq:onepower}
+\end{align}
+All upper estimates hold for every \(P\in\cG_\mu\), in every
+unit direction for the spectral estimates.
+\end{enumerate}
+If \(S_2=\infty\), \(P_*\) is singular continuous and gives
+probability one to a set of dimension at most \(d-c\Lambda\)
+with \(\Lambda\) as in Section~\ref{sec:dimension}. If
+\(S_1=\infty\) and \(S_2<\infty\), it has an unbounded density.
+\end{theorem}
+
+The sparse samples in \eqref{eq:onefreq} differ from the
+continuous frequency integral in Theorem~\ref{thm:spectral}.
+That integral with a fixed law in place of the supremum is
+always finite at \(p=2\). Lacunary samples can thus have divergent square sum even
+when that integral is finite. The extra one in the
+comparisons allows bounded errors at the ends of a window.
+Nothing here estimates a small positive cost by relative error.
+
+\subsection{Selecting decision intervals once}
+For even \(j\) group two neighboring decision intervals and
+write
+\[
+ w_j=d_j+d_{j+1}/2=\nu((u_j,u_{j+2}])/h_j
+                       =r_j-r_{j+2}/4 .
+\]
+This ensures that \(2^{j/2}\) is an integer power of two,
+as needed for the digit tests in Section~\ref{sec:digits}.
+Fix a sufficiently large integer spacing \(K\ge4\), chosen
+independently of \(\mu\). From the positive even indices
+select a set \(J\) spaced at least \(K\) apart as follows.
+For levels \(l=0,1,\ldots\), consider \(2^{-l-1}<w_j\le2^{-l}\)
+in increasing order of \(j\). Keep \(j\) unless it is within
+distance strictly less than \(K\) of an index already kept.
+This countable prescription is well defined by induction over
+levels and then over indices. The schedule is known in advance.
+
+Every positive weight at a positive even index \(j\) is covered
+by some \(i\in J\) with \(|i-j|<K\) and \(w_i\ge w_j/2\).
+For \(W=[m,n)\cap\mathbb Z\) and \(I=J\cap W\) this gives
+\begin{equation}\label{eq:onecover}
+    1+\sum_{i\in I} w_i^p\asymp 1+D_p(m,n),\qquad
+    \limsup_{i\to\infty,\ i\in J}w_i\asymp\limsup_{j\to\infty}r_j .
+\end{equation}
+A finite \(J\) gives zero in the limsup. Indeed a selected
+index covers at most \(2K-1\) indices. Only a bounded number
+of boundary terms and index zero need be discarded. For even
+\(j\), \(r_j=\sum_{i\ge0}4^{-i}w_{j+2i}\) and
+\(r_{j+1}\le2r_j\). Truncating this sum at the end of \(W\)
+leaves a geometric tail of bounded \(\ell^p\) norm. Use the
+triangle inequality for the remaining shifts, whose coefficients
+sum to at most \(4/3\). The infinite identity proves the limsup
+bound. More precisely, for \(m\ge2\) the same argument gives
+\begin{equation}\label{eq:smallcover}
+ D_p(m,n)\le C_p\left(\sum_{i\in I}w_i^p+
+                         \sup_{j\ge m-1} r_j^p\right)
+\end{equation}
+by bounding the discarded terms by the indicated supremum.
+
+\subsection{A single change of rule}
+On the segment in Section~\ref{sec:vector} take an interior
+point \(Q_0\), direction \(E\) with
+\(\tr(Q_0^{-1}E)<0\), and \(\eta>0\) small enough that
+\(Q_0+[-\eta,\eta]E\subset\K\) and the trace derivative stays
+negative. There exists a unit vector \(e\) with \(e^\top E e<0\),
+since a positive semidefinite \(E\) could not give the negative
+trace. Write \(q_*=e^\top Q_0 e\),
+\(\rho=-\eta e^\top E e>0\). All defaults use \(Q_0\).
+
+At \(u_j\) for \(j\in J\), observe the vector sum \(x\).
+Until the first selected date at which
+\begin{equation}\label{eq:escape}
+                       |x|>M(j+1)\sqrt{h_j},
+\end{equation}
+use the density rule of Section~\ref{sec:vector}. Namely, use
+\(Q_0+\eta E\) if \(|x|\le c_*\sqrt{h_j}\) and \(Q_0\)
+otherwise, with \(c_*>0\) as small as in that proof.
+At the first exit and at all selected dates thereafter, use
+\[
+                Q_0+\eta E\sgn\big(\cos(2^{j/2} e^\top x)\big).
+\]
+In either rule the decision applies to all
+\(u_j<s\le u_{j+2}\), including outputs delivered later.
+Both intervals use the same prefix. In the forecast and bridge
+calculations we therefore enter both contributions to the
+remaining covariance at \(u_j\) as a single update. At
+\(u_{j+1}\) the second row copies the predetermined action
+and ignores intervening observations.
+The constants \(M>c_*\) and \(K\) will be fixed below.
+As in Section~5, the law \(P_*\) is attained in the closure by
+stopping the updates at increasing finite dates. No independent
+seed is used.
+
+Denote by \(B_j\) the event of no exit through the check at
+\(u_j\), \(j\in J\). Under the actual law,
+\begin{equation}\label{eq:exitprob}
+ \Pr(B_j)\le C\e^{-c j}.
+\end{equation}
+Indeed \(u_j\ge1/2\). Apply \eqref{eq:ball}, rescaled to that
+prefix, to the projection on \(e\) in the interval of radius
+\(M(j+1)\sqrt{h_j}\). Hence the number \(N\) of selected dates
+on which the density rule is used satisfies
+\(\Pr(N\ge l)\le C\e^{-c l}\) by summing over \(j\ge l\).
+We will also need a lower bound under a different weighting
+of these same histories.
+
+\subsection{Fourier samples of the fixed law}
+Let \(\phi_i=\wh P_*(2^{i/2}e)\).
+For \(i\in J\), apply the forecast argument of Section~5 to
+just \(\cos(2^{i/2} e^\top X)\), with unit weight. The forecast
+starts nonnegative. At its own date the sign rule gives expected
+gain at least \(c_0\lambda_0 w_i\) if used on all histories,
+where one can take
+\[
+ c_0=(\rho/2)\exp(-(b^2+\rho)/2),\qquad
+              \lambda_0=(1-\exp(-2a^2))/2.
+\]
+On \(B_i\) the change from using the other rule instead costs
+at most \(C w_i\) pointwise, by differentiating the forecast.
+Every other selected date changes the forecast in absolute
+value by at most \(L_{i-j}w_j\), where
+\[
+                  L_l=(\rho/2)\,2^l\exp(-a^2 2^l/2).
+\]
+Consequently
+\begin{equation}\label{eq:diagonal}
+ c_0\lambda_0 w_i\le|\phi_i|+C\e^{-ci}
+               +\sum_{j\in J,\ j\ne i} L_{i-j}w_j .
+\end{equation}
+Choose \(K\) sufficiently large that
+\(\sum_{|l|\ge K}L_l\le c_0\lambda_0/2\).
+In the \(\ell^p(I)\) norm the part of the last term from \(j\in I\)
+is at most \(c_0\lambda_0\|w\|_{\ell^p(I)}/2\) by the triangle
+inequality for shifts. The part from \(j\notin W\) has even
+its \(\ell^1(I)\) norm bounded by
+\(\sum_l |l|L_l<\infty\), by counting pairs crossing an endpoint.
+Absorb the first part and use \eqref{eq:onecover} to prove the
+lower estimate in \eqref{eq:onefreq}. Taking a limsup in
+\eqref{eq:diagonal}, first truncating the summable kernel, gives
+the corresponding lower estimate. For the upper bounds use the
+kernel in Section~2 on \(W\) with exactly the same boundary
+estimate. Its initial Gaussian terms are summable.
+
+\subsection{Comparing two resolutions}
+We first prove the upper bounds for \eqref{eq:onecost}.
+Take a finite strategy, let \(\beta=h_m\),
+\(H=\min(1,\kappa\beta)\) with \(\kappa=b^2/a^2\), and
+\(R\in\K\). Section~\ref{sec:vector} gives a delayed law
+that mixes \(\Normal(X_{\rm pre},H R)\) over the old prefix
+through \(1-H\), with sum \(X_{\rm pre}\). At \(H=1\)
+simply use the constant rate \(R\).
+Condition on this prefix history, subtract \(X_{\rm pre}\)
+and divide by \(\sqrt H\). The old suffix has a timing law
+obtained by restricting to \(t>1-H\), dividing the mass by \(H\)
+and mapping
+\[
+       (s,t)\longmapsto
+       \big((s-1+H)_+/H,(t-1+H)/H\big).
+\]
+Earlier commitments are fixed at the cut. After refining the
+grid there, average their matrices by mass on each affected
+rectangle, including any choices in the same first cell.
+Those choices are known at its start. The transformed terminal
+sum is therefore admissible and its timing ratios at scale \(h\)
+are \(r(Hh)\), by the strict inequality at the cut.
+
+The added noise now has covariance \(\epsilon I\),
+\(\epsilon=h_n/H\). Put \(l=\lceil\log_2(1/\epsilon)\rceil\).
+By Theorem~\ref{thm:smoothing} at \(p=2\) and further convolution,
+the smoothed conditional density \(f\) satisfies
+\[
+     \log\|f\|_2\le C\left(1+\sum_{j<l}r(H2^{-j})^2\right)
+                       \le C'(1+D_2(m,n)).
+\]
+For the last inequality round each argument up to a dyadic
+scale, increasing the ratio bound by at most a factor two.
+The rounded indices are consecutive, end before \(n\), and
+start at most \(1+\log_2\kappa\) positions before \(m\).
+The cross entropy with the reference \(\tG_{R+\epsilon I}\)
+is bounded by the uniform second moment. Since
+\(\int f\log f\le 2\log\|f\|_2\), mixing the conditional laws
+bounds the relative entropy as claimed. Compactness of the
+delayed family and lower semicontinuity give the same bound
+in the closure. The total variation estimate follows from
+\(1-\TV\ge\exp(-\KL)/2\).
+
+For the converse put \(I=J\cap W\), \(A=\sum_{i\in I}w_i^2\),
+and \(F(x)=\sum_{i\in I}w_i\cos(2^{i/2}e^\top x)\).
+The proof of \eqref{eq:signal} gives, for \(X\) of law \(P_*\),
+\[
+       F(X)\ge c A-C-CN+Z,\qquad
+                   \E\exp(tZ)\le \exp(Ct^2 A).
+\]
+Indeed at each own date use exactly the same lower bound
+as for the sign rule, subtracting \(C w_i^2\) on \(B_i\).
+Both earlier and later decisions outside \(W\) have total
+influence at most \(\sum_l |l|L_l\). The martingale estimate
+is unchanged because the projected rates still lie in
+\([a^2,b^2]\). In particular the centered cosine squares are
+taken on all histories before subtracting the error on \(B_i\).
+The tail bound on \(N\) and exponential Markov inequality give
+failure probability at most \(C\e^{-c'A}\) for \(F(X)\ge cA/2\).
+Smoothing changes the test in absolute value by at most
+\(C|G|\) for a standard normal vector \(G\), since its Lipschitz
+constant is at most \(C2^{n/2}\). Thus the event
+\(F\ge cA/4\) still has probability at least \(1-C\e^{-c''A}\)
+under \((P_*)_n\).
+
+Under any \(Q_n\) with \(Q\in\cG^{(h_m)}\),
+\(\log\E_{Q_n}\exp(\lambda F)\le C+\lambda^2 A\) for
+\(0<\lambda\le1/2\), by the product argument of \eqref{eq:mgf}.
+Indeed the Gaussian factor has projected variance at least
+\(a^2 h_m\), and at most \(2^{j-m}\) products with largest
+index \(j\) need the bound \(\exp(-a^2 2^{j-m}/8)\).
+Take \(\lambda\) sufficiently small and fixed. The same event
+now has probability at most \(C\e^{-c''' A}\).
+This proves the lower bound on the log total variation
+expression by \eqref{eq:onecover}, and hence on the relative
+entropy by the same affinity inequality.
+
+At \(m=0\) compare in particular with the fixed normal of
+covariance \(R\in\K\), smoothed by \(h_n I\). The expected
+negative log of this density under \((P_*)_n\) is bounded. Jensen's inequality
+as in Section~\ref{sec:dimension} gives the lower estimate
+in \eqref{eq:onepower}. The upper estimate was proved there.
+If \(S_2=\infty\), taking \(m=0\) and \(n\to\infty\) shows
+that \(P_*\) has total variation distance one from this same
+unsmoothed normal, since convolution contracts total variation.
+It is singular and has no atoms by \eqref{eq:ball}. If also
+\(\Lambda>0\), the unsmoothed test just proved has
+\(A\ge c\Lambda n\) along a subsequence, by \eqref{eq:onecover}.
+The covering argument in Section~\ref{sec:dimension} applies
+to the projection of this very law. This gives the claimed
+upper bound on the dimension of a set of full probability.
+
+\subsection{The same law at the origin}
+It remains to show why switching almost surely when \(J\)
+is infinite does not destroy the peak. At each selected time
+consider only histories with no prior exit, and weight them
+by \(\bg_V(x)\), where \(V\) is the remaining forecast covariance
+with default \(Q_0\). Let \(Z_j^-\) be their total expected
+weight just before the exit check. Discard all histories that
+exit at that check. Among the rest, the update multiplies
+the weight by a factor between one and \(C_0\), and at least
+\(1+c w_j\) on \(|x|\le c_*\sqrt{h_j}\), as shown in
+Section~\ref{sec:vector}. Indeed along surviving histories
+\(V/h_j\) and the updated covariance divided by \(h_j\)
+lie on \(Q_0+[0,\eta]E\). Write \(Z_j^+\) for the new total.
+Until the next check the expected weight is preserved.
+
+Here are uniform bounds justifying this restriction. Let \(M_j\)
+be the second moment of \(|x|/\sqrt{h_j}\) under the normalized
+pre-check weights. Fix \(B\ge 2db^2+1\) and take \(M>c_*\)
+so large that \(\delta_j=B/(M^2(j+1)^2)\le1/2\).
+Assume \(M_j\le B\). The check discards at most \(\delta_j\)
+of the weighted mass by Markov's inequality, so after reweighting
+the normalized second moment is at most \(2C_0 B\).
+For the next selected index \(l\) the Gaussian bridge formula
+in Section~\ref{sec:vector} then gives
+\[
+           M_l\le db^2+2 C_0 (b/a)^4\,2^{j-l} B\le B
+\]
+by taking \(K\) sufficiently large. The bound
+\(M_j\le db^2\) at the first check follows by the bridge
+from zero. This proves the induction. The same formula shows
+that the normalized pre-check probability of the central ball
+is at least a fixed \(c'>0\). In fact at least half the previous
+post-check mass has bounded scaled position, and from there
+the next scaled means are bounded and covariance eigenvalues
+lie in \([a^2/2,b^2]\). At the first check the covariance in
+scaled units is \(u_jQ_0\) with \(u_j\ge1/2\).
+The central ball survives the check. Thus
+\[
+ Z_j^+\ge(1-\delta_j+c''w_j) Z_j^-
+             \ge (1-\delta_j)(1+c''w_j)Z_j^- .
+\]
+Since \(\sum_j\delta_j<\infty\), the loss from the checks is
+bounded by a constant factor over the entire construction.
+
+At \(u_n\), before any check there, retain the histories with
+no earlier exit. Their expected forecast weight is at least
+\[
+          c\exp\left(c'\sum_{j\in J,\ j<n}w_j\right),
+\]
+starting from \(\bg_{Q_0}(0)>0\). Their normalized second
+moment in units of \(\sqrt{h_n}\) is bounded, using the same
+bridge once more with \(2^{j-n}\le1\) from the last update,
+or the initial bridge if there has been none. Thus at least
+half that weight has \(|x|\le C\sqrt{h_n}\), and
+\(\bg_V(x)\le C h_n^{-d/2}\). On such histories the actual
+remaining sum has conditional second moment at most \(db^2 h_n\),
+even if the rule changes immediately. Hence with conditional
+probability at least one half the final position is within
+\(C'\sqrt{h_n}\) of zero. The convolution kernel at zero
+there is at least \(c h_n^{-d/2}\). Integrating proves
+\eqref{eq:onepeak} by \eqref{eq:onecover} and the general upper
+bound in Section~\ref{sec:dimension}. When \(S_2<\infty\) the
+law has a density, whose essential supremum must be infinite
+if these smoothed values diverge. This proves
+Theorem~\ref{thm:single}.
+
+\section{The information in a block of binary digits}\label{sec:digits}
+
+We can discard all the digits before a tested block and all
+the digits after it. A single scalar observation under the
+policy of Theorem~\ref{thm:single} still reveals both a regime
+of asymptotic fairness and a regime of almost perfect
+distinguishability. The block length at which this change
+occurs can diverge even for a singular law.
+
+For a unit vector \(e\), put \(x=e^\top X\) and let
+\(U=\{x/(2\pi)\}\) denote the fractional part.
+Skip \(\ell\) binary digits of \(U\) and read through digit \(k\).
+Use the integer representation
+\[
+ B_{\ell,k}(x)=\left\lfloor 2^k x/(2\pi)\right\rfloor
+                 \bmod 2^{k-\ell},\quad 0\le\ell<k,
+       \qquad A_{\ell,k}=D_2(2\ell,2k).
+\]
+We take the remainder in \(\{0,\ldots,2^{k-\ell}-1\}\).
+Write \(T_{\ell,k}(P)\) for the total variation distance of
+the block law from the uniform law and
+\[
+        L_{\ell,k}(P)=k-\ell-H_2(B_{\ell,k})
+\]
+for its entropy deficit in bits, with \(H_2\) denoting
+base-two Shannon entropy. Multiplication by \(\log 2\)
+gives the relative entropy in natural units from fair bits.
+
+\begin{theorem}[Reading a block without its prefix]\label{thm:digits}
+With the same \(P_*,e\) as in Theorem~\ref{thm:single},
+\begin{equation}\label{eq:digitloss}
+ 1+\log\frac1{1-T_{\ell,k}(P_*)}
+      \asymp 1+L_{\ell,k}(P_*)\asymp 1+A_{\ell,k}.
+\end{equation}
+The upper bounds hold for every attainable law and every
+unit direction. If \(r_j\to0\), then along any sequence
+\(\ell\to\infty,\ k>\ell\),
+\begin{align*}
+ T_{\ell,k}(P_*)\to0
+  &\ \Longleftrightarrow\ L_{\ell,k}(P_*)\to0
+    \ \Longleftrightarrow\ A_{\ell,k}\to0,\\
+ T_{\ell,k}(P_*)\to1
+  &\ \Longleftrightarrow\ L_{\ell,k}(P_*)\to\infty
+    \ \Longleftrightarrow\ A_{\ell,k}\to\infty .
+\end{align*}
+Only the second line is asserted without \(r_j\to0\).
+For the uniform assertion fix a timing law with \(r_j\to0\). Along any
+sequence with \(\ell\to\infty\), \(k>\ell\) and
+\(A_{\ell,k}\to0\), both \(L_{\ell,k}\) and \(T_{\ell,k}\)
+tend to zero uniformly over attainable laws and unit directions.
+\end{theorem}
+
+\subsection{An entropy bound uniform in block length}
+Work with the scalar projection. Even when a direction has
+constant variance, it is included in the larger scalar family
+with interval \([a^2,b^2]\). Start with a grid law, and condition
+on its history through \(1-H\) for \(H=4^{-\ell}\).
+Let \(Y\) be its remaining sum divided by \(\sqrt H\).
+Conditionally the block is \(Z\bmod 2^q\), where \(q=k-\ell\)
+and
+\[
+        Z=\lfloor 2^q(c+Y/(2\pi))\rfloor
+\]
+for a fixed \(0\le c<1\) obtained from the prefix. The cell
+probabilities \(p_i=\Pr(Z=i\mid\text{prefix})\) satisfy
+\[
+      \sum_i p_i^2\le C2^{-q}\exp(C A_{\ell,k}).
+\]
+Indeed apply the suffix transformation of Section~\ref{sec:single}
+and Theorem~\ref{thm:smoothing} with variance \(4^{-q}\).
+On each cell of length \(2\pi 2^{-q}\) the smoothed density
+is at least \(c'2^q p_i\), so integration of its square proves
+the bound. Jensen's inequality gives conditional entropy of
+\(Z\) at least \(q-C(1+A_{\ell,k})\) bits. The discarded quotient
+\(\lfloor c+Y/(2\pi)\rfloor\) has bounded second moment and
+bounded entropy, the latter by comparison to probabilities
+proportional to \(\exp(-|i|)\). Removing the conditioning can
+only increase the entropy of the block. This proves the upper
+bound for \(L_{\ell,k}\). The affinity inequality gives the
+one for \(T_{\ell,k}\). For a fixed block the boundary points
+of the digit map have zero probability by \eqref{eq:ball}.
+Thus the bounds pass to the closure.
+
+\subsection{An estimate that vanishes}
+For any integer \(1\le t\le\ell\) define
+\(A'=D_2(2\ell-2t,2k+2t)\). We claim
+\begin{equation}\label{eq:padded}
+ L_{\ell,k}(P)\le C\big(A'+(1+t)2^{-t/4}\big).
+\end{equation}
+If \(A'\) exceeds a sufficiently small fixed constant,
+this follows from the preceding bound. Otherwise cut at
+\(1-H\) with \(H=4^{-(\ell-t)}\), and condition on that prefix.
+In the notation of Section~\ref{sec:delayupper}, observe
+the variance clock up to index \(s=2(k-\ell+2t)\), with
+\(h_i'=H2^{-i}\). Then \(h_s'=4^{-(k+t)}\). Every index
+from 1 to \(s\) is good. Match the first observation exactly
+and use reference times \(B_0-c h_i'\) for \(1\le i\le s\),
+where \(c=a^2/2\) as in \eqref{eq:clock}. The terminal auxiliary
+observation \(Y\), including the prefix sum, is coupled to
+\(x\) and has the following conditional estimates relative to
+a normal law \(G\) of mean the prefix sum and variance
+\(B_0-c h_s'\asymp H\). Specifically, we use
+\begin{equation}\label{eq:digitaux}
+ \E|x-Y|^2\le C4^{-(k+t)},\qquad
+             \int(\dd\Law(Y)/\dd G)^2\dd G\le\exp(C A').
+\end{equation}
+The first estimate is the remaining clock bound. The second
+is the consecutive ratio calculation of Section~\ref{sec:delayupper}
+with power two on this finite sequence, since the sum of squared
+ratios \(r(h_i')^2\) before the last index is \(A'\).
+Neither estimate requires an assumption on later decisions.
+
+For a draw from \(G\), multiplication by \(2^\ell/(2\pi)\)
+and reduction modulo one give a density bounded above by
+\(1+C2^{-t}\). Indeed the scaled normal has standard
+deviation at least \(c'2^t\), and its periodized density differs
+from one by at most the integral of the absolute derivative.
+For that inequality compare each summand to the integral on
+the next interval of length one. Thus every reference block
+probability is at most \(2^{\ell-k}(1+C2^{-t})\).
+By Jensen and projection in \eqref{eq:digitaux}, the entropy
+deficit of \(B_{\ell,k}(Y)\) is at most \(C(A'+2^{-t})\).
+
+To transfer the estimate, keep the signed integer
+\[
+ R=\lfloor 2^k x/(2\pi)\rfloor-\lfloor 2^kY/(2\pi)\rfloor .
+\]
+If \(|x-Y|\le2^{-k-t/2}\), a nonzero \(R\) requires \(Y\)
+to lie within \(2^{-k-t/2}\) of a cell boundary. The reference
+probability of this set is at most \(C2^{-t/2}\) by the same
+periodization. Under the actual auxiliary law it is at most
+\(C2^{-t/4}\) by Cauchy--Schwarz and \eqref{eq:digitaux}.
+The probability of a larger difference is at most \(C2^{-t}\).
+Hence
+\[
+    \E|R|\le \Pr(R\ne0)+2^k\E|x-Y|/(2\pi)\le C2^{-t/4}.
+\]
+Comparing its entropy to the distribution proportional to
+\(2^{-t|i|/4}\) gives \(H_2(R)\le C(1+t)2^{-t/4}\).
+The block of \(Y\) is determined by the block of \(x\)
+and \(R\), so this bounds the entropy loss with no dependence
+on the length of the block. Average the conditional estimates
+and take the closure to obtain \eqref{eq:padded}. Suppose
+\(r_j\to0\), \(\ell\to\infty\) and \(A_{\ell,k}\to0\).
+At fixed \(t\) the added energy is at most
+\(4t\sup_{j\ge2\ell-2t}r_j^2\to0\). Letting \(t\) tend to
+infinity now proves uniform convergence of the deficit to zero.
+The total variation distance tends to zero by the binary
+entropy bound of Section~\ref{sec:delayupper}.
+
+\smallskip
+\noindent\textit{Why both hypotheses matter.}
+Take \(a=1/2,\ b=1\). First let all decisions be at zero and
+\(X\sim\Normal(0,1/4)\). Every \(r_j\) vanishes. Yet if \(\ell=0\)
+and \(k\ge2\), the first two bits agree whenever \(|X|<\pi/2\),
+an event of probability at least \(1-1/\pi^2\) by Chebyshev's
+inequality. Thus \(T_{0,k}\ge1/2-1/\pi^2\).
+
+Next put \(\ell_m=m^2+2\), \(H_m=4^{-\ell_m}\), \(m\ge1\).
+Use immediate feedback on each band \((1-2H_m,1-H_m]\) and
+decide all other outputs at zero. This gives a fixed schedule with
+\(r_{2\ell_m-1}\ge1/2\). Yet \(A_{\ell_m,\ell_m+16}\to0\),
+since for \(2\ell_m\le j<2\ell_m+32\) the remaining decision
+mass is at most \(2H_{m+1}\), so
+\(r_j\le 2^{j+1}H_{m+1}\).
+
+A single policy suffices. Use rate \(5/8\) outside the bands.
+At the start of band \(m\), with prefix sum \(x_m\), set
+\(z_m=2^{\ell_m}\), \(v_m=\cos(z_m x_m)\), and use rate
+\(5/8-(3/8)\sgn v_m\) throughout the band. Freezing all later
+bands to \(5/8\) gives a finite-grid terminal variable \(X^{(m)}\).
+The common prefix through \(1-2H_{m+1}\) and the second moment
+bounds on both tails give \(\|X-X^{(m)}\|_2\le 2\sqrt{2H_{m+1}}\)
+for the martingale limit \(X\). In particular its law is attainable.
+The independent Gaussian gap before band \(m\ge2\) has variance
+\((5/8)(H_{m-1}-2H_m)\), which divided by \(H_m\) tends to infinity.
+Consequently \(\E v_m\to0\) and \(\E v_m^2\to1/2\) by the
+Gaussian characteristic function at \(z_m,2z_m\). Since
+\(z_m\sqrt{H_{m+1}}\to0\), conditioning at the band start gives
+\[
+ \E\cos(z_m X)=\e^{-5/8}\big(\cosh(3/16)\E v_m+
+                    \sinh(3/16)\E|v_m|\big)+o(1).
+\]
+The lower limit is at least \(\e^{-5/8}\sinh(3/16)/2\) since
+\(|v_m|\ge v_m^2\). The cosine at the midpoint of the angular
+cell specified by these 16 bits differs by at most \(\pi/2^{16}\)
+and has mean zero for fair bits. Thus the total variation has
+positive lower limit despite the vanishing block energy.
+
+\subsection{The test uses just the stated digits}
+Take \(W=[2\ell,2k)\cap\mathbb Z,\ I=J\cap W\),
+\(A=\sum_{i\in I}w_i^2\) and \(F\) from Section~\ref{sec:single}.
+On a block value \(b'\) define
+\[
+   F_0(b')=\sum_{i\in I}w_i
+      \cos\!\left(2\pi\,2^{i/2-\ell}\frac{b'}{2^{k-\ell}}\right).
+\]
+Because each \(i\) is even, all preceding digits contribute
+integer turns. The discarded tail moves the test by at most
+\begin{equation}\label{eq:digitround}
+   |F_0(B_{\ell,k}(x))-F(X)|
+       \le 2\pi\sum_{i\in I}w_i 2^{i/2-k}
+       \le 2\pi\sup_{j\ge2\ell}r_j .
+\end{equation}
+Under uniform bits
+\(\E F_0=0,\ \E F_0^2\le A\), and
+\(\log\E\exp(\lambda F_0)\le\lambda^2 A\) for
+\(0\le\lambda\le1/2\). Indeed distinct cosine frequencies
+are orthogonal on this grid. Every nonempty signed sum of
+distinct powers \(2^{i/2-\ell}\) has absolute value between
+one and \(2^{k-\ell}-1\), so all nonconstant products in the
+proof of \eqref{eq:mgf} integrate to zero. The largest
+frequency can be the Nyquist frequency, with cosine square
+identically one, which is why we use the upper bound \(A\).
+
+The exponential test in Section~\ref{sec:single} for \(F(X)\),
+together with \eqref{eq:digitround}, shows that the event
+\(F_0\ge c A\) has error at most \(C\e^{-c'A}\) under each
+hypothesis, for a sufficiently small \(c>0\). This proves
+\eqref{eq:digitloss} by \eqref{eq:onecover} and the affinity
+inequality.
+
+Finally suppose \(r_j\to0\) and \(A_{\ell,k}\) stays bounded
+above and away from zero as \(\ell\to\infty\). By
+\eqref{eq:smallcover}, so does \(A\). In this case
+\[
+             \E_{P_*} F_0\ge cA-o(1),\qquad
+             \E_{P_*} F_0^2\le C(1+A+A^2).
+\]
+For the first assertion, in the forecast proof the cost of
+indices outside \(W\) is at most
+\((\sup_{i\in I}w_i)\sum_l |l|L_l=o(1)\).
+The expected cost of the other rule is at most
+\(C\sum_{i\ge2\ell}\Pr(B_i)=o(1)\), with \(B_i\) the no-exit
+event. The rounding error vanishes by \eqref{eq:digitround}.
+For the second assertion the initial forecast is bounded,
+the total absolute effect of decisions is \(O(1+A)\) by the
+same kernel bound including the diagonal, and the centered
+observation increments have total variance \(O(A)\) by
+Section~5. The rounding error is bounded. For probability
+laws \(P,Q\), Cauchy--Schwarz against their absolute difference
+gives
+\[
+     |\E_P F_0-\E_Q F_0|^2\le
+          2\TV(P,Q)(\E_P F_0^2+\E_Q F_0^2).
+\]
+Thus total variation stays bounded away from zero in this
+intermediate regime. A subsequence with \(A_{\ell,k}\) bounded
+below either has a further such bounded subsequence or one
+tending to infinity. This proves the remaining implication
+in Theorem~\ref{thm:digits}.
+
+\subsection{An explicit critical law}
+Take \(a=1/2,\ b=1,\ \theta=1/2\) in \eqref{eq:logexample}.
+The law here uses the single change of rule of
+Section~\ref{sec:single}. The simpler recursion in Section~8
+was designed for the singularity and frequency tests alone.
+Choose all policy parameters explicitly by taking
+\[
+ J=\{8,16,24,\ldots\},\quad Q_0=5/8,\quad
+       \eta E=-3/8,\quad e=1,\quad c_*=1/4,\quad M=4 .
+\]
+Use this rule on \((u_j,u_{j+2}]\) in decision time, or
+\((v_j,v_{j+2}]\) in output time. It is feasible since
+\(v_j\ge u_j\). The grouped weights satisfy
+\(3r_j/4\le w_j\le r_j\) for even \(j\). Thus this explicit
+spacing satisfies \eqref{eq:onecover} and \eqref{eq:smallcover}
+by grouping consecutive eight-term blocks and discarding
+boundary terms. The spectral spacing check is that of Section~8.
+In the density argument \(C_0\le2,\ B=3\) work, since
+\(2C_0(b/a)^4 2^{-8}\le1/4\). The central radius works by
+the derivative bound in Section~3. There is no random choice
+other than the Gaussian observations.
+
+This one law is singular continuous and every set of positive
+probability has Hausdorff dimension one. The characteristic
+function tends to zero, while as \(n\to\infty\),
+\[
+      f_{P_*,n}(0)=\exp(\Theta(\sqrt n)),\qquad
+      \|f_{P_*,n}\|_p=n^{\Theta_p(1)}\quad(1<p<\infty).
+\]
+These orders follow from the two sums in
+Theorem~\ref{thm:single}. For binary digits
+\[
+             A_{\ell,k}=\sum_{2\ell\le j<2k}\frac1{1+j}
+                          =\log(k/\ell)+O(1/\ell)
+                          \qquad(\ell\ge1).
+\]
+Thus, with \(\ell\to\infty\), blocks of length \(o(\ell)\)
+converge in total variation and relative entropy to fair bits.
+If \(k/\ell\) stays in a compact subset of \((1,\infty)\),
+total variation stays bounded away from both zero and one.
+If \(k/\ell\to\infty\), total variation tends to one and the
+entropy deficit has order \(\log(k/\ell)\).
+More generally for \(0<\theta<1/2\) the corresponding transition
+in block length is of order \(\ell^{2\theta}\), by summing
+\((1+j)^{-2\theta}\). For \(\theta>1/2\) the tail sum tends to
+zero, so convergence to fair bits is uniform over all finite
+block lengths.
+
+In the critical example \(U\) is almost surely normal in every
+integer base. Here is a direct verification. For a fixed base
+\(b_0\ge2\), word of length \(l\), and positive tolerance,
+the number of length-\(N\) strings whose relative frequency
+of that word deviates from \(b_0^{-l}\) by more than the
+tolerance is at most \(C b_0^N\e^{-cN}\). Indeed partition
+the starting positions by residue modulo \(l\). In each class
+the word indicators under independent uniform digits are
+independent bounded variables. The centered exponential bound
+in Section~5 and exponential Markov inequality give the count.
+The limsup of the corresponding intervals of length \(b_0^{-N}\)
+has Hausdorff dimension strictly less than one by summing powers
+of the lengths. The preimage under \(x\mapsto\{x/(2\pi)\}\)
+is a countable union of affine copies of that set, so it has
+probability zero. Take countably many words, bases and rational
+tolerances. Thus every fixed word has its limiting uniform
+frequency almost surely, even though a test on sufficiently
+long late blocks distinguishes this distribution from uniform
+bits with error tending to zero.
+
+\subsection{A finite sixteen-bit certificate for the same policy}
+Read digits 5 through 20 in the preceding critical example.
+Let \(D=B_{4,20}(X)\) and
+\(f(D)=\cos(2\pi(D+1/2)/2^{16})\). Then
+\begin{equation}\label{eq:finitesixteen}
+   \E_{P_*}\cos(16X)>\frac1{4096},\qquad
+   T_{4,20}(P_*)>\frac3{32768}.
+\end{equation}
+For comparison the block law under \(P_*\) has total variation
+distance greater than \(7/131072\) from the corresponding block
+under every experiment with delay at least \(1/2\).
+
+At the first selected date \(u_8\) the sum \(x\) is normal
+of variance \((5/8)(255/256)\), between \(1/2\) and \(5/8\).
+The density on \(|x|\le1/64\) is at least
+\((4/9)(63/64)=7/16\), since \(\pi<4\),
+\(1/\sqrt5>4/9\) and \(\exp(-1/4096)>63/64\).
+This central interval has probability at least \(7/512\),
+and on it \(\cos(16x)\ge31/32\). The decision lowers the
+forecast variance there by \((3/8)h_8 w_8\), where
+\(w_8=1/3-1/(4\sqrt{11})>1/4\).
+At exit the cosine rule only increases the cosine forecast,
+and elsewhere there is no change. Its starting expectation
+is nonnegative. Use
+\(\exp(-5/16)\ge(1-5/32)^2\) in the initial forecast.
+All future selected dates have \(w_j\le r_j\le1/4\).
+The forecast derivative bound therefore gives
+\[
+ \E_{P_*}\cos(16X)\ge
+  \left(\frac{27}{32}\right)^2\frac{31}{32}
+          \frac3{64}\frac7{512}-\frac3{64\cdot255}
+ =\frac{23561999}{91268055040}>\frac1{4096}.
+\]
+The midpoint error \(|f(D)-\cos(16X)|\) is at most
+\(\pi/2^{16}<1/16384\). Under fair bits \(\E f=0\)
+by a half-turn pairing. For delay at least \(1/2\), the
+characteristic modulus at 16 is at most
+\(\exp(-16)<1/65536\). Apply the midpoint error again for
+that law and divide either expectation gap by two to obtain
+the stated total variation bounds. These are separation
+bounds on laws, with no small-sample inference guarantee.
+
+\subsection{A finite prefix using two independent normal draws}
+Even a smooth finite prefix already gives a two-digit test.
+For \(X_{12}\) in \eqref{eq:critical}, use two independent
+standard normals \(G,G'\) and write
+\[
+ x=\sqrt{1275/2048}\,G,\qquad
+ w=1/3-1/(4\sqrt{11}),\qquad
+ Y=x+\sqrt{75/32768-(3/2048)w\sigma}\,G',
+\]
+where \(\sigma=1\) for \(|x|\le1/64\), zero for
+\(1/64<|x|\le9/4\), and \(\sgn(\cos(16x))\) otherwise.
+Indeed \(v_{10}<u_{12}\) since \(\sqrt{11}<4\). The first
+eight increments combine to \(x\), and the entire affected
+output interval has been received by \(u_{12}\), with no
+further selected decision. Hence \(Y\) has the law of \(X_{12}\).
+For this variable the sixteen-bit proof has no tail penalty
+and a smaller initial variance multiplier in the exponent.
+It yields total variation greater than \(3/16384\) from
+uniform bits. The bound \(3/32768\) still holds if stopped at
+any later \(u_N\), since the first change is fully delivered
+and subsequent changes on truncated output intervals cost at
+most the same geometric tail.
+
+Here is a direct test using only digits 5 and 6 of
+\(\{Y/(2\pi)\}\). Each digit individually is fair by symmetry.
+For \(S(y)=\sgn(\cos y)\), equality of the two digits is the
+event \(S(16Y)=1\), up to null boundaries. We claim
+\begin{equation}\label{eq:finitepair}
+         2\Pr(\text{digits 5 and 6 agree})-1>7/65536.
+\end{equation}
+For \(F_v(y)=\E S(y+\sqrt v\,G')\), Brownian motion from \(y\)
+gives \(F_v(y)=S(y)\Pr_y(\tau>v)\) away from a sign boundary,
+where \(\tau\) is the first hitting time of such a boundary.
+Indeed after a hit the conditional mean of the sign at the
+end is zero by symmetry. Thus the update of the second
+variance can only increase the expectation, starting from a
+nonnegative expectation for a centered normal.
+
+On \(|x|\le1/64\) the angular variance decreases from
+\(75/128\) by \(3w/8>3/32\). Throughout this change
+\(59/128\le v\le75/128\). For \(|y|\le1/4\), differentiating
+the normally smoothed cosine series gives
+\[
+ -\partial_v F_v(y)=\frac2\pi
+    \sum_{\substack{m\ge1\\m\ \mathrm{odd}}}
+     (-1)^{(m-1)/2}m\e^{-m^2 v/2}\cos(my)
+ >\frac12\left(\frac{31}{32}\frac{181}{256}
+              -3(3/8)^2-10(3/8)^5\right)>\frac1{12}.
+\]
+Indeed \(\e>8/3\), the exponent for \(m=3\) exceeds 2 in
+absolute value, and the terms from \(m=5\) in the absolute
+majorant decrease at least geometrically with ratio \(1/2\).
+Multiply by the variance decrease and the central probability
+\(7/512\) from above to prove \eqref{eq:finitepair}.
+This is a finite observation of dependence. The singularity
+and the asymptotic digit laws refer to the infinite limit.
+
+\section{Rates for very short blocks}\label{sec:rates}
+
+The mechanism of the transition can be quantified even when
+the deficit tends to zero. We give the result for the explicit
+policy, then prove a bound on the individual binary splits
+valid for all timing laws. All constants in this section are
+independent of the length and position of the observed block.
+
+\begin{theorem}[Small deficits and total variation]\label{thm:shortbits}
+Use the scalar policy of Section~\ref{sec:digits} with
+\(a=1/2,\ b=1\) on the schedules \eqref{eq:logexample} with
+any fixed \(\theta>0\). In the rule use the corresponding output
+endpoints \(v_j=1-h_j(1+j)^{-\theta}\).
+There exist finite integers \(q_0,\ell_0\), depending only on
+\(\theta\), such that for all \(\ell\ge\ell_0,\ k-\ell\ge q_0\),
+\begin{equation}\label{eq:sharpsmall}
+ L_{\ell,k}(P_*)\asymp_\theta A_{\ell,k},\qquad
+ T_{\ell,k}(P_*)\asymp_\theta \min(1,\sqrt{A_{\ell,k}}).
+\end{equation}
+For a single digit both quantities are exactly zero at every
+position. At the critical value \(\theta=1/2\), for
+\(q_0\le q\le\ell\) and \(\ell\ge\ell_0\),
+\[
+          L_{\ell,\ell+q}(P_*)\asymp q/\ell,\qquad
+          T_{\ell,\ell+q}(P_*)\asymp\sqrt{q/\ell}.
+\]
+\end{theorem}
+
+In particular no additive constant is needed for these estimates.
+Section~\ref{sec:pairs} will identify the smallest possible \(q_0\).
+The upper bounds in \eqref{eq:sharpsmall} apply to every
+attainable law with the specified schedule and to all block
+lengths. The single-digit identity uses symmetry of the
+explicit policy.
+
+\subsection{A bound for every binary split}
+For each \(n\ge0\) use the half-open cells
+\(D=2\pi 2^{-n}[j,j+1)\), \(j\in\mathbb Z\), with halves
+\(D_-,D_+\) and \(H_D=\1_{D_-}-\1_{D_+}\).
+Define
+\[
+      I_n(P)=\sum_D\frac{(P(D_-)-P(D_+))^2}{P(D)}
+\]
+with a zero summand for a zero denominator. It is at most one.
+
+\begin{lemma}[Localization]\label{lem:haar}
+In the scalar experiment there are constants \(c,C>0\)
+depending only on \(a,b\) such that for every timing law \(\mu\), every \(P\in\cG_\mu\)
+and \(n\ge0\), writing \(N=2n\),
+\begin{equation}\label{eq:haar}
+ I_n(P)\le C\left(2^{-cN}+\sum_{j\ge0}2^{-c|j-N|}r_j^2\right).
+\end{equation}
+The same estimate applies to each scalar projection of the
+matrix experiment with the common variance bounds.
+\end{lemma}
+
+\begin{proof}
+Use a finite grid first. For any finitely supported real
+coefficients \(z_D\) with \(\sum_D z_D^2 P(D)\le1\), set
+\(F=\sum_D z_D H_D\). The supremum of \(|\E_P F|\)
+is \(\sqrt{I_n(P)}\) by the Euclidean norm formula and
+truncation. We estimate this expectation by forecasting with
+the minimum rate \(a^2\). The case \(n=0\) is immediate.
+Write \(\delta=2\pi 2^{-n}\) for the cell length.
+
+Fix a small \(\epsilon_0>0\), to be chosen independently of
+the timing law. If \(r_N>\epsilon_0\), the bound is immediate.
+Otherwise set
+\[
+ L=\max\big(\{1\}\cup\{j+1:1\le j<N,\ r_j>\epsilon_0\}\big),
+ \qquad R=\inf\{j>N:r_j>\epsilon_0\}
+\]
+with \(R=\infty\) for the empty set. Refine at \(u_L,u_N\)
+and at \(u_R\) if finite. Consider rows whose start \(u\)
+lies in \([u_j,u_{j+1})\), \(L\le j<R\). Their combined
+mass is at most \(h_j r_j\), since decision dates at \(u_j\)
+belong to the preceding cell. Conditional on the history
+before one such update, let \(x\) be the current sum, \(V\)
+the remaining forecast variance, and \(p_D\) the probability
+of the actual terminal sum belonging to \(D\). The forecast
+variance at the update increases by at most
+\((b^2-a^2)p\) for a row of mass \(p\), and
+\[
+       a^2 h_j/2\le V\le b^2 h_j,\qquad
+                    V\le w\le 9V/8
+\]
+for every intermediate variance \(w\), by choosing
+\(\epsilon_0\) small. Put
+\[
+          K_D(w)=\int H_D(y)\bg_w(y-x)\dd y .
+\]
+
+\smallskip
+\noindent\emph{Conditional lower bounds.}
+At any such time the actual remaining sum can be written on
+a Brownian clock with terminal time between \(V\) and
+\(b^2 h_j\), by Section~\ref{sec:delayupper}. The lower bound
+uses the minimum default on every outstanding choice. With
+positive probability depending only on \(b\), a Brownian motion
+stays within \(\sqrt{h_j}/2\) up to time \(b^2 h_j\).
+For instance after scaling, divide this fixed time into
+sufficiently short equal pieces. From any point of the central
+half of the interval, each piece has a uniform positive
+probability to end in that half and stay in the interval.
+Use the normal endpoint and subtract the maximal inequality
+for a displacement exceeding one quarter. Multiply over the
+finitely many pieces.
+
+At \(u_N\), require the sum at variance time \(V\) to be
+in the central half of \(D\), then use this stay probability
+for the independent future. Writing \(y_D\) for the center,
+this gives \(p_D\ge c\delta\bg_V(y_D-x)\).
+Indeed averaging the density over a symmetric interval uses
+\(\cosh\ge1\) and \(\delta^2/V\le4\pi^2/a^2\).
+At every earlier row the forecast density at \(y_D\)
+decreases by a factor no worse than \(\exp(-Cp/h_j)\),
+and observation preserves its expectation. Thus for \(L\le j<N\),
+\begin{equation}\label{eq:earlycell}
+ p_D\ge c\delta\exp(-C\epsilon_0(N-j))\bg_V(y_D-x).
+\end{equation}
+This holds also at the exact cut \(u_N\) with \(j=N\).
+
+For \(j\ge N\), \(\delta\ge2\pi\sqrt{h_j}\). Inside \(D\)
+choose an interval of length \(\sqrt{h_j}/2\) whose distance
+from the boundary is at least \(\sqrt{h_j}/2\), and all
+of whose points are within \(\dist(x,D)+2\sqrt{h_j}\)
+of \(x\). Using the same Brownian event there gives
+\begin{equation}\label{eq:latecell}
+             p_D\ge c\exp(-2\dist(x,D)^2/(3V)).
+\end{equation}
+Here \((u+2\sqrt{h_j})^2\le(4/3)u^2+C h_j\) and
+\(h_j/V\) is bounded. This last argument also works at
+\(u_R\) when finite, regardless of \(r_R\).
+
+\smallskip
+\noindent\emph{Before the cell scale.}
+Cancellation of the two equal halves gives
+\[
+ |K_D(w)|+h_j|K_D'(w)|\le
+       C\frac{\delta^2}{h_j}
+                    \exp\big(-3(y_D-x)^2/(8V)\big)
+                 \qquad(j<N).
+\]
+Indeed subtract the value of each integrand's kernel at
+\(y_D\) and differentiate in space. The kernels are the
+normal density and \(h_j\) times its variance derivative.
+Their spatial derivatives are bounded by \(C/h_j\) times
+the displayed exponential on \(D\). To see this, their
+Gaussian exponent has coefficient at least \(4/9\) in
+units of \(1/V\), and the polynomial factors and translations
+of size at most \(\pi\sqrt{h_j}\) are absorbed by reducing
+that coefficient to \(3/8\). Divide the squares by
+\eqref{eq:earlycell} and sum over the centers, spaced
+\(\delta\) apart. The remaining Gaussian sum is at most
+\(C\sqrt{h_j}/\delta\), giving
+\begin{equation}\label{eq:before}
+ \sum_D\frac{|K_D(w)|^2+h_j^2|K_D'(w)|^2}{p_D}
+ \le C\exp(C\epsilon_0(N-j))\,2^{j-N}
+ \le C2^{-(N-j)/2}.
+\end{equation}
+In the last step decrease \(\epsilon_0\) once more.
+The same bound holds at \(u_N\) for \(w=V\).
+
+\smallskip
+\noindent\emph{After the cell scale.}
+Let \(d_D\) be the distance from \(x\) to the nearer of the
+two endpoints and the center of \(D\), and let
+\(M_D=\E[H_D(X)\mid\text{history}]\).
+Since \(H_D\) is constant before such a boundary is crossed,
+\[
+ |K_D(w)-H_D(x)|+h_j|K_D'(w)|
+       \le C\exp(-3d_D^2/(8V)).
+\]
+For the derivative, subtract the constant inside the integral
+using that the derivative of the whole mass is zero. The same
+normal polynomial bound proves the estimate.
+By \eqref{eq:latecell}, since \(3/4>2/3\) and
+\(d_D\ge\dist(x,D)\), we have
+\begin{align}
+ \sum_D\frac{|K_D(w)-H_D(x)|^2+h_j^2|K_D'(w)|^2+
+                          |M_D-H_D(x)|^2}{p_D}
+     &\le C\Xi_j(x),\label{eq:after}\\
+ \Xi_j(x)&=\sum_{\lambda\in(\delta/2)\mathbb Z}
+                          \exp(-c|x-\lambda|^2/h_j).\notag
+\end{align}
+For the term with \(M_D\), outside the cell containing \(x\)
+each summand is at most \(p_D\). Their sum is at most the
+probability of crossing a boundary. In the cell containing
+\(x\) use \(p_D\ge c\) and bound the change by twice the
+probability of crossing an endpoint or the center. The
+conditional subgaussian tail bound for \(X-x\) gives the
+estimate. At \(u_R\) use just \(w=V\).
+
+Uniformly in the row starts on this scale,
+\begin{equation}\label{eq:averageafter}
+                   \E\Xi_j(x)\le C2^{-c'(j-N)}.
+\end{equation}
+For \(j=N\) this holds pointwise. For \(j>N\) condition on
+the sum \(x_0\) and history at \(u_N\). The elapsed time to
+\(u\) is between \(h_N/2\) and \(h_N\). By the rescaled
+interval bound \eqref{eq:ball}, each conditional expectation
+in the sum is at most \(C(h_j/h_N)^{a^2/(2b^2)}\), by
+summing over strips of width \(\sqrt{h_j}\).
+It is also at most \(C\exp(-c''|\lambda-x_0|^2/h_N)\) by
+the subgaussian tail bound, separating at half the distance.
+Use the geometric mean of these bounds and sum over \(\lambda\).
+
+\smallskip
+\noindent\emph{Summation.}
+At each row the conditional coefficient norm
+\((\sum_D z_D^2p_D)^{1/2}\) has second moment at most one.
+By Cauchy--Schwarz first in \(D\), then in the histories,
+\eqref{eq:before}--\eqref{eq:averageafter} bound the absolute
+expected change of the forecast by
+\(C(p/h_j)2^{-c|j-N|}\). Integrate the derivative over the
+variance segment, whose length is at most \(Cp\).
+The starting forecast at \(u_L\) costs at most
+\(C2^{-c(N-L)}\) by \eqref{eq:before}. If \(R\) is finite,
+replace the forecast at \(u_R\) by the actual conditional
+expectation at cost at most \(C2^{-c(R-N)}\), using
+\eqref{eq:after} and \eqref{eq:averageafter}. Otherwise
+the finite grid ends with the actual sum. Between decisions
+the expected forecast is preserved. Thus
+\[
+ \sqrt{I_n(P)}\le C\left(2^{-c(N-L)}
+     +\sum_{L\le j<R}2^{-c|j-N|}r_j
+     +\1_{\{R<\infty\}}2^{-c(R-N)}\right).
+\]
+Charge the first term to \(r_{L-1}>\epsilon_0\) if \(L>1\),
+and the last term to \(r_R>\epsilon_0\) when present.
+Squaring by weighted Cauchy--Schwarz proves \eqref{eq:haar}.
+Finally use the finite coefficient tests and the absence of
+atoms on cell boundaries to pass to the closure.
+\end{proof}
+
+\subsection{From binary splits to a block}
+A binary digit with probabilities \((1\pm z)/2\) has entropy
+deficit between \(z^2/(2\log 2)\) and \(z^2/\log 2\) bits by
+the binary entropy inequality and \(\log(1+x)\le x\).
+Condition each digit on the full cell containing \(x\)
+at the preceding scale. That cell includes the integer part
+and any skipped digits. The chain rule and conditioning give
+\begin{equation}\label{eq:haarblock}
+       L_{\ell,k}(P)\le \frac1{\log 2}\sum_{n=\ell}^{k-1}I_n(P).
+\end{equation}
+In particular \eqref{eq:haar} gives another proof of uniform
+convergence of the deficit to zero for a fixed timing law with
+\(r_j\to0\) along sequences \(\ell\to\infty\), \(k>\ell\),
+\(A_{\ell,k}\to0\). The initial terms sum to \(O(2^{-2c\ell})\).
+The interior terms cost \(O(A_{\ell,k})\) by summability of
+the kernel. At distance \(s\ge0\) outside either end, summation
+over \(n\) costs at most \(C2^{-cs}\) times the corresponding
+\(r_j^2\), with absent indices assigned zero. For each fixed
+\(s\) these weights tend to zero, so dominated convergence applies.
+
+For \(r_j=(1+j)^{-\theta}\), the exponential kernel in
+\eqref{eq:haar} gives
+\(I_n(P)\le C_\theta(1+2n)^{-2\theta}\), since
+\((1+2n)/(1+j)\le1+|j-2n|\).
+Hence \(L_{\ell,k}(P)\le C_\theta A_{\ell,k}\), with the upper
+bound for total variation in \eqref{eq:sharpsmall} following
+by the entropy inequality.
+
+\subsection{The lower bound when the signal is small}
+Work with the explicit policy and \(J=\{8,16,\ldots\}\).
+For \(i\in J\) sufficiently large,
+\begin{equation}\label{eq:eachactive}
+            \E_{P_*}\cos(2^{i/2}X)\ge c w_i.
+\end{equation}
+Indeed the left side can replace \(|\phi_i|\) in
+\eqref{eq:diagonal}, since that proof used the real part.
+Here \(3r_i/4\le w_i\le r_i\). For each fixed multiple \(l\)
+of eight, \(w_{i-l}/w_i\to1\), and the ratio is bounded
+by \((4/3)(1+|l|)^\theta\) when the numerator is present.
+The kernel \(L_l\) times this bound is summable. Divide by
+\(w_i\) and use dominated convergence and the strict spacing
+estimate in Section~8 to prove \eqref{eq:eachactive}.
+
+Let \(q=k-\ell\), \(I=J\cap[2\ell,2k)\),
+\(A=\sum_{i\in I}w_i^2\) and \(F(x)=\sum_{i\in I}w_i\cos(2^{i/2}x)\).
+For \(\ell,q\ge8\), grouping eight successive indices gives
+\[
+     A\asymp_\theta A_{\ell,k},\qquad
+     A\ge c_\theta\min(q,\ell)(1+2\ell)^{-2\theta}.
+\]
+For the first bound charge any leftover end terms to an index
+of \(I\) within distance eight, with bounded ratios. For the
+second use just the first \(2\min(q,\ell)\) indices.
+
+Write \(F^{(n)}\) for the function equal on each cell at level
+\(n\) to the Lebesgue average of \(F\) there. By periodicity,
+\(F^{(k)}\) depends only on the observed block. Under fair bits
+it has mean zero. We show
+\begin{equation}\label{eq:sharptest}
+               \E_{P_*}F^{(k)}\ge c' A
+\end{equation}
+when \(q,\ell\) exceed fixed constants. First
+\(\E_{P_*}F\ge c A\) by \eqref{eq:eachactive}.
+The difference \(F^{(n+1)}-F^{(n)}\) is a linear combination
+of \(H_D\)'s with coefficients bounded by
+\(2\pi 2^{-n}\|F'\|_\infty\). The estimate for its expectation
+by \(\sqrt{I_n(P_*)}\) times that bound follows by
+Cauchy--Schwarz, using truncation over cells. Therefore
+\[
+ \big|\E_{P_*}(F-F^{(k)})\big|
+  \le C_\theta\|F'\|_\infty
+               \sum_{n\ge k}2^{-n}(1+2n)^{-\theta}
+  \le C'_\theta(1+2\ell)^{-2\theta}.
+\]
+Here \(F^{(n)}\to F\) uniformly and
+\(\|F'\|_\infty\le C2^k(1+2\ell)^{-\theta}\) by geometric
+summation. The lower bound on \(A\) absorbs this error for
+large enough \(\min(q,\ell)\), proving \eqref{eq:sharptest}.
+
+Under uniform bits the exponential moment of \(F^{(k)}\)
+at any real \(t\) is at most \(\exp(t^2 A/2)\).
+Indeed take a real variable uniform on \([0,2\pi)\).
+Each cosine in \(F\) uses the digit at \(1+i/2\) to give
+a fair sign conditional on all subsequent digits. Average
+these signs starting at the smallest \(i\), using
+\(\cosh z\le\exp(z^2/2)\), then apply Jensen for the cell
+averages. The entropy test with \eqref{eq:sharptest} already
+proves \(L_{\ell,k}(P_*)\ge c'' A\).
+
+For large \(A\), the total variation lower bound follows from
+the exponential test of Section~\ref{sec:digits}. It remains
+to handle \(0<A\le A_0\) with \(A_0\) any sufficiently large
+fixed constant. Write \(Z=F^{(k)}/\sqrt A\). Its fourth
+moment is bounded by a constant under both block laws.
+For fair bits this follows from the exponential estimate.
+For \(P_*\) the initial forecast is \(O(\sqrt A)\) by
+Cauchy--Schwarz. The sum of absolute changes from decisions
+in the window is \(O(A)\) by the kernel estimate including
+the diagonal. From outside the window it is at most
+\((\max_{i\in I}w_i)\sum_l|l|L_l=O(\sqrt A)\).
+The centered observation changes have fourth moment \(O(A^2)\)
+for their sum by the exponential bound of Section~5.
+Finally \(\|F-F^{(k)}\|_\infty\le C\max_{i\in I}w_i\)
+by the derivative estimate with this maximum.
+
+Let \(p_b,q_b\) denote the two block probabilities, actual and
+uniform. The upper entropy bound gives
+\(\sum_b(\sqrt{p_b}-\sqrt{q_b})^2\le C A\) by the affinity
+inequality. For a fixed \(M>0\) the contribution of \(|Z|>M\)
+to the absolute expectation gap is bounded by
+\[
+ \left(\sum_b(\sqrt{p_b}-\sqrt{q_b})^2\right)^{1/2}
+ \left(2\sum_{|Z|>M} Z^2(p_b+q_b)\right)^{1/2}
+                       \le C\sqrt A/M.
+\]
+The bounded part contributes at most \(2M T_{\ell,k}(P_*)\).
+The total gap is at least \(c'\sqrt A\) by \eqref{eq:sharptest}.
+Fixing \(M\) large enough proves
+\(T_{\ell,k}(P_*)\ge c''\sqrt A\) in this range.
+
+Finally negating every Gaussian observation preserves all
+decision rules, including the exit check, and negates \(X\).
+Away from dyadic boundaries this complements each binary digit
+of the fractional part. Thus every digit is exactly fair by
+itself. At \(\theta=1/2,\ q\le\ell\), each term of
+\(A_{\ell,\ell+q}\) is between \(1/(4\ell)\) and
+\(1/(2\ell)\). This finishes the proof of
+Theorem~\ref{thm:shortbits}.
+
+\section{Which digits carry the first-order signal?}\label{sec:pairs}
+
+We now identify the smallest uniform block size in
+Theorem~\ref{thm:shortbits}. Even the leading coefficient of a
+two-digit experiment records an effect of decisions taken much
+earlier than the outputs they control.
+
+Let \(\xi_1,\xi_2,\ldots\) be the binary digits of
+\(U=\{X/(2\pi)\}\) under the scalar policy of
+Theorem~\ref{thm:shortbits}, and put
+\[
+       S(y)=\sgn(\cos y),\qquad
+       b_t=2\Pr(\xi_{t+1}=\xi_{t+2})-1=\E S(2^t X).
+\]
+The identity follows by dividing a period into quarters.
+Retain \(r_j=(1+j)^{-\theta}\), \(\theta>0\).
+Write \(V_i\) in this section for the remaining forecast
+variance at \(u_i\) just before a decision, with default
+\(5/8\). Thus \(z_i=V_i/h_i\in[1/4,1]\) and
+\(\rho=3/8\). Define
+\[
+         B(v)=\frac8{\pi^2}
+                   \sum_{\substack{m\ge1\\m\ \mathrm{odd}}}
+                                 \exp(-m^2v/2),\qquad v>0.
+\]
+
+\begin{theorem}[Adjacent digits]\label{thm:adjacent}
+As \(t\to\infty\),
+\begin{equation}\label{eq:activepair}
+ b_t=
+ \begin{cases}
+    \dfrac{\rho}{2} w_{2t}\E B(z_{2t})+o(r_{2t}),&4\mid t,\\
+    o(r_{2t}),&4\nmid t.
+ \end{cases}
+\end{equation}
+Consequently \(q_0=5\) works in Theorem~\ref{thm:shortbits}
+and is the smallest uniform choice for this policy. More
+precisely, for each fixed \(q\ge1\), if
+\([\ell,\ell+q-2]\) contains a multiple of four, the block
+has total variation of order \(r_{2\ell}\) and entropy
+deficit of order \(r_{2\ell}^2\). If it contains none, these
+quantities are \(o(r_{2\ell})\) and \(o(r_{2\ell}^2)\),
+respectively, as \(\ell\to\infty\) through such positions.
+\end{theorem}
+
+\subsection{An angular averaging argument}
+For a bounded \(2\pi\)-periodic function \(F\) write
+\(G_v F(y)=\E F(y+\sqrt v\,G)\) with \(G\) standard normal.
+Angle brackets below average over a common period. For a
+fixed integer \(p\) set
+\[
+ C_p(F,v)=
+   \left\langle S(2^p y)\big[-(G_{4^{-p}v}F)''(y)\big]\right\rangle .
+\]
+Suppose \(F\) is constant on the \(2^q\) equal cells of
+one period starting at zero. We show
+\begin{equation}\label{eq:angulartest}
+ \E F(2^\ell X)-\langle F\rangle
+   =\frac{\rho}{2}
+       \sum_{\substack{0\le p\le q-2\\4\mid\ell+p}}
+        4^{-p} w_i\,\E C_p(F,z_i)+o(r_{2\ell}),
+           \qquad i=2(\ell+p)
+\end{equation}
+where \(i\) in each summand uses its own \(p\).
+The error can depend on fixed \(F,q,\theta\).
+
+Track the forecast of \(F(2^\ell X)\) using default \(5/8\).
+Its initial difference from the uniform mean is
+\(O_F(\exp(-c4^\ell))\), by the Fourier series after normal
+smoothing. We detail the summability that allows passage
+to a first-order expansion. At an active index \(i=2(\ell+p)\)
+the absolute expected change is bounded by
+\[
+ C_F w_i
+ \begin{cases}
+      4^{-p}\exp(-c4^{-p}),&p<0,\\
+      2^{-c'p},&p\ge0 .
+ \end{cases}
+\]
+For \(p<0\) the Fourier derivative bound uses
+\(\sum_{m\ge1}m^2\exp(-m^2 4^{-p}/8)\),
+and the variance change in angular units is at most
+\(\rho 4^{-p} w_i\). When \(p\ge0\), the derivative in
+physical variance, multiplied by \(h_i\), is bounded by a
+constant times the sum of Gaussian tails at the distance to
+each jump, with scale \(\sqrt{h_i}\). This follows by subtracting
+the value at the current point inside the derivative integral.
+All intermediate physical variances are in \([h_i/4,h_i]\).
+The jump grid has spacing \(2\pi 2^{-\ell-q}\), so the
+argument of \eqref{eq:averageafter} with \(N=2\ell\) gives
+the stated bound, with a factor depending on \(q\) for the
+denser grid. No smallness of a variance change is needed for
+this last derivative estimate. These expected absolute changes
+are summable, and the bounded forecasts converge at continuity
+points of the terminal test, almost surely by atomlessness.
+After division by \(r_{2\ell}\) the bounds remain summable
+uniformly, since \(w_i/r_{2\ell}\le(1+2|p|)^\theta\).
+
+Fix \(p\) and such an active \(i\), writing \(x_i\) for the
+sum at \(u_i\). The variance change on the angular scale is
+\(-\rho 4^{-p}w_i S(2^{i/2}x_i)\) except on the no-exit event.
+By \eqref{eq:exitprob} the error in the expected change from
+using this formula everywhere is \(o(r_{2\ell})\). For this
+fixed \(p\) the smoothing variance stays in a compact subset
+of \((0,\infty)\). Taylor expansion in that variance, using
+\(\partial_v G_v F=(G_v F)''/2\), costs \(O_{p,F}(w_i^2)\).
+The linear term has the coefficient in \eqref{eq:angulartest},
+with the product inside the angular average evaluated at
+\(y=2^\ell x_i\).
+
+To justify replacing that product by its angular average,
+fix a positive integer \(l\) and freeze all still outstanding
+rates at the default at \(u_{i-l}\). Couple by the same
+standard normals. If the frozen variables are
+\(\widetilde x_i,\widetilde z_i\), then
+\[
+ \E\big|2^{i/2}(x_i-\widetilde x_i)\big|^2
+                 +|z_i-\widetilde z_i|
+             \le C2^l r_{i-l}.
+\]
+Here the second bound is pathwise. Indeed the changed mass is
+at most \(h_{i-l}r_{i-l}\), and for the first bound the
+martingale differences use
+\((\sqrt v-\sqrt w)^2\le|v-w|\).
+This error vanishes as \(i\to\infty\) at fixed \(l\).
+Conditionally at the freeze time, \(\widetilde z_i\) is known
+and \(2^\ell\widetilde x_i\) has a normal law of variance at
+least \(4^{-p}(2^l-1)/4\). Modulo the common period this law
+has a density uniformly close to constant as \(l\to\infty\),
+by the periodization estimate of Section~\ref{sec:digits}.
+At fixed \(l\) its bounded density allows exclusion of small
+neighborhoods of the finitely many sign discontinuities.
+Off them use uniform continuity on the compact angle and
+variance domain and the displayed coupling. Let \(i\) tend to
+infinity first, then \(l\) to infinity. This proves the claimed
+replacement. One can work along each of the four residue
+classes of \(\ell\) so that the active offsets are fixed.
+
+If \(p<0\), shifting \(y\) by \(2\pi 2^{-p-1}\) negates the
+sign and preserves the differentiated periodic function, so
+\(C_p=0\). For \(p\ge0\) transfer the smoothing and derivatives
+to \(S(2^p y)\) by symmetry of the periodic Gaussian kernel.
+If \(p\ge q-1\), the differentiated smooth function integrates
+to zero on each digit cell. Its first derivative before the
+second differentiation vanishes at all cell boundaries because
+the smoothed cosine sign is even about each multiple of \(\pi\)
+in its own argument. Only the offsets displayed in
+\eqref{eq:angulartest} remain. Truncating the summable bounds
+proved above, then removing the truncation, proves the formula.
+
+For \(F=S,\ q=2\), the only possible offset is zero and the
+averaged product equals \(B(v)\). Indeed the nonzero Fourier
+coefficients of \(S\) at odd integers \(m\) are
+\(2\sin(\pi m/2)/(\pi m)\) by integration. After smoothing
+the differentiated series converges absolutely.
+This proves \eqref{eq:activepair}. Since \(B\) is bounded above
+and strictly bounded below on \([1/4,1]\), the indicated pair
+event tests the whole block whenever it is included.
+The entropy inequality gives the lower bound on the deficit.
+For fixed \(q\) the general upper bounds of
+Section~\ref{sec:rates} match both orders. If there is no such
+pair, apply \eqref{eq:angulartest} to each of the finitely
+many cell indicators. Each probability differs from uniform
+by \(o(r_{2\ell})\). The relative entropy is then
+\(o(r_{2\ell}^2)\) using \(\log u\le u-1\).
+For a five-digit block the four possible pair offsets give
+\(t=\ell,\ell+1,\ell+2,\ell+3\), exactly one divisible by four.
+For a four-digit block with \(\ell\equiv1\bmod4\), all three
+possibilities miss. This minimal length concerns uniform matching
+orders for this policy. Combining the fixed lengths with
+Theorem~\ref{thm:shortbits} for longer blocks proves
+Theorem~\ref{thm:adjacent}.
+
+\subsection{Oscillation of the leading bias}
+The factor \(\E B(z_i)\) in \eqref{eq:activepair} need not
+converge. We can compute all its subsequential limits for this
+policy. For \(0\le v\le1\) and integers \(s\le1\) set
+\[
+ a_s(v)=\min(1,256^{s-v})-\min(1,256^{s-v}/4),\qquad
+ Z_v=\frac58-\frac38\sum_{s\le1} a_s(v)\,\epsilon_s
+\]
+with independent fair signs \(\epsilon_s\). The series converges
+absolutely, \(\sum_s a_s(v)\le1\) by disjointness of the intervals
+\((256^{s-v}/4,256^{s-v}]\) before restriction to \([0,1]\),
+and \(Z_v\in[1/4,1]\). Define
+\[
+                     g(v)=\frac9{64}\E B(Z_v).
+\]
+
+\begin{proposition}[Two distinct subsequential limits]\label{prop:oscillate}
+The function \(g\) extends to a continuous function of period
+one with \(g(0)-g(1/2)>1/4096\). As \(t\to\infty\) through
+positive multiples of four,
+\begin{equation}\label{eq:oscillate}
+             \frac{b_t}{r_{2t}}
+                 =g\big(\theta\log_{256}(1+2t)\big)+o(1).
+\end{equation}
+In particular this normalized bias has no limit.
+\end{proposition}
+\begin{proof}
+First consider any fixed number of consecutive selected
+indices starting at \(j\in J\) as \(j\to\infty\).
+Their actual modulations in \(5/8-(3/8)\sigma_j\)
+converge jointly in distribution to independent fair signs.
+Indeed the chance of using the density rule at any of those
+indices tends to zero by \eqref{eq:exitprob}. Freeze at
+\(u_{j-l}\) as above. For a fixed number \(m+1\) of indices
+the squared phase error at each is bounded in expectation
+by \(C2^{l+8m}r_{j-l}\), which tends to zero at fixed \(l,m\).
+In the frozen process the first phase is asymptotically
+uniform modulo \(2\pi\) as \(l\to\infty\), conditionally
+on the freeze history. Frozen increments after it are
+independent given that history. The subsequent phases evolve
+by multiplying by 16 and adding one fresh increment modulo
+\(2\pi\). For a uniform phase \(Y\), \(S(Y)\) is a fair sign
+independent of \(16Y\bmod 2\pi\). Translation by \(\pi\)
+flips the sign and leaves the latter value unchanged, and
+the latter is uniform. Thus with an exactly uniform starting
+phase the signs are independent and fair even after conditioning
+on all the added increments. The error in the starting law
+bounds the joint total variation error. The comparison to
+the true phases follows as in the angular averaging argument,
+by excluding neighborhoods of the sign boundaries and taking
+the same two limits.
+
+For \(i=2t\in J\), the earlier decision at \(j=i-8l\ge8\)
+affects the fraction
+\[
+       c_{i,l}=\min(1,256^l r_{i-8l})
+                    -\min(1,256^l r_{i-8l+2}/4)
+\]
+of the remaining output. This is the length of the intersection
+of \((v_j,v_{j+2}]\) with \((u_i,1]\), divided by \(h_i\).
+The normalized variance is consequently
+\[
+ z_i=5/8-(3/8)\sum_{l=1}^{i/8-1}c_{i,l}\sigma_{i-8l}.
+\]
+Write \(\theta\log_{256}(1+i)=L_i+v_i'\) with \(L_i\) integer
+and \(0\le v_i'<1\). Then \(r_i=256^{-L_i-v_i'}\),
+\(L_i\to\infty\), and \(L_i=O(\log i)\).
+For fixed integer \(s\) and \(l=L_i+s\),
+\[
+                    c_{i,l}-a_s(v_i')\longrightarrow0
+\]
+for \(s\le1\), since \(r_{i-O(\log i)}/r_i\to1\).
+All terms with \(s\ge2\) vanish because even the shorter
+remaining length then exceeds \(h_i\). For \(s\le0\) the
+coefficient is at most \(2\cdot256^s\) for all large \(i\).
+Truncate the geometric tail and apply the convergence of the
+finite sign vectors to obtain
+\(\E B(z_i)-\E B(Z_{v_i'})\to0\). This proves
+\eqref{eq:oscillate}, since \(w_i/r_i\to3/4\).
+
+Uniform summability gives continuity and relabeling the signs
+gives \(g(0)=g(1)\). At \(v=0\) the signed sum in \(Z_v\)
+is \(R=\sum_{s\le0}(3/4)256^s\epsilon_s\). At \(v=1/2\)
+it has the law of \(R/16\). By symmetry every term in the
+series for the difference of the expectations of \(B\)
+is nonnegative. Keep the first one and use
+\(\cosh x-\cosh(x/16)\ge(1-16^{-2})x^2/2\).
+With \(\E R^2\ge9/16\) this gives
+\[
+ g(0)-g(1/2)\ge
+ \frac9{64}\frac8{16}\frac{11}{16}
+ (1-16^{-2})\left(\frac3{16}\right)^2\frac9{32}
+ >\frac1{4096}.
+\]
+Finally the positive numbers \(\theta\log_{256}(1+2t)\)
+on the stated progression increase without bound with
+successive increments tending to zero. Their fractional parts
+approach both 0 and \(1/2\) on subsequences. The two limits
+are distinct.
+\end{proof}
+
+\subsection{Checking the two limits}
+For reproducibility, the accompanying integer interval
+calculation gives
+\[
+\begin{aligned}
+ 0.098109343037637 &< g(0)   < 0.098109343037638,\\
+ 0.090311511470179 &< g(1/2) < 0.090311511470180 .
+\end{aligned}
+\]
+Here is a short certificate for the computation. Write
+\(d=1\) or \(16\), and \(a_j=3/(4d\,256^j)\), \(0\le j<8\).
+For each odd \(m\le21\) the expectation of
+\(\exp(-m^2 Z_v/2)\) lies between the two values of
+\[
+ \exp\!\left(-\frac{m^2}{16}
+      \left(5-3\sum_{j=0}^7 a_j\right)\pm
+      \frac{3m^2}{16}\frac{3\cdot256}{4d\cdot255\cdot256^8}
+       \right)
+        \prod_{j=0}^7\frac{1+\exp(-3m^2a_j/8)}2.
+\]
+Indeed condition on the first eight signs and bound the
+omitted geometric tail in absolute value.
+The remaining odd \(m\ge23\) contribute less than \(2^{-65}\)
+before multiplication by \(9/(8\pi^2)\), since \(Z_v\ge1/4\).
+For \(\exp(-x)\), bracket \(\exp(-x/8)\) by Taylor polynomials
+of degrees 181 and 180 and square three times. The interval
+calculation rounds outwards at \(10^{-42}\), using
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) and consecutive
+alternating sums with 40 and 41 terms. The rational lower
+bound in Proposition~\ref{prop:oscillate} is independent of
+this numerical enclosure.
+
+\begin{thebibliography}{99}
+\bibitem{az}
+S.~N. Armstrong and O.~Zeitouni,
+\href{https://doi.org/10.1214/15-AAP1123}{\emph{Local asymptotics for controlled martingales}},
+Ann. Appl. Probab. \textbf{26} (2016), 1467--1494.
+\bibitem{ce}
+Reda Chhaibi and Ibrahim Ekren, \emph{The H\"ormander condition for
+delayed stochastic differential equations},
+\href{https://arxiv.org/abs/1610.05229v3}{arXiv:1610.05229v3} (2019).
+\bibitem{timing}
+K.~Cui, \emph{Decision times, attainable martingale
+laws and exact sampling}, working paper P38b (Timing-Laws), version 1.0, December 28, 2026.
+\bibitem{dhp}
+L.~Denis, M.~Hu and S.~Peng, \emph{Function spaces and capacity
+related to a sublinear expectation: application to \(G\)-Brownian
+motion paths}, \href{https://arxiv.org/abs/0802.1240v2}{arXiv:0802.1240v2} (2010).
+\bibitem{dkl}
+H.~Dong, S.~Kim and S.~Lee, \emph{Estimates for fundamental
+solutions of parabolic equations in non-divergence form},
+\href{https://arxiv.org/abs/2201.03811v2}{arXiv:2201.03811v2} (2022).
+\bibitem{fk}
+E.~B. Fabes and C.~E. Kenig,
+\href{https://doi.org/10.1215/S0012-7094-81-04846-8}{\emph{Examples of singular parabolic measures and singular transition probability densities}},
+Duke Math. J. \textbf{48} (1981), 845--856.
+\bibitem{fsw}
+E.~Fabes, S.~Sroka and K.-O.~Widman,
+\href{https://www.numdam.org/item/ASNSP_1979_4_6_2_305_0.pdf}{\emph{Littlewood--Paley a priori estimates for parabolic equations with sub-Dini continuous coefficients}},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{6} (1979), 305--334.
+\bibitem{fp}
+D.~Freedman and J.~Pitman,
+\href{https://digicoll.lib.berkeley.edu/record/85568/files/180.pdf}{\emph{A measure which is singular and uniformly locally uniform}},
+Technical Report 180, Department of Statistics, University of California, Berkeley, 1988.
+\bibitem{gw}
+X.~Gao and S.~Wen,
+\href{https://doi.org/10.1017/S0004972720000313}{\emph{Note on Fourier--Stieltjes coefficients of coin-tossing measures}},
+Bull. Aust. Math. Soc. \textbf{102} (2020), 479--489.
+\bibitem{hs}
+M.~Hu and Y.~Sun, \emph{Explicit positive solutions to \(G\)-heat
+equations and the application to \(G\)-capacities},
+\href{https://arxiv.org/abs/1908.01168v2}{arXiv:1908.01168v2} (2019).
+\bibitem{kw}
+R.~Kaufman and J.-M.~Wu,
+\href{https://doi.org/10.1214/aop/1176991599}{\emph{An example on highly singular parabolic measure}},
+Ann. Probab. \textbf{16} (1988), 1821--1831.
+\bibitem{kls}
+S.~Kim, S.~Lee and G.~Sakellaris, \emph{Two-sided Gaussian
+estimates for fundamental solutions of second-order parabolic
+equations in non-divergence form},
+\href{https://arxiv.org/abs/2505.12659v1}{arXiv:2505.12659v1} (2025).
+\bibitem{ko}
+A.~Kontorovich, \emph{On the tensorization of the variational distance},
+\href{https://arxiv.org/abs/2409.10368v2}{arXiv:2409.10368v2} (2024).
+\bibitem{kr}
+P.~Kr\"oger,
+\href{https://ems.press/content/serial-article-files/34667}{\emph{A counterexample for \(L^1\)-estimates for parabolic differential equations}},
+Z. Anal. Anwend. \textbf{11} (1992), 401--406.
+\bibitem{kr94}
+P.~Kr\"oger,
+\href{https://doi.org/10.1007/BF02559577}{\emph{Regularity conditions on parabolic measures}},
+Ark. Mat. \textbf{32} (1994), 373--391.
+\bibitem{wu}
+J.-M.~Wu,
+\href{https://doi.org/10.1090/S0002-9939-1989-0986653-3}{\emph{An example on null sets of parabolic measures}},
+Proc. Amer. Math. Soc. \textbf{107} (1989), 949--961.
+\end{thebibliography}
+\end{document}

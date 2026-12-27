@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the working paper when using these results or the accompanying examples."
+type: software
+title: "Decision times, attainable martingale laws and exact sampling — verification suite"
+version: "1.0"
+authors:
+  - family-names: "Cui"
+    given-names: "Kevin"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Decision times, attainable martingale laws and exact sampling"
+  authors:
+    - family-names: "Cui"
+      given-names: "Kevin"
+  year: 2026
+  version: "1.0"
+  notes: "Working paper P38b (Timing-Laws), version 1.0, December 28, 2026."
+  license: CC-BY-4.0

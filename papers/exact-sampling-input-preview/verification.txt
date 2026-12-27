@@ -1,3 +1,5 @@
+
+[verify.py]
 Labeled tree thresholds 112 preview enumerations 7, reflection horizons 50
 Two pairs, 24 schedules each, 92 one-position timing comparisons
 Allowed-set matrix 580 by 12, rank 12, deleted-pair control rank 11
@@ -8,3 +10,27 @@ Allowed-set matrix 580 by 12, rank 12, deleted-pair control rank 11
 1024 0.782454 0.417889
 Limit 0.797885 0.398942
 PASS
+
+[verify_local.py]
+A,U exact formulas for 1..64. At 64 full 988369664509223203/288230376151711744 sequential 108980885053942313635/18446744073709551616
+P,Q parity gain 1/2 for 1..64. At 64 full 0.511826346
+A,B n=8, w=4. Full, sliding, initial, sequential 395/256 433/256 441/256 467/256
+U,B n=8, w=4. Full, sliding, initial, sequential 43/16 379/128 205/64 467/128
+Illustrative quadrature a=1 b=2 alpha=1/2, 0.41593430 0.79360658
+Illustrative quadrature a=0 b=2 alpha=1/2, 0.80896214 1.59476793
+R,S kappa 0.16131381635. Excess at 512,1024 1.5230321245 1.6348576682
+Residuals after both terms at 256,512,1024 0.516679876 0.516704172 0.516715498
+R,S,B kappa 0.10004749075. Excess at 512,1024 15.1109259534 20.9787360724
+Residuals after both terms at 256,512,1024 0.488848825 0.490289447 0.491208581
+Identity step with skew rows, with and without a drift row, n=1..4
+PASS local examples
+
+[boundary.py]
+P 5 1 0
+Q 5 1 0
+R 4 3/2 -3/2
+S 4 3/2 3/2
+PASS R,S | kappa/phi(1) = 2/3 | sign switch in the pointwise maximum
+PASS two uniform rows | 6 vertices, minimum excess 1/3 bit
+
+PASS 3 checks for P38

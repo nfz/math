@@ -1,0 +1,55 @@
+
+[regularity.py]
+8-cell schedules=40320 interior cut atoms=28320 band profiles=44
+matrix cuts: retained=2942 consecutive=2206 initial=512 resets=224 skipped=3202
+negative control: accepting all skipped cuts would undersupply 2048
+nonordered matrix segment: derivative range=[-8/25,-8/53] bridges=289
+squared signal checks=4096 signed frequency products=1093
+theory example: 4 bands theta=1/2 S2=2.083333 theta=1 S2=1.423611
+theory example: 16 bands theta=1/2 S2=3.380729 theta=1 S2=1.584347
+theory example: 64 bands theta=1/2 S2=4.743891 theta=1 S2=1.629431
+theory example: 256 bands theta=1/2 S2=6.124345 theta=1 S2=1.641035
+explicit law: 16384 variance bounds, frequency 16 >= 3671/348160 > 1/100
+delay >= 1/4: modulus < 1/256, W2 > 1/2560 by direct test
+finite prefixes=52488 sparse-square counts through 4096
+PASS regularity checks
+
+[walk.py]
+n=8 central mass=110411/524288 support=17
+complete small trees: n=2..10 leaves=21186
+n=10240 prefix=10200 active=10227..10230 remaining variances=109/4,121/4
+binomial tail identities in Q(sqrt(2))=1120
+finite-to-Gaussian block variance comparisons=4232
+PASS walk checks
+
+[single.py]
+paired profiles=15625 windows=1218750 fixed residue misses=3120
+noncommuting segment pairs=243 survival factors=256
+explicit switch: 139968 paired variance checks
+PASS single policy
+
+[digits.py]
+signed nonzero residues=88562 grid products=385 Nyquist cases=10
+signed shifts=204900 negative wraps=7000 prefix erasures=150260
+switch law: E cos(16 X) >= 23561999/91268055040 > 1/4096
+digits 5..20: 32768 opposite pairs, TV > 3/32768 vs fair, > 7/131072 vs half delay
+two draws: derivative > 1/12, pair bias > 7/65536, 16-bit TV > 3/16384
+clock ratio bounds=65 padded windows=4700
+PASS digit checks
+
+[pairs.py]
+binary split identities=19680 symmetric laws=80
+angular integrals=7156 active residue counts through length 8=[0, 1, 2, 3, 4, 4, 4, 4]
+conditional sign words: 196608 initial phases and shifts, all 16 equiprobable
+large-index overlap brackets=88 horizons through 256^17
+g(0)      [0.098109343037637, 0.098109343037638]
+g(1/2)    [0.090311511470179, 0.090311511470180]
+contrast  [0.007797831567457, 0.007797831567458] > 1/4096
+numerical ONLY: 512 sign words, contrast 0.007797831567
+PASS short blocks and oscillation
+
+[boundary.py]
+PASS sparse bands | 4 shrinking energy bounds, 16-bit TV > 575/32768
+PASS fixed-start control | TV > 3/8, four pair-start residues require five digits
+
+PASS 6 checks for Regularity

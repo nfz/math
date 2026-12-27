@@ -1,0 +1,126 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{lemma}{Lemma}[section]
+\title{A common quantile for bounded sums}
+\author{Kevin Cui}
+\date{December 28, 2026}
+\thanks{Excerpt from \emph{The second-order cost of exact sampling with input preview},
+working paper P38, version 2.0, Lemma~3.2. The introduction and equation numbering are local.
+Licensed under CC BY 4.0.}
+\begin{document}
+\maketitle
+\setcounter{section}{3}
+\setcounter{lemma}{1}
+Write \(\phi\) and \(\Phi\) for the standard normal density and
+distribution function, and let \(Q_X(u)=\inf\{x:\Pr(X\le x)\ge u\}\), \(0<u<1\).
+The estimate below is used in the finite-horizon sliding-window
+argument. The first part of the proof supplies the distribution
+function estimate used when the suffix variance is bounded below.
+
+\begin{lemma}\label{lem:quantile}
+Let \(X\) be a sum of independent centered variables of absolute
+value at most one and let \(s^2=\E X^2\). An absolute constant \(K\)
+satisfies
+\[
+ |Q_X(\Phi(z))-sz|\le K(1+z^2)\qquad(z\in\mathbb R).
+\]
+\end{lemma}
+\begin{proof}
+We include the normal approximation argument to make the uniformity
+in small variances and the treatment of atoms explicit.
+
+\smallskip
+\noindent\emph{A distribution function estimate.}
+Let \(Y=\sum_j Y_j\) have variance one, with independent summands
+satisfying \(\E Y_j=0\) and \(|Y_j|\le d\) for every \(j\).
+Choose an index independently with probabilities \(\E Y_j^2\),
+which sum to one. Given index \(j\), replace \(Y_j\) by
+\(VY_j^\square\), using independent fresh draws of \(V\) uniform on
+\([0,1]\) and \(Y_j^\square\) from the law of \(Y_j\) weighted by
+\(y^2/\E Y_j^2\). Omit zero variances. Since \(Y_j^\square\ne0\)
+almost surely, uniform scaling makes the new sum \(Y^*\) absolutely
+continuous. Also \(|Y^*-Y|\le2d\). Subtracting
+\(f(Y-Y_j)\) inside each \(\E Y_j f(Y)\) and integrating the
+derivative gives
+\(\E Yf(Y)=\E f'(Y^*)\) for Lipschitz \(f\).
+Taking \(f'\) equal to an interval indicator and centering the
+range gives \(\Pr(Y^*\in J)\le |J|/2\) for any bounded interval \(J\).
+For fixed \(x\) put
+\[
+ f(y)=e^{y^2/2}\int_{-\infty}^y
+       (\ind_{\{u\le x\}}-\Phi(x))e^{-u^2/2}\dd u .
+\]
+Using either tail of the integral yields \(0\le f\le\sqrt{\pi/2}\),
+\(|yf(y)|\le1\). Define \(f'=yf+\ind_{\{y\le x\}}-\Phi(x)\)
+also at the corner, so \(|f'|\le2\). The distribution function
+error is \(\E[f'(Y)-f'(Y^*)]\). The product term costs at most
+\(2d(\sqrt{\pi/2}+2\E|Y|)\), and the indicator term at most
+\(\Pr(|Y^*-x|\le2d)\le2d\). Thus the absolute error is at most \(10d\).
+
+\smallskip
+\noindent\emph{Tails under a change of measure.}
+For large \(s\) and \(0\le x\le cs\) with \(c>0\) sufficiently small,
+we claim
+\begin{equation}\label{eq:tilt}
+ \left|\ln\frac{\Pr(X\ge sx)}{\Phi(-x)}\right|
+       \le K_0(1+x^3)/s .
+\end{equation}
+The estimate also holds for strict tails and for \(-X\).
+Write \(H(t)=\ln\E e^{tX}\). Under the density \(e^{tX-H(t)}\)
+the summands remain independent and their centered versions are
+bounded by two. Thus \(|H'''|\le2H''\) by the third centered moment
+formula, and \(H''(t)=s^2 e^{O(t)}\) near zero for \(t\ge0\).
+Integration gives a solution of \(H'(t)=sx\) with
+\[
+ t=x/s+O(x^2/s^2),\quad s_t=\sqrt{H''(t)}=s(1+O(x/s)),\quad
+ tsx-H(t)=x^2/2+O(x^3/s).
+\]
+Under this law the distribution function of \((X-sx)/s_t\) is
+within \(20/s_t\) of \(\Phi\). For \(v=ts_t=x+O(x^2/s)\), integrating
+\(e^{-vy}\ind_{\{y\ge0\}}\), of variation at most two even if zero
+is excluded, gives
+\[
+ \Pr(X\ge sx)=e^{H(t)-tsx}\big[R(v)+O(1/s)\big],\qquad
+ R(v)=\int_0^\infty e^{-vy}\phi(y)\dd y .
+\]
+Integrate up to \(1/(1+v)\) for \(R(v)\ge c_1/(1+v)\).
+Also \(|R'(v)|\le C/(1+v)^2\), so \((\ln R)'\) is bounded.
+The relative error is \(O((1+x)/s)\), at most one half upon
+decreasing \(c\) and increasing the minimum \(s\). Since
+\(\Phi(-x)=e^{-x^2/2}R(x)\), this proves \eqref{eq:tilt}.
+
+\smallskip
+\noindent\emph{Inversion.}
+Take \(A\) sufficiently large, then \(s_0\) large and \(c'>0\)
+small. For \(s\ge s_0,\ |z|\le c's\), write
+\(d_z=A(1+z^2)/s\), so \(d_z\le(1+|z|)/4\) and
+\(|z|+d_z\le cs\). At \(|z|\le1\) the distribution function
+estimate with \(d=1/s\) and \(\min_{[-2,2]}\phi>0\) bracket
+\(\Phi(z)\) strictly at \(s(z\pm d_z)\). For \(z>1\),
+\(\phi(u)/\Phi(-u)\ge u\) for \(u>0\), so either displacement
+changes the normal log tail by at least \(zd_z/2\), more than
+\(K_0(1+(z+d_z)^3)/s\). Consequently
+\[
+ \Pr(X\ge s(z+d_z))<\Phi(-z)<\Pr(X>s(z-d_z)).
+\]
+For \(z<-1\), applying the same strict and inclusive tail bounds
+to \(-X\) gives
+\[
+ \Pr(X\le s(z-d_z))<\Phi(z)<\Pr(X<s(z+d_z)).
+\]
+Thus the brackets need no symmetry convention for quantiles at atoms.
+
+In the remaining region \(s^2\le C_1(1+z^2)\). Boundedness and
+centering give \(\E e^{\pm X}\le e^{C_2s^2}\) by multiplication.
+For a large absolute \(B\), Markov's inequality then gives
+\(\Pr(|X|\ge B(1+z^2))<\Phi(-|z|)\), using
+\(\Phi(-|z|)\ge\phi(|z|+1)\). Both the quantile and \(sz\) are
+\(O(1+z^2)\) here, including \(s=0\).
+\end{proof}
+\end{document}

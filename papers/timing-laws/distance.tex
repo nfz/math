@@ -1,0 +1,1282 @@
+% Timing-Laws v1.0, Section 6 reading copy.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.94in,centering,headsep=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+ \usepackage[T1]{fontenc}
+ \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={A matching formula for delayed Gaussian decisions},
+ pdfsubject={Timing-Laws v1.0, Section 6 reading copy},
+ pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title[A matching formula for delayed decisions]{A matching formula for delayed Gaussian decisions}
+\author{Kevin Cui}
+\date{December 28, 2026}
+\thanks{Timing-Laws v1.0, \S 6 reading copy. This selection covers the
+matching formula and sliding delays, with the Gaussian setup recalled
+from \S\S 1--2. Sections and theorems are renumbered here.}
+\makeatletter
+\renewcommand{\@settitle}{\begingroup\centering\large\bfseries\@title\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-13pt}
+\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\iid}{\mathrm{iid}}
+\newcommand{\lhs}{\mathrm L}
+\newcommand{\rhs}{\mathrm R}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{mesh}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{8}{10}{8}{6}
+% Use scalable cmex10 outlines.
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\begin{document}
+
+\begin{abstract}
+At each time a decision maker chooses covariance matrices for
+specified future Gaussian increments. Compare two schedules by
+the worst quadratic Wasserstein distance from a terminal law of
+the first experiment to the attainable laws of the second.
+We take a supremum over all finite dimensions and covariance
+menus of trace at most one. We prove an exact formula by matching
+the decision and output times, preserving observations and
+maximizing the sum of geometric means of matched masses.
+Orthogonal projections onto disjoint coordinate blocks suffice.
+For a sliding delay, the distance from immediate feedback equals
+\(\sqrt2\) for every positive delay. Yet this distance tends to zero
+when either the dimension or the menu size stays bounded.
+We evaluate the formula for two sliding schedules. With dimension
+and menu budgets \(d,r\), \(r\ge2\), and \(k=\min(d,r)\), the worst
+distance from immediate feedback to delay \(\delta\) is of order
+\(\min\{1,\sqrt{k\delta}\}\). It tends to \(\sqrt2\) exactly
+when \(k\delta\) tends to infinity.
+\end{abstract}
+\maketitle
+\markboth{Kevin Cui}{A matching formula for delayed decisions}
+
+\section{Experiments and the question of uniformity}\label{sec:setup}
+
+How much can a small delay change a terminal distribution?
+For fixed actions and a fixed dimension, reducing a sliding delay
+to zero recovers the immediate-feedback experiment. The answer
+changes when one asks for a bound uniform over all finite menus
+and dimensions. Each output can carry information needed by later
+choices. Our lower bound records that information in the selected
+coordinate blocks. It has to work even against a coupling that
+can see both completed experiments. Section~\ref{sec:resources}
+uses shorter records to prove matching bounds on the number of
+coordinates and actions needed to detect a delay.
+
+Write \(\T=\{(s,t):0\le s\le t\le1\}\).
+A \emph{timing law} \(\mu\) is a probability on this triangle with
+uniform second marginal. Its coordinates represent decision time
+and output time. Thus the output rate is one, while decisions can
+arrive simultaneously and in a different order from the outputs.
+Choose a nonempty finite list of positive semidefinite \(d\)-by-\(d\)
+matrices of trace at most one and let \(\K\) be its convex hull.
+All randomizations and policies below are measurable. Private
+randomness is independent of the innovations and may be drawn
+at the start. Write \(W_2(P,Q)\) for the infimum of
+\((\E|X-Y|^2)^{1/2}\) over couplings of \(P,Q\).
+Hausdorff distance in this metric is denoted by \(d_H\).
+
+\subsection{Gaussian experiments on grids}
+Let \(P\) partition \([0,1]\) at
+\(0=t_0<t_1<\cdots<t_m=1\), with cells \(I_i=(t_{i-1},t_i]\)
+including zero in \(I_1\). Write
+\[
+ p_{ij}=\mu(I_i\times I_j),\qquad
+ \ell_j=|I_j|=\sum_{i\le j}p_{ij}.
+\]
+At the start of cell \(i\), choose matrices \(Q_{ij}\in\K\) for
+every \(j\ge i\), using independent randomization and the previous
+standard Gaussian vectors \(G_1,\ldots,G_{i-1}\) in \(\R^d\).
+Reveal a fresh independent \(G_i\) after those decisions. Define
+\begin{equation}\label{eq:grid}
+ V_j=\sum_{i\le j}p_{ij}Q_{ij},\qquad
+ Z_P=\sum_{j=1}^m V_j^{1/2}G_j,\qquad
+ \G(\mu,\K)=\overline{\bigcup_P\G_P(\mu,\K)}^{W_2},
+\end{equation}
+where \(\G_P\) denotes the laws of \(Z_P\) and the square root is
+positive semidefinite. In particular the covariance is averaged
+\emph{before} its square root is taken. Each Gaussian experiment has
+finitely many stages. None requires solving a stochastic differential
+equation.
+
+\subsection{Preliminary facts}
+A refinement can reproduce every coarser Gaussian terminal law.
+Carry the same decision matrix on all subrectangles of an old cell
+pair, choosing it at the old cell's start. The subincrements in one
+old output cell are conditionally independent Gaussians with total
+covariance \(V\) as in the old experiment. If their sum is \(S\),
+recover an old standard innovation by applying the inverse of
+\(V^{1/2}\) on its range to \(S\) and adding independent standard
+Gaussian noise on its kernel. This works also for \(V=0\).
+Thus the sets in \eqref{eq:grid} increase under refinement.
+
+For fixed \(P\), perturbing the cell masses by a quantity tending
+to zero changes the attainable sets by \(o(1)\) in \(d_H\).
+Use the same functions of the same private seed and Gaussian vectors.
+The matrix square root is uniformly continuous on the compact set
+of positive semidefinite matrices with trace at most one.
+The squared errors of distinct increments add by conditional
+centering. This proof works also for arrays whose column masses
+differ slightly from \(\ell_j\). In particular any nested family of
+partitions with mesh tending to zero suffices in \eqref{eq:grid}.
+Approximate each old internal endpoint from above by points of the
+nested family, then refine. With our right-closed cells this preserves
+atoms of the first marginal in the limit.
+
+For terminal calculations we may also assign mass at a decision
+knot \(s=t_i\) to the cell on its right, thus allowing observations
+through \(t_i\). Move the internal partition knots slightly to the
+left and take a limit. The rectangle masses converge to those with
+this new convention since the output marginal has no atoms.
+Continuity in the masses puts these terminal laws in \(\G\).
+Conversely an earlier decision can be stored. In particular with
+only finitely many decision dates we may use the observations
+through each date. Between dates all output variances are already
+fixed. Conditional Gaussian aggregation as in the refinement
+argument reduces each interval to its total variance and one
+innovation, with any extra signals supplied by private randomness.
+
+The closed attainable set is compact for each fixed list.
+Indeed each coordinate has exponential moment at parameter \(v\)
+bounded by \(\exp(v^2/2)\), by successive conditioning and
+\(\tr V_j\le\ell_j\). The resulting uniform fourth moments
+give total boundedness in \(W_2\) by truncating and rounding
+inside a ball. Completeness follows by gluing couplings of a
+Cauchy subsequence with summable successive root mean square
+errors and taking the \(L^2\) limit.
+
+We also use the squared maximum estimate for a finite
+square-integrable martingale, with \(M\) its maximum Euclidean
+norm and \(Z\) its terminal value. Stopping at the first crossing
+gives \(u\Pr(M\ge u)\le\E[|Z|\1_{\{M\ge u\}}]\) for \(u>0\).
+Integrating in \(u\) and applying Cauchy--Schwarz yields
+\(\E M^2\le4\E|Z|^2\).
+
+\section{The exact worst terminal distance}\label{sec:terminalorder}
+
+\subsection{A matching that preserves observations}
+Use lower case \((s,t)\) for a position in the first schedule
+\(\mu\) and upper case \((S,T)\) for its partner in \(\lambda\).
+For a probability coupling \(\gamma\), take two independent copies
+\(a,b\) of a matched pair. Put
+\begin{equation}\label{eq:conflict}
+ \delta(\mu,\lambda)=\min_\gamma
+       \Pr_\gamma(t_a\le s_b,\ T_a>S_b).
+\end{equation}
+This counts the fraction of lost observations. The minimum is
+attained since the coupling set is weakly compact and both
+comparison boundaries are null under the product of two copies.
+Each output time is uniform independently of the other decision.
+A zero discrepancy means that almost every observation available
+to an old decision is available to its image. Output order may
+change.
+
+This discrepancy has a direct expression in terms of the network
+Gromov--Wasserstein distance of Chowdhury and M\'emoli
+\cite[Section~2.4]{cm}. Equip the supports with their probability
+measures and visibility kernels. For the two indicators
+\(A=\1_{\{t_a\le s_b\}}\) and \(B=\1_{\{T_a\le S_b\}}\),
+their distance \(d_{\mathcal N,1}\) is
+\(\tfrac12\min_\gamma\E_\gamma|A-B|\). Since
+\(2A(1-B)=|A-B|+A-B\), the marginal edge densities give
+\[
+ \delta(\mu,\lambda)=d_{\mathcal N,1}(\mu,\lambda)
+             +\tfrac12\Big(\int s\dd\mu-\int S\dd\lambda\Big).
+\]
+For immediate feedback versus a sliding delay \(\alpha\), matching
+equal output times attains the difference of edge densities
+\(\alpha-\alpha^2/2\), a lower bound for the discrepancy under any
+coupling. This tends to zero even though the unrestricted terminal
+distance below stays maximal for every positive delay.
+
+For the quantitative problem allow unequal masses on the two
+sides of a match. Form a finite nonnegative measure \(R\) on
+\(\T\times\T\times[0,1]\), with last coordinate \(w\).
+Require the old marginal of \(wR\) to be dominated by \(\mu\)
+and the new marginal of \((1-w)R\) by \(\lambda\). Impose
+\begin{equation}\label{eq:compatible}
+ \iint (s_b-t_a)_+(T_a-S_b)_+\,\dd R(a)\dd R(b)=0 .
+\end{equation}
+Define the score
+\begin{equation}\label{eq:affinity}
+ \mathcal H(\mu,\lambda)=
+    \max_R\int\sqrt{w(1-w)}\dd R .
+\end{equation}
+For a matched portion carrying masses \(p,q\) this rule gives
+\(\sqrt{pq}\) by assigning measure \(p+q\) and weight \(p/(p+q)\).
+Such geometric means arise by using common normal innovations
+at the two variance scales.
+The mass measures \(wR,(1-w)R\) are related to the semi-couplings in
+\cite[Definitions~3.2--3.3]{chizat} and their network counterpart
+in \cite[Definition~3.1]{aohn}. Here we allow unused mass and
+impose a hard, directed visibility constraint on pairs of matches.
+The score in \eqref{eq:affinity} will yield an exact
+distance for ordinary terminal couplings, which have no information
+constraint of their own.
+
+The maximum exists. The measures have mass at most two, the
+constraints are weakly closed and the integrands continuous.
+One can discard all points of weight zero or one without lowering
+the score. Thereafter both output marginals of \(R\) are absolutely
+continuous with respect to Lebesgue measure, so
+\eqref{eq:compatible} precludes lost observations up to null sets.
+The score lies in \([0,1]\). It is one exactly when
+\(\delta(\mu,\lambda)=0\), since equality requires mass two and
+\(w=1/2\) almost everywhere. Conversely twice a coupling losing
+no observations at weight \(1/2\) attains one.
+
+For a covariance hull \(\K\) write
+\[
+ d_\K(\mu,\lambda)=
+ \sup_{P\in\G(\mu,\K)}\inf_{Q\in\G(\lambda,\K)} W_2(P,Q).
+\]
+Let \(d_{\rm all}\) be its supremum over all finite dimensions and
+all finite covariance lists with traces at most one.
+Let \(d_{\rm block}\) use only lists whose matrices are the
+orthogonal projections onto pairwise disjoint coordinate blocks
+of a common positive size \(D\), each divided by \(D\).
+These special lists are realized by independent fair signs
+divided by \(\sqrt D\) on the active block, zero elsewhere.
+
+\begin{theorem}[Terminal distance and order]\label{thm:terminalorder}
+For every pair of timing laws,
+\begin{equation}\label{eq:exactdistance}
+ d_{\rm block}(\mu,\lambda)=d_{\rm all}(\mu,\lambda)
+                    =\sqrt{2-2\mathcal H(\mu,\lambda)} .
+\end{equation}
+In particular the following are equivalent.
+\begin{enumerate}
+\item \(\delta(\mu,\lambda)=0\).
+\item For every dimension and fixed finite covariance list,
+\(\G(\mu,\K)\subseteq\G(\lambda,\K)\).
+\item The inclusion holds for the indicated lists of disjoint
+blocks, in arbitrary finite dimension.
+\end{enumerate}
+The supremum is over finite lists \emph{after} forming each
+closed family of Gaussian experiments.
+\end{theorem}
+
+\subsection{Reduction to a finite set of groups}
+Fix a partition \(P\) for the old experiment. Call each positive
+rectangle \(I_i\times I_j\) a group \(g\) of mass \(p_g\), with
+row \(i(g)=i\) and column \(j(g)=j\). Write \(g\prec h\) when
+\(j(g)<i(h)\), so the signal from group \(g\) is completely
+available when \(h\) is decided. Let \(m_0\) be the number of
+groups. Define
+\begin{equation}\label{eq:groupmatch}
+ H_P=\max\sum_g\sqrt{p_gq_g},\qquad
+ q_g=\lambda_g(\T),\qquad \sum_g\lambda_g\le\lambda ,
+\end{equation}
+where the \(\lambda_g\)'s are nonnegative submeasures. For every
+\(g\prec h\) require \(T_a\le S_b\) almost everywhere under
+\(\lambda_g(\dd a)\lambda_h(\dd b)\). The condition is closed
+by integration of \((T_a-S_b)_+\), so the maximum exists.
+
+\begin{lemma}\label{lem:groupmatch}
+\(H_P\ge\mathcal H(\mu,\lambda)\), and
+\(H_P\to\mathcal H(\mu,\lambda)\) as the mesh tends to zero.
+\end{lemma}
+\begin{proof}
+On each group of a maximizing \(R\) without endpoint weights,
+project \((1-w)R\) onto the new triangle. The resulting
+\(\lambda_g\)'s satisfy the order constraint. Cauchy--Schwarz
+bounds the score on the group by \(\sqrt{p_gq_g}\).
+Conversely for each \(q_g>0\) use the product of the conditional
+old measure on the group and \(\lambda_g/q_g\), multiplied by
+\(p_g+q_g\), with \(w=p_g/(p_g+q_g)\). Sum over these groups.
+This realizes \(H_P\) and satisfies the marginal bounds.
+The left side of \eqref{eq:compatible} is at most \(4\diam(P)\),
+since a first difference exceeding the mesh forces \(g\prec h\).
+Take a weak subsequential limit along the limsup, using the
+continuity of the integrand and score. It is feasible for
+\eqref{eq:affinity}, proving the claim.
+\end{proof}
+
+\subsection{Using a weighted matching}
+\begin{proof}[Upper bound in Theorem~\ref{thm:terminalorder}]
+Fix an old policy on \(P\) with matrices \(Q_g\), and an optimizer
+in \eqref{eq:groupmatch}. For \(h=1,\ldots,m\), let \(u_h\)
+be the essential supremum of \(T\) over the matched groups
+with \(j(g)\le h\), zero for an empty collection, and put \(u_0=0\).
+Then \(S\ge u_{i(g)-1}\) almost surely under \(\lambda_g\).
+Otherwise positive mass would precede an observation required
+by the group.
+
+Take the distinct \(u_h\)'s and \(0,1\) as new grid knots,
+allowing decisions at a knot to use observations through that knot
+as justified in Section~\ref{sec:setup}. Split each rectangle
+by the masses of the submeasures in it. Each part in group \(g\)
+uses \(Q_g\), available by \(u_{i(g)-1}\). Unmatched mass uses
+a fixed \(Q_0\in\K\). Multiple parts in one rectangle use their
+weighted average. After observing a new Gaussian increment, split
+it into contributions conditionally independent given the preceding
+history. For matrices \(A_k\) summing to \(A\), start with
+independent \(Z_k\sim\Normal(0,A_k)\) and for an observed
+\(X\sim\Normal(0,A)\) independent of these normals use
+\[
+ Z_k+A_k A^\dagger\Big(X-\sum_l Z_l\Big),
+\]
+where \(A^\dagger\) is the inverse on the range and zero on the
+kernel. Condition here on the history before the column draw,
+including its chosen matrices and earlier auxiliary draws, excluding
+\(X\) and the current \(Z_k\)'s. Since \(\ker A\subseteq\ker A_k\),
+\(A_k A^\dagger A=A_k\). The displayed terms sum to \(X\) almost
+surely and their conditional covariance in slots \(k,l\) equals
+\[
+ \1_{\{k=l\}} A_k -2A_k A^\dagger A_l
+          + 2 A_k A^\dagger A A^\dagger A_l
+       =\1_{\{k=l\}} A_k .
+\]
+This proves conditional independence by joint normality, without
+any commutativity assumption. Further conditioning on \(X\)
+would generally destroy this independence.
+
+For \(q_g>0\), use the sum of these contributions to group \(g\),
+multiplied by \(\sqrt{p_g/q_g}\), as its old signal. For \(q_g=0\)
+simulate the entire old signal with fresh private noise.
+By \(u_h\) all old columns through \(h\) are available.
+Reconstruct their old innovations by the inverse square root
+on the range and fresh noise on the kernel. Repeated knots are
+handled by computing completed columns in increasing order.
+To verify the joint law, the contributions within a new column
+can themselves be standardized with independent kernel noise.
+This gives independent standard vectors within that column,
+independent of all earlier vectors. In old column order each
+old signal uses just its own such vectors and matrices chosen
+from earlier old innovations. Thus the reconstructed old policy
+has the requisite law. Its noises are independent of the
+standardized unmatched new contributions.
+
+The differences of matched signals have zero cross expectations
+by conditional centering in the old order. The new unmatched
+part has fixed covariance rate and is independent. The terminal
+mean square distance is at most
+\[
+ \sum_g(\sqrt{p_g}-\sqrt{q_g})^2\E\tr Q_g
+        +(1-\sum_g q_g)\tr Q_0
+ \le 2-2H_P\le2-2\mathcal H(\mu,\lambda).
+\]
+Take closures to prove the upper bound.
+\end{proof}
+
+\subsection{An experiment that detects every missing observation}
+\begin{proof}[Lower bound in Theorem~\ref{thm:terminalorder}]
+Keep the old grid fixed. We construct a finite list of the
+disjoint blocks in the theorem and a policy under \(\mu\).
+The key point is to bound the inner product in \emph{any}
+coupling of terminal sums. Such a coupling may use both future
+histories.
+
+\smallskip
+\noindent\emph{Encoding earlier signals.}
+Fix a positive integer \(D\) and a \(D^{-1/2}\)-net of the closed
+unit ball in \(\R^D\), with points in the ball. Each group \(h\)
+has a finite set of tags. A tag \(c\) in \(h\) records for every
+\(g\prec h\) a tag \(a(c,g)\) of \(g\) and a vector \(z_{c,g}\)
+in this net. Include all records. Use a single empty record when
+there are no predecessors. This definition is recursive in
+increasing column order and finite for fixed \(P,D\).
+Give every tag its own disjoint block of \(D\) coordinates and
+its own action of covariance \(I_D/D\) on that block.
+
+On the old grid put the whole mass of group \(g\) on a single
+tag \(c_g\). Denote the resulting signal in that block by \(Z_g\).
+When \(h\) is decided, the \(c_g,Z_g\) for \(g\prec h\) are
+already known. Record their actual tags and predict each \(Z_g\)
+by projecting to the closed unit ball and rounding to the net.
+The old terminal vector \(X\) vanishes outside the selected blocks.
+Given the old history before its output column, \(Z_g\) is centered
+normal with covariance \(p_g I_D/D\). In particular
+\begin{equation}\label{eq:signal}
+ \E |Z_g|^2=p_g,\qquad
+ \E (|Z_g|^2-p_g)^2=2p_g^2/D,\qquad
+ \E|Z_g-z_{c_h,g}|^2\le C/D\quad(g\prec h).
+\end{equation}
+For the last estimate use \(p_g\le1\), so that
+\((|Z_g|-1)_+\le\big||Z_g|^2-p_g\big|\).
+
+\smallskip
+\noindent\emph{Two uniform estimates for the new experiment.}
+Take an arbitrary new finite grid and strategy using this list
+under \(\lambda\). For tag \(c\) let \(Y_{j,c}\) be its block of
+partial sums through new column \(j\), \(w_{j,c}\) its assigned
+mass in that column and \(V_{j,c}=\sum_{l\le j}w_{l,c}\).
+Mixture weights are read directly from the diagonal entries of
+the selected matrices. Conditional on the preceding history the
+increment in this block has covariance \(w_{j,c}I_D/D\).
+Thus
+\begin{equation}\label{eq:marker}
+ \E\sum_c\max_j\big||Y_{j,c}|^2-V_{j,c}\big|^2\le24/D .
+\end{equation}
+Indeed each difference is a martingale with conditional increment
+variance \((4w_{j,c}|Y_{j-1,c}|^2+2w_{j,c}^2)/D\).
+Use \(w_{j,c}\le\ell_j\), \(\sum_c w_{j,c}=\ell_j\), and
+\(\E\sum_c|Y_{j-1,c}|^2\le1\), then the squared maximum estimate
+in Section~\ref{sec:setup}. This bound is independent of the
+number of tags.
+
+Fix \(0<\rho<1\). For each tag \(c\), let \(\tau_c\) be the start
+of the first new decision row at which the cumulative mass
+assigned to this tag, including the current row, reaches \(\rho\).
+Put \(\tau_c=\infty\) if it never does. These are stopping times
+at grid knots, since the row of decisions is known before that
+column's innovation. At most \(1/\rho\) tags reach the threshold.
+Write \(Y_c(u)\) for a block through a knot, \(Y_c=Y_c(1)\).
+Then
+\begin{equation}\label{eq:prediction}
+ \E\sum_{c:\tau_c<\infty}
+  \sum_{g\prec h(c)}
+ \big|\ip{z_{c,g}}{Y_{a(c,g)}-Y_{a(c,g)}(\tau_c)}\big|^2
+       \le \frac{m_0}{D\rho},
+\end{equation}
+where \(h(c)\) is the group of tag \(c\). For each fixed tag,
+conditionally at its stopping time, the expected squared projection
+of the remaining signal in any prescribed block is at most \(1/D\).
+This is conditional orthogonality and the unit total mass bound.
+Sum over all tags, charging this bound only on the event of
+reaching the threshold. The estimates hold under arbitrary
+adaptation. In particular no bound on the size of the net is
+needed.
+
+\smallskip
+\noindent\emph{Extracting a feasible matching.}
+Couple the old and new terminal vectors arbitrarily, including
+their histories by conditioning on terminal values. For each
+\(g\) put
+\[
+ v_g=\min\big(\{1\}\cup
+                  \{\tau_{c_h}:g\prec h,\ \tau_{c_h}<\infty\}\big).
+\]
+For every realization, keep just the new mass assigned to the old
+selected tag \(c_g\) in rows starting at or after \(\tau_{c_g}\)
+and output columns ending by \(v_g\). If its threshold was never
+reached, keep nothing. To obtain the corresponding submeasure
+\(\lambda_g\), multiply the restriction of \(\lambda\) to each
+retained rectangle by the chosen mixture weight of \(c_g\).
+These submeasures satisfy \eqref{eq:groupmatch}. Indeed a kept
+output of group \(g\prec h\) has \(T\le v_g\le\tau_{c_h}\),
+while a kept decision of group \(h\) has \(S\ge\tau_{c_h}\).
+Let \(q_g\) be the kept mass. The total mass of tag \(c_g\)
+in output columns through \(v_g\) is at most \(q_g+\rho\),
+because the excluded decision rows together assign less than
+\(\rho\) before the threshold.
+
+For the contribution through \(v_g\), Cauchy--Schwarz in
+\(\R^D\), followed by \eqref{eq:signal} and \eqref{eq:marker},
+gives
+\[
+ \E\ip{Z_g}{Y_{c_g}(v_g)}
+      \le \E\sqrt{p_g(q_g+\rho)}+o_D(1).
+\]
+To spell out the uniformity, the \(L^2\) error in replacing
+\(|Z_g|\) by \(\sqrt{p_g}\) is \(O(D^{-1/4})\), using
+\((\sqrt x-\sqrt y)^2\le|x-y|\). The \(L^2\) norm of
+\((|Y_{c_g}(v_g)|-\sqrt{q_g+\rho})_+\) is \(O(D^{-1/4})\) by
+the maximum in \eqref{eq:marker}. Both bounds hold under the
+coupling even for indices selected with hindsight.
+
+The remaining inner product contributes \(o_D(1)\) in expectation
+for fixed \(P,\rho\). If \(v_g<1\), choose an attaining \(h\)
+in its definition. The selected tag \(c_h\) records the actual
+index \(a(c_h,g)=c_g\). Replace \(Z_g\) by its recorded prediction.
+The error tends to zero by \eqref{eq:signal} and Cauchy--Schwarz,
+using the bound \(D^{-1/2}+(|Z_g|-1)_+\) for every recorded error
+and \(\E\max_j|Y_j|^2\le4\) for the whole new vector.
+The remaining projection is bounded in absolute expectation by
+\(\sqrt{m_0/(D\rho)}\) by \eqref{eq:prediction}, which already
+sums over all possible attaining tags. We never condition on the
+selected tag in the enlarged coupling to claim independence.
+
+Summing and using \(\sum_g\sqrt{p_g}\le\sqrt{m_0}\) yields
+\[
+ \E\ip{X}{Y}\le H_P+\sqrt{m_0\rho}+o_D(1).
+\]
+Both second moments are exactly one because every covariance
+has trace one. The bound holds uniformly over new finite strategies
+and all couplings. The resulting lower bound on \(W_2^2\) extends
+to the new closed set. First take \(D\to\infty\) in the supremum
+over block lists, then \(\rho\downarrow0\), and finally refine
+\(P\). Lemma~\ref{lem:groupmatch} proves
+\(d_{\rm block}^2\ge2-2\mathcal H\).
+This proves \eqref{eq:exactdistance}. The equivalences follow
+by compactness of the attainable sets, rescaling any fixed
+covariance list to trace at most one, and the characterization
+of score one after \eqref{eq:affinity}.
+\end{proof}
+
+\section{What happens under a small delay?}
+
+\begin{corollary}[A selective loss of uniformity]\label{cor:jump}
+Let \(\mu_\alpha\) be the law of \(((t-\alpha)_+,t)\) for
+uniform \(t\), \(0\le\alpha\le1\). For every \(\alpha>0\),
+\[
+ d_{\rm all}(\mu_0,\mu_\alpha)=\sqrt2,\qquad
+ d_{\rm all}(\mu_\alpha,\mu_0)=0.
+\]
+Nevertheless for every fixed list the two terminal sets converge
+to each other in Hausdorff \(W_2\) distance as \(\alpha\downarrow0\).
+\end{corollary}
+\begin{proof}
+If the forward score were positive, discard endpoint weights and
+normalize the remaining \(R\) to a probability. Draw an arbitrary
+finite number of independent matched positions and sort them by
+their old times, distinct almost surely. Every earlier output
+was visible to every later decision. Thus consecutive new output
+times obey \(0<T_i\le(T_{i+1}-\alpha)_+\), almost surely.
+A list of more than \(1+1/\alpha\) positions is impossible.
+Hence the score is zero. For the reverse direction couple at
+the same output time. For the other directed distance at a fixed
+list, take a finite \(W_2\) net of immediate-feedback laws, using
+compactness and approximating by finite grid policies. For each
+such fixed grid the rectangle masses converge as the delay tends
+to zero, since the limiting decision marginal has no atoms.
+Use the continuity in the masses from Section~\ref{sec:setup},
+then take finer nets. This proves fixed-list convergence.
+\end{proof}
+
+\subsection{How many actions can remain fixed?}\label{sec:queues}
+
+\begin{theorem}[A bound using a common covariance]\label{thm:queues}
+Let \(0\le\alpha\le\beta\le1\), \(\delta=\beta-\alpha\),
+and let \(\K\) be generated by \(r\) matrices in dimension \(d\)
+with trace at most one. If \(R\in\K,\ \kappa\ge1\) satisfy
+\(Q\preceq_{\rm psd}\kappa R\) for every \(Q\in\K\), then
+\begin{equation}\label{eq:queue}
+ d_H\big(\G(\mu_\alpha,\K),\G(\mu_\beta,\K)\big)
+               \le\sqrt{2\kappa\delta}.
+\end{equation}
+Such an \(R\) exists with \(\kappa=\min(r,d)\).
+Thus a separation bounded away from zero as the delay difference
+vanishes requires both the dimension and the number of actions
+to grow.
+\end{theorem}
+\begin{proof}
+The average of the generators works with \(\kappa=r\).
+For the dimension bound restrict to the span of their ranges.
+If its dimension \(l\) is zero the result is immediate.
+The average is positive definite there. Choose \(R\) maximizing
+the determinant on this span over the compact hull.
+The right derivative of \(\log\det((1-u)R+uQ)\) at zero is
+\(\tr(R^{-1/2}QR^{-1/2})-l\le0\), by diagonalization.
+The largest eigenvalue of this positive semidefinite matrix is
+therefore at most \(l\le d\), giving the claimed domination.
+
+Only the direction from the smaller to the larger delay matters,
+since inclusion holds in reverse by matching equal output times.
+Take rational delays first and use uniform grids of size \(n\)
+divisible by both denominators. Such grids suffice along nested
+refinements by Section~\ref{sec:setup}. Write
+\(A=n\alpha,\ B=n\beta,\ D=B-A,\ C=\lceil\kappa D\rceil\).
+Use unnormalized sums, so a step has covariance in \(\K\).
+Each cell uses just one decision row on this aligned grid.
+If \(C\ge n\) use independent copies for squared normalized
+distance at most two. We may suppose \(0<D\le C<n\).
+
+Assign the first \(C\) new positions covariance \(R\).
+At position \(C+j\) copy the old choice \(Q_j\) for position \(j\),
+for \(1\le j\le n-C\). The old choice requires the first
+\((j-A-1)_+\) old observations. When \(k=j-A-1>0\), the new
+decision sees the first \(C+k-D\) new observations. It thus
+suffices to simulate old observation \(k\) immediately after
+new observation \(C+k-D\). Choices requiring no observations
+can be computed from the old private seed.
+
+Hold the sum of the new increments so far minus the simulated
+old increments in reserve. Before simulating step \(k\), the
+total covariance supplied by these new observations is
+\[
+ L_k=
+ \begin{cases}
+  (C+k-D)R,&k\le D,\\
+  CR+\sum_{i=1}^{k-D}Q_i,&k>D .
+ \end{cases}
+\]
+In both cases \(L_k\) dominates \(\sum_{i=1}^k Q_i\).
+For the first case use \(C+k-D\ge\kappa k\), and in the
+second bound the last \(D\) matrices by \(\kappa D R\).
+
+Conditionally on the simulated old history, the reserve before
+step \(k\) is centered normal of covariance
+\(L_k-\sum_{i<k}Q_i\). To maintain this assertion, split the
+reserve using the conditional Gaussian construction in the upper
+bound proof of Theorem~\ref{thm:terminalorder}. Take one component
+of covariance \(Q_k\) as the old observation and keep the
+independent remainder. Recover an old standard innovation on the
+range and supply independent kernel noise. The next fresh new
+increment adds its known covariance to the reserve. This proves
+the assertion by induction. It uses conditioning on the simulated
+history only. The actual policy uses its additional observations
+to perform the split, never to change an old rule.
+
+After simulating the first \(n-C\) old positions, add all remaining
+new observations to the reserve. Its final covariance given the
+old prefix is exactly \(CR\), since all copied matrices cancel.
+Continue the old policy for \(C\) steps with fresh independent
+innovations. The difference of terminal sums is the final reserve
+minus this continuation, conditionally independent centered terms
+of second moments at most \(C\). Thus the squared normalized cost
+on each grid, including \(C\ge n\), is at most \(2\min(1,C/n)\).
+Let \(n\to\infty\) to get \(2\min(1,\kappa\delta)\). For arbitrary delays use a smaller
+rational old delay and a larger rational new delay and take limits.
+Inclusion at the same output times justifies both comparisons.
+\end{proof}
+
+\begin{corollary}[Comparison with all decisions at zero]\label{cor:allzero}
+For any timing law and first marginal \(\nu\),
+\[
+ \mathcal H(\mu,\mu_1)
+   =\sqrt{\max_{0\le p\le1}\{\nu([0,p])-p\}},\qquad
+ d_{\rm all}(\mu_\alpha,\mu_1)=\sqrt{2-2\sqrt\alpha}.
+\]
+\end{corollary}
+\begin{proof}
+Under \(\mu_1\) no output is available to a decision. In a
+positive match after removing endpoint weights, the essential
+supremum of the old decision times cannot exceed the essential
+infimum of the old output times. Otherwise two independent draws
+would have positive probability of violating \eqref{eq:compatible}.
+Thus all matched old intervals \([s,t]\) contain a common \(p\).
+Their mass is at most \(\mu\{s\le p\le t\}=\nu([0,p])-p\),
+an upper semicontinuous function of \(p\). Cauchy--Schwarz gives
+the upper bound. Conversely couple the normalized restriction
+to a maximizing cut, of mass \(m>0\), to \(\mu_1\) independently,
+with constant weight \(m/(1+m)\) and total mass \(1+m\).
+This attains \(\sqrt m\). At \(m=0\) the bound is immediate.
+For a sliding law the maximum equals \(\alpha\).
+\end{proof}
+
+\subsection{Closed form for two sliding schedules}
+
+There is also a closed form for the directed distance between
+arbitrary sliding windows. The score is directed throughout.
+
+\begin{theorem}[Sliding comparison]\label{thm:matchslide}
+If \(\alpha\ge\beta\), then \(\mathcal H(\mu_\alpha,\mu_\beta)=1\).
+For \(0\le\alpha\le\beta\le1,\ \beta>0\), put
+\[
+ k=\lfloor1/\beta\rfloor,\qquad r=1-k\beta,\qquad
+ A=(k+1)\sqrt r,\qquad B=k\sqrt{\beta-r},
+\]
+\[
+ a=\min\left\{\frac{\alpha A^2}{A^2+B^2},\,1-k\alpha\right\},
+ \qquad b=\alpha-a .
+\]
+Then
+\begin{equation}\label{eq:matchslide}
+ \mathcal H(\mu_\alpha,\mu_\beta)=A\sqrt a+B\sqrt b .
+\end{equation}
+In particular if \(1/\beta\) is an integer then the score is
+\(\sqrt{\alpha/\beta}\). Uniformly for \(0\le\alpha\le\beta\), \(\beta>0\),
+\[
+ \sqrt{\alpha/\beta}\le\mathcal H(\mu_\alpha,\mu_\beta)
+ \le\sqrt{(\alpha/\beta)(1+\beta^2/4)} .
+\]
+Thus if both delays vanish with \(\alpha/\beta\to x\in[0,1]\),
+the worst directed distance tends to \(\sqrt{2-2\sqrt x}\).
+\end{theorem}
+\begin{proof}
+For \(\alpha\ge\beta\) use common output times. For the other
+direction the matching problem reduces to
+\begin{equation}\label{eq:window}
+ \sup_{f\ge0}\int_0^1\sqrt{f(T)}\dd T,\qquad
+ \int_0^1 f\le1,\qquad
+ \int_x^{x+\beta}f\le\alpha\quad(0\le x\le1-\beta).
+\end{equation}
+Indeed discard the endpoint weights of a matching \(R\) and
+project both \(wR\) and \((1-w)R\) to the new output time \(T\).
+The second projection has density at most one, and the first
+is absolutely continuous with respect to it. Call the first
+density with respect to Lebesgue measure \(f\).
+Conditional Cauchy--Schwarz at \(T\) bounds the score by the
+displayed integral. In any interval of new outputs of length
+\(\beta\), no output in that interval is available at another
+decision in the interval, up to null endpoints. The matching
+condition therefore forces the old output times of that mass
+to have essential range of diameter at most \(\alpha\).
+Their old mass is at most \(\alpha\) by the uniform output
+marginal. This proves all the constraints.
+
+Conversely put \(t(T)=\int_0^T f\), with the old and new
+decision dates specified by their sliding rules. On \(f>0\)
+assign mass \((1+f(T))\dd T\) at weight \(w=f(T)/(1+f(T))\).
+The old output measure is Lebesgue measure restricted to
+\([0,\int f]\), by change of variable in the nondecreasing
+absolutely continuous function \(t(T)\). The new marginal bound
+is automatic. If \(T_a>S_b\), either \(T_a\ge T_b\) or these
+two new times lie in an interval of length \(\beta\).
+Then \(t_b-t_a\le\alpha\), so \eqref{eq:compatible} holds.
+The score is the objective in \eqref{eq:window}.
+
+Partition \([0,1]\) into alternating pieces of lengths \(r\)
+and \(\beta-r\), starting and ending with length \(r\).
+Let \(a_i\), \(0\le i\le k\), and \(b_i\), \(0\le i<k\),
+be the masses of \(f\) on the two kinds of pieces.
+Use zero for a zero-length piece. Every adjacent pair gives
+\(a_i+b_i\le\alpha\) or \(b_i+a_{i+1}\le\alpha\).
+Multiply these two inequalities for each \(i\) by
+\((k-i)/(k(k+1))\) and \((i+1)/(k(k+1))\), respectively,
+then sum. The means \(a,b\) of their respective lists satisfy
+\[
+ a+b\le\alpha,\qquad (k+1)a+kb\le1 .
+\]
+By Cauchy--Schwarz on the union of each kind of piece the score
+is at most \(A\sqrt a+B\sqrt b\). This bound is attained
+for any feasible \(a,b\) by constant densities on each kind,
+of masses \(a,b\) per piece. Indeed the density is periodic
+with period \(\beta\) on the interval, so every full window
+has mass \(a+b\). For \(r=0\) take \(a=0\).
+
+For \(r>0\), maximizing subject only to the total mass constraint
+gives the unique pair \(a=r,\ b=\beta-r\). A maximizer under
+both constraints must have \(a+b=\alpha\), since otherwise a
+small move toward that pair improves the objective by concavity.
+On this line the unrestricted maximizer has
+\(a=\alpha A^2/(A^2+B^2)\), and the total mass bound imposes
+\(a\le1-k\alpha\). This proves \eqref{eq:matchslide}, including
+\(r=0\) by direct substitution. Finally use the constant
+density \(\alpha/\beta\) for the lower estimate and
+\(\beta(A^2+B^2)=1+r(\beta-r)\) for the upper one.
+\end{proof}
+
+\begin{example}
+At \(\beta=2/3\) the three pieces have length \(1/3\).
+For \(\alpha=1/2\) optimal masses are \(2/5,1/10,2/5\),
+giving score \(\sqrt{5/6}\). For \(\alpha=3/5\) the mass constraint
+is active and the optimal masses become \(2/5,1/5,2/5\).
+When \(\beta=1/2,\ \alpha=1/8\), the score is \(1/2\) and
+the directed distance is exactly one.
+\end{example}
+
+\section{The dimension and the number of actions}\label{sec:resources}
+
+How large must the experiment be to lose a fixed amount under
+a small delay? For budgets \(d,r\) let \(\Delta_{d,r}(\delta)\)
+be the supremum of \(d_\K(\mu_0,\mu_\delta)\) in dimension at most
+\(d\), with at most \(r\) generators, each of trace at most one.
+Write \(k=\min(d,r)\).
+
+\begin{theorem}[Size of a delay experiment]\label{thm:size}
+There is an absolute constant \(c>0\) such that for \(d\ge1,\ r\ge2\)
+and \(0<\delta\le1\),
+\begin{equation}\label{eq:budget}
+ c\min\{1,\sqrt{k\delta}\}\le \Delta_{d,r}(\delta)
+           \le\min\{\sqrt2,\sqrt{2k\delta}\}.
+\end{equation}
+Moreover, along arbitrary sequences of such parameters,
+\begin{equation}\label{eq:saturation}
+ \Delta_{d,r}(\delta)\longrightarrow\sqrt2
+        \quad\Longleftrightarrow\quad k\delta\longrightarrow\infty .
+\end{equation}
+For every \(\eps>0,\ 0<\delta\le1\) a \emph{single} list of
+disjoint blocks as in Theorem~\ref{thm:terminalorder}, of
+dimension and size at most \(C_\eps/\delta\), satisfies
+\begin{equation}\label{eq:onebudget}
+ d_\K^2(\mu_\alpha,\mu_\beta)
+      \ge d_{\rm all}^2(\mu_\alpha,\mu_\beta)-\eps
+       \qquad(0\le\alpha\le\beta\le1,\ \beta\ge\delta).
+\end{equation}
+\end{theorem}
+
+A single generator gives distance zero. The constant in the
+lower bound with at least two generators can be extremely small.
+The same list in \eqref{eq:onebudget} permits different policies
+for different pairs. The size statements concern worst distances
+between sets of terminal laws, with no computational bound on
+policies.
+
+\subsection{A quantitative obstruction to saturation}
+The upper bound in \eqref{eq:budget} follows from
+Theorem~\ref{thm:queues} and independent coupling. In fact
+\begin{equation}\label{eq:ceiling}
+ \Delta_{d,r}^2(\delta)\le 2-\frac{1}{\sqrt{\max(1,k\delta)}}.
+\end{equation}
+Use the common \(R\) in that theorem and put
+\(p=1/(4\max(1,k\delta))\).
+If \(\delta\ge1/2\), an experiment using \(R\) throughout
+can be coupled with an old terminal sum \(X\) by splitting
+a single Gaussian of covariance \(R\) successively to generate
+the old increments scaled by \(\sqrt p\). Indeed \(pk\le1\),
+so \(R\) covers the entire scaled covariance along every realization.
+The remainder is centered conditionally on the old history by
+the reserve argument in Theorem~\ref{thm:queues}.
+Writing \(v=\E|X|^2\), the cost is at most
+\(1+(1-2\sqrt p)v\le2-2\sqrt p\).
+
+For rational \(0<\delta<1/2\) take an old uniform grid of
+size \(n\) with \(b=2n\delta\) integral. Use covariance \(R\)
+in the first half of the new experiment. Copy the \(n\) old
+matrices \(Q_i\) in order in the second half, each for time
+\(1/(2n)\). Use a new uniform grid of size \(2n\). Simulate
+old observation \(i\), scaled by \(\sqrt p\), after new step
+\(n+i-b\), in time for the next copied decision. The supplied
+covariance through this step dominates
+\((p/n)\sum_{j\le i} Q_j\). For \(i\le b\) this follows from
+\((n+i-b)/(2n)\ge pki/n\), by checking the endpoints \(0,b\).
+For \(i>b\), the first half covers the last \(b\) terms because
+\(pkb/n\le1/2\), and \(p\le1/2\) handles the copied terms.
+Hence the same conditional splitting works. At the end the
+new sum is \(\sqrt p X\) plus a conditionally centered remainder,
+and its second moment is at most \((1+v)/2\).
+The squared cost is at most \(1/2+(3/2-2\sqrt p)v\le2-2\sqrt p\).
+Refine and approximate delays from above, as in
+Theorem~\ref{thm:queues}. This proves \eqref{eq:ceiling} and
+necessity in \eqref{eq:saturation}.
+
+\subsection{Short records of long histories}
+We next replace the growing records used to prove
+Theorem~\ref{thm:terminalorder} by a fixed number of symbols
+per position. Fix an alphabet of \(N\ge2\) symbols and
+\(0<\eta<1\). For any \(n\) and integer \(m\ge0\), there are
+maps \(C_i\) from words \(z=(z_1,\ldots,z_n)\) to a common
+alphabet of size \(A=A(N,\eta)\), such that \(C_i\) depends only
+on the first \((i-m-1)_+\) symbols and the following holds.
+If two words first differ at \(l\), then for every \(j>l+m\)
+their records agree at fewer than \(\eta(j-l-m)\) positions in
+\((l+m,j]\).
+
+We adapt the random block Toeplitz tree-code argument in
+Pudl\'ak \cite[second proof of Theorem~2.1]{pudlak}, with an
+additional shift \(m\). Identify symbols with distinct binary
+vectors of length \(b=\lceil\log_2 N\rceil\). Use independent
+uniform binary \(a\)-by-\(b\) matrices \(L_1,\ldots,L_n\),
+where \(a\eta\ge b+3\), and set
+\[
+ C_i(z)=\sum_{h<i-m} L_{i-m-h} z_h\pmod 2,\qquad A=2^a .
+\]
+For a fixed difference string of length \(u\) beginning with
+a nonzero vector, the next \(u\) record differences are independent
+uniform \(a\)-bit vectors. At each step the latest matrix is
+fresh and applied to that nonzero vector. The same calculation
+works at every starting index since the matrices depend only on
+the lag. A union bound over difference strings and agreeing
+subsets gives failure probability at most
+\(\sum_{u\ge1} 2^{(b+1-a\eta)u}<1\).
+
+\begin{lemma}[Removing incompatible positions]\label{lem:short}
+Let \(F\subseteq\{1,\ldots,n\}\), with numbers \(s_i<t_i\)
+for \(i\in F\). Fix a word \(z\). For each \(i\in F\) suppose
+some word differing from \(z\) at \(i\) agrees in its records
+\(C_h\) at all \(h\in F\) with \(s_h<t_i\).
+One can remove at most \(2(m+1)\eta n\) indices from \(F\)
+so that \(t_i\le s_j\) for every remaining pair \(j>i+m\).
+\end{lemma}
+\begin{proof}
+Call \(j\in F\) bad if \(s_j<t_i\) for some \(i\in F,\ i<j-m\).
+Choose such an \(i\) maximizing \(t_i\) over that prefix.
+Let \(l\le i\) be the first disagreement of its alternative word.
+In \(I_j=(l+m,j]\) fewer than \(\eta|I_j|\) records agree.
+They include \(j\), so \(|I_j|>1/\eta\). They also include every
+\(h\in F\cap I_j\) with \(h<j-m\), since \(s_h<t_h\le t_i\).
+Only the \(m\) positions from \(j-m\) through \(j-1\) may
+remain, hence \(|F\cap I_j|\le\eta|I_j|+m\le(m+1)\eta|I_j|\).
+Select a minimal subcollection covering the union of these
+integer intervals. Its multiplicity is at most two, since among
+three intervals sharing a point the two extending farthest to
+the left and right cover the third. Summing gives the stated
+bound for removing all bad indices.
+\end{proof}
+
+\subsection{A bound uniform over couplings}
+Fix an integer \(D\ge2\) and let the alphabet be a
+\(D^{-1/2}\)-net of the closed unit ball in \(\R^D\), inside
+that ball, of size \(N\le(1+2\sqrt D)^D\). A maximal separated
+set has this bound by disjoint balls of half the separation.
+The old experiment uses \(n\) groups with equal variance mass.
+In units making this mass one, its signal \(X_i\) in the selected
+block has law \(\Normal(0,I_D/D)\). Project to the unit ball and
+round to obtain \(z_i\). The block is labelled by \(i\) and
+the tag
+\[
+                    c_i=(a_0,C_i(z)),
+\]
+where the optional common mark \(a_0\) takes \(q\le D^2\)
+values and is chosen before these groups. There is a disjoint
+block for every index and tag. We use \(q=1\) except in the last
+part of the proof.
+
+Consider an arbitrary new strategy on a finite grid, and any
+coupling, adjoining the histories as before. Use the same units
+on these blocks. Let \(Y_{ic}\) denote the new terminal signal
+in block \((i,c)\). In each output column its increment has
+conditional covariance \(w I_D/D\) for that block's assigned
+mass \(w\). The column masses and all current decisions are known
+before the innovation, and blocks are conditionally independent.
+Assume that the expected total mass on these blocks is at most
+\(Mn\), \(1\le M\le4\). Other coordinates may be present.
+
+For each block, mark the first decision row at which its cumulative
+assigned mass reaches \(1/D\), including assignments to future
+columns. Call this a crossing. Split every block increment into
+two independent Gaussian parts conditionally on the new past.
+The first uses the mass \emph{assigned} in rows strictly before
+the crossing, including assignments delivered later. The second
+uses assignments in the crossing row and thereafter. An uncrossed
+block uses only the first part. Both covariances are known before
+the output column, since all contributing rows are already known.
+This realization preserves the strategy by recovering the standard
+innovation from the sum with independent kernel noise, as in
+Section~\ref{sec:setup}. In particular the first part has total
+mass less than \(1/D\) in each block.
+
+At the start of each output column, include all crossings
+through the current decision row. For a given old word,
+consider just the crossings of the selected
+tags \(c_i\). Their records are the constraints on a possible
+word at that time. A symbol \(z_i\) is determined if all words
+satisfying the constraints agree on it. In a selected block
+consider the columns from its crossing onward in which its
+symbol is still undetermined. They form an initial interval
+after crossing, possibly empty. Let \(v_i\) be the mass of the
+\emph{second part} in these columns and \(F=\{i:v_i>0\}\).
+For \(i\in F\) take \(s_i\) to be the start of its crossing row
+and \(t_i\) the end of the last such column with positive
+second-part mass. These choices satisfy
+Lemma~\ref{lem:short}, because every crossing at a row starting
+strictly before \(t_i\) was available before this last innovation.
+
+We claim the following bound, uniform in the grid, policy, \(n\),
+record alphabet size and coupling.
+\begin{equation}\label{eq:compressed}
+ \frac1n\E\sum_i\ip{X_i}{Y_{i c_i}}
+      \le \frac1n\E\sum_{i\in F}\sqrt{v_i}+e_D,
+                         \qquad e_D\longrightarrow0 .
+\end{equation}
+Here and below the limit is as \(D\to\infty\). We give the
+details since the selected tags can depend on both completed
+experiments. Replacing \(X_i\) by \(z_i\) costs at most
+\((1+\sqrt2)\sqrt{M/D}\), by the projection estimate in
+\eqref{eq:signal} and Cauchy--Schwarz.
+
+For a predictable linear sum \(U\) of the new Gaussian increments
+with total conditional variance \(V\), predictability and
+successive conditioning refer to the new experiment's own
+filtration, before adjoining any information from a terminal
+coupling. Thus \(\E\exp(xU-x^2 V/2)=1\) for \(x>0\).
+For any family of such sums indexed by \(j\), with positive
+weights \(\pi_j\) summing to one, even an index \(J\) selected
+afterwards satisfies
+\begin{equation}\label{eq:post}
+ \E U_J\le (x/2)\E V_J + x^{-1}\E\log(1/\pi_J).
+\end{equation}
+Indeed its weighted exponential is bounded by the sum of all
+weighted exponentials. Apply Jensen's inequality to the logarithm.
+All logarithms in this argument are natural.
+
+\smallskip
+\noindent\emph{Mass assigned before crossing.}
+For each fixed word and mark, project the first parts of the
+corresponding blocks onto the fixed \(z_i\)'s in every column.
+These are predictable sums because each split is specified
+before the innovation. Their total conditional variance
+is at most \(n/D^2\). Using uniform weights on the \(qN^n\)
+possibilities in \eqref{eq:post} and minimizing over \(x\)
+bounds the normalized contribution by
+\(\sqrt{2(\log N+\log q)/D^2}=o(1)\).
+
+\smallskip
+\noindent\emph{After determination.}
+For each \(i\), order its tags by crossing date, breaking ties
+by a fixed rule. A vector of nonnegative integers \(b_i\) specifies
+the \(b_i\)-th crossing for each \(i\), with zero indicating no
+selection. For a fixed vector we can recognize every specified
+crossing when it occurs. Impose the records from these crossings
+and, after a block is selected and its symbol determined, project
+its second-part increments onto that symbol. Use zero in case of inconsistent
+records. This is predictable, including the column of determination.
+For the actual vector, use the ranks of the old selected tags,
+zero if never crossed. It reproduces exactly the desired terms.
+Its expected rank sum is at most \(DMn\), by the mass needed
+to cross. Give each rank the independent weight
+\((D+1)^{-1}(D/(D+1))^{b_i}\). Then the expected log penalty
+is at most \(n(\log(D+1)+M)\). The expected variance in
+\eqref{eq:post} is at most \(Mn/D\), since for every selection
+it is bounded by the total mass divided by \(D\). Thus this
+normalized contribution is at most
+\(\sqrt{2M(\log(D+1)+M)/D}\).
+
+\smallskip
+\noindent\emph{After crossing and before determination.}
+In every block consider the partial sums of its second parts. The expected sum over blocks of their squared maximum
+norms is at most \(4Mn\), by the martingale maximum estimate.
+For a number \(L\ge1\), stop each block before the first column
+that would take its accumulated mass of second parts alone above
+\(L\), omitting this column and all subsequent ones. For these stopped sums \(Z\)
+and their accumulated masses \(V\), we have
+\[
+ \E\sum_{\rm blocks}\max_{\rm columns}\big||Z|^2-V\big|^2
+       \le 72LMn/D .
+\]
+Indeed use the variance calculation in \eqref{eq:marker} and
+the squared maximum estimate. In each block
+\(\sum w|Z_{\rm previous}|^2\le L\max|Z|^2\) and
+\(\sum w^2\le L\sum w\).
+For the selected indices with \(v_i\le L\), the partial sums
+through \(t_i\) are unchanged by stopping. Their normalized
+expected sum of norms exceeds the corresponding sum of
+\(\sqrt{v_i}\) in expectation by at most \((72LM/D)^{1/4}\),
+by two applications of Cauchy--Schwarz. The expected number
+with \(v_i>L\) is at most \(Mn/L\), so the original squared
+maximum estimate bounds those terms by \(2M/\sqrt L\) after
+normalization. Since \(|z_i|\le1\), choosing \(L=D^{1/3}\)
+proves \eqref{eq:compressed}. We may take \(e_D\) as the sum
+of the displayed errors with \(M=4,\ q=D^2\) and the stated
+upper bound on \(N\).
+
+\subsection{One list for all sliding comparisons above a scale}
+Fix \(0\le\alpha\le\beta,\ \beta\ge\delta\), and an integer \(J\ge1\).
+Use \(n=\lceil J/\beta\rceil,\ m=\lceil n\alpha\rceil\),
+so \(m\le J+1\). At delay \(\alpha\) use the preceding old
+experiment without a mark on \(n\) equal successive intervals.
+The decision on interval \(i\) can use the first
+\((i-m-1)_+\) intervals. For example, the same decisions are
+possible with delay \(m/n\), and inclusion then applies.
+Multiply both terminal sums by \(\sqrt n\) to use
+\eqref{eq:compressed} with \(M=1\).
+For the new experiment at delay \(\beta\), every mass counted
+in \(v_i\) has actual decision time at least \(s_i\) and output
+time at most \(t_i\), by the grid convention.
+
+Remove the exceptional indices in Lemma~\ref{lem:short}.
+Their contribution to \(n^{-1}\sum\sqrt{v_i}\) is at most
+\(\sqrt{2(m+1)\eta}\), since \(\sum v_i\le n\).
+Put \(\gamma=\min(1,(m+1)/n)\).
+The remaining terms give a feasible score in
+\(\mathcal H(\mu_\gamma,\mu_\beta)\). Indeed match the old
+mass \(1/n\) on interval \(i\) under \(\mu_\gamma\) to
+the new mass \(v_i/n\) assigned there, using the product
+construction of Lemma~\ref{lem:groupmatch} with a constant weight
+on each pair of portions. Old precedence from \(i\) to \(j\)
+requires \(j>i+m\) up to null endpoints, and those pairs
+satisfy \(t_i\le s_j\).
+
+The increase in score from \(\alpha\) to \(\gamma\) is at
+most \(2/\sqrt J\). In \eqref{eq:window} a feasible density
+for \(\gamma\), multiplied by \(\alpha/\gamma\), is feasible
+for \(\alpha\). Its original total mass is at most
+\(\gamma\lceil1/\beta\rceil\) by covering the interval with
+windows. The same argument uses density one if \(\gamma>\beta\).
+Thus the increase is bounded by
+\(\sqrt{(\gamma-\alpha)\lceil1/\beta\rceil}\le2/\sqrt J\).
+Consequently the normalized inner product in any coupling
+is at most
+\[
+ \mathcal H(\mu_\alpha,\mu_\beta)
+             +2/\sqrt J+\sqrt{2(J+2)\eta}+e_D .
+\]
+Each terminal second moment before scaling is one.
+Choose \(J\) large, \(\eta\) small, then \(D\) large, so that
+the last three terms sum to at most \(\eps/2\).
+Use \(A\lceil J/\delta\rceil\) blocks of rank \(D\). For each
+pair choose the needed subset for the old strategy. Extra
+blocks available to the new strategy preserve all the estimates.
+Taking closures proves \eqref{eq:onebudget}, and hence the
+sufficiency in \eqref{eq:saturation}.
+
+\subsection{A small part of the time horizon}
+It remains to prove the lower bound in \eqref{eq:budget} when
+\(k\delta\) can be small. Restricting the experiment to a short
+terminal interval alone would leave the new policy free to
+spread its actions over the whole horizon. We first generate
+a scalar observation and record a function of it in every tag.
+
+We use a simple estimate. Under a normal law of standard deviation
+\(\sigma>0\), the probability of a periodic union of intervals,
+one of length \(a\) in each period \(b\), differs from \(a/b\)
+by at most \(a/\sigma\), for \(0<a\le b\). On each period
+bound the difference by \(a\) times the oscillation of the
+density there. The integral of the absolute derivative of
+the normal density is \(\sqrt{2/\pi}/\sigma\).
+
+Use \(m=0,\ \eta=1/1024,\ q=D^2,\ B=D^8\). For \(n\ge1024\)
+take a scalar coordinate with its own action of variance one,
+and \(nqA\) disjoint blocks as above, each of rank \(D\)
+with covariance \(I_D/D\) on that block alone. Set
+\[
+             p=\frac{\min(1,n\delta)}{1024 B},
+                  \qquad u=1-Bp.
+\]
+Under immediate feedback use only the scalar coordinate until
+time \(1-p\), obtaining \(X_0\). On the remaining interval use
+the old experiment on \(n\) equal cells, with common mark
+\[
+                a_0=\left\lfloor X_0/(D\sqrt p)\right\rfloor
+                              \pmod q .
+\]
+Call the old and new terminal vectors \(X,Y\) in original units.
+Suppose a coupling with a new grid policy at delay \(\delta\)
+had \(\E|X-Y|^2<p/16\). The expected new mass on all nonscalar
+blocks is then at most \(4p\), by the triangle inequality in
+\(L^2\) and orthogonality of the increments. Rescale just those
+coordinates by \(\sqrt{n/p}\), so \(M=4\) is valid in
+\eqref{eq:compressed}. Its left side is at least \(3/4\)
+by Cauchy--Schwarz against the old vector on those blocks.
+
+Refine the new grid to include \(u\). We bound the expected
+number of selected tags crossing at rows starting before \(u\).
+At \(u\) the list of all such crossings is known. Its expected
+length is at most \(4Dn\). In the scalar new sum, fill out
+every column after \(u\) to variance equal to its length by
+adding independent normal noise of the missing variance.
+Write \(G\) for the resulting terminal scalar. Conditionally
+on the history through \(u\), it is normal with known mean and
+variance \(Bp\). This follows by conditioning on successive
+columns, since the filled variances are deterministic. The
+added noise has second moment at most \(4p\), so
+\(\E|G-X_0|^2\le10p\).
+
+Except on an event of probability at most \(10/D^2\), the
+mark given by \(G\) differs from \(a_0\) by at most one
+cyclically. For each tag on the list, the conditional probability
+of this three-bin neighborhood of its own mark is at most
+\(3/q+3D/\sqrt B\) by the periodic estimate. The expected number
+of selected early crossings, divided by \(n\), is therefore at most
+\[
+                   10/D^2+4D(3/q+3D/\sqrt B).
+\]
+The exceptional event costs at most \(n\) selected tags, even
+if the list is longer. This argument conditions only on the new
+history and makes no assumption about the coupling.
+
+For the remaining indices in \(F\), apply Lemma~\ref{lem:short}
+and discard at most \(2\eta n\) indices. The remaining ones
+have ordered intervals \([s_i,t_i]\) inside \([u,1]\).
+Each interval has length at least \(\delta\), since a positive
+mass in it has actual decision date at least \(u>0\) and
+output at least \(\delta\) later. Thus their number is at most
+\(Bp/\delta\le n/1024\).
+Since \(\E\sum v_i\le4n\), the right side of
+\eqref{eq:compressed} is at most
+\[
+ 2\sqrt{2\eta+1/1024+10/D^2+4D(3/q+3D/\sqrt B)}+e_D .
+\]
+Fix \(D\) sufficiently large that this is less than \(3/4\),
+a contradiction. For instance \(D=2^{48}\) gives \(e_D<1/16\)
+and the whole bound is below \(1/4\). These constants are
+only for existence. This gives a lower bound \(\sqrt p/4\)
+on the distance, also after closure. All parameters except
+\(n,\delta,p,u\) are now absolute constants. For all sufficiently
+large \(k\) we may take \(n=\lfloor(k-1)/(DqA)\rfloor\),
+which proves the claimed order in this range.
+
+\subsection{One coordinate and two actions}
+For the remaining bounded range of \(k\), including \(k=1\)
+when \(d=1,\ r\ge2\), use just the scalar rates \(1/4,1\).
+Set \(z=8/\sqrt\delta,\ h=1/z^2\). Under immediate feedback
+use rate \(5/8\) until \(1-h\), obtaining \(x\), then choose
+rate
+\[
+               5/8-(3/8)\cos(zx+\theta)
+\]
+for the remaining time. With \(v=\cos(zx+\theta)\), the
+conditional expectation of \(\cos(zX+\theta)\) for the old
+terminal sum is \(v\exp(-5/16+3v/16)\). Average over the four
+phases \(0,\pi/2,\pi,3\pi/2\). Opposite phases give
+\(\E_\theta v\exp(3v/16)\ge (3/16)\E_\theta v^2=3/32\).
+Thus some fixed phase gives expectation at least
+\((3/32)\exp(-5/16)>1/16\).
+For the delayed experiment cut at \(1-\delta\), including
+all choices at zero in the initial history. The remaining
+variance is already fixed and at least \(\delta/4\),
+giving absolute expectation at most \(\exp(-8)<1/256\).
+Since the cosine test is \(z\)-Lipschitz, this gives distance
+at least \(\sqrt\delta/160\). The bound holds after closure
+and completes the proof of Theorem~\ref{thm:size}.
+
+\begin{example}[Two unit-trace generators]
+A planar version needs only the two coordinate projections. Here put \(p=\delta/10^4\) and \(h=\sqrt p\).
+Use the first coordinate up to \(1-p\). Switch to the second
+for the last \(p\) units exactly when the first lies in
+\(E=\bigcup_{j\in\mathbb Z}[2jh,(2j+1)h)\). This happens with
+probability \(1/2\) by symmetry. The resulting old vector \(X\)
+has \(\Pr(|X_2|\ge h/2)>1/4\), and \(X_2\ne0\) implies
+\(X_1\in E\).
+
+Suppose \(\E|X-Y|^2<p/10^4\) for a delayed grid policy.
+Then \(\Pr(|Y_2|\ge h/4)>1/5\) and \(\E Y_2^2\le2p\).
+Cut the grid at \(1-\delta\). All remaining decisions are
+known by then, including decisions at zero if \(\delta=1\).
+Thus conditionally the two terminal coordinates
+are independent normals, allowing zero variance. The conditional
+remaining variance of the first is at least \(\delta/2\) except
+on an event of probability at most \(4p/\delta\).
+On the good histories, the periodic estimate gives conditional
+probability at least \(1/5\) for the first coordinate to be
+at distance at least \(h/4\) from \(E\). Consequently with
+probability at least \((1/5-4p/\delta)/5\) both this and
+\(|Y_2|\ge h/4\) hold. On this event \(|X-Y|\ge h/4\), contrary
+to the assumed squared cost. This gives a lower bound
+\(\sqrt\delta/10^4\) for this fixed pair of projections
+even after closure.
+\end{example}
+
+
+The supremum in Theorem~\ref{thm:terminalorder} allows a different
+finite list for each accuracy and comparison. The block
+construction can require a very large dimension. The theorem
+does not assert that any prescribed fixed experiment distinguishes
+every positive delay by a fixed amount. Theorem~\ref{thm:size} gives an order bound.
+The optimal constants for given budgets and the loss for a
+prescribed small list remain open here.
+
+\begin{thebibliography}{4}
+\bibitem{aohn}
+M. C. Antony Oliver, E. Hartman and T. Needham,
+\emph{Conic formulations of transport metrics for unbalanced
+measure networks and hypernetworks},
+\href{https://arxiv.org/abs/2508.10888}{arXiv:2508.10888}.
+\bibitem{chizat}
+L. Chizat, G. Peyr\'e, B. Schmitzer and F.-X. Vialard,
+\emph{Unbalanced optimal transport: Dynamic and Kantorovich
+formulations}, \href{https://arxiv.org/abs/1508.05216}{arXiv:1508.05216}.
+\bibitem{cm}
+S. Chowdhury and F. M\'emoli,
+\emph{The Gromov--Wasserstein distance between networks and
+stable network invariants},
+\href{https://arxiv.org/abs/1808.04337}{arXiv:1808.04337}.
+\bibitem{pudlak}
+P. Pudl\'ak, \emph{Linear tree codes and the problem of explicit
+constructions}, \href{https://arxiv.org/abs/1310.5684}{arXiv:1310.5684}.
+\end{thebibliography}
+\end{document}

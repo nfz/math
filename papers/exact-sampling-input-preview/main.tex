@@ -11,7 +11,7 @@
 \usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
 \hypersetup{
   pdftitle={The second-order cost of exact sampling with input preview},
-  pdfsubject={Mathematics},
+  pdfsubject={Working paper P38, version 2.0, December 28, 2026. Exact sampling, input preview and seed entropy},
   pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true
 }
 \setlength{\emergencystretch}{1.75em}
@@ -34,8 +34,8 @@
 \title[Exact sampling with input preview]%
   {The second-order cost of exact sampling with input preview}
 \author{Kevin Cui}
-\date{December 27, 2026}
-\thanks{Working paper.}
+\date{December 28, 2026}
+\thanks{Working paper P38, version 2.0.}
 % Use sentence case in the title and running heads.
 \makeatletter
 \renewcommand{\@settitle}{\begingroup\centering
@@ -46,20 +46,27 @@
 \DeclareMathSizes{9}{10}{7}{5}
 \begin{document}
 \begin{abstract}
-A sampler receives a sequence of row indices and must realize the
-corresponding product law from a single independent seed. How much
-entropy does it save to announce all indices in advance? Write \(h\)
-for the largest row entropy and \(a,b\) for the extreme standard
-deviations of self-information among the maximizing rows. With
-sequential announcements, the minimum seed entropy exceeds \(nh\)
-by \((b-a)\sqrt{2n/\pi}+o(\sqrt n)\) bits. Announcing the entire
-sequence at the outset halves the coefficient. Every prescribed
-schedule with sublinear maximum lookahead retains the sequential
-coefficient. The proof integrates optimal tail probabilities and
-uses a discrete comparison with a nonlinear heat equation. It
-includes zero variances and rows of strictly smaller entropy.
-For rational tables we also realize the two coefficients in a game
-whose optimal probability of winning every round is one half.
+A sampler receives row indices from a fixed finite probability table.
+One independent discrete seed must realize the product law for every
+input word. Write \(h\) for the largest row entropy and \(a,b\) for the
+least and greatest standard deviations of self-information among
+the maximizing rows. With sequential announcements the minimum
+seed entropy exceeds \(nh\) by
+\((b-a)\sqrt{2n/\pi}+\kappa\ln n+O(1)\) bits. We express \(\kappa\)
+in terms of the ranges of third central moments at the two variance
+endpoints. It vanishes when \(a=0\). Full preview gives an excess
+of \((b-a)\sqrt{n/(2\pi)}+O(1)\). Thus for \(a<b\) it halves the
+square-root coefficient. When \(a=b>0\), the sequential excess grows
+logarithmically exactly when the maximizing rows differ in their
+third moments. Sublinear maximum lookahead preserves the sequential
+square-root coefficient. For \(a<b\) we give strict intermediate
+bounds for sliding windows of fixed fractional length in \((0,1)\).
+The proof integrates optimized tails and uses discrete comparison
+with a nonlinear heat equation. For rational tables a game without
+feedback realizes the same excesses up to a bounded error after
+accounting for uniform copy labels. Its optimal probability of
+winning all rounds is one half when the action sets grow with \(n\)
+as specified in the construction.
 \end{abstract}
 \maketitle
 \markboth{Kevin Cui}{Exact sampling with input preview}
@@ -136,16 +143,80 @@ With full preview \(r_j=1\) for every \(j\),
 When \(b>a\) the ratio of the two excesses over \(nh\) tends to
 two. If \(a=b\), the expansions give a vanishing square-root
 coefficient. Even in this case the finite costs can differ.
-The theorem leaves intermediate schedules with lookahead
-proportional to \(n\) open.
+We next give the precision available for the two endpoint schedules.
+Write \(\phi\) for the standard normal density. For \(s\in\{a,b\}\)
+let
+\[
+ m_i=\E(I_i-h)^3\quad (i\in\M),\qquad
+ \Delta_s=\max_{i\in\M:\,s_i=s}m_i-\min_{i\in\M:\,s_i=s}m_i .
+\]
+
+\begin{theorem}[Fixed-table remainders]\label{thm:bounded}
+For each fixed finite table, in bits,
+\begin{align}
+ C_n^{\pv}&=nh+(b-a)\sqrt{n/(2\pi)}+O_W(1),\label{eq:boundedFull}\\
+ C_n^{\on}&=nh+(b-a)\sqrt{2n/\pi}+\kappa\ln n+O_W(1),
+ \label{eq:boundedSeq}\\
+ \kappa&=
+ \begin{cases}
+ \displaystyle\frac{ab\phi(1)}{3(a+b)}
+       \left(\frac{\Delta_a}{a^3}+\frac{\Delta_b}{b^3}\right),& a>0,\\[5pt]
+ 0,&a=0 .
+ \end{cases}\notag
+\end{align}
+Here \(\ln\) denotes the natural logarithm. For \(a=b>0\) both
+half-lines contribute, giving \(\kappa=\phi(1)\Delta_a/(3a^2)\).
+\end{theorem}
+
+\begin{corollary}\label{cor:bounded}
+If \(a=b>0\), the excess \(C_n(r)-nh\) is bounded uniformly over
+all horizons and prescribed schedules if and only if the maximizing
+rows have the same third moment \(m_i\).
+\end{corollary}
+\begin{proof}
+An earlier announcement can be stored and used at its original
+time. Thus \(nh\le C_n(r)\le C_n^{\on}\), and the sequential
+schedule itself belongs to the family.
+\end{proof}
+
+For a sliding window \(r_j=\max(1,j-w_n)\) with
+\(w_n/n\to\alpha\in(0,1)\) and \(a<b\), Theorem~\ref{thm:window}
+places the lower and upper limits of the normalized excess strictly between
+the full and sequential coefficients. The companion paper
+\cite[Sliding-window limit theorem]{timing} proves that the limit
+exists and is continuous and strictly decreasing in \(\alpha\).
+The bounds here are independent of that result. Only the sequential
+schedule is covered by the logarithmic expansion \eqref{eq:boundedSeq}.
+The constants in the bounded remainders may depend on the table,
+in particular on gaps between distinct entropies and variances.
+
+\subsection{Relation to earlier work}
+For sequential announcements, fixing the seed and substituting
+earlier outputs recursively gives the prefix strategies of
+Maniches~\cite[Definition~1]{maniches}. Conversely, the random
+strategy itself is a seed. For the rows \((1/4,3/4)\) and
+\((1/2,1/2)\), the rate question in \cite[\S10]{maniches} was
+answered in \cite{cui}. That paper proves the general sequential
+rate \(h\) and, for this pair, convergence of the total excess above
+\(n\) bits with explicit bounds on its limit. Its results for tables
+approaching uniformity with \(n\) concern a different asymptotic
+regime from the fixed-table expansions here.
+
+Version~1.0 of this paper~\cite{vone} established the Main Theorem,
+including the sublinear lookahead result, and the finite tree
+comparison in Section~\ref{sec:tree}. The refinements here are the
+bounded remainder for full preview, the sequential logarithmic
+correction with bounded remainder, the criterion in
+Corollary~\ref{cor:bounded} and the strict bounds for linear windows
+in Section~\ref{sec:window}.
 
 \subsection{Why the coefficients differ}
 Full preview gives a minimum-entropy coupling problem across all
-input words. Information spectrum bounds and greedy couplings
-for such problems are developed in \cite{compton,sy}.
-Sequential announcements require that the responses agree up
-to each common history. We use a response tree as in \cite{cui}
-and give the finite argument below for arbitrary schedules.
+input words. For two fixed laws of unequal entropy
+and their \(n\)-fold products, Yu and Tan~\cite[Corollary~6]{yt} obtain exponentially decaying
+excess over the larger entropy. Here the marginal family includes
+the product law for every word, and rows of the same maximum
+entropy can have different variances.
 
 The key quantity is the largest attainable upper tail of path
 information at each threshold. Under full preview each test of
@@ -155,10 +226,14 @@ of low variance once above it. The resulting limiting profile
 appears in the theory of sublinear expectations \cite{peng}.
 For positive \(a\), our comparison function is the explicit
 one-sided solution of Peng and Zhou \cite[Theorem~2]{pz}.
-We prove the comparison directly to handle rows with negative
-centered means, the endpoint \(a=0\), and distributions of sums
-over growing blocks. The entropy coefficients come from integrating
-both sides of the resulting profiles.
+Chen, Epstein and Zhang~\cite[Corollary~A.3, (A.9)--(A.10)]{cez}
+give the same limiting half-line probabilities for centered
+increments under their rectangularity, finite-horizon equivalence
+and moment assumptions. Our rows can have disjoint increment
+supports. A direct comparison also permits negative means after
+subtracting \(h\), the endpoint \(a=0\) and sums over growing blocks.
+The entropy coefficients come from integrating both sides of the
+resulting profiles.
 
 \section{From a seed to a family of tail probabilities}\label{sec:tree}
 
@@ -191,6 +266,18 @@ The maximizing test may change with \(t\). This is essential.
 For example, in the opening pair each individual test has expected
 path information \(4n\) by conditional expectation.
 
+The lower bound below is the Shannon case of the information
+spectrum bound of Shkel and Yadav~\cite[Corollary~1, (19)--(21)]{sy}
+applied to the test leaf laws. Strict and inclusive tails give
+the same integral. For static coupling, Compton et al.\ give the
+profile bound and a greedy guarantee with additive constant
+\((1+\log_2 e)/2\)~\cite[Theorems~3.4 and~4.2]{compton}.
+A coupling of test leaves can assign conflicting outputs to a
+shared history. We enforce consistency by the maximum-weight plan
+removal of Celli et al.\ \cite[Algorithm~2 and Theorem~4]{celli},
+using the sequential tree argument of \cite[Sections~2--3]{cui}
+with a node for each batch of announcements.
+
 \begin{lemma}\label{lem:finite}
 For every finite schedule,
 \[
@@ -205,17 +292,26 @@ Write \(p_z=\Pr\{Z=z\}\). Against any test, the leaf reached by
 seed \(z\) has mass at least \(p_z\). Thus the tail of
 \(-\log_2 p_Z\) dominates every test tail, giving the lower bound.
 
-For the upper bound, start with residual masses \(q_v\). At each
-iteration put the residual leaf masses at the leaves as capacities.
-Propagate capacities toward the root by taking a maximum at outputs
-and a minimum at announcements. The root capacity \(g\) is positive
-whenever the residual root mass is positive, by the split and copy
-rules. A plan choosing maximizing outputs can be removed with weight
-\(g\). Subtract \(g\) at every node of this plan. This preserves both
-rules, keeps all residuals nonnegative and exhausts at least one
-positive leaf, as seen by following minimizing announcements within
-the plan. The weights are nonincreasing by monotonicity of the
-capacity recursion. They sum to one after finitely many iterations.
+For the upper bound, initialize the residual masses at \(q_v\).
+At an announcement node every child has the parent's residual
+mass. At an output node the children's residual masses sum to the
+parent's. Only the initial split uses the row probabilities.
+
+At each iteration take the residual leaf masses as capacities
+and propagate capacities toward the root by taking a maximum at
+outputs and a minimum at announcements. By the two residual
+identities, each capacity is at most the corresponding residual
+mass and is positive whenever that mass is positive. Write \(g\)
+for the root capacity. While \(g>0\), take a plan choosing maximizing
+outputs. Capacities along the plan never decrease on descent,
+so subtracting \(g\) at every retained node keeps residuals
+nonnegative. Both identities persist since the plan retains every
+announcement branch and exactly one output branch. Following
+minimizing announcements within the plan reaches a leaf of capacity
+exactly \(g\), which is exhausted. The weights are nonincreasing by
+monotonicity of the capacity recursion. After finitely many steps
+the root and hence all leaves have zero residual mass. The weights
+sum to one and the plans reproduce the original leaf masses.
 
 For \(0<u\le1\), stop just before the first removal of weight
 \(g\le u\). The residual root mass is the probability that the
@@ -289,6 +385,9 @@ By Lemma~\ref{lem:finite},
 Indeed \(F_n(z)=1\) below \(-h\sqrt n\). The bounds
 \eqref{eq:dom} allow separate dominated convergence on both half-lines.
 
+The exponential moment argument of \cite[Section~3.1]{cui} also
+applies to arbitrary schedules.
+
 \begin{proposition}\label{prop:flat}
 If \(b=0\), the excess \(C_n(r)-nh\) is bounded uniformly in
 \(n\) and the schedule.
@@ -304,9 +403,21 @@ thresholds can all be met with certainty. Integrating in bits gives
 \(0\le C_n(r)-nh\le 1/\lambda+\log_2 e\).
 \end{proof}
 
+For \(h=0\) every row is deterministic and a constant seed suffices.
+Even if all row variances vanish, the excess can be positive.
+For one request take uniform rows on two and three points, padding
+with zeros. A seed specifies a coupling of the two answers and the
+coupling itself suffices as a seed. Conditional on the three-point
+answer \(j\), let \(t_j\) be the probability of the first binary answer.
+The joint entropy is \(\log_2 3+\frac13\sum_{j=1}^3 H_2(t_j)\), where
+\(H_2\) denotes binary entropy. By concavity the minimum subject to
+\(0\le t_j\le1\) and \(\sum_jt_j=3/2\) occurs at a vertex. The vertices
+are the permutations of \((0,1/2,1)\), so the excess is \(1/3\) bit.
+
 \section{Full preview}\label{sec:full}
 
-Assume henceforth that \(b>0\). Write \(\Phi\) and \(\phi\)
+Proposition~\ref{prop:flat} proves \eqref{eq:boundedFull} when
+\(b=0\). In this section and Section~\ref{sec:seq} take \(b>0\). Write \(\Phi\) and \(\phi\)
 for the standard normal distribution function and density. We
 use \(\Phi(-u/0)=0\) for \(u>0\).
 
@@ -343,6 +454,157 @@ When \(s=0\) the positive threshold probability tends to zero and
 the bound one suffices on the negative side, even at \(z=-d\).
 Constant words attaining \(b\) or \(a\), respectively, reach the
 bounds by the usual central limit theorem or a deterministic zero sum.
+\end{proof}
+
+\subsection{A common quantile for all words}
+
+A bound on the error for each \emph{expected} tail integral would
+leave a problem when the maximizing word changes with the threshold.
+We bound the error at a common normal quantile instead. Write
+\(Q_X(u)=\inf\{x:\Pr(X\le x)\ge u\}\), \(0<u<1\).
+
+The argument uses classical tail and quantile estimates.
+Fan, Grama and Liu~\cite[Theorem~2.1, (14)--(15)]{fgl} give a
+saddlepoint estimate for strict upper tails under Bernstein's
+condition. Mason and Zhou~\cite[Theorem~1 and Remark~1]{mz}
+derive a quadratic quantile coupling bound on a central region
+from two-sided relative tail estimates. We give a direct version
+scaled by the total standard deviation, with an error integrable
+in the same normal coordinate for all words.
+
+\begin{lemma}\label{lem:quantile}
+Let \(X\) be a sum of independent centered variables of absolute
+value at most one and let \(s^2=\E X^2\). An absolute constant \(K\)
+satisfies
+\[
+ |Q_X(\Phi(z))-sz|\le K(1+z^2)\qquad(z\in\mathbb R).
+\]
+\end{lemma}
+\begin{proof}
+We include the normal approximation argument to make the uniformity
+in small variances and the treatment of atoms explicit.
+
+\smallskip
+\noindent\emph{A distribution function estimate.}
+Let \(Y=\sum_j Y_j\) have variance one, with independent summands
+satisfying \(\E Y_j=0\) and \(|Y_j|\le d\) for every \(j\).
+Choose an index independently with probabilities \(\E Y_j^2\),
+which sum to one. Given index \(j\), replace \(Y_j\) by
+\(VY_j^\square\), using independent fresh draws of \(V\) uniform on
+\([0,1]\) and \(Y_j^\square\) from the law of \(Y_j\) weighted by
+\(y^2/\E Y_j^2\). Omit zero variances. Since \(Y_j^\square\ne0\)
+almost surely, uniform scaling makes the new sum \(Y^*\) absolutely
+continuous. Also \(|Y^*-Y|\le2d\). Subtracting
+\(f(Y-Y_j)\) inside each \(\E Y_j f(Y)\) and integrating the
+derivative gives
+\(\E Yf(Y)=\E f'(Y^*)\) for Lipschitz \(f\).
+Taking \(f'\) equal to an interval indicator and centering the
+range gives \(\Pr(Y^*\in J)\le |J|/2\) for any bounded interval \(J\).
+For fixed \(x\) put
+\[
+ f(y)=e^{y^2/2}\int_{-\infty}^y
+       (\ind_{\{u\le x\}}-\Phi(x))e^{-u^2/2}\dd u .
+\]
+Using either tail of the integral yields \(0\le f\le\sqrt{\pi/2}\),
+\(|yf(y)|\le1\). Define \(f'=yf+\ind_{\{y\le x\}}-\Phi(x)\)
+also at the corner, so \(|f'|\le2\). The distribution function
+error is \(\E[f'(Y)-f'(Y^*)]\). The product term costs at most
+\(2d(\sqrt{\pi/2}+2\E|Y|)\), and the indicator term at most
+\(\Pr(|Y^*-x|\le2d)\le2d\). Thus the absolute error is at most \(10d\).
+
+\smallskip
+\noindent\emph{Tails under a change of measure.}
+For large \(s\) and \(0\le x\le cs\) with \(c>0\) sufficiently small,
+we claim
+\begin{equation}\label{eq:tilt}
+ \left|\ln\frac{\Pr(X\ge sx)}{\Phi(-x)}\right|
+       \le K_0(1+x^3)/s .
+\end{equation}
+The estimate also holds for strict tails and for \(-X\).
+Write \(H(t)=\ln\E e^{tX}\). Under the density \(e^{tX-H(t)}\)
+the summands remain independent and their centered versions are
+bounded by two. Thus \(|H'''|\le2H''\) by the third centered moment
+formula, and \(H''(t)=s^2 e^{O(t)}\) near zero for \(t\ge0\).
+Integration gives a solution of \(H'(t)=sx\) with
+\[
+ t=x/s+O(x^2/s^2),\quad s_t=\sqrt{H''(t)}=s(1+O(x/s)),\quad
+ tsx-H(t)=x^2/2+O(x^3/s).
+\]
+Under this law the distribution function of \((X-sx)/s_t\) is
+within \(20/s_t\) of \(\Phi\). For \(v=ts_t=x+O(x^2/s)\), integrating
+\(e^{-vy}\ind_{\{y\ge0\}}\), of variation at most two even if zero
+is excluded, gives
+\[
+ \Pr(X\ge sx)=e^{H(t)-tsx}\big[R(v)+O(1/s)\big],\qquad
+ R(v)=\int_0^\infty e^{-vy}\phi(y)\dd y .
+\]
+Integrate up to \(1/(1+v)\) for \(R(v)\ge c_1/(1+v)\).
+Also \(|R'(v)|\le C/(1+v)^2\), so \((\ln R)'\) is bounded.
+The relative error is \(O((1+x)/s)\), at most one half upon
+decreasing \(c\) and increasing the minimum \(s\). Since
+\(\Phi(-x)=e^{-x^2/2}R(x)\), this proves \eqref{eq:tilt}.
+
+\smallskip
+\noindent\emph{Inversion.}
+Take \(A\) sufficiently large, then \(s_0\) large and \(c'>0\)
+small. For \(s\ge s_0,\ |z|\le c's\), write
+\(d_z=A(1+z^2)/s\), so \(d_z\le(1+|z|)/4\) and
+\(|z|+d_z\le cs\). At \(|z|\le1\) the distribution function
+estimate with \(d=1/s\) and \(\min_{[-2,2]}\phi>0\) bracket
+\(\Phi(z)\) strictly at \(s(z\pm d_z)\). For \(z>1\),
+\(\phi(u)/\Phi(-u)\ge u\) for \(u>0\), so either displacement
+changes the normal log tail by at least \(zd_z/2\), more than
+\(K_0(1+(z+d_z)^3)/s\). Consequently
+\[
+ \Pr(X\ge s(z+d_z))<\Phi(-z)<\Pr(X>s(z-d_z)).
+\]
+For \(z<-1\), applying the same strict and inclusive tail bounds
+to \(-X\) gives
+\[
+ \Pr(X\le s(z-d_z))<\Phi(z)<\Pr(X<s(z+d_z)).
+\]
+Thus the brackets need no symmetry convention for quantiles at atoms.
+
+In the remaining region \(s^2\le C_1(1+z^2)\). Boundedness and
+centering give \(\E e^{\pm X}\le e^{C_2s^2}\) by multiplication.
+For a large absolute \(B\), Markov's inequality then gives
+\(\Pr(|X|\ge B(1+z^2))<\Phi(-|z|)\), using
+\(\Phi(-|z|)\ge\phi(|z|+1)\). Both the quantile and \(sz\) are
+\(O(1+z^2)\) here, including \(s=0\).
+\end{proof}
+
+\begin{proof}[Proof of the full-preview estimate in Theorem~\ref{thm:bounded}]
+For a word \(w\) let \(I_w\) be its information, \(s_w\) its standard
+deviation and \(d_w=nh-\E I_w\). For \(G\) standard normal,
+\(U=\Phi(G)\) is uniform. At each threshold the events
+\(Q_{I_w}(U)\ge t\) are nested upper intervals in \(U\), with left
+endpoint \(\Pr(I_w<t)\) up to a null set. Their finite union
+therefore has the largest of their probabilities.
+The integration variable \(U\) gives the identity
+\[
+ D=\E\max_w Q_{I_w}(U).
+\]
+The discrete seed still comes from Lemma~\ref{lem:finite}.
+Rescaling Lemma~\ref{lem:quantile} by a common bound for
+\(|I_i-h_i|\) gives, simultaneously for all words,
+\[
+ |Q_{I_w}(\Phi(z))-(nh-d_w+s_w z)|\le K_W(1+z^2).
+\]
+If \(k\) positions are outside \(\M\), then \(d_w\ge\delta k\)
+for the smallest positive entropy gap \(\delta\) (take one if
+there are no such positions). Replace them by maximizing rows.
+The norm of the vector of row standard deviations changes by at
+most \(\sqrt{kV}\), and its new value lies in
+\([a\sqrt n,b\sqrt n]\). Constant endpoint words and completion of
+the square yield
+\[
+ 0\le\max_w(s_w z-d_w)-\sqrt n\max(az,bz)
+ \le\sup_{u\ge0}(\sqrt V|z|u-\delta u^2)=Vz^2/(4\delta).
+\]
+Taking the maximum over words preserves the pointwise error
+\(K_W(1+z^2)\), whose expectation at \(G\) is \(2K_W\). Now use
+\(\E\max(aG,bG)=(b-a)/\sqrt{2\pi}\).
+Lemma~\ref{lem:finite} adds at most \(\log_2 e\) to this estimate.
 \end{proof}
 
 \section{Sequential announcements}\label{sec:seq}
@@ -476,6 +738,10 @@ the value is already known. This proves both assertions.
 
 \section{Sublinear lookahead and integration}
 
+For the next proposition take \(b>0\). If \(b=0\), both profiles tend
+to zero at positive thresholds and equal one at negative thresholds
+by the proof of Proposition~\ref{prop:flat}.
+
 \begin{proposition}\label{prop:sub}
 If \(w_n=o(n)\), then for each fixed \(z\ne0\),
 \(F_n^r(z)-F_n^{\on}(z)\to0\).
@@ -500,7 +766,9 @@ each such \(j\) satisfies \(r_j\ge j-w_n\ge s\). The test can
 therefore decide at \(s\), before the output at \(s\), to use one
 row throughout that block. It bases the choice only on the
 previous main blocks and supplies the chosen indices at their
-prescribed times. This argument also covers \(w_n=0\) and simultaneous
+prescribed times. If no index is due at \(s\), the same choice can
+be computed at the first relevant announcement using only the history
+through output \(s-1\). This also covers \(w_n=0\) and simultaneous
 announcements.
 
 Allow the two maximizing rows of standard deviations \(a\) and \(b\).
@@ -548,6 +816,520 @@ sublinear lookahead the difference is
 \]
 This yields \eqref{eq:seq} and \eqref{eq:preview}.
 \end{proof}
+
+\section{The logarithmic term for sequential announcements}\label{sec:log}
+
+A logarithmic factor already arises in martingale normal
+approximation. Bolthausen's example~\cite{bolthausen}, as discussed
+after Corollary~2.4 in \cite{fs}, shows that the Kolmogorov error can
+be of order \((\ln n)/\sqrt n\) even for bounded martingale differences
+of unit conditional variance. Wu et al.\ \cite[Theorem~1]{wu} give
+a bound of order \(1/\sqrt n\) in that setting when the conditional
+third moments vanish. A uniform distribution function bound alone
+cannot be integrated over the whole line. In \eqref{eq:boundedSeq}
+we optimize separately at each threshold and compute the coefficient
+after integration. In particular, for equal positive variances the
+common third moment in Corollary~\ref{cor:bounded} may be nonzero.
+
+We prove \eqref{eq:boundedSeq}. The comparison in
+Section~\ref{sec:seq} controlled each fixed normalized threshold.
+Here we need an error integrable over all thresholds on the original
+scale. Put \(P_i f(x)=\E f(x+X_i)\). By Lemma~\ref{lem:finite},
+\begin{equation}\label{eq:area}
+ 0\le C_n^{\on}-nh-\int_{\mathbb R}(f_n-f_0)\dd x\le\log_2 e .
+\end{equation}
+Throughout this section \(W\) is fixed and \(b>0\).
+Let \(K=\max_i\|X_i\|_\infty\).
+
+\subsection{Matching at zero}
+For \(a>0\) use \(g\) from \eqref{eq:g}, with \(\rho=b\) on
+\(v<0\) and \(\rho=a\) on \(v>0\). For \(a=0\) use only \(v<0\)
+and \(g(v)=2\Phi(v/b)\), \(\rho=b\). On each open half-line put
+\[
+ d(v)=\tfrac16\max_{i\in\M:\,s_i=\rho}\{m_i g'''(v)\},\qquad
+ (\rho^2q'+vq)'=2(\kappa g'-d),\qquad q(0)=0 .
+\]
+Write \(m_{-,\rho}=\min_{i\in\M:\,s_i=\rho} m_i\).
+Where \(g'''<0\), this minimum attains the maximum in \(d\). Thus
+\[
+ 6d(v)=m_{-,\rho}g'''(v)+\Delta_\rho\max\{g'''(v),0\}.
+\]
+The correction \(q\) cancels the cubic term for a maximizing row
+at that endpoint. Define \(J(v)\) by integrating
+\(2(\kappa g'-d)\) from \(-\infty\) to \(v\) on the left and from
+\(+\infty\) to \(v\) on the right, with the indicated orientation. Then
+\[
+ q(v)=e^{-v^2/(2\rho^2)}
+         \int_0^v e^{u^2/(2\rho^2)}J(u)\,\frac{\dd u}{\rho^2}.
+\]
+For \(a>0\), matching \(q'(0-)=q'(0+)\) requires exactly
+\[
+ \kappa\int_{\mathbb R}\frac{g'}{\rho^2}\dd v
+       =\int_{\mathbb R}\frac{d}{\rho^2}\dd v .
+\]
+Indeed \(q'(0\pm)=J(0\pm)/\rho^2\) with the corresponding
+one-sided value of \(\rho\). Each half-line contributes
+\(1/((a+b)\rho)\) to the integral multiplying \(\kappa\), giving
+\(1/(ab)\) in total. On either half-line
+\(g'''=((v/\rho)^2-1)g'/\rho^2\), with integral zero.
+Since \(\int_1^\infty (u^2-1)\phi(u)\dd u=\phi(1)\), that
+half-line contributes \(\Delta_\rho\phi(1)/(3(a+b)\rho^3)\)
+to the right side. This gives precisely the coefficient in
+Theorem~\ref{thm:bounded}. For \(a=0\) set \(\kappa=0\).
+There is just one half-line, with prescribed value at the origin.
+We verify the boundary comparison below.
+
+Gaussian tail integration gives \(|J|/g'=O(1+|v|)\).
+The formula and differential equation then bound \(q\) and its
+first three piecewise derivatives by a fixed polynomial in
+\(1+|v|\) times \(g'\). In particular \(q'\) is globally Lipschitz.
+On each closed half-line \(q''\) is Lipschitz up to its one-sided
+value at zero, since \(d\) is continuous there with bounded
+piecewise derivative, including at the switch \(|v|=\rho\).
+We do not require agreement of \(q''\) or \(g'''\) across zero.
+For steps crossing zero when \(a=0\), extend \(g=2\Phi(v/b)\)
+smoothly and extend \(q\) on the right by its left quadratic
+Taylor polynomial times a smooth cutoff equal to one near zero.
+
+\subsection{A local comparison across the join}
+
+Take a smooth cutoff \(0\le\chi\le1\), equal to one on \([-1,1]\)
+and zero outside \([-2,2]\). For \(\epsilon\in\{+1,-1\}\) set
+\begin{align*}
+ w(v)&=(1+v^2)^{-2},&
+ p_t(v)&=w(v)-D_0\chi(v)\sqrt{v^2+t^{-1/2}},\\
+ v&=\frac{x+\kappa\ln t+\epsilon[4A(1-t^{-1/4})+L_0]}{\sqrt t},&
+ H_\epsilon(t,x)&=g(v)+t^{-1/2}q(v)+\epsilon t^{-3/4}p_t(v).
+\end{align*}
+Here \(D_0,A,L_0>0\) will be constants. The additional translation
+has bounded size. The rounded corner in \(p_t\) controls the error
+of steps for which the two one-sided cubic expansions disagree.
+
+\begin{lemma}\label{lem:barrier}
+One can choose \(D_0,A\) and \(t_0\), independently of \(L_0>K\),
+so that for integers \(t\ge t_0\)
+\begin{align*}
+ H_+(t+1,x)&\ge\max_{i\in\M} P_i H_+(t,x)
+                  &&\text{if } H_+(t+1,x)<1,\\
+ H_-(t+1,x)&\le\max_{i\in\M} P_i H_-(t,x).
+\end{align*}
+For \(a=0\) only \(x<0\) is required. Here \(P_i\) acts on \(x\).
+\end{lemma}
+
+\begin{proof}
+When \(a=0\), \(H_+\ge1\) at \(v\ge0\) for all large \(t\).
+Indeed \(g(0)=1,\ q(0)=0,\ p_t(0)=1-D_0t^{-1/4}>0\),
+and the profile has strictly positive derivative in a fixed
+neighborhood of zero. Farther right \(g-1\) is bounded below by
+a positive constant. Thus in the upper comparison \(v\) at time
+\(t+1\) is negative, and so is \(v\) at time \(t\), since its
+numerator is increasing. In the lower comparison \(x<0\) already
+implies \(v<0\).
+
+Write \(v_1\) for the value of \(v\) at \(t+1\) with \(x\) fixed.
+Uniformly in \(L_0\),
+\[
+ v_1-v=-\frac{v}{2t}+\frac{\kappa}{t^{3/2}}
+       +\frac{\epsilon A}{t^{7/4}}+O_A((1+|v|)t^{-2}).
+\]
+For a centered row let \(R_i\) be the time-\((t+1)\) value minus
+the expected time-\(t\) value after a step, for the part
+\(g+t^{-1/2}q\) of \(H_\epsilon\). Off the strip
+\(|v|\le R/\sqrt t\), where \(R>K+1\), Taylor expansion gives
+\begin{align}
+ R_i&=t^{-1}A_i+t^{-3/2}B_i+\epsilon A t^{-7/4}g'
+               +O_A(t^{-2}w),\label{eq:offstrip}\\
+ A_i&=(\rho^2-s_i^2)g''/2,\qquad
+ B_i=\kappa g'-(q+vq'+s_i^2q'')/2-m_i g'''/6 .\notag
+\end{align}
+Indeed the spatial segment stays on one side. Expand \(g\)
+through degree three and \(q\) through degree two, using the
+one-sided Lipschitz bound for \(q''\). The linear time expansion
+uses \(-vg'=\rho^2g''\). Its discarded terms are bounded by
+\(O_A(t^{-2}w)\) since Gaussian derivatives times any fixed
+polynomial are \(O(w)\) and \(1+|v|\) stays comparable along
+both segments.
+
+Here \(A_i\ge0\). For \(s_i=\rho\), \(A_i=0\) and
+\(B_i=d-m_i g'''/6\ge0\), with equality for an available row.
+Use such a row for the lower bound. For other centered rows
+\(A_i\ge c|v|g'\) by the fixed variance gaps, while
+\(|B_i|\le C(1+|v|)^m g'\) for fixed \(C,m\).
+For \(R/\sqrt t<|v|\le1\) choose \(R\) large enough that
+\(\sqrt t A_i\ge |B_i|\). This still holds for
+\(1<|v|\le N\sqrt{\ln t}\) once \(t\) is large, for each fixed
+\(N\). Beyond that point take \(N\) sufficiently large that
+\(t^{-3/2}|B_i|=o(t^{-7/4}w)\).
+
+On the strip we use only \(g''(0)=0\), the Lipschitz bounds
+for \(g''\) and \(q'\), and centering. Spatial Taylor expansion
+through degrees two and one, respectively, now gives
+\begin{equation}\label{eq:strip}
+ |R_i-\epsilon A t^{-7/4}g'|
+       \le C_R t^{-3/2}+O_A(t^{-2})
+\end{equation}
+with \(C_R\) independent of \(D_0,A\). In particular we have made
+no cubic expansion through the join.
+
+To control both errors define the unsigned correction residual
+\[
+ B_i^*=(t+1)^{-3/4}p_{t+1}(v_1)
+          -t^{-3/4}\E p_t(v+X_i/\sqrt t).
+\]
+For some fixed \(M>3\), and all sufficiently large \(t\), it satisfies
+\begin{equation}\label{eq:cusp}
+ B_i^*\ge t^{-7/4}
+ \big(c w\ind_{\{|v|>M\}}-C_{D_0,M}\ind_{\{|v|\le M\}}\big)
+ +\frac{D_0s_i^2}{4t^{3/2}}\ind_{\{|v|\le R/\sqrt t\}} .
+\end{equation}
+Indeed for \(|v|>M\) only \(w\) occurs. After division by
+\(t^{-7/4}w\) the residual is
+\[
+ -\tfrac34-\frac{vw'}{2w}-\frac{s_i^2w''}{2w}+o(1).
+\]
+The error is uniform since \((1+|v|)^j|w^{(j)}|\le C_jw\) for
+\(j\le3\), and the displayed main part tends to \(5/4\) at either
+infinity. On \(|v|\le M\) the time contribution is bounded by
+\(C_{D_0,M}t^{-7/4}\) in absolute value, using
+\(|p_t|+|p_t'|+|t\partial_t p_t|=O_{D_0}(1)\) and
+\(|v_1-v|\le C_M/t\) for \(t\) sufficiently large depending on \(A\).
+For the spatial contribution the second derivative of \(p_t\)
+is bounded \emph{above} uniformly. The negative square root is
+concave where the cutoff is constant one. On the strip the entire
+step segment has \(|u|\le(R+K)/\sqrt t\), so there
+\[
+ \left(\sqrt{u^2+t^{-1/2}}\right)''
+       =\frac{t^{-1/2}}{(u^2+t^{-1/2})^{3/2}}\ge\tfrac12 t^{1/4}.
+\]
+Integrating the second derivative bound along each step and using
+\(\E X_i=0\) proves \eqref{eq:cusp}. This argument needs no bound
+on a third derivative of the rounded corner.
+
+The total residual is \(R_i+\epsilon B_i^*\).
+With \(R\) fixed choose \(D_0\) so that \(D_0s_i^2/4>C_R+1\)
+for every positive-variance centered row. Next take \(A\) so large
+that \(Ag'>C_{D_0,M}+1\) on the relevant compact interval.
+Equations \eqref{eq:offstrip}--\eqref{eq:cusp} give the required
+signs for all large \(t\), using a row with \(s_i=\rho\) for the
+lower bound.
+
+The remaining case is the upper bound for an identity step
+\(X_i=0\) when \(a=0\). Off the strip the preceding comparison
+already applies. On the strip there is no spatial error. The
+time expansion alone gives
+\[
+ R_i=-vg'/(2t)-(q+vq')/(2t^{3/2})+At^{-7/4}g'+O_A(t^{-2}).
+\]
+Here \(v<0\), and \(q+vq'=O(|v|)\) because \(q(0)=0\).
+The first term controls the second, and the choice of \(A\)
+controls the compact error in \eqref{eq:cusp}.
+\end{proof}
+
+\subsection{The upper bound for rows of smaller entropy}
+
+Put \(G_t(v)=g(v)+t^{-1/2}q(v)+t^{-3/4}p_t(v)\), so that
+\(H_+(t,x)=G_t(v)\). Where \mbox{\(H_+(t+1,x)<1\)}, we claim
+\begin{equation}\label{eq:slope}
+ G_t'(v)>0,\qquad
+ \sup_{|u-v|\le K/\sqrt t}|G_t''(u)|=o(\sqrt t\,G_t'(v)).
+\end{equation}
+The supremum uses one-sided values at the join. Since \(G_t'\)
+is continuous, this suffices for the integral Taylor remainder.
+
+Here are details of the tail estimates. Fix \(T=N\sqrt{\ln t}\)
+with \(N\) large. On the relevant half-lines with \(|v|\ge T-1\),
+the Gaussian tail, \(g'\), \(g''\), \(q\) and its first two
+derivatives are \(o(t^{-3/4}w(v)/(1+|v|))\). This follows directly
+from their polynomial times Gaussian bounds. For \(|v|\le 2T\),
+\(t^{-1/2}|q'|=o(g')\), and \(t^{-1/2}|q|\) is small relative to
+the Gaussian tail at the corresponding infinity. Here we use
+\(\Phi(-z)\asymp\phi(z)/(1+z)\) for \(z\ge0\), obtained by
+integrating on \([z,z+1/(1+z)]\) for the lower bound and by the
+Gaussian tail inequality for the upper bound. On a fixed compact
+interval \eqref{eq:slope} follows from \(g'>0\) and
+\(t^{-3/4}|p_t''|=O_{D_0}(t^{-1/2})\).
+
+For \(v<-T\), \(G_t'\) is asymptotic to \(t^{-3/4}w'>0\),
+and \(|w''(u)|=O(w'(v))\) in the indicated neighborhood.
+For \(-T\le v<-3\) the derivative is at least
+\(g'/2+t^{-3/4}w'\). The nearby Gaussian densities are comparable
+and the ratio of the second derivative bound to this slope grows
+at most polynomially in \(1+T\). This proves \eqref{eq:slope}
+on the negative side.
+
+Only \(a>0\) needs the positive tail. For \(v>3\) the next
+coordinate \(v_1\) is positive. Since \(G_{t+1}(v_1)<1\), the
+far-tail bound implies \(v_1<N\sqrt{\ln(t+1)}\), hence
+\(v\le 2T\) for large \(t\). The same inequality gives
+\[
+ t^{-3/4}w(v)\le C g'(v)/(1+v),
+\]
+by the tail estimate at \(v_1\), since
+\(v_1-v=O((1+v)/t)\) makes the two densities comparable.
+Consequently \(t^{-3/4}|w'(v)|/g'(v)\le C'/(1+v)^2\), less
+than \(1/4\) sufficiently far out. On the remaining compact
+interval it tends uniformly to zero. This proves the positive
+slope and again the second derivative ratio is at most polynomial
+in \(1+T\). Without the condition \(H_+(t+1,x)<1\), the algebraic
+term could give a negative slope in this tail.
+
+For \(i\notin\M,\ j\in\M\), equation \eqref{eq:slope} now gives
+\[
+ (P_i-P_j)H_+(t,x)
+     =(\mu_i+o(1))G_t'(v)/\sqrt t<0 .
+\]
+The last inequality uses the fixed positive gap in row entropies.
+At all other points the probability bound \(f_{m+1}\le1\) suffices.
+
+\subsection{Initial comparison and integration}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:bounded}]
+For \(a>0\) the same tail estimates give \(H_+\ge0,\ H_-\le1\)
+everywhere for large \(t\), and \(H_+\ge1\) sufficiently far right,
+\(H_-\le0\) sufficiently far left in their respective coordinates.
+Indeed on compact sets \(0<g<1\), in the intermediate tails \(q\)
+after scaling is small relative to the nearer tail probability
+and \(p_t=w>0\), and beyond \(T\) the algebraic term dominates.
+Fix a sufficiently large \(t_0\), then take \(L_0>K\) large enough
+that \(H_-(t_0,x)\le f_0(x)\le H_+(t_0,x)\) identically.
+Lemma~\ref{lem:barrier}, the preceding drift estimate and
+monotonicity of \(\T\) propagate this comparison to \(f_n\) at
+\(t=t_0+n\).
+
+For \(a=0\) use the same initialization on \(x<0\) only.
+The upper bound holds on \(x\ge0\) since its coordinate is
+positive there. The lower bound needs \(0\le x\le K\) only, for
+steps from \(x<0\). Its coordinate is then negative because
+\(L_0>K\), and \(H_-\le1=f_n\) there. To see the former inequality
+on the entire negative half-line in this coordinate, use the
+profile at \(v=0\), where it equals
+\(1-t^{-3/4}p_t(0)<1\), its positive derivative near zero, and the
+fixed gap of \(g\) below one away from zero. Thus comparison
+propagates on \(x<0\) with the exact boundary value on \(x\ge0\).
+
+For \(a>0\) let \(\eta_\pm=\kappa\ln t\pm[4A(1-t^{-1/4})+L_0]\).
+Under the substitution \(v=(x+\eta_\pm)/\sqrt t\), the jump in
+\(f_0(x)\) moves to \(\eta_\pm/\sqrt t\). Thus, integrating on
+\(\mathbb R\),
+\[
+ \int(H_\pm(t,x)-f_0(x))\dd x
+ =\sqrt t\int(g-f_0)\dd v+\eta_\pm+\int q\dd v
+      \pm t^{-1/4}\int p_t\dd v .
+\]
+The terms after the Gaussian area sum to \(\kappa\ln t+O_W(1)\)
+since \(\int |q|<\infty\) and \(\sup_t\int |p_t|<\infty\). The Gaussian
+area is \((b-a)\sqrt{2/\pi}\) by the integration in the main
+theorem. For \(a=0\) integrate over \(x<0\) only. The shift is
+bounded and \(\int_{-\infty}^0 g(v)\dd v=b\sqrt{2/\pi}\).
+Using \eqref{eq:area} proves \eqref{eq:boundedSeq}. The case
+\(b=0\) follows from Proposition~\ref{prop:flat}.
+\end{proof}
+
+\section{A sliding window of linear length}\label{sec:window}
+
+Suppose \(0\le a<b\) and take integers \(0\le w_n<n\). Write
+\[
+ E_n(r)=\frac{C_n(r)-nh}{\sqrt n},\quad
+ L=\frac{b-a}{\sqrt{2\pi}},\quad
+ r^{\rm sl}_j=\max(1,j-w_n),\qquad w_n/n\longrightarrow\alpha\in(0,1).
+\]
+The \emph{initial block} schedule \(r^{\rm bl}\) announces the first
+\(w_n+1\) indices together before output one and each remaining
+index immediately before its own output. Use \(U(t,x)=g(x/\sqrt t)\)
+as in \eqref{eq:g}. When \(a=0\) take
+\(U(t,x)=\min(1,2\Phi(x/(b\sqrt t)))\), including the cap at one.
+For \(G\) standard normal put
+\begin{align*}
+ V_\alpha(x)&=\max_{a\le s\le b}\E U(1-\alpha,x+s\sqrt\alpha G),\\
+ H_\alpha&=\int_{\mathbb R}(V_\alpha(x)-f_0(x))\dd x .
+\end{align*}
+
+\begin{theorem}\label{thm:window}
+The initial block has limit \(E_n(r^{\rm bl})\to H_\alpha\).
+For the sliding window,
+\begin{equation}\label{eq:slide}
+ L+J_\alpha\le\liminf_n E_n(r^{\rm sl})
+ \le\limsup_n E_n(r^{\rm sl})\le H_\alpha\le 2L-\delta_\alpha ,
+\end{equation}
+where \(J_\alpha>0\) is given in \eqref{eq:gain} and
+\[
+ \delta_\alpha=
+ \begin{cases}
+ L(a/b)^3(1-\sqrt{1-\alpha})^2,&a>0,\\
+ \displaystyle\frac{b\alpha^2}4
+       \min\{3\phi(1)/16,\,\phi(1/2)\Phi(-2)\},&a=0 .
+ \end{cases}
+\]
+The lower bound holds for any prescribed schedules with
+\(\limsup_n\max_j(j-r_j)/n\le\alpha\).
+\end{theorem}
+
+\subsection{The cost of committing to an initial block}
+
+Let \(m=w_n+1\). With starting surplus \(x\sqrt n\) the optimal
+initial-block test has value
+\[
+ \max_{|w|=m}\E f_{n-m}(x\sqrt n+S_w),
+\]
+where \(S_w\) is the centered information sum of the fixed word
+\(w\). The remaining sequential value
+\(f_{n-m}(\sqrt n\,\cdot)\) converges uniformly to
+\(U(1-\alpha,\cdot)\). Indeed Proposition~\ref{prop:seq} and
+monotonicity give convergence at all points by continuity,
+including zero. A finite grid and the limits zero and one at
+infinity give uniform convergence. Along maximizing words the
+subsequence argument of Proposition~\ref{prop:full} gives either
+a drift to \(-\infty\) in probability or a limit
+\(S_w/\sqrt n\Rightarrow s\sqrt\alpha G-d\) with
+\(s\in[a,b]\) and \(d\ge0\). Removing \(d\) only increases the
+limiting value. Conversely any \(s^2\in[a^2,b^2]\) is attainable
+by mixing endpoint rows in deterministic proportions. Hence the
+limit is \(V_\alpha(x)\), and \eqref{eq:dom}--\eqref{eq:integrate}
+give \(H_\alpha\). A sliding-window sampler can ignore early
+announcements after this first block, giving the upper comparison.
+
+For \(a>0\) denote Gaussian convolution of standard deviation
+\(s\) by \(P_s^{\rm G}\), and write \(u_\pm=\max(\pm u,0)\).
+Differentiating \(P_{s\sqrt t}^{\rm G}U(1-t,\cdot)\) and using
+\eqref{eq:pde} gives
+\begin{align*}
+ &U(1,x)-P_{s\sqrt\alpha}^{\rm G}U(1-\alpha,\cdot)(x)\\
+ &\qquad=\frac12\int_0^\alpha P_{s\sqrt t}^{\rm G}
+ \left[(b^2-s^2)(U_{xx})_+ +(s^2-a^2)(U_{xx})_-\right](x)\dd t ,
+\end{align*}
+with derivatives at time \(1-t\). They are bounded and continuous
+across zero because \(1-t\ge1-\alpha>0\) and the second derivatives
+match. On their respective half-lines both curvatures dominate
+\[
+ k_t(y)=\frac{2|y|\phi(y/(a\sqrt{1-t}))}{(a+b)b^2(1-t)^{3/2}} .
+\]
+The kernel dominates \(a/b\) times the kernel with standard
+deviation \(a\sqrt t\). Write
+\(M_\pm=P_{a\sqrt t}^{\rm G}(k_t\ind_{\{\pm y>0\}})\).
+Before maximizing over \(s\) we thus have a common lower bound
+\((b^2-a^2)(a/b)\min(M_+,M_-)\) on the integrand.
+By symmetry and decrease of the Gaussian kernel with distance,
+\(M_-\) is smaller for \(x\ge0\), and conversely for \(x\le0\).
+Hence
+\begin{align*}
+ \int_{\mathbb R}\min(M_+,M_-)\dd x
+ &=2\int_0^\infty k_t(y)\Phi(-y/(a\sqrt t))\dd y\\
+ &=\frac{2a^2\phi(0)}{(a+b)b^2}\big((1-t)^{-1/2}-1\big).
+\end{align*}
+The second equality follows by parts from
+\(\int_0^\infty u\phi(u)\Phi(-cu)\dd u
+ =\phi(0)(1-c/\sqrt{1+c^2})/2\).
+Integrating in \(t\) gives \(2L-H_\alpha\ge\delta_\alpha\).
+
+For \(a=0\) the capped profile has a derivative jump at zero.
+For \(x<0\) convolution of the smooth extension gives
+\[
+ 2\Phi\left(x/\sqrt{(1-\alpha)b^2+\alpha s^2}\right)
+ \le U(1,x).
+\]
+For \(x\ge0\) use the cap. Set \(d=-x/b\) and restrict to
+\(\sqrt\alpha/4\le d\le\sqrt\alpha/2\). If \(s\le b/2\), the
+extension alone loses at least
+\(2\int_d^{d/\sqrt{1-3\alpha/4}}\phi(u)\dd u
+ \ge3\phi(1)\alpha^{3/2}/16\), since the upper endpoint is at
+most one. If \(s\ge b/2\), on \(G\ge2\) the surplus is at least
+\(b\sqrt\alpha/2\), so the cap costs at least
+\(2\Phi(\sqrt\alpha/2)-1\ge\sqrt\alpha\phi(1/2)\) on this event.
+Taking the smaller bound and integrating over the stated interval
+in \(x\) proves the second formula for \(\delta_\alpha\).
+
+\subsection{Decisions based on an observed prefix}
+
+Put \(\Delta=b^2-a^2\), \(h_\alpha=\min(1-\alpha,1/2)\).
+For \((\lambda,d)=(b,-\Delta),(a,\Delta)\), omitting the pair
+with \(\lambda=0\), define
+\[
+ l(s)=\lambda^2(1-s)+\min(0,d)s,\qquad
+ u(s)=\lambda^2(1-s)+\max(0,d)s .
+\]
+The gain used in \eqref{eq:slide} is
+\begin{equation}\label{eq:gain}
+ J_\alpha=\sum_{(\lambda,d)}
+  \int_0^{h_\alpha}\frac{\Delta l(s)}{4\sqrt{2\pi}\,u(s)^{3/2}}
+  \left(1-\sqrt{\frac{l(s)}{l(s)+\lambda^2s}}\right)\dd s .
+\end{equation}
+At \(l=0\) use continuity. The term with \(\lambda=b\) is strictly
+positive in the interior.
+
+Fix \(0<c<h_\alpha\) and divide the final fraction \(c\) into
+\(m\) equal blocks of length fraction \(\eta=c/m\), rounding
+boundaries down. For a positive threshold \(z\sqrt n\) take
+\(\lambda=b\) as baseline, and for a negative one take \(\lambda=a\).
+When \(\lambda=0\) keep the zero step, which meets every negative
+threshold with certainty. In the following construction take
+\(\lambda>0\). For each fixed threshold and \(s=i\eta\), \(0\le i<m\),
+use only the observed prefix through output \(\lfloor sn\rfloor\).
+Normalize its sum by \(\sqrt n\), writing
+\[
+ X_s=\frac{1}{\sqrt n}\sum_{j=1}^{\lfloor sn\rfloor}
+       (-\log_2 W_{i_j}(Y_j)-h).
+\]
+For the block starting just after \(\lfloor(1-c+s)n\rfloor\), switch from \(b\) to \(a\) if
+\(X_s>z>0\), or from \(a\) to \(b\) if \(X_s<z<0\).
+Otherwise use the baseline. For each position \(j\) of this block,
+\[
+ r_j-\lfloor sn\rfloor\ge j-w_n-\lfloor sn\rfloor
+ > (1-c)n-w_n>0
+\]
+for large \(n\), where \(w_n\) can be any maximum lookahead with
+\(\limsup w_n/n\le\alpha\). The prefix is therefore available at
+every required announcement, even when indices arrive out of order.
+Since \(c<1/2\), all observations are of baseline outputs.
+
+With \(c,m\) fixed and \(\lambda>0\), the joint central limit theorem
+for independent blocks gives the corresponding Gaussian test as \(n\to\infty\).
+One can prepare independent copies for each possible block choice.
+The decision boundaries have probability zero for \(s>0\) and
+\(z\ne0\) avoids a tie at \(s=0\). An independent baseline segment
+of length fraction \(1-2c>0\) gives a continuous final sum.
+The second moment bound in \eqref{eq:dom} also applies to these
+centered tests on both half-lines. We may therefore integrate their
+limiting probabilities. The baseline alone gives \(L\).
+
+In the Gaussian test enable the decisions in increasing order
+of \(i\), leaving all later blocks at baseline. Conditional on the
+observations through \(s\), earlier choices are fixed. If a length
+fraction \(q\in[0,s]\) has switched, the unobserved sum has
+variance \(v_0=\lambda^2(1-s)+dq\). This includes all announced
+but unobserved positions. On a switch the new variance is
+\(v_1=v_0+d\eta\). Put \(y=|X_s-z|\). For either sign of \(z\)
+the conditional improvement is
+\[
+ \int_{\min(v_0,v_1)}^{\max(v_0,v_1)}
+ \frac{y e^{-y^2/(2v)}}{2\sqrt{2\pi}\,v^{3/2}}\dd v
+ \ \ge\ \frac{\Delta\eta\,y e^{-y^2/(2l_\eta)}}{
+                 2\sqrt{2\pi}\,u_\eta^{3/2}},
+\]
+where \(l_\eta,u_\eta\) replace the final \(s\) multiplying
+\(\min(0,d),\max(0,d)\) by \(s+\eta\). This is a pathwise bound,
+so no independence between \(q\) and \(X_s\) is needed.
+
+For \(s>0\), integrating over the triggered thresholds and averaging over
+\(X_s\sim N(0,\lambda^2s)\) supplies the factor
+\(\Phi(-y/(\lambda\sqrt s))\) for \(y>0\). Indeed on the positive
+side \(0<z<X_s\) means \(0<y<X_s\), and the other side is
+symmetric. Integration by parts gives, for \(l,p>0\),
+\[
+ \int_0^\infty y e^{-y^2/(2l)}\Phi(-y/p)\dd y
+       =\frac l2\left(1-\sqrt{\frac l{l+p^2}}\right).
+\]
+The first decision at \(s=0\) has zero gain. Summing, then taking
+\(m\to\infty\) for fixed \(c\), gives the integrals in
+\eqref{eq:gain} up to \(c\) by Riemann sums. Let \(c\uparrow h_\alpha\).
+This completes the proof of Theorem~\ref{thm:window}.
+
+\begin{remark}
+The maximum lookahead alone cannot give the strict upper bound.
+Advance only the last index by \(w_n\). Fixing it gives the
+sequential cost for \(n-1\) positions as a lower bound, and storing
+it gives the sequential cost for \(n\) as an upper bound. The
+normalized excess still tends to \(2L\).
+\end{remark}
 
 \section{Finite calculations and boundary examples}\label{sec:examples}
 
@@ -635,6 +1417,104 @@ in \eqref{eq:excess}, with support extended down to \(-3n\) and
 each row's own increments. The excesses at \(n=3\) are \(7/8\)
 and \(3/4\). Thus a row whose entropy is only \(7/2\) bits can
 produce a finite timing difference in either case.
+
+\subsection{Two different constant terms}\label{sec:walk}
+For rows \(A,U\) let \(S_r\) be a simple symmetric walk started
+at zero and \(M_n=\max_{0\le r\le n}S_r\).
+The sequential test for a positive integer threshold \(t\) plays
+\(A\) until it reaches \(t\), then freezes with \(U\).
+Every test uses a prefix of the same list of independent walk
+steps, so its success probability is at most \(\Pr(M_n\ge t)\).
+Reflecting the path after the first visit to \(t\) pairs paths
+ending strictly below \(t\) after a visit with those ending above
+\(t\). Thus \(\Pr(M_n\ge t)=\Pr(S_n\ge t)+\Pr(S_n>t)\).
+
+Full preview chooses the number \(r\) of walk steps. Write
+\(T_r(t)=\Pr(S_r\ge t)\) and \(p_r(t)=\Pr(S_r=t)\).
+For \(t\ge1\), symmetry and unimodality on the parity lattice give
+\[
+ 4(T_{r+2}(t)-T_r(t))
+ =p_r(t-2)+p_r(t-1)-p_r(t)-p_r(t+1)\ge0.
+\]
+Thus it suffices to compare \(n\) with \(n-1\).
+The gain of \(n-1\) over \(n\) is
+\((p_{n-1}(t)-p_{n-1}(t-1))/2\), positive only on the parity
+of \(n-1\). Nonpositive thresholds can be met with certainty.
+Summing the positive integer tails and using Lemma~\ref{lem:finite}
+gives the exact identities
+\begin{align*}
+ C_n^{\pv}-4n&=\E S_n^++\tfrac12\Pr(S_{n-1}>0)
+       =\sqrt{n/(2\pi)}+\tfrac14+O(n^{-1/2}),\\
+ C_n^{\on}-4n&=2\E S_n^+-\Pr(S_n>0)
+       =\sqrt{2n/\pi}-\tfrac12+O(n^{-1/2}).
+\end{align*}
+Indeed \(\E S_n^+=n2^{-n}\binom{n-1}{\lfloor(n-1)/2\rfloor}\)
+by conditioning one step in \(\E S_n\ind_{\{S_n>0\}}\) and
+using exchangeability. The estimates follow from Stirling's
+formula. In particular the general bounded remainder in
+\eqref{eq:boundedFull} cannot be replaced by \(o(1)\).
+
+\subsection{What equal variances can conceal}
+We specify additional rows by pairs (information in bits, number
+of cells). A cell with information \(j\) has mass \(2^{-j}\). The following rows have mean information \(h\).
+\begin{center}
+\begin{tabular}{cclcc}
+\toprule
+Row & \(h\) & Pairs & \(s_i^2\) & \(m_i\)\\
+\midrule
+\(P\) & 5 & \((4,8),(6,32)\) & 1 & 0\\
+\(Q\) & 5 & \((3,1),(5,24),(7,16)\) & 1 & 0\\
+\(R\) & 4 & \((2,1),(4,4),(5,16)\) & \(3/2\) & \(-3/2\)\\
+\(S\) & 4 & \((3,4),(4,4),(6,16)\) & \(3/2\) & \(3/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(P,Q\) the excess is bounded under every schedule, yet it
+is at least half a bit even with full preview. Let \(p(t)\) denote
+the mass at \(t\) of the centered sum of \(n-1\) copies of \(P\).
+For \(t\equiv n-1\pmod 2\), replacing the last \(P\) in \(P^n\)
+by \(Q\) increases the inclusive tail by
+\((3p(t)+p(t-2))/8\), directly from the two increment laws.
+These gains sum to \(1/2\), and all other thresholds may keep \(P^n\).
+
+For \(R,S\) the third moments differ, so the sequential excess
+grows logarithmically. In fact
+\(\kappa=2\phi(1)/3\). Adding \(B\) gives
+\(a=\sqrt{3/2},\ b=2,\ \Delta_a=3,\ \Delta_b=0\).
+The following values use the exact integer recursion
+\eqref{eq:bell}, rounding only at display. Write
+\(e_n=C_n^{\on}-4n\) and \(\mathcal R_n=e_n-(b-a)\sqrt{2n/\pi}-\kappa\ln n\).
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Rows & \(\kappa\) & \(e_{512}\) & \(e_{1024}\) & \(\mathcal R_{1024}\)\\
+\midrule
+\(R,S\)   & 0.16131382 & 1.523032 & 1.634858 & 0.516715\\
+\(R,S,B\) & 0.10004749 & 15.110926 & 20.978736 & 0.491209\\
+\bottomrule
+\end{tabular}
+\end{center}
+Boundedness of \(\mathcal R_n\) alone does not imply its convergence.
+
+\subsection{Four schedules at one horizon}
+For \(n=8,\ w_n=4\), keeping already announced indices in a queue
+in the tail recursion gives these exact excesses in bits.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Rows & Full & Sliding & Initial block & Sequential\\
+\midrule
+\(A,B\) & \(395/256\) & \(433/256\) & \(441/256\) & \(467/256\)\\
+\(U,B\) & \(344/128\) & \(379/128\) & \(410/128\) & \(467/128\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(n=4,\ w_n=2\) the first three values for \(A,B\) coincide.
+Strictness in Theorem~\ref{thm:window} is asymptotic.
+For \(A,B\) at \(\alpha=1/2\), numerical integration of
+\eqref{eq:gain} gives \(L+J_\alpha\approx0.41593430\), while
+\(2L-\delta_\alpha\approx0.79360658\). The bounds in
+\eqref{eq:slide} use the analytic expressions.
 
 \section{An application to winning every round}\label{sec:game}
 
@@ -735,16 +1615,68 @@ the kernel is constant within each group, and the two constants
 must sum to zero.
 \end{example}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bolthausen}
+E. Bolthausen,
+\href{https://doi.org/10.1214/aop/1176993776}{\emph{Exact convergence
+rates in some martingale central limit theorems}},
+Ann. Probab. \textbf{10} (1982), 672--688.
+
+\bibitem{celli}
+A. Celli, A. Marchesi, T. Bianchi, and N. Gatti,
+\href{https://papers.nips.cc/paper/2019/file/525b8410cc8612283c9ecaf9a319f8ed-Paper.pdf}{\emph{Learning
+to correlate in multi-player general-sum sequential games}},
+Adv. Neural Inf. Process. Syst. \textbf{32} (2019).
+
+\bibitem{cez}
+Z. Chen, L. G. Epstein, and G. Zhang,
+\emph{A central limit theorem, loss aversion and multi-armed bandits},
+\href{https://arxiv.org/abs/2106.05472v2}{arXiv:2106.05472v2}, 2022.
+
 \bibitem{compton}
 S. Compton, D. Katz, B. Qi, K. Greenewald, and M. Kocaoglu,
-\emph{Minimum-entropy coupling approximation guarantees beyond
-the majorization barrier}, Proceedings of Machine Learning Research
+\href{https://proceedings.mlr.press/v206/compton23a.html}{\emph{Minimum-entropy
+coupling approximation guarantees beyond the majorization barrier}}, Proceedings of Machine Learning Research
 \textbf{206} (2023), 10445--10469.
 
 \bibitem{cui}
-K. Cui, \emph{The asymptotic seed entropy of exact causal channel
-realizations}, manuscript, 2026.
+K. Cui,
+\href{https://github.com/nfz/math/tree/f4eea43247dda1f66d327b62dc6de9e5fc3bc88f/papers/exact-causal-channels}{\emph{The
+asymptotic seed entropy of exact causal channel realizations}},
+working paper P01, version 3.0, December 27, 2026.
+
+\bibitem{vone}
+K. Cui,
+\href{https://github.com/nfz/math/tree/f4eea43247dda1f66d327b62dc6de9e5fc3bc88f/papers/exact-sampling-input-preview}{\emph{The
+second-order cost of exact sampling with input preview}},
+working paper P38, version 1.0, December 27, 2026.
+
+\bibitem{timing}
+K. Cui, \emph{Decision times, attainable martingale laws
+and exact sampling}, working paper P38b (Timing-Laws), version 1.0, December 28, 2026.
+
+\bibitem{fgl}
+X. Fan, I. Grama, and Q. Liu,
+\href{https://doi.org/10.1016/j.crma.2013.10.015}{\emph{Sharp large
+deviations under Bernstein's condition}},
+C. R. Acad. Sci. Paris, Ser. I \textbf{351} (2013), 845--848.
+
+\bibitem{fs}
+X. Fan and Z. Su, \emph{Rates of convergence in the distances of
+Kolmogorov and Wasserstein for standardized martingales},
+\href{https://arxiv.org/abs/2309.08189v1}{arXiv:2309.08189v1}, 2023.
+
+\bibitem{maniches}
+S. Maniches, \emph{The seed entropy of exact causal channel realizations:
+an exact two-use value and a three-use construction},
+\href{https://arxiv.org/abs/2612.27484v1}{arXiv:2612.27484v1}, 2026.
+
+\bibitem{mz}
+D. M. Mason and H. H. Zhou,
+\href{https://doi.org/10.1214/12-PS198}{\emph{Quantile coupling
+inequalities and their applications}},
+Probab. Surv. \textbf{9} (2012), 439--479.
 
 \bibitem{peng}
 S. Peng, \emph{A new central limit theorem under sublinear expectations},
@@ -759,5 +1691,16 @@ the G-normal distribution theory},
 Y. Y. Shkel and A. K. Yadav, \emph{Information spectrum converse for
 minimum entropy couplings and functional representations},
 \href{https://arxiv.org/abs/2305.05745}{arXiv:2305.05745}, 2023.
+
+\bibitem{wu}
+S. Wu, X. Ma, H. Sang, and X. Fan,
+\href{https://doi.org/10.5802/crmath.81}{\emph{A Berry--Esseen bound of
+order \(1/\sqrt n\) for martingales}},
+C. R. Math. \textbf{358} (2020), 701--712.
+
+\bibitem{yt}
+L. Yu and V. Y. F. Tan, \emph{Asymptotic coupling and its applications
+in information theory},
+\href{https://arxiv.org/abs/1712.06804v3}{arXiv:1712.06804v3}, 2021.
 \end{thebibliography}
 \end{document}
