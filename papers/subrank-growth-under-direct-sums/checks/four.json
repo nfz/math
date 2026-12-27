@@ -1,0 +1,54 @@
+{
+  "affine": {
+    "matrix_size": 21,
+    "affine_equations": 25,
+    "rank_one_directions": 416,
+    "group_size": 417,
+    "base_assignments": 46325,
+    "affine_rank_one_expansions": 5,
+    "solutions": {
+      "2": [
+        1
+      ],
+      "3": [],
+      "5": [
+        2,
+        3
+      ],
+      "7": [],
+      "11": [],
+      "13": [
+        5,
+        8
+      ]
+    }
+  },
+  "padding": {
+    "kernel_pairs_including_zero": 65536,
+    "both_mix_original_and_added": 46305,
+    "remaining_added_row_ranks": [
+      [
+        3,
+        360
+      ],
+      [
+        4,
+        1920
+      ],
+      [
+        5,
+        62280
+      ],
+      [
+        6,
+        976
+      ]
+    ]
+  },
+  "tags": {
+    "tag_quotient_pairs": 5984,
+    "with_relations": 4166,
+    "both_items_discarded": 1722,
+    "no_one_binary_relation_on_union": 36
+  }
+}

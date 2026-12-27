@@ -2,7 +2,17 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
-## December 27, 2026 — Curated ATG & Core Release (20 Papers)
+## December 27, 2026 — Subrank Growth Under Direct Sums (`v2026.12.27-p52c`, 21 Papers)
+
+### Added
+
+- **P52c** — **[Subrank growth under direct sums of tensors](papers/subrank-growth-under-direct-sums/)** (`v1.0`, 36 pp., Kevin Cui)
+  - Proves exact partner-gain formulas $G(S,T) = \min_{P,b}\{|P|-b : D_b \oplus (T/P) \preceq S\}$ and $\max_X\{Q(T\oplus X)-Q(X)\} = \sup_X\{Q_+(T\oplus X)-Q_+(X)\} = \operatorname{sr}(T)$ for all orders $p \ge 3$ over every field.
+  - Realizes every finite superadditive list of nonnegative integers starting at zero as $Q(Y^{\oplus n}) - nQ(Y)$ ($1 \le n \le L$) by a single concise binary tensor $Y$ of any prescribed order $p \ge 3$ over all fields simultaneously, with limiting excess approximating any allowed $\rho$ from above; characterizes uniformly bounded field-dependent lists in order $p \ge 4$ via finite Boolean combinations of polynomial solvability predicates.
+  - Gives an alternating-bilinear-map construction separating polynomial solvability from nonsolvability by a uniform positive average-subrank gap at every copy count $n \ge 1$, characterizing $\mathcal{E}(K) \subseteq \mathcal{E}(L)$ via both $Q$ and $Q_+$.
+  - Includes 10 standalone standard-library verification scripts (`checks/verify.py`, all 10 passing and matching archived JSON outputs), `SCOPE.md`, `REVISION.md`, interactive `profile.html`, and 47-file `SHA256SUMS` manifest.
+
+## December 27, 2026 — Curated ATG & Core Release (`v2026.12.27-curated`, 20 Papers)
 
 ### Added (19 Curated Working Papers)
 

@@ -6,14 +6,15 @@ Independent mathematical working papers and reproducible verification suites by 
 
 Each paper directory under `papers/` is self-contained: standalone LaTeX source (`main.tex`), compiled PDF (`output/pdf/*.pdf`), explicit scope/boundary documentation (`SCOPE.md` / `REVISION.md`), SHA-256 manifest (`SHA256SUMS`), and zero-dependency Python standard-library verification suites (`checks/`).
 
-This curated collection contains **20 papers (218 pages)**: **Track I** prioritizes **Arithmetic Tensor Geometry (ATG)** and the asymptotic spectrum of tensors (10 papers); **Track II** collects **core self-contained works** in probability/Boolean analysis, lattice quantization, information theory, bilinear matrix multiplication complexity, and exact quantum-many-body local certificates (10 papers).
+This curated collection contains **21 papers (254 pages)**: **Track I** prioritizes **Tensor Subrank, Arithmetic Tensor Geometry (ATG), and the Asymptotic Spectrum of Tensors** (11 papers); **Track II** collects **core self-contained works** in probability/Boolean analysis, lattice quantization, information theory, bilinear matrix multiplication complexity, and exact quantum-many-body local certificates (10 papers).
 
 ---
 
-## Track I — Arithmetic Tensor Geometry & Asymptotic Tensor Spectrum (10 Papers)
+## Track I — Tensor Subrank, Arithmetic Tensor Geometry & Asymptotic Spectrum (11 Papers)
 
 | ID | Ver | Pages | Paper & Main Contribution | Context / Open Problem | Artifacts & Check |
 | --- | --- | ---: | --- | --- | --- |
+| **P52c** | 1.0 | 36 | **[Subrank growth under direct sums of tensors](papers/subrank-growth-under-direct-sums/)**<br>Proves $\max_X\{Q(T\oplus X)-Q(X)\}=\sup_X\{Q_+(T\oplus X)-Q_+(X)\}=\operatorname{sr}(T)$ for all $p\ge 3$; realizes every finite superadditive nonnegative excess sequence starting at zero simultaneously over all fields by one concise 0–1 tensor of order $p\ge 3$; characterizes field-dependent profiles in order $p\ge 4$ via Boolean combinations of polynomial solvability; and separates solvability from nonsolvability by a uniform positive average-subrank gap at every copy count. | Derksen–Makam–Zuiddam (`2205.15168`); Chen–Ye (`2506.16132`); Gowers (`2105.08394`); Ganz (`2612.02495`); builds on `P52b` | [PDF](papers/subrank-growth-under-direct-sums/output/pdf/P52c.pdf) · [TeX](papers/subrank-growth-under-direct-sums/main.tex) · [Scope](papers/subrank-growth-under-direct-sums/SCOPE.md) · [Rev](papers/subrank-growth-under-direct-sums/REVISION.md) · [Check](papers/subrank-growth-under-direct-sums/checks/verify.py) |
 | **P40** | 1.0 | 12 | **[Trees in arithmetic tensor geometry](papers/atg-trees/)**<br>Characterizes minimal normalized shared-label price vectors via a single metric tree, proves modularity of noncrossing upper quantum functionals, and gives exact direct-sum extraction capacity with matching constructions. | OpenAI ATG (Dec 2026); Zhou (`2611.38525`); Vrana–Zuiddam (`2611.34664`) | [PDF](papers/atg-trees/output/pdf/P40.pdf) · [TeX](papers/atg-trees/main.tex) · [Scope](papers/atg-trees/SCOPE.md) · [Check](papers/atg-trees/checks/verify.py) |
 | **P03** | 1.1 | 24 | **[Robust partition rank of the diagonal tensor and the cost of a common label](papers/atg-robust-partition-rank/)**<br>Simultaneously handles divisible (modular) and relative Frobenius errors across varying bipartitions; proves partition-rank and border-partition-rank lower bounds with matching dyadic orders. | OpenAI ATG (Dec 2026); Feng (`2612.21913`); Peng (`2611.01470`) | [PDF](papers/atg-robust-partition-rank/output/pdf/P03.pdf) · [TeX](papers/atg-robust-partition-rank/main.tex) · [Scope](papers/atg-robust-partition-rank/SCOPE.md) · [Rev](papers/atg-robust-partition-rank/REVISION.md) · [Check](papers/atg-robust-partition-rank/checks/run_all.py) |
 | **P02** | 1.0 | 7 | **[A binary axis in the square test for arithmetic tensor geometry](papers/atg-binary-axis-square-test/)**<br>Reduces crossing values to finite concave sequences via a binary-axis kernel recurrence, resolving the `q = 2` (single binary axis, arbitrary finite second axis) case of Eto's square test. | Eto (`Hexagon 2612.04265v1`, Problem 7.13) | [PDF](papers/atg-binary-axis-square-test/output/pdf/P02.pdf) · [TeX](papers/atg-binary-axis-square-test/main.tex) · [Scope](papers/atg-binary-axis-square-test/SCOPE.md) · [Check](papers/atg-binary-axis-square-test/checks/verify.py) |
@@ -49,17 +50,17 @@ This curated collection contains **20 papers (218 pages)**: **Track I** prioriti
 Requires Python 3.9+ (standard library only, offline, zero external dependencies):
 
 ```sh
-# Full verification: all 20 SHA256SUMS manifests + all 20 verification suites (~75 s, ~1.3 GB peak RAM in P04)
+# Full verification: all 21 SHA256SUMS manifests + all 21 verification suites (~75 s, ~1.3 GB peak RAM in P04)
 python3 -I -B verify_all.py
 
-# Fast verification: all 20 manifests + 19 full suites + P04 boundary suite (~15 s, <100 MB RAM)
+# Fast verification: all 21 manifests + 20 full suites + P04 boundary suite (~18 s, <100 MB RAM)
 python3 -I -B verify_all.py --fast
 
-# Verify only the Arithmetic Tensor Geometry track (10 papers)
+# Verify only Track I (Tensor Subrank & ATG, 11 papers)
 python3 -I -B verify_all.py --track atg
 
-# Verify one paper by ID
-python3 -I -B verify_all.py --paper P40
+# Verify one paper by ID (e.g. P52c or P40)
+python3 -I -B verify_all.py --paper P52c
 ```
 
 ---

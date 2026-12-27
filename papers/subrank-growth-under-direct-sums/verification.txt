@@ -1,0 +1,33 @@
+Subrank growth under direct sums of tensors
+Offline verification, 2026-12-27
+
+Run from the paper directory with Python 3.9+ (standard library).
+The extended run also uses Node.js on PATH. No packages are required.
+
+  python3 -I -B -O checks/verify.py
+  PASS All 10 checks matched their archived JSON.
+
+  python3 -I -B checks/verify.py --all
+  PASS All 12 checks matched their archived JSON.
+
+Both runs passed with Python 3.9.6. The extended run also passed with
+Python 3.12.16 and -O. Both extended runs used Node.js v24.22.3.
+Each script runs in a separate process with a 120-second limit.
+The runner compares stdout byte for byte with the corresponding JSON
+after normalizing CRLF to LF. It never regenerates the reference files.
+
+The default set covers delay, exterior, field_witness, four, packing,
+partial, shift, small_partner, extension_fields and completion_controls.
+The shifted rows in wdelay.tex are
+tested by shift.py, including 12,352 finite-field contractions.
+
+The extension check uses exact elimination for 170,481 inputs over
+the fields of order 8 and 343. The JSON identifies exhaustive cases
+and fixed-seed samples. The four-factor controls test 2x = 1 and
+x^2 = 1 in the fields of order 2, 3 and 5. They examine 32,836
+normalized candidates across six tests of the encoding lemma.
+
+The two extra checks are wdelay.py (legacy Hermite construction) and
+profile.js (profile.html calculator, including 6,561 five-term inputs).
+The latter uses a simulated DOM and does not check browser rendering.
+These finite computations do not constitute formal proofs of the theorems.

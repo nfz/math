@@ -1,0 +1,386 @@
+\section{Prescribing a finite subrank profile}\label{sec:packing}
+
+For a tensor \(Y\) over a field \(F\) define its excess at
+copy count \(n\) and its limiting excess by
+\[
+ g_{Y,F}(n)=\Q_F(Y^{[n]})-n\Q_F(Y),\qquad
+ \gamma_{Y,F}=\Q_{+,F}(Y)-\Q_F(Y).
+\]
+For each \(F\) the integers \(g_{Y,F}(n)\) are nonnegative,
+are superadditive and start at zero. We show that these are
+the only constraints on a finite list for a single field.
+We then characterize which lists can be prescribed
+simultaneously over all fields.
+
+\subsection{An integer optimization}
+
+Consider finitely many items with positive integer weights
+\(k_i\) and profits \(h_i\). Each item may be taken any
+number of times, subject to a total weight limit. Some items
+may be disabled. For a field \(F\) let
+\begin{equation}\label{eq:pack}
+ P_F(n)=\max\left\{\sum_{i\ {\rm enabled}} h_i v_i:
+       v_i\in\mathbb Z_{\ge0},\quad \sum_i k_i v_i\le n\right\},
+ \qquad
+ \rho_F=\max_{i\ {\rm enabled}} h_i/k_i ,
+\end{equation}
+where an empty set of enabled items gives both values zero.
+For a fixed list with every item enabled we omit the field
+subscript. The maximum is unchanged if arbitrary counts are
+allowed and an excess weight of \(w\) costs \(cw\), for
+\(c\ge\max_i h_i\). Indeed, one may remove at most \(w\)
+items to restore feasibility, losing at most \(cw\).
+Moreover \(P_F(n)/n\to\rho_F\) by repeating an item of best
+ratio and using the upper bound \(n\rho_F\).
+
+\begin{lemma}\label{lem:tagdiscard}
+Consider a direct sum of products \(B_j\otimes I_{a_j}\) with
+two matrix factors. Here \(I_a=D_a^{(2)}\). After simultaneous
+quotients of total cost \(y\) on these two factors, write
+\(M_j\) for the resulting matrices. There is a set \(I\) with
+\(\sum_{j\in I}a_j\le y\) and a linear functional over the
+original field taking value zero on \(M_j\) for \(j\in I\)
+and one for every remaining \(j\).
+\end{lemma}
+\begin{proof}
+Take \(I\) to be the union of supports of all linear relations
+among the \(M_j\). A generic linear combination of a basis of
+the relation space has support exactly \(I\). Before quotient
+the corresponding matrix has rank \(\sum_{j\in I}a_j\), and
+the two quotients kill it. This proves the bound, using an
+indeterminate extension for matrix ranks only. Over the original
+field the remaining matrices are independent modulo the span
+of those in \(I\). Prescribe the indicated values there and
+extend linearly.
+\end{proof}
+
+\subsection{A uniform construction without conditions}
+
+\begin{proposition}\label{prop:packing}
+For a nonempty list of \(d\) enabled items, fix \(p\ge2\) and set
+\[
+ r=1+\max_i h_i,\quad a_i=k_i+h_i,\quad
+ a=\max_i a_i,\quad A=\sum_i a_i.
+\]
+Take the pair of order \(p+2\)
+\[
+ S=\D{r}{p}\otimes I_a,\qquad
+ T=\bigoplus_{i=1}^d(\D{rk_i}{p}\otimes I_{a_i}).
+\]
+Then \(C(S^{[n]},T^{[n]})=(A-1)n-P(n)\) for every \(n\).
+\end{proposition}
+\begin{proof}
+For feasible counts allocate \(k_i\) sources to each of
+\(v_i\) targets of type \(i\), as in Theorem~\ref{thm:delay},
+mapping each contributing matrix to \(I_{a_i}\).
+There are \(n\) targets of each type and \(v_i\le n\).
+Delete the other matrix blocks and take one diagonal label
+per remaining source. The cost is
+\(nA-\sum_i a_i v_i-(n-\sum_i k_i v_i)\), proving the upper bound.
+
+For the reverse inequality consider a certificate with old
+cost \(x\), matrix cost \(y\), and \(b\) diagonal labels.
+Retain the matrix blocks outside \(I\) from
+Lemma~\ref{lem:tagdiscard} and write \(v_i\) for the retained
+counts. Put \(K_0=\sum_i k_i v_i\). Then
+\[
+ y\ge nA-\sum_i a_i v_i,\qquad rK_0-x\le r(n-b).
+\]
+For the second inequality apply the lemma's functional after
+projecting out the old diagonal labels. The source old span
+has dimension at most \(n-b\) as in Lemma~\ref{lem:delay}.
+The old target before quotient is a diagonal of size \(rK_0\).
+Consequently
+\[
+ x+y-b\ge (A-1)n-\sum_i h_i v_i+(1-1/r)x,\qquad
+ x\ge r(K_0-n)_+ ,
+\]
+where \(u_+=\max(0,u)\). The penalty observation following
+\eqref{eq:pack} proves the lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:packrecover}
+Suppose \(C(S^{[n]},T^{[n]})=cn-P_F(n)\) for all \(n\),
+where \(S,T\) have total matrix rank at most \(d_0\) across a
+fixed cut with at least two factors on each side. Here \(c\ge0\).
+For their repeated partner and \(Y=S\oplus X\) let
+\(B=18c+20d_0\). Then
+\begin{equation}\label{eq:packrecover}
+ 0\le\Q_F(Y^{[n]})-n(N-c)-P_F(n)\le nB/R .
+\end{equation}
+Hence the left difference vanishes for every \(n\le L\)
+when \(R>LB\), and the limiting average lies between
+\(N-c+\rho_F\) and \(N-c+\rho_F+B/R\).
+\end{lemma}
+\begin{proof}
+The error cut rank for \(n\) copies is at most \(nd_0\).
+In Lemma~\ref{lem:cut} the number of missing columns is at
+most \(18D+20nd_0\) with \(D=nN-\Q_F(Y^{[n]})\).
+Use \eqref{eq:erasures} and \(D\le cn-P_F(n)\le cn\).
+Integrality gives the finite assertion. Divide by \(n\) and
+take the limit for the other assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:prefix}
+Let \(g_1,\ldots,g_L\) be nonnegative integers with \(g_1=0\)
+and \(g_{i+j}\ge g_i+g_j\) whenever \(i+j\le L\). Given
+\(\rho\ge\max_{1\le n\le L}g_n/n\) and \(\varepsilon>0\),
+there is a concise binary tensor of any prescribed order at
+least four satisfying, over every field \(F\) simultaneously,
+\[
+ g_{Y,F}(n)=g_n\quad(1\le n\le L),\qquad
+ \rho\le\gamma_{Y,F}<\rho+\varepsilon .
+\]
+\end{theorem}
+\begin{proof}
+Take one item \((i,g_i)\) for every positive \(g_i\).
+Superadditivity and nonnegativity give \(P(n)\le g_n\)
+through the horizon, with equality by the item of weight \(n\)
+or the empty selection. Add one more item of weight greater
+than \(L\) with positive rational profit-to-weight ratio in
+\([\rho,\rho+\varepsilon/2)\). This ratio can be obtained
+by rounding the profit up at large weight, using profit one
+if \(\rho=0\). It is now the best ratio. Use
+Proposition~\ref{prop:packing} and Lemma~\ref{lem:packrecover}
+with \(d_0=d+1,\ c=A-1,\ R>B\max(L,2/\varepsilon)\).
+Use the plus sign in \eqref{eq:X} for binary entries.
+Since \(P(1)=0\), the one-copy subrank is \(N-c\).
+Both summands are concise, the second by its diagonal minors.
+\end{proof}
+
+\begin{remark}
+For the introductory example the two items \((3,2),(4,3)\)
+suffice, with best ratio \(3/4\).
+For order four take \(r=4,\ a=7,\ A=12\) in
+Proposition~\ref{prop:packing}. In Lemma~\ref{lem:packrecover}
+one has \(B=258\). Taking \(R=2065\) gives \(N=165200\)
+and one-copy subrank \(165189\). At seven copies one item
+of each type gives five extra labels. At eight copies two
+of the second type give six.
+\end{remark}
+
+\subsection{Items enabled by polynomial equations}
+
+Give each item a finite integer polynomial system. It is
+enabled over \(F\) exactly when the system has a solution in
+\(F\). We will use the following property of the partial
+matrix tensors of Lemma~\ref{lem:rank}.
+
+\begin{lemma}\label{lem:blankadd}
+Ordinary tensor rank is additive on direct sums of those
+partial matrix tensors together with any diagonal blocks.
+If every elementary summand, counting each singleton separately,
+has rank at most \(D\), a quotient of total dimension \(x\)
+decreases the rank of such a sum by at most \(Dx\).
+\end{lemma}
+\begin{proof}
+A singleton may be treated as a one-entry matrix without blanks.
+In an arbitrary rank decomposition, project the third vectors
+onto all blank coordinates at once. The blank matrix units
+are independent, so select a basis from these projected vectors.
+Choose a functional taking value one on every base-slice
+coordinate and annihilating the selected original vectors.
+This is possible since their projections are independent.
+It contracts the direct sum to a block diagonal matrix of
+completions. Its rank is at least the sum of the individual
+minimum completion ranks, and all selected terms disappear.
+Adding the total number of blanks proves the lower bound by
+Lemma~\ref{lem:rank}. The upper bound is immediate.
+
+For the quotient claim, the pivot procedure in the proof of
+Proposition~\ref{prop:extstable} retains all but at most \(x\)
+entire summands. Explicitly, pivot on a nonzero coordinate of
+a kernel vector in one factor, killing it while fixing the
+other basis vectors. Delete the chosen summand in the other
+factors and discard its unused coordinates in the first.
+This costs at most one summand and lowers total kernel
+dimension by at least one. Iteration produces maps factoring
+through the quotient. Apply additivity to the retained summands.
+\end{proof}
+
+\begin{theorem}\label{thm:conditional}
+For any nonempty finite list of items enabled by polynomial
+systems, there is a single binary five-factor pair \(S,T\)
+and an integer \(c\) such that over every field \(F\)
+\[
+ \boxed{\quad C_F(S^{[n]},T^{[n]})=cn-P_F(n)
+                  \qquad(n\ge1).\quad}
+\]
+Here the subscript on \(C\) specifies the field of the maps.
+The cut ranks of \(S,T\) and the integer \(c\) admit bounds
+independent of \(F\).
+\end{theorem}
+\begin{proof}
+For each system take \(U_i,u_i\) from the proof of Theorem C.
+Its ordinary rank equals \(u_i\) in the enabled case and is
+at least \(u_i+1\) in the disabled case, by the identity minor.
+Bound every \(\R(U_i)\) by a common integer \(D\ge1\), for
+example by counting nonzero entries. Choose
+\[
+ s\ge\max_i h_i(u_i+1),\qquad r\ge2D,\qquad
+ a_i=sk_i+h_i,\qquad a=\max_i a_i,\qquad A=\sum_i a_i .
+\]
+Define three-factor tensors and the five-factor pair by
+\begin{align*}
+ B_i&=\D{(sk_i-h_i u_i)r}{3}\oplus U_i^{[h_i r]},\\
+ S&=(\D{r}{3}\otimes I_a)^{[s]},\qquad
+ T=\bigoplus_i(B_i\otimes I_{a_i}).
+\end{align*}
+All sizes are positive. By Lemma~\ref{lem:blankadd},
+\(\R(B_i)=rsk_i\) on enabled items and
+\(\R(B_i)\ge r(sk_i+h_i)\) on disabled ones.
+
+A feasible selection of enabled items can be realized using
+\(sk_i\) source blocks of old rank \(r\) for each selected
+target of type \(i\). The old rank decomposition splits into
+that many groups of size \(r\). Map every contributing matrix
+to \(I_{a_i}\). As before, delete the unselected targets in
+the matrix factors and use the remaining source blocks for
+diagonal labels. This gives the upper bound for \(c=A-s\).
+
+Conversely use costs \(x,y,b\) as above. Retain the blocks
+specified by Lemma~\ref{lem:tagdiscard}. Put
+\[
+ K_0=\sum_i k_i v_i,\quad
+ H_1=\sum_{i\ {\rm enabled}} h_i v_i,\qquad
+ H_0=\sum_{i\ {\rm disabled}} h_i v_i.
+\]
+Then
+\begin{equation}\label{eq:conditionalcost}
+ y\ge nA-sK_0-H_1-H_0,\qquad
+ r(sn-b)\ge r(sK_0+H_0)-Dx .
+\end{equation}
+For the second inequality, the old source images span at
+most \(sn-b\) dimensions after deleting the added labels.
+Contracting by the functional in Lemma~\ref{lem:tagdiscard}
+gives precisely the old quotient of the sum of retained
+blocks. Its rank is bounded below by Lemma~\ref{lem:blankadd},
+including the quotient estimate on individual copies of the
+partial tensors and singletons. The contraction is over \(F\).
+Passing to an extension at this step could alter which items
+are enabled.
+
+Writing \(\theta=D/r\le1/2\), we have
+\(b\le s(n-K_0)-H_0+\theta x\). Consequently
+\[
+ x+y-b\ge (A-s)n-H_1+(1-\theta)x
+           \ge (A-s)n-H_1+s(K_0-n)_+ .
+\]
+The last inequality uses \(b\ge0\) and \(1-\theta\ge\theta\).
+Since \(s\ge\max_i h_i\), the penalty observation proves the
+lower bound, even if disabled items were retained.
+The two cut ranks are at most \(s\) and the list length.
+\end{proof}
+
+\input{four}
+
+\subsection{Classification across fields}
+
+A \emph{solvability predicate} is the assertion that a specified
+finite system of integer polynomial equations has a solution
+over the field under consideration. Such predicates are closed
+under finite conjunctions and disjunctions. For conjunction
+use disjoint auxiliary variables. For disjunction impose
+\(t^2=t\) and multiply the two systems by \(t\) and \(1-t\),
+respectively. A \emph{Boolean combination} also allows negation.
+
+\begin{theorem}[Finite profiles over all fields]\label{thm:classification}
+For each field \(F\) let \(g_F(1),\ldots,g_F(L)\) be a
+superadditive list of integers with \(0\le g_F(n)\le H\) and
+\(g_F(1)=0\). The bounds \(H,L\) are fixed across fields.
+The following statements are equivalent.
+\begin{enumerate}
+\item For any prescribed order at least four there is one
+concise binary tensor \(Y\) of that order
+such that \(g_{Y,F}(n)=g_F(n)\) for every \(F\) and \(n\le L\).
+\item Each predicate \(g_F(n)\ge j\) is a Boolean combination
+of solvability predicates.
+\end{enumerate}
+If the value \(\Q_F(Y)\) is required to be independent of \(F\),
+the exact condition is that every threshold be a solvability
+predicate. In either version, for any \(\varepsilon>0\) one
+may also require
+\[
+ \max_{n\le L} g_F(n)/n\ \le\ \gamma_{Y,F}\
+ <\ \max_{n\le L} g_F(n)/n+\varepsilon
+\]
+simultaneously over all fields.
+\end{theorem}
+\begin{proof}
+For an integer array, the assertion \(\Q_F(Y^{[n]})\ge m\)
+is a solvability predicate, by the equations of the linear maps.
+When \(\Q_F(Y)\) is known and independent of \(F\) this gives
+necessity directly. Otherwise take a finite disjunction over
+its possible values \(t\), imposing \(\Q_F(Y)=t\) by two
+thresholds, one negated, and \(\Q_F(Y^{[n]})\ge nt+j\).
+
+First suppose more generally that \(f_F(n)\) is any uniformly
+bounded, nonnegative, superadditive integer list with solvability
+predicates for thresholds. Allow \(f_F(1)\) to be positive.
+Use an item of weight \(n\) and profit \(j\) enabled by
+\(f_F(n)\ge j\), for all \(n\le L\) and all positive \(j\)
+through the bound. Superadditivity and nonnegativity give
+\(P_F(n)=f_F(n)\) through \(L\), since any packing can be
+compared to its total weight and the single best item at \(n\)
+achieves equality if the value is positive. The best enabled
+ratio is \(\max_{n\le L} f_F(n)/n\). Apply
+Theorem~\ref{thm:four}, Remark~\ref{rem:allorders} and
+Lemma~\ref{lem:packrecover}
+with \(R>B\max(L,1/\varepsilon)\) and the plus sign.
+This yields a common integer \(M=N-c\) and
+\[
+ \Q_F(Y^{[n]})=nM+f_F(n)\quad(n\le L).
+\]
+The limiting average exceeds or equals \(M\) plus the best
+enabled ratio, with error less than \(\varepsilon\).
+All quantities used to choose \(R\) are bounded independently
+of \(F\). An identically zero list may instead use \(D_1\).
+Taking \(f_F=g_F\) proves sufficiency for the constant
+single-copy version.
+
+For the general case list all atomic solvability predicates
+used by the finitely many thresholds, and let \(I_F\) be
+the subset that hold. On an arbitrary truth subset \(I\)
+define \(u_n(I)\) as the largest \(j\) through \(H\) whose
+threshold formula evaluates to true, or zero if none does.
+Set \(u_1(I)=0\). We have \(u_n(I_F)=g_F(n)\).
+The functions
+\[
+ f_n(I)=n(H+1)|I|+u_n(I)
+\]
+are nondecreasing under inclusion, since adding even one true
+atom increases the first term by more than \(H\).
+Each threshold of \(f_n\) thus has a positive formula.
+Take the disjunction over all subsets meeting the threshold,
+requiring just the atoms of each subset. Substituting the
+original systems gives a solvability predicate. On actual
+fields the list \(f_F(n)=f_n(I_F)\) is superadditive because
+the added term is linear in \(n\). Apply the preceding construction.
+Subtracting \(n\) times the one-copy answer removes both \(nM\)
+and \(n(H+1)|I_F|\). The same subtraction of the per-copy
+offset in the limiting estimate gives the claimed bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:boolean}
+For any fixed order at least four, as \(Y\) ranges over
+concise binary arrays of that order, the
+field properties expressible by
+\(\Q_F(Y\oplus Y)>2\Q_F(Y)\) are exactly the finite Boolean
+combinations of solvability predicates.
+\end{corollary}
+\begin{proof}
+Use a two-term list starting with zero and ending with the
+indicator of the property. Necessity follows by the same
+finite disjunction used in Theorem~\ref{thm:classification}.
+\end{proof}
+
+\begin{example}[A negative decision]\label{ex:not}
+Use an item of weight one and profit one enabled by \(x^2+1=0\),
+and an unconditional item of weight two and profit one.
+If \(-1\) is a square then \(P_F(1)=1,\ P_F(2)=2\).
+Otherwise \(P_F(1)=0,\ P_F(2)=1\).
+Thus the gain on two copies is one exactly when the equation
+has no solution. The single-copy baseline depends on the field.
+This is consistent with the monotonicity of each individual
+subrank under field extension.
+\end{example}

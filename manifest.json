@@ -1,5 +1,19 @@
 [
   {
+    "id": "P52c",
+    "track": "atg",
+    "slug": "subrank-growth-under-direct-sums",
+    "path": "papers/subrank-growth-under-direct-sums",
+    "title": "Subrank growth under direct sums of tensors",
+    "pages": 36,
+    "version": "1.0",
+    "pdf": "papers/subrank-growth-under-direct-sums/output/pdf/P52c.pdf",
+    "tex": "papers/subrank-growth-under-direct-sums/main.tex",
+    "verifier": "checks/verify.py",
+    "pdf_sha256": "c099fb38d9250144910338e08f5994bb6b34d201fae71636ee94761b4082c23a",
+    "tex_sha256": "0dd374851b96bb0bc3a060ef3296d567901f9a76ca4d0e27d79ee8ab194dc065"
+  },
+  {
     "id": "P40",
     "track": "atg",
     "slug": "atg-trees",

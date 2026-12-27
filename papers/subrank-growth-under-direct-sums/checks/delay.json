@@ -1,0 +1,150 @@
+{
+  "scalar": {
+    "profiles": 3256,
+    "candidate_pairs": 1673584,
+    "first_deviations": 88,
+    "gate_profiles": 810
+  },
+  "witnesses": [
+    {
+      "k": 2,
+      "h": 1,
+      "n": 1,
+      "R": 153,
+      "N": 2754,
+      "source": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "target": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "input_diagonal_terms": 2754,
+      "input_rectangles": 12,
+      "entries_per_input_rectangle": 83841135993,
+      "diagonal_terms": 2752,
+      "extracted_diagonal": 2752,
+      "residual_rectangles": 0,
+      "mutated": false
+    },
+    {
+      "k": 2,
+      "h": 1,
+      "n": 2,
+      "R": 153,
+      "N": 2754,
+      "source": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "target": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "input_diagonal_terms": 5508,
+      "input_rectangles": 24,
+      "entries_per_input_rectangle": 83841135993,
+      "diagonal_terms": 5505,
+      "extracted_diagonal": 5505,
+      "residual_rectangles": 0,
+      "mutated": false
+    },
+    {
+      "k": 2,
+      "h": 1,
+      "n": 2,
+      "R": 153,
+      "N": 2754,
+      "source": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "target": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "input_diagonal_terms": 5508,
+      "input_rectangles": 24,
+      "entries_per_input_rectangle": 83841135993,
+      "diagonal_terms": 5505,
+      "extracted_diagonal": null,
+      "residual_rectangles": 3,
+      "mutated": true
+    },
+    {
+      "k": 3,
+      "h": 2,
+      "n": 3,
+      "R": 337,
+      "N": 12469,
+      "source": [
+        3,
+        3,
+        3,
+        5,
+        5
+      ],
+      "target": [
+        9,
+        9,
+        9,
+        5,
+        5
+      ],
+      "input_diagonal_terms": 37407,
+      "input_rectangles": 135,
+      "entries_per_input_rectangle": 4346598285457,
+      "diagonal_terms": 37397,
+      "extracted_diagonal": 37397,
+      "residual_rectangles": 0,
+      "mutated": false
+    },
+    {
+      "k": 3,
+      "h": 2,
+      "n": 2,
+      "R": 337,
+      "N": 12469,
+      "source": [
+        3,
+        3,
+        3,
+        5,
+        5
+      ],
+      "target": [
+        9,
+        9,
+        9,
+        5,
+        5
+      ],
+      "input_diagonal_terms": 24938,
+      "input_rectangles": 90,
+      "entries_per_input_rectangle": 4346598285457,
+      "diagonal_terms": 24930,
+      "extracted_diagonal": 24930,
+      "residual_rectangles": 0,
+      "mutated": false
+    }
+  ]
+}

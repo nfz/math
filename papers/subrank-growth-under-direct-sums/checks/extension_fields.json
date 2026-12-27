@@ -1,0 +1,53 @@
+{
+  "total": 170481,
+  "results": [
+    {
+      "q": 8,
+      "w": 1,
+      "exhaustive": true,
+      "count": 64
+    },
+    {
+      "q": 8,
+      "w": 2,
+      "exhaustive": true,
+      "count": 32768
+    },
+    {
+      "q": 8,
+      "w": 3,
+      "exhaustive": false,
+      "count": 4000
+    },
+    {
+      "q": 8,
+      "w": 5,
+      "exhaustive": false,
+      "count": 4000
+    },
+    {
+      "q": 343,
+      "w": 1,
+      "exhaustive": true,
+      "count": 117649
+    },
+    {
+      "q": 343,
+      "w": 2,
+      "exhaustive": false,
+      "count": 4000
+    },
+    {
+      "q": 343,
+      "w": 3,
+      "exhaustive": false,
+      "count": 4000
+    },
+    {
+      "q": 343,
+      "w": 5,
+      "exhaustive": false,
+      "count": 4000
+    }
+  ]
+}

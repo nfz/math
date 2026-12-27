@@ -1,0 +1,113 @@
+{
+  "prefixes": {
+    "length": 9,
+    "max_excess": 8,
+    "nondecreasing_candidates": 12870,
+    "superadditive_exact": 4472
+  },
+  "costs": {
+    "ordinary_profiles": 96,
+    "survival_tuples": 36392,
+    "conditional_profiles": 120,
+    "conditional_dummy_trials": 581260
+  },
+  "field_predicates": {
+    "boolean_functions": 256,
+    "truth_sets_tested": 2048,
+    "nonmonotone_functions": 236,
+    "gain_iff_no_square_root_of_minus_one": {
+      "2": 0,
+      "3": 1,
+      "5": 0,
+      "7": 1,
+      "11": 1,
+      "13": 0
+    }
+  },
+  "example": {
+    "N": 165200,
+    "R": 2065,
+    "profiles": [
+      {
+        "n": 1,
+        "copies_of_types": [
+          0,
+          0
+        ],
+        "gain": 0,
+        "Q": 165189,
+        "matched_boxes": 0
+      },
+      {
+        "n": 2,
+        "copies_of_types": [
+          0,
+          0
+        ],
+        "gain": 0,
+        "Q": 330378,
+        "matched_boxes": 0
+      },
+      {
+        "n": 3,
+        "copies_of_types": [
+          1,
+          0
+        ],
+        "gain": 2,
+        "Q": 495569,
+        "matched_boxes": 60
+      },
+      {
+        "n": 4,
+        "copies_of_types": [
+          0,
+          1
+        ],
+        "gain": 3,
+        "Q": 660759,
+        "matched_boxes": 112
+      },
+      {
+        "n": 5,
+        "copies_of_types": [
+          0,
+          1
+        ],
+        "gain": 3,
+        "Q": 825948,
+        "matched_boxes": 112
+      },
+      {
+        "n": 6,
+        "copies_of_types": [
+          2,
+          0
+        ],
+        "gain": 4,
+        "Q": 991138,
+        "matched_boxes": 120
+      },
+      {
+        "n": 7,
+        "copies_of_types": [
+          1,
+          1
+        ],
+        "gain": 5,
+        "Q": 1156328,
+        "matched_boxes": 172
+      },
+      {
+        "n": 8,
+        "copies_of_types": [
+          0,
+          2
+        ],
+        "gain": 6,
+        "Q": 1321518,
+        "matched_boxes": 224
+      }
+    ]
+  }
+}

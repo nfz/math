@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency verification harness for all 20 papers in nfz/math.
+"""Zero-dependency verification harness for all papers in nfz/math.
 
 Validates every paper's SHA256SUMS manifest and executes its independent Python
 standard-library verification suite under deterministic single-threaded flags.

@@ -1,0 +1,213 @@
+\section{A three-factor test via alternating maps}\label{sec:exterior}
+
+We now remove the two additional factors from the polynomial
+application. A different source tensor replaces the diagonal
+rank test. We will need the construction both for one copy
+and when maps can mix arbitrarily many copies.
+
+Let \(V\) have dimension \(\ell\ge3\). For a subspace
+\(K\subseteq\bigwedge^2 V\), write \(E_K\) for the order-three
+tensor of the alternating bilinear map
+\[
+ V\times V\longrightarrow \bigwedge^2 V/K,\qquad
+ (x,y)\longmapsto x\wedge y\bmod K .
+\]
+The first two tensor factors are copies of \(V^*\).
+The rank of a bivector is the rank of its contraction map
+\(V^*\to V\), and its support is the image of that map.
+These notions use the injection
+\(v\wedge w\mapsto v\otimes w-w\otimes v\), also in
+characteristic two. A nonzero simple wedge has rank two.
+
+\begin{lemma}\label{lem:exterior}
+Suppose every nonzero bivector of \(K\) has rank at least six.
+Then \(E_K\) is concise. For any \(J\subseteq\bigwedge^2 V\),
+\begin{equation}\label{eq:orbit}
+ E_K\restr E_J
+ \quad\Longleftrightarrow\quad
+ (\textstyle\bigwedge^2 g)J\subseteq K
+ \text{ for some }g\in\operatorname{GL}(V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(x\ne0\) the map \(y\mapsto E_K(x,y)\) has kernel
+\(\F x\), so its rank is \(\ell-1\). The outputs span the
+quotient by construction. If
+\(E_K(x,y)=H E_J(Ax,By)\), both \(A,B\) are invertible by
+conciseness. Substituting \(x=A^{-1}z,\ y=B^{-1}z\) shows
+that the two vectors are dependent for every \(z\). Hence the
+maps \(A^{-1},B^{-1}\) are proportional, by applying them to
+basis vectors and their pairwise sums. Absorb the scalar into
+\(H\). Evaluating on linear combinations of wedges gives the
+inclusion in \eqref{eq:orbit} with \(g=A^{-1}\).
+Conversely such \(g\) induces a map between the two quotient
+outputs, and one uses \(g^{-1}\) on each bilinear input.
+\end{proof}
+
+\subsection{Controlling the extra diagonal}
+
+\begin{lemma}\label{lem:exteriorcost}
+Put \(S=E_J,\ T=E_K\) under the hypothesis of
+Lemma~\ref{lem:exterior}. In any certificate
+\[
+ D_b\oplus(T^{[n]}/P)\restr S^{[n]},
+ \qquad c=|P|-b,
+\]
+one has \(|P|\le\ell c\). In particular \(C(S,T)=0\)
+if and only if \(T\restr S\), and \(C(S,T)\ge1\) otherwise.
+\end{lemma}
+\begin{proof}
+Let the three quotient dimensions be \(x,y,z\).
+The permitted vectors for the first contraction form a
+subspace \(L\subseteq V^{\oplus n}\) of codimension \(x\).
+Let \(t_i\) be the dimensions of its projections onto the
+individual copies and let \(w\) count the zero projections.
+Then \(\sum_i(\ell-t_i)\le x\). Set
+\(\rho=x-(\ell-1)w\ge w\).
+
+Use \(\ell\) generic vectors of \(L\), obtained with independent
+indeterminates in a basis. They project to spanning sets on
+each block, and each projects nontrivially whenever \(t_i>0\).
+All subsequent ranks can be computed over this rational function
+field. The property needed from \(K\) is that the images of two
+simple wedges can agree only when the wedges agree. If the
+minimum-rank hypothesis is known only over the original field,
+one must justify its use at these generic points. We do so below.
+
+For a nonzero first vector \(v\), the contraction has row
+space \(v^\perp\subseteq V^*\) and column space
+\((v\wedge V+K)/K\). For a list spanning a subspace of
+dimension \(t\ge1\), the intersection of the row spaces has
+dimension \(\ell-t\). The intersection of the column spaces
+has dimension at most \(\ell-t\). Indeed, before taking the
+quotient, two independent vectors give spaces meeting in the
+line of their wedge, and three independent vectors give zero
+intersection. The same statements hold in the quotient because
+a difference of two simple wedges has rank at most four.
+For the generic points the needed rank and intersection bounds
+also follow by specialization. For each individual block choose
+a basis of the projection over \(\F\), lift it to \(L\), and
+repeat a nonzero vector if needed. The contraction ranks there
+are \(\ell-1\), their universal upper bound. Intersection
+dimension of the column spaces is the nullity of the equations
+making their basis combinations equal, using independent columns
+of each contraction at that specialization. A nonzero minor
+remains nonzero at the generic point, so this dimension cannot
+increase. This argument is applied separately to each nonzero
+block and requires no simultaneous choice over \(\F\).
+
+Each of the \(\ell\) full contractions before the last two
+quotients has rank \((n-w)(\ell-1)\). The \(\ell\) row spaces
+have common intersection of dimension at most
+\(\sum_{t_i>0}(\ell-t_i)\le\rho-w\), and likewise for the
+column spaces. A fixed quotient of dimension \(y\) therefore
+loses at most \((\ell-1)y+\rho-w\) in total rank across the
+row spaces. This follows by intersecting each row space with
+the quotient kernel and adding their codimensions inside the
+kernel. Use the analogous estimate with \(z\) for the columns.
+The two losses can be bounded before either quotient, since
+applying a map to one matrix factor can only shrink the space
+in the other factor.
+
+Set all \(b\) extra contraction coefficients to one. On the
+source every first contraction has rank at most \(n(\ell-1)\).
+Comparing ranks and averaging the \(\ell\) inequalities yields
+\[
+ c\ge \rho + \frac{y+z-2(\rho-w)}{\ell},
+ \qquad
+ x+y+z\le\ell c-(\ell-3)(\rho-w)\le\ell c .
+\]
+In particular a certificate of nonpositive cost must have
+\(|P|=b=0\). This proves the last assertion.
+\end{proof}
+
+\subsection{A conversion bound for complete blocks}
+
+\begin{lemma}\label{lem:complete}
+Under the same hypotheses, suppose \(T\) is not a restriction
+of \(S\). If \(T^{[v]}\restr S^{[n]}\), then
+\begin{equation}\label{eq:conversion}
+ n-v\ \ge\ \frac{n}{1+2\ell M}\ \ge\ \frac{n}{\ell^3},
+ \qquad M=\dim(\textstyle\bigwedge^2 V/J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(v=0\) the result is immediate. Otherwise, the two maps
+on bilinear inputs \(A,B:V^{\oplus v}\to V^{\oplus n}\)
+are injective, so \(v\le n\). Select \(\ell v\) independent
+rows of each map. There are \(g\) common blocks for which
+all \(\ell\) rows are selected by both, with
+\[
+ n-g\le 2\ell(n-v).
+\]
+Reorder the blocks, retain those \(g\) blocks and complete the
+two lists of rows independently to invertible maps \(A_0,B_0\)
+on \(V^{\oplus v}\). Call the \(v-g\) added blocks fillers.
+
+The space of bilinear forms obtained by contracting the output
+of \(E_K\) is \(K^\perp\), viewed as alternating forms.
+The restriction implies that every block diagonal form
+\(F=\bigoplus_{j=1}^v F_j\), \(F_j\in K^\perp\), is a pullback
+via \(A,B\) of a block diagonal form with entries in \(J^\perp\).
+Let \(W\) consist of those \(F\) obtainable using only the
+\(g\) retained source blocks. Its codimension in
+\((K^\perp)^{\oplus v}\) is at most \((n-g)M\), since the
+discarded form spaces have at most that total dimension.
+For \(F\in W\) write \(F(x,y)=G(A_0x,B_0y)\), where \(G\)
+uses zero forms on the fillers.
+
+For the projector \(\pi_i\) onto block \(i\) put
+\(P=A_0^{-1}\pi_i A_0,\ H=B_0^{-1}\pi_i B_0\). Then
+\begin{equation}\label{eq:blockidentity}
+ F(Px,y)=G_i((A_0x)_i,(B_0y)_i)=F(x,Hy).
+\end{equation}
+Fix a target block \(j\). Choose \(i\) with \(P_{jj}\ne0\),
+possible since the projectors sum to the identity.
+For \(x,y\) supported on \(j\), equality of the two outer
+expressions is a condition on \(F_j\) alone. If it is a proper
+condition on \(K^\perp\), the projection of \(W\) to \(j\)
+has positive codimension.
+
+Otherwise, for all \(u,v'\in V\) one has
+\[
+ P_{jj}u\wedge v'-u\wedge H_{jj}v'\ \in K .
+\]
+Its rank is at most four, so it vanishes. For fixed nonzero
+\(u\), pass to the exterior square of \(V/\F u\) and vary \(v'\).
+As \(\ell\ge3\), this forces \(P_{jj}u\in\F u\). Thus
+\(P_{jj}\) is a nonzero scalar multiple of the identity.
+Now the middle expression of \eqref{eq:blockidentity} puts
+the projection of \(W\) to \(j\) in the pullback of a single
+source form space, or in zero on a filler. This again has
+positive codimension in the target space after intersection.
+Indeed if that pullback contained all of \(K^\perp\), one could
+lift a basis of \(K^\perp\) to the source form space and obtain
+an output map giving \(T\restr S\).
+
+We have found at least one condition on each \(F_j\) separately.
+These conditions are independent across the \(v\) factors.
+Thus \(v\le(n-g)M\le2\ell(n-v)M\), proving \eqref{eq:conversion}.
+\end{proof}
+
+\begin{proposition}\label{prop:extstable}
+Under the hypotheses of Lemma~\ref{lem:complete},
+\[
+ C(S^{[n]},T^{[n]})\ge n/\ell^4\qquad(n\ge1).
+\]
+\end{proposition}
+\begin{proof}
+An arbitrary quotient of a direct sum with total cost \(a\)
+retains at least \(n-a\) complete blocks by restriction.
+To see this, choose one nonzero kernel vector in a factor,
+pivot on one of its nonzero coordinates, and kill that vector
+while fixing the other basis vectors of the factor. Delete
+the whole corresponding block in all other factors.
+The selected block vanishes, all others are fixed, and the
+remaining kernel cost drops by at least one. Project away any
+unused coordinates of the selected block as well. Iterate,
+noting that the final maps annihilate the original kernels.
+In a certificate of net cost \(c\), delete the extra diagonal
+and apply this observation to obtain \(v\ge n-|P|\)
+complete blocks. Lemmas~\ref{lem:complete}
+and~\ref{lem:exteriorcost} give \(n/\ell^3\le n-v\le|P|\le\ell c\).
+\end{proof}

@@ -1,0 +1,99 @@
+\section{Which fields can be distinguished?}\label{sec:fields}
+
+Let \(\mathcal E(K)\) be the set of finite systems of integer
+polynomial equations solvable in a field \(K\). This also records
+the existential theory of \(K\) in the language of rings.
+An inequality \(f\ne0\) can be imposed by \(fz=1\) with a
+new variable. A disjunction of two systems can be encoded by a
+selector \(t\) satisfying \(t^2=t\), multiplying the equations
+of one system by \(t\) and of the other by \(1-t\).
+Conjunction uses the union of the equations with independent
+auxiliary variables.
+
+\begin{theorem}\label{thm:fields}
+For any two fields \(K,L\), the following conditions are
+equivalent.
+\begin{enumerate}
+\item Every finite system of integer polynomial equations solvable
+in \(K\) is solvable in \(L\).
+\item \(\Q_K(Y)\le\Q_L(Y)\) for every order-three binary array \(Y\)
+concise over every field.
+\item \(\Q_{+,K}(Y)\le\Q_{+,L}(Y)\) for every such array.
+\end{enumerate}
+The equivalence is unchanged if the arrays in either comparison
+range over all integer tensors of all orders at least two.
+For the single-copy comparison one may also use just the
+order-five arrays in Theorem C, of defect two or three.
+\end{theorem}
+\begin{proof}
+For an integer array \(Y\) the entries of a restriction to
+\(D_m\) give a finite system of integer polynomial equations in
+the entries of the linear maps. Solvability transfers under the
+first condition. Applying it to each direct sum \(Y^{[n]}\)
+and taking limits gives the statement for \(\Q_+\).
+Conversely, if a system is solvable in \(K\) and insoluble in
+\(L\), Theorem~\ref{thm:binary3} gives a single binary array
+reversing both inequalities, with a positive gap even in the
+limit. Theorem C gives the order-five alternative.
+\end{proof}
+
+Thus equal subrank profiles characterize equality of existential
+theories. For finite fields, the comparison in
+Theorem~\ref{thm:fields} is equivalent to embeddability of
+\(K\) into \(L\). Indeed, introduce a variable for each element
+of \(K\) and impose its addition and multiplication tables,
+with zero and one prescribed. A solution gives a unital field
+homomorphism, which is injective since its kernel is a proper
+ideal of a field. An embedding conversely transports solutions.
+
+For the following decision problems, circuits use addition,
+subtraction and multiplication with binary-encoded integer
+constants. Feasibility asks whether the output equations have
+a common solution in the fixed field. The next equivalence is
+also stated in \cite[Theorem~2.1]{Ganz}. We record how it
+follows from our construction.
+
+\begin{corollary}\label{cor:complexity}
+Over any fixed field, deciding whether a dense binary order-three
+array has subrank at least a given integer and deciding arithmetic
+circuit feasibility over that field reduce to each other by
+polynomial-size, polynomial-time constructions. The forward
+encoding of a system into an array may be restricted to arrays
+concise over every field with just two promised answers.
+\end{corollary}
+\begin{proof}
+For the subrank question discard thresholds outside the range
+from zero to the least factor dimension by using a constant true
+or false system. In range, introduce the entries of three maps
+and expand each output entry. There are polynomially many
+equations of degree at most three with polynomially many terms
+in the dense input size. In the other direction use
+Theorem~\ref{thm:binary3}. Gate conversion has linear overhead,
+including subtraction by adjoining a negative via an addition
+with zero output. Integer constants in binary can be built by
+doublings and additions. The bases in Lemma~\ref{lem:staircase}
+are obtained by listing rectangles and spanning trees, and the
+final tensor by repetitions. The order is fixed and even the
+dense output has polynomial size.
+\end{proof}
+
+\begin{corollary}\label{cor:hard}
+Solvability of a circuit system over a field can be encoded by
+strict subrank superadditivity of two binary order-five tensors.
+The individual subranks are known in advance over every field.
+One can also encode solvability by a gap of at least one in the
+limiting average subrank of a binary order-three tensor.
+\end{corollary}
+\begin{proof}
+In Theorem C the tensor \(U\) contains the identity block and
+is nonzero. Apply Corollary~\ref{cor:strict} to \(S=D_u,\ T=U\).
+For the second assertion take \(2\ell^4\) copies of the larger
+array in Theorem~\ref{thm:binary3}. Their limiting average subrank
+equals \(2\ell^4\Q_+(Y_3)\) by taking a subsequence, so the
+two bounds become \(2\ell^4 N\) and \(2\ell^4 N-1\).
+\end{proof}
+
+The limiting comparison in Theorem~\ref{thm:fields} concerns
+all arrays over the two fields. It does not give a reduction of
+an individual threshold question for a limit to a finite
+system of equations.
