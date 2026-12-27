@@ -33,13 +33,13 @@
     "slug": "atg-robust-partition-rank",
     "path": "papers/atg-robust-partition-rank",
     "title": "Robust partition rank of the diagonal tensor and the cost of a common label",
-    "pages": 24,
-    "version": "1.1",
+    "pages": 92,
+    "version": "2.0",
     "pdf": "papers/atg-robust-partition-rank/output/pdf/P03.pdf",
     "tex": "papers/atg-robust-partition-rank/main.tex",
     "verifier": "checks/run_all.py",
-    "pdf_sha256": "573cc2b7fe450a7dc7a4f347a74b39d1b411720f2ee9188debc27e8fe72b6c5a",
-    "tex_sha256": "487a27fac83dd7840ae8532290d5956223ee59852e2ae3d25be8df6e7145b3e3"
+    "pdf_sha256": "0f52cc8d4cc44bb514ceac97029430ea5f842404c6d68caca0195f68434e51dc",
+    "tex_sha256": "c8372862927d66e4d8cc351aeee7899bfd46c14d2d6fc603abc211e3af2e03fb"
   },
   {
     "id": "P02",

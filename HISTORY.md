@@ -2,6 +2,16 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
+## December 28, 2026 — P03 Version 2.0: Weighted Diagonal Profiles, Cut Entropy & Gaussian Fluctuations (`v2026.12.28-p03-v2`, 21 Papers)
+
+### Updated
+
+- **P03** — **[Robust partition rank of the diagonal tensor and the cost of a common label](papers/atg-robust-partition-rank/)** (`v1.1` 24 pp. → `v2.0` 92 pp., Kevin Cui)
+  - Expands from 24 to 92 pages, adding ordinary weighted diagonal Frobenius profiles and tied-minimizer classification (Sections 2–5), sharp unit-weight stability exponents, shared-label contraction profiles (Sections 6–7), and the minimum cut entropy threshold, correlated Gaussian fluctuations, conditional jump laws, and allocation regimes for grouped tensor powers (Section 8).
+  - Revises Theorem 7.8 to specify elimination operation order, count full retained weights including singleton footprints, and state the exact budget range for rigidity, backed by a four-vertex regression example in `checks/uniform.py`.
+  - Expands the bibliography from 8 to 14 references (Bérczi et al., Yan–Gan, Datta–Leditzky, k-support norm, modular commutators, quantum CLT), adds a standalone 29-page reading copy of Section 8 (`output/pdf/P03-entropy.pdf`) and Figure 1 (`output/P03-allocation.png`), and expands the standalone verification suite to 11 finite checks plus reading-copy and plot verifiers (`checks/run_all.py`, `checks/extract_entropy.py --check`, `checks/allocation_plot.py --check`).
+  - Total collection now comprises **21 papers and 364 main-text pages**.
+
 ## December 27, 2026 — P01 Version 3.0: Sharp Binary Constant & Uniform-Row Phase Transition (`v2026.12.27-p01-v3`, 21 Papers)
 
 ### Updated

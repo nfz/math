@@ -1,39 +1,132 @@
-# Scope and reproduction — P03: Robust partition rank of the diagonal tensor and the cost of a common label (v1.1)
+# P03 · Scope and reproduction
 
-## Scope and hypotheses
+[Robust partition rank of the diagonal tensor and the cost of a common label](output/pdf/P03.pdf) · Version 2.0 · [Full source](main.tex) · [Revision history and review status](REVISION.md)
 
-- The object is a single common diagonal in fixed bases. The divisible (modular) error and global Frobenius error may overlap; the grid and entry cap constrain the final sum.
-- Lower bounds allow arbitrary integer denominators and moduli; matching constructions use dyadic choices. Order estimates are uniform in the budgets at fixed arity and fixed upper tolerance strictly below one (a missing budget is infinite; exact congruence uses its own convention).
-- Cost uses the maximum over branches with unpriced local linear maps, and rate calculations assume a fixed network. Exact restrictions use Vrana–Christandl (Theorem 3); metric subtour identification uses Goemans–Bertsimas's parsimonious property.
-- See `REVISION.md` for the v1.1 refinement defining optimal cost via an infimum, proving attainment on fixed finite networks, and exhibiting a three-terminal metric where the infimum is unattained for odd label lengths.
+## Ordinary Frobenius approximation
 
-## Boundaries
+The target is one weighted diagonal in fixed orthonormal bases over the complex numbers, with at least two sites. Every summand chooses a nontrivial bipartition. The estimates allow crossing cuts and Euclidean border partition rank. A rank bound is a nonnegative integer. The weighted minimum concerns unconstrained complex approximations. In the unit-weight case truncation is also available on every integer-denominator grid.
 
-- Sharp constants in arbitrary arity, a fixed-cap theorem for ordinary higher-order tensor rank, and products of distinct shared labels remain outside this paper.
-- Matrix-rank reductions measure algebraic dimension; log-dimension, stream width, and physical throughput are distinct quantities.
-- No priority claim or formal proof-assistant verification is implied.
+- Theorem 2.2 gives the exact squared tail. For unit weights and relative tolerance `0 <= epsilon < 1`, the least rank in either sense is `ceil((1-epsilon^2)d)`.
+- Corollary 2.3 concerns uniqueness of the tensor. Decompositions and witnessing cuts can be nonunique. A positive tie at the cutoff allows different minimizing tensors. Zero rank and zero optimal error have unique minimizers.
+- Theorem 2.6 fixes all diagonal entries and allows any one prescribed cut for the replacement. The construction preserves an upper bound on entry magnitudes. It imposes no grid or network constraint. Proposition 2.5 and Corollary 2.7 describe the possible optimal diagonals at a tie.
+- **Theorem 2.10 (pp. 8–10)** classifies all off-diagonal entries as well. At a positive cutoff tie the two sets of minimizers coincide. On the tied labels choose an orthogonal projection of rank equal to the budget left after retaining heavier labels. Join distinct labels when their projection entry is nonzero. Each connected component chooses one bipartition, oriented away from a fixed anchor. For a projection entry in row i and column j, put its value times the weight at j on the pattern with i on the chosen side and j on its complement. Different components may use crossing cuts. The tensor recovers the projection and every nonsingleton component's cut for this anchor.
+- This classifies the optimal tensors. Their decompositions need not be unique. Theorem 5.1 below adds a quantitative distance bound at ties. Corollary 2.11 specializes the classification to minimum-norm completions at a fixed diagonal by prescribing the diagonal of the projection. The classification assumes ordinary Frobenius error without grid, entry or network restrictions.
 
-## Independent checks
+## Results added in version 2.0
 
-Run from this directory using Python 3.9+ (standard library only):
+The profile `e_r(T)` is the best **squared** Frobenius error at budget `r`. It is an infimum for ordinary partition rank and a minimum for Euclidean border partition rank. Attainment in ordinary rank is stated when proved. All results below use complex Hilbert spaces. They impose no integral grid, modulus, entry ceiling or restriction on the cuts of individual terms unless specifically indicated.
+
+| PDF | Hypotheses and conclusion |
+| --- | --- |
+| pp. 11–13, Lemma 3.1, Theorem 3.2 and Corollary 3.3 | A positive semidefinite matrix is a finite second moment with pointwise squared coordinates majorized by its spectrum. For a two-site isometric splitting with mutually orthogonal output ranges, the Hilbert–Schmidt norm squared of each coefficient map must be at most one to preserve all profiles, and this suffices. The decoder has the prescribed mean and bounded second moment. Copying any one basis label preserves every best error, both ranks, uniqueness and the range of quadratic stability constants. At ties the split tensor can have additional optima. |
+| pp. 13–15, Proposition 3.4 and Example 3.5 | For a general isometry, both partial traces of its range projection must be bounded by the identity to preserve every one-cut profile, and this suffices. It is equivalent to testing every matrix input with arbitrary output cuts. An alternating isometry meets these tests and takes a three-site input of rank `3m` to a four-site output of rank `2m`, in both rank senses. |
+| pp. 15–17, Theorem 4.1 and Corollary 4.2 | Place rectangular matrices into repeated-label bases on unrelated cuts. Blocks use orthogonal coordinate spaces at **every** site. The squared tail of all singular values pooled together is exact. The sum of the nuclear norms of these matrix readings of an arbitrary approximation is bounded by the square root of the rank budget times its Frobenius norm. |
+| pp. 17–22, Theorem 5.1 | For a positive cutoff tie with `n` tied labels at magnitude `t`, `K_a = a(1+ln a)` and outside separation `gamma` defined on p. 17, the squared distance to the entire minimizing set is at most an absolute constant times `K_a^(3/2) t sqrt(n Delta) + (K_a + a/gamma) Delta`. Here `Delta` is excess squared error. Assigning one cut per label and taking the leading eigenvectors gives a witness. For fixed arity at least three, the normalized distance exponent 1/4 is sharp in general. The best arity factor is open in this draft. No rank decomposition is needed to perform the rounding, but the theorem assumes the stated rank bound. |
+| pp. 22–25, Theorem 6.1, Corollary 6.2 and Proposition 6.3 | The incidence graph is a tree, local tuples have orthonormal records, and amplitudes factor over vertices. Minimum uncovered squared mass after selecting at most `r` edge values is the exact profile. One central record permits an arbitrary joint distribution. Attaching a new independent edge at a single old vertex composes profiles by minimizing products over budget splits. A triangle rules out the unrestricted deletion rule. |
+| pp. 25–29, Theorems 7.1 and 7.4 | For independent uniform labels, let `D_*` be the smallest product of dimensions crossing a nontrivial cut. At unit norm, `max(1-r/D_*,0)` is exact when the dimensions are powers of a common integer. The same holds for factorizations attaining the minimum simultaneously, and for ordinary graphs reducible by the specified series, parallel and leaf steps. A terminal-separation estimate handles prescribed cuts. A unique minimum cut gives a local matrix-rank conclusion in Corollary 7.5. |
+| pp. 29–33, Theorems 7.7, 7.8 and 7.11 | For any fixed uniform-label multihypergraph and arbitrary positive integer dimensions, grouping corresponding sites of `N` independent copies gives a profile within `C exp(-c N)` of `max(1-r/D_*^N,0)`, uniformly in `r`. The constants depend on the fixed target. The formula becomes exact for sufficiently large `N` at a unique minimum cut, and separately on all ordinary four-vertex graphs. Under uniqueness, the projection and rigidity conclusions of Theorem 7.8 apply for `0 <= r <= D_*^N`. The proof does not supply a universal onset. |
+| pp. 33–38, Theorem 7.12 | Give opposite edges in the complete four-vertex graph dimensions `u, v=u+g, w=uv-1` with `1 <= g < u`. Put `K=uvw` and `R=K-u*g`. Both original ranks are `K`. The highest rank after one scalar contraction at one site is exactly `R` in either sense. The profile lies between the positive parts of `1-r/R` and `1-r/K`, with positive error for all `r<K`. Every grouped power from two on satisfies the full cut formula. The one-copy intermediate errors remain open here. |
+| pp. 38–40, Theorem 7.17 | With opposite sizes `2,3m,5m` the best contraction has both ranks `28m^2`, while the original border rank is at least `ceil(940m^2/33)` and the original ordinary rank at most `30m^2`. The lower bound uses a cubic matrix correction and two constraints on the counts of crossing cuts. The cut formula is exact from power two on. |
+| pp. 40–43, Theorem 7.18 | With a common label of size `m` added to the graph with dimensions `u, u+g, u(u+g)-1`, assume `u>=2`, `1<=g<=u` and `g` divides `u`. This gives the one-block endpoint `g=u` as well. Sizes 2, 3, 5 yield an original border-rank lower bound `ceil(208m/7)` and maximum after contraction `28m`. Sizes 2, 4, 7 yield `ceil(388m/7)` and `52m`. The proof does not assume direct-sum additivity. |
+| pp. 43–46, Theorems 8.1–8.2 and Corollary 8.3 | For any fixed unit tensor in finite dimensions and fixed order, the logarithm of the least rank at fixed relative tolerance `0 < epsilon < 1` on grouped powers is `Nh + sqrt(N) t_epsilon + o(sqrt(N))`. The rate `h` is the minimum base-two entropy of the squared Schmidt coefficients. The finite Gaussian comparison bounds captured energy by a sum of matrix spectral sums. At the same budget the ratio to the best common cut is at most polynomial in the number of copies. Equation (8.8) gives the exact captured-energy exponent below threshold. |
+| pp. 46–47, Theorem 8.4 | A unique entropy-minimizing cut gives exponential agreement with its matrix profile uniformly over every rank budget. A separate bound counts terms separating any pair across this cut. The proof uses a complex Gaussian fourth moment with the budget unchanged on one designated path. |
+| pp. 47–51, Lemmas 8.5–8.7, Corollary 8.8 and Example 8.9 | The critical limit at continuity points is the survival function of a minimum of jointly Gaussian log-spectrum fluctuations. Entropy submodularity at a crossing minimum forces real pair expectations. Ordered moments and polynomial vectors with finitely many changed copies give both inequalities. Near-optimal vectors at each continuity point become unique in Frobenius distance. At critical offset zero, three cases with the same marginal minimizing spectra give limiting errors `1/2`, `1/4` and `1/4 + arcsin(1/3)/(2 pi)`. |
+| pp. 51–54, Remark 8.10, Theorem 8.11 and Example 8.12 | With exactly one flat minimizing spectrum of size `d`, allow additional nonflat minimizing cuts. At `log r_N = N log d + o(sqrt(N))` and `r_N/d^N -> c` in `[0,1]`, the limit is the tail integral of a conditional Gaussian probability computed by compression to the Schmidt space. The three half-budget examples have identical minimum entropy and covariance but respective limiting errors `1/4, 1/6, 0`. A general jump formula with several flat minimizing cuts remains open. |
+| pp. 54–56, Proposition 8.13 and Theorem 8.14 | Stop the elimination at three sites and record the site at which each cut becomes a singleton for removal. If the flat minimizing cuts have distinct records, their protected budgets are disjoint. This gives exponential agreement with the linear profile when all minima are flat and an allocation bound for general residual scores. Every family of at most three cuts admits such an order, as does a family with pairwise disjoint representatives. The four singleton cuts together with one balanced cut on four sites fail the order test. |
+| pp. 56–59, Lemma 8.15, Theorem 8.16 and Corollary 8.17 | Join two independent tensors at one site, grouping only that site's registers. If the first factor has a Gaussian minimum without atoms or exactly one flat minimizing cut, its grouped powers obey an additive-error product formula uniformly over every partner, order, dimension and budget. Conditional convexity controls the adaptive projections. A unique entropy minimum gives exponentially small error. For any fixed finite tree of factors satisfying the stated assumptions, (8.36) gives a limiting allocation problem. |
+| pp. 59–64, Lemma 8.18, Theorem 8.19 and Corollary 8.20 | For one factor or a fixed number meeting only at a common site, each with exactly one flat minimizing cut of the same size `d`, take `r_N/d^N -> c` in `(0,1)` with each tail `f_i(c)>0`. Each term may choose any cut. All but `o(d^N)` terms of an asymptotically optimal list must use individual flat sides. Up to vanishing norm error the residuals are exactly products of projected matrix residuals with minimizing fractions. Equation (8.49) gives all limiting distances, including the effect of splitting a positive atom. The proof transfers estimates on contracted matrices to the original tensors in trace norm. |
+| pp. 64–66, Theorem 8.21, Example 8.22 and [Figure 1](output/P03-allocation.png) | Join two copies of Example 8.12 at their middle site. For `0<rho<1` and `r_N ~ c 4^N`, `0<c<1`, (8.51) classifies all positive proportions. For `rho < 1/sqrt(2)` there is an equal allocation, then an unequal interior one and then concentration. For larger correlations, including equality, concentration applies throughout. Distinct ordered allocations give distinct classes at the distance in (8.52). Zero fractions can still consume subleading terms. |
+| pp. 66–69, Corollary 8.23 and Theorem 8.24 | At the first transition the two classes meet at distance of order `(c-c1)^(1/4)`. The worst distance to the nearest class for excess squared error at most `delta` has the sharp asymptotic in (8.59), with exponent `1/8` at the merger and order `delta^(1/4)` elsewhere in this family. The limit in the copy count is taken before `delta` tends to zero. For `rho=1/2` the leading coefficient at the merger lies in `[0.598506339929,0.598506339930]`. This does not establish a bound at arbitrary finite copy count. |
+| pp. 69–70, Proposition 8.25 | At correlation zero and one the limiting scores have positive atoms. The explicit distance ranges also cover distinct tensors with the same allocation. At correlation one and `1/2 <= c < 1`, a vector of limiting side counts attains zero limiting error precisely when one flat singleton receives a fraction at least `1/2` of `4^N`. This permits subleading changes of the counts. |
+| pp. 85–86, Corollary 18.2 | The least rank in the ordinary-error profile bounds the sum of the branch cut dimensions. Equation (18.7) supplies the entropic two-order bound on one and the same branch for all cuts. The target graph and the network supplying branches can differ. |
+
+The [29-page entropy reading copy](output/pdf/P03-entropy.pdf) uses Section 8 and the theorem numbering of the [full paper](output/pdf/P03.pdf). The main theorem begins on p. 2, the unique-cut estimate on p. 5, stability on p. 9 and the conditional law on pp. 10–12. See pp. 15–17 for composition, pp. 17–22 for classification, p. 24 for the graph, pp. 24–27 for the transition rates and sharp stability, pp. 27–28 for the endpoint laws and pp. 28–29 for the auxiliary proofs. The tensor and local dimensions stay fixed as the power grows. These limits do not give an exact one-copy formula for arbitrary tensors or a universal convergence rate at a tie.
+
+### Relation to previous work
+
+Bérczi and coauthors establish connectivity-preserving splitting in hypergraphs. Theorem 7.8 uses the specific elimination order proved in Section 7 to account for each copy of an incident edge. An arbitrary grouping that preserves the pairwise minimum cuts can lose the required weight. In orders two and three every bipartition isolates one site, so the first-order growth also follows from Yan and Gan at the infinite place with constant norm tolerance. In order two the second-order expression agrees with the entanglement dilution result of Datta and Leditzky at squared tolerance. For higher orders, cuts may have several sites on both sides. See Section 8 for the joint Gaussian law and the assumptions on its jump-scale refinements.
+
+The prose uses “copy” in two distinct operations. Section 3 copies one site’s label into an additional site. Sections 7 and 8 take independent tensor powers while keeping the number of sites fixed. A dimension such as `30^N` is a cut dimension in the mathematical model. It is not a count of tensor entries evaluated by the checks.
+
+## Mixed errors and networks
+
+In `D = Z + G + L`, the divisible and norm errors may overlap. The grid and entry cap constrain the final sum `Z`. Example 2.13 shows why the ordinary bound cannot generally use only `L`. Equation (17.2) uses a separate reduction when entries are capped between 1 and half the modulus. For its lower bound, controlling the off-diagonal entries alone suffices. The general mixed-error arity dependence remains unresolved.
+
+The mixed lower bounds allow arbitrary integer denominators and moduli. Matching order constructions use dyadic choices. Order estimates are uniform in the budgets at fixed arity and fixed upper tolerance below one. A missing budget is infinite and exact congruence has its own convention.
+
+Cost is the maximum branch cost with unpriced local linear maps. Rate estimates assume a fixed network. For ordinary error (18.4) gives a necessary threshold on every cut of one branch. It does not establish attainment at that threshold on arbitrary networks. The paper retains the Vrana–Christandl exact restriction and Goemans–Bertsimas parsimonious property inputs, and the [version 1.1 infimum refinement](REVISION.md).
+
+A fixed-cap theorem for ordinary higher-order tensor rank under mixed errors remains outside the revision. The product-label theorems above apply to ordinary error. Algebraic dimension, log dimension, stream width and physical throughput are different quantities.
+
+## Independent finite checks
+
+From this directory, use Python 3.9 or later with its standard library. The checks require no external files, packages or services. They use explicit failure checks even with optimization enabled.
 
 ```sh
-OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" python3 -I -B -O checks/run_all.py
+python3 -I -B -O checks/classification.py
+python3 -I -B -O checks/ordinary.py
+python3 -I -B -O checks/profiles.py
+python3 -I -B -O checks/ties.py
+python3 -I -B -O checks/uniform.py
+python3 -I -B -O checks/pencil.py
+python3 -I -B -O checks/entropy.py
+python3 -I -B -O checks/joins.py
+python3 -I -B -O checks/transitions.py
+python3 -I -B -O checks/run_all.py
+python3 -I -B checks/extract_entropy.py --check
+python3 -I -B checks/allocation_plot.py --check
+shasum -a 256 -c SHA256SUMS
 ```
 
-`checks/run_all.py` executes both `checks/verify.py` (original checks) and `checks/boundary.py` (v1.1 infimum/attainment boundary checks):
+The first nine commands run selected examples separately. The aggregate runner executes eleven programs, including the two inherited suites, and prints the contents of [verification.txt](verification.txt). The extract check validates the standalone TeX against the full paper. Run the last command before making local changes to verify the delivered files.
 
-- All 120 maximal minors in a degree-2 lattice (denominator and modulus 6) giving index 46,656; integer elimination comparing two flags and direct monomial counts for degrees 2–8; a four-point phase-average negative control.
-- Exact rational ranks of five Walsh products (up to 288 × 288 of rank 207) plus isolating-subspace and rounding negative controls.
-- Exact integer/rational formula checks for the three large parameter sets without materializing large matrices.
-- Exhaustive edge-assignment verification of the two-copy triangle restriction and rational inequality checks for the grid threshold.
-- Finite checks for `n = 1..5` and six-relay stars verifying the v1.1 odd-`n` attainment boundary.
+### Checking the new profiles and stability arguments
 
-These finite tests supplement—and do not replace—the asymptotic and filtration proofs in `main.tex`.
+Each of the seven additional example programs runs independently with the Python standard library. The tests use explicit finite lists and exact integer or rational computations. The phase tests use Gaussian integers of sizes exactly representable in the built-in complex type. No test relies on an external rank oracle.
 
-To rebuild the PDF from source with Tectonic:
+| File | Independent checks and limits |
+| --- | --- |
+| [profiles.py](checks/profiles.py) | Three finite second-moment ensembles. A split-site example has raw pullback rank three, four decoded outcomes of rank at most two and the same squared-error slack `3596/25` for three test targets. Violating the trace cap reduces a matrix error from one to at most `18/25`. For the alternating isometry, checks all seven cuts and 39 draws at block counts one through three. Exact Gram power sums verify all seven fixed-cut errors in Example 4.3. The two-edge path has error profile `121,22,4,0`. A correlated five-site example gives `169,77,4,0` by deletion with explicit product witnesses and all 15 rank-one Gram bounds. The triangle has true rank-one error six instead of four. Two star examples check the sharp ratio and a finite cover count. |
+| [ties.py](checks/ties.py) | Enumerates 42,930 unordered cut pairs at orders 4–9, checks the phase formulas over 768 site/draw combinations, tests six rational parameters for the first obstruction and computes exact best assignment scores for 21,208 assignments in the second. It checks the indicated finite inequalities and formulas, without estimating an unknown asymptotic constant. |
+| [uniform.py](checks/uniform.py) | Tests the actual grouping algorithm and reconstructs the resulting edges. All surviving terminal pairs are compared in 13,328 graph/vertex cases, including all simple hypergraphs on four sites and all simple graphs on five sites. The checks track the original edges through merges and test a four-vertex tree at four resolutions. The counterexample loses weight after unrestricted grouping even though pairwise minimum cuts agree. Checks second moments for 156 shifted sign draws and 24 rectangular injection draws. A five-site example retains a unique cut of size 30 through two reductions and a final terminal product of 111. Integer square roots certify the layer estimates for the opposite-size example through power 256. The layer estimates are upper bounds on a possible discrepancy. Theorem 7.11 proves zero discrepancy for that example from power two. |
+| [pencil.py](checks/pencil.py) | Tests 342 small triples and three explicit powers for the partial-trace construction. Checks the displayed pencil by polynomial operations, including coprime minors and the leading rows. Verifies 2,717 polynomial frame identities, six square multiplication ranks over the rationals, two degree-nine preimages, three degree-six annihilators, 66 triples with 241,320 incompatible degree intervals, 14,950 block dimension counts, 685,355 weighted-cover inequalities and 36,768 cubic bounds. The constant in Theorem 7.17 has a nonnegative linear certificate. The common-label check covers 118 admissible triples and the two displayed ratios. These are algebraic consistency tests. The compactness and exterior-power proofs supply the general border-rank results. |
+| [entropy.py](checks/entropy.py) | Checks 4,083 cut placements at orders 2–12, 375 exact discrete draws matching the complex Gaussian moments, type counts through 4,096 copies, a noncommuting pair with correlation 1/3 and 64 ordered moment expansions. For the flat example verifies 24 compressed moment pairs and 16 agreements between a two-variable integer recurrence and the majority-function expansion. The script then bounds half-budget errors at 255, 1,023 and 4,095 copies by deletion, with rational endpoints rounded outwards for display. No tensor power is materialized. These finite calculations do not establish a central limit theorem. |
+| [joins.py](checks/joins.py) | Checks 47,363 small families of at most three cuts, 4,082 restored cuts, 24 obstructed orders, nine mixed sides, 1,024 adaptive choices in a conditional Jensen test and 2,048 star deletion sets. At fraction `1/64` the two choices of correlation have opposite optimal allocations. Rational integration bounds the gain from equal shares at `rho=1/2` between `0.000087005814` and `0.000087005815`. |
+| [transitions.py](checks/transitions.py) | Checks 3,500 weighted entries in the cross Gram fourth moment, 262,754 pairs of optimal coordinate subsets and 20 noncommuting projection pairs. At denominator eight, 169,728 combinatorial count vectors test the final endpoint inequalities, of which 1,632 pass all three zero-bound tests. This denominator is a counting grid, unrelated to any particular tensor power. Signed Taylor remainders and outward rounded rational intervals enclose two zero crossings, the quartic coefficient by two different expansions, the leading distance constant and ratios from three positive allocation offsets. These computations test the limiting functions. |
+| [allocation_plot.py](checks/allocation_plot.py) | The separate `--check` compares all 76 numerical arcs with the embedded TeX and samples 152 intermediate points. The plotting calculation uses floating point and Simpson integration. The interval tests are independent of that calculation. The figure in the PDF has no external image dependency. |
 
-```sh
-out=$(mktemp -d)
-tectonic --keep-logs -o "$out" main.tex
+### Checking the classification
+
+[The classification suite](checks/classification.py) uses Gaussian integers with a common positive denominator and rational elimination. Its `recognizes` function takes sparse entries scaled by that denominator, unscaled Gaussian integer weights, a rank budget with a positive tie, the denominator, the arity and a zero-based anchor site. It reconstructs the matrix and cuts directly from the entries and checks support, trace, Hermitian symmetry and idempotence. It assumes well-formed tensor indices. It is a test for exact examples, with no floating-point tolerance.
+
+| Case | Independent check |
+| --- | --- |
+| Connected projection | All 343 assignments of seven four-site cuts to three unordered label pairs have squared error 2. Rational elimination on each of the seven flattenings finds minimum rank 1 on seven constant assignments and 3 on the remaining 336. |
+| Two crossing components | Example 2.12 attains partition rank 2. The seven matrix ranks are 4, 4, 4, 5, 5, 8 and 4, using the order of cuts in the script. |
+| Complex weights | Two nonsingleton components give 49 distinct tensors of squared error 77. The test accepts each with all four anchors and rejects seven altered inputs. |
+| Restoring a site | All 256 fourth-root phase vectors preserve equality for a case using both placements over the same reduced cut. An inconsistent change on a single edge fails the projection test. |
+| Approximating sequences | At four sample values of n, two individually unbounded terms cancel and the squared error is `1 + 1/n^2`. The limiting tensor passes the exact test. Compactness of the one-site projections in the proof handles arbitrary sequences. |
+
+### Earlier examples
+
+| Test in [ordinary.py](checks/ordinary.py) | Reproducible observation |
+| --- | --- |
+| One-site projection | Four decompositions on four sites, each with 32 sign vectors. Includes crossing cuts, duplicate one-site factors, no terms removed, all terms removed and loss of orthogonality after a particular contraction. |
+| Strict gap | At weights `(5,3i,-2)` and rank two the two squared errors are 4 and 10. The squared distance is 18, so the excess 6 attains the factor 1/3. |
+| Positive tie | Two unit weights admit two diagonal optima and a nondiagonal optimum of rank one. For weights `(6,5,5,1,0)`, a fixed diagonal attains squared error 26 and reduces squared norm from `1574/25` to 61 on all seven possible four-site cuts. |
+| Negative controls | Rank-one matrices violate the residual-only bound for five moduli. At fixed diagonal `(1,2)` the integer rank-one off-diagonal energy is at least 5, compared with the complex minimum 4. |
+| Small cap and branches | Exact enumeration of 9,587 two-by-two matrices with denominator 2 at moduli 2, 3 and 4, using five squared tolerances for each modulus. A separate four-terminal hyperedge example uses branch dimensions 3, 2 and 2 for seven retained labels out of eight. |
+
+The unchanged [original suite](checks/verify.py) checks 120 maximal minors of a degree-two lattice of index 46,656, two flags and monomial counts in degrees 2–8, a phase-average control, five Walsh products up to size 288 and rank 207, isolating-subspace and rounding controls, three large formula-only cases, a two-copy triangle restriction and a rational grid threshold. The unchanged [boundary suite](checks/boundary.py) covers label lengths 1–5 and six relay choices. These examples do not prove the general theorems.
+
+## PDF build
+
+Both PDFs were built with Tectonic 0.17.0 using its cached TeX bundle. Each TeX source includes its own bibliography. To rebuild in a new sibling directory, run
+
 ```
+python3 -I -B build.py --offline ../P03-rebuilt
+```
+
+On a first run without a cached bundle, omit `--offline` to allow Tectonic to download it. The builder fixes `SOURCE_DATE_EPOCH=1798416000`, enables deterministic mode and compares both new files with the supplied PDFs. Different fonts or TeX bundles may change the bytes. The checksum manifest covers the supplied files.
+
+After editing Section 8 in `main.tex`, regenerate `entropy.tex` with `python3 -I -B checks/extract_entropy.py`. The `--check` option compares without writing. Running `python3 -I -B checks/allocation_plot.py` with no options prints the numerical curves embedded in the TeX source. The [PNG preview](output/P03-allocation.png) was rendered from p. 24 of the reading copy with pypdfium2 at scale 3 and crop margins `(74,463,74,70)` in left, bottom, right, top order. The verification scripts require no PDF rendering library.
