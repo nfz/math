@@ -1,1085 +1,2950 @@
-% Compile main.tex with its thirteen companion TeX files in this directory.
+% Self-contained pdfLaTeX source. No external bibliography or figures.
 \documentclass[11pt]{amsart}
-\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage{lmodern}
-\fi
-\usepackage{amsmath,amssymb,booktabs}
-\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.95in,centering,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath,amssymb,microtype}
 \usepackage[pdfencoding=auto,bookmarksnumbered,hidelinks]{hyperref}
-\hypersetup{pdftitle={Subrank growth under direct sums of tensors},
-pdfsubject={Tensor subrank, direct sums and exact restrictions},
-pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true}
-\setlength{\emergencystretch}{1.75em}
-\raggedbottom
+\hypersetup{pdftitle={Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality},
+ pdfauthor={Kevin Cui},pdflang={en-US},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{1.4em}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
+\raggedbottom
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{mainthm}{Main Theorem}
-\newtheorem*{theorema}{Theorem A}
-\newtheorem*{theoremb}{Theorem B}
-\newtheorem*{theoremc}{Theorem C}
-\newtheorem*{theoremd}{Theorem D}
-\newtheorem*{theoreme}{Theorem E}
-\newtheorem*{theoremf}{Theorem F}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Q}{Q}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\restr}{\preceq}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\spn}{span}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
-\numberwithin{equation}{section}
-\title[Subrank growth under direct sums]{Subrank growth under direct sums of tensors}
-\author{Kevin Cui}
-\date{December 27, 2026}
-\thanks{Working paper, version 2.0. This manuscript has not undergone external peer review.}
+\allowdisplaybreaks[1]
 \makeatletter
-\renewcommand{\@settitle}{\begingroup\centering\large\bfseries\@title\par\endgroup}
+\renewcommand{\@settitle}{\begingroup\centering\Large\bfseries
+  \@title\par\endgroup}
+\renewcommand{\@setauthors}{\begingroup\centering\vspace{11pt}
+  \normalsize\scshape\authors\par\endgroup\vspace{6pt}}
 \g@addto@macro\@maketitle{\vskip-12pt}
-\renewcommand{\@setauthors}{\begingroup\centering\small\normalfont\authors\par\endgroup}
 \makeatother
-\newcommand{\F}{\mathbb F}
-\newcommand{\Q}{\mathrm Q}
-\newcommand{\s}{\mathrm{sr}}
-\newcommand{\R}{\mathrm R}
-\newcommand{\rk}{\operatorname{rank}}
-\newcommand{\spn}{\operatorname{span}}
-\newcommand{\im}{\operatorname{im}}
-\newcommand{\cS}{\mathcal S}
-\newcommand{\D}[2]{D_{#1}^{(#2)}}
-\newcommand{\restr}{\preceq}
-\newcommand{\loss}{d_{\mathrm s}}
-\newcommand{\gain}{G}
-\newcommand{\lift}{L}
+\title[Field-dependent packing in tensor subrank]{Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality}
+\author{Kevin Cui}
+\date{December 29, 2026}
 \begin{document}
+
 \begin{abstract}
-For a tensor \(Y\) we study the excess of the subrank of \(n\)
-direct summands over \(n\) times the subrank of one copy.
-We realize every finite superadditive list of nonnegative
-integers starting at zero, with any compatible rational limiting
-excess. More generally every infinite such sequence attaining
-its maximal excess per copy at a finite index is realized at
-all copy counts. One binary order-three array works over all
-fields simultaneously.
-We characterize field-dependent lists for a single binary array
-of order four. Each threshold must be a Boolean combination
-of polynomial solvability questions, and this condition suffices.
-The proof gives an exact formula for the largest difference
-between two subranks after adjoining a common summand.
-In particular the most a summand can contribute is its slice
-rank. A separate construction with alternating bilinear maps
-encodes polynomial solvability by one unit of subrank of a
-binary order-three tensor. It also separates the limiting
-average subranks under repeated direct sums.
+Can one binary three-tensor encode an arbitrary field-dependent integer
+packing problem across every direct-sum power? For any \(d\ge3\) and any
+finite list of weights, profits, and integer polynomial systems, we
+construct a constant \(B\) and one concise \(\{0,1\}\) tensor \(Y\)
+satisfying \(\Q_\F(Y^{[n]})=nB+P_\F(n)\) over every field \(\F\) and
+every \(n\ge1\), where \(P_\F(n)\) is the packing optimum over systems
+soluble in \(\F\)---already in order three, of polynomial size for fixed
+\(d\). This characterizes all realizable finite excess-subrank lists
+(superadditive integer lists starting at \(0\), with field dependence
+via solvability conditions or Boolean combinations), realizes every
+supremum-attaining infinite sequence, and realizes
+\(\lfloor n/k\rfloor\) in side \(O(k^2)\). Deciding strict two-copy gain
+\(\Q_\F(Y\oplus Y)>2\Q_\F(Y)\) is
+\(\mathrm{P}^{\mathrm{FEAS}_\F}_{\parallel}\)-complete over every
+field---hence \(\mathrm{P}^{\mathrm{NP}}_{\parallel}\)-complete over
+each fixed finite field---while comparing subranks or direct-sum rates
+across fields captures inclusion of existential ring theories; moreover,
+one computable universally prefix-realizable sequence forces
+disagreement lower density at least \(1/2\) against every fixed tensor
+over every finite field. Finally, an exact common-summand formula proves
+\(\max_X(\Q(T\oplus X)-\Q(X))=\sr(T)\) (identifying slice rank as
+maximal single-summand gain), an order-\((d+2)\) uniform test measures
+slice-rank restriction distance \(\sigma(S,T)\) at every copy count
+independent of \(S\)'s dimensions, and all main theorems (excluding
+running-time and complexity-class claims) are verified in a separate
+409-module, 1{,}901-theorem Lean~4 companion.
 \end{abstract}
 \maketitle
-\markboth{Kevin Cui}{Subrank growth under direct sums}
 
-\section{Questions about diagonal extraction}
+\section{Introduction}
 
-Fix a field \(\F\). All vector spaces are finite dimensional.
-Write \(T\restr S\) if \(T\) is obtained from \(S\) by a product
-of linear maps, one per factor. These maps are independent and may
-be singular. The direct sum places the inputs in disjoint blocks in
-every factor. A restriction of \(S\oplus X\) is therefore a sum
-of arbitrary restrictions of \(S\) and \(X\) in common output
-spaces. Put
-\[
- \D{m}{p}=\sum_{j=1}^m e_j^{\otimes p},\qquad
- \Q(T)=\max\{m:\D{m}{p}\restr T\}
-\]
-for an order-\(p\) tensor \(T\), with the zero diagonal allowed.
-We omit the order on \(D_m\) when it is clear. The slice rank
-\(\s(T)\) is the minimum number of summands needed to express
-\(T\) as a sum of tensors each factoring off one vector in some
-factor, which may vary among summands. The ordinary tensor
-rank \(\R(T)\) counts the minimum number of fully decomposable
-summands, equivalently the smallest \(r\) with \(T\restr D_r\).
-We use \(\Q(T)\le\s(T)\le\R(T)\), with the first inequality
-also following from Lemma~\ref{lem:delete}.
+How much can a fixed bilinear map gain from parallel evaluation?
+With one evaluation of a bilinear map \(T\), linear changes of
+inputs and outputs may allow us to compute \(b\) independent
+products \(x_1y_1,\ldots,x_by_b\); the largest such \(b\) is the
+\emph{subrank} \(\Q(T)\). With two evaluations we can compute
+at least \(2b\) products. Suppose that this is optimal. Must
+three evaluations give exactly \(3b\)? More generally, how late
+can the first strict gain occur, how wildly can it vary with the
+ground field, and how hard is it to detect?
 
-\subsection*{Which growth patterns occur?}
-Write \(Y^{[n]}=Y^{\oplus n}\), with arbitrary linear maps
-allowed to mix the copies. Put
-\[
- g_Y(n)=\Q(Y^{[n]})-n\Q(Y),\qquad
- \Q_+(Y)=\lim_{n\to\infty}\Q(Y^{[n]})/n .
-\]
-The limit exists by superadditivity. The sequence \(g_Y\) is
-nonnegative and superadditive with \(g_Y(1)=0\).
-Call an array binary when all its entries are zero or one.
-
-\begin{mainthm}
-Fix \(L\ge1\). Every list of nonnegative integers
-\(g_1,\ldots,g_L\) satisfying
-\[
- g_1=0,\qquad g_{i+j}\ge g_i+g_j\quad(i+j\le L)
-\]
-is \(g_Y(1),\ldots,g_Y(L)\) for a single concise binary tensor
-of any prescribed order at least three, over all fields
-simultaneously. One can prescribe any rational limiting excess
-\[
- \Q_+(Y)-\Q(Y)=\rho,\qquad \rho\ge\max_{n\le L}g_n/n .
-\]
-More generally, an infinite nonnegative superadditive integer
-sequence with first term zero can be realized at every copy
-count whenever the supremum of \(g_n/n\) is attained at a
-finite index.
-\end{mainthm}
-
-The lower bound on \(\rho\) is necessary since a block of any
-given size can be repeated. Order three is minimal for nonzero
-excess, since matrix rank is additive.
-For example \(0,0,2,3,3,4,5,6\) can be produced by allowing
-a gain of two at cost three copies and a gain of three at
-cost four. At each \(n\) take the largest total gain of
-items whose total cost is at most \(n\). This integer
-optimization is implemented by tensor restrictions in
-Sections~\ref{sec:packing} and~\ref{sec:wdelay} for any finite prefix,
-and in Sections~\ref{sec:exact} and~\ref{sec:exactthree} for all copy counts.
-
-A field-dependent classification is Theorem~\ref{thm:classification}.
-For example, a single binary order-four tensor can have
-\(\Q(Y\oplus Y)>2\Q(Y)\) exactly over the fields satisfying any
-specified finite Boolean combination of polynomial solvability
-conditions. A field-independent single-copy subrank leads
-to the more restrictive criterion in that theorem.
-
-\subsection*{What can a tensor contribute to a direct sum?}
-Subrank can be strictly superadditive under direct sum. Even a
-tensor additive on all its own direct sums can exhibit this effect. To measure what happens with arbitrary partners,
-consider the signed integer
-\begin{equation}\label{eq:G}
- \gain(S,T)=\max_X\{\Q(T\oplus X)-\Q(S\oplus X)\}.
+The answer is that direct-sum subrank already encodes arbitrary
+field-dependent integer packing in order three. For every
+\(k\ge2\) there is a single bilinear map whose answer at \(n\)
+evaluations, over every field, is
+\begin{equation}\label{eq:firstgain}
+                   n\Q(T)+\lfloor n/k\rfloor .
 \end{equation}
-Here \(X\) ranges over all tensors of the same order and arbitrary
-finite dimensions over the same field. If \(T\in\bigotimes_i V_i\)
-and \(P_i\le V_i\), let \(T/P\) denote its image in
-\(\bigotimes_i(V_i/P_i)\) and set \(|P|=\sum_i\dim P_i\).
+The entries can all be zeros and ones, and each dimension is
+\(O(k^2)\). With a different binary map we can make the gain
+depend on the field while keeping the same one-copy subrank
+across fields---for instance, \(\lfloor n/k\rfloor\) if \(-1\)
+is a square and zero otherwise---and more generally specify
+finitely many polynomial solvability conditions whose gains
+compete for the available copies. From this single mechanism flow
+a complete classification of finite excess-subrank profiles across
+fields, \(\mathrm{P}^{\mathrm{NP}}_{\parallel}\)-completeness of
+deciding strict two-copy gain over fixed finite fields, a
+computable half-density approximation obstruction over all finite
+fields, an exact slice-rank formula for the maximum single-summand
+gain, and a dimension-independent uniform restriction test.
 
-\begin{theorema}
-For order \(p\ge3\),
-\begin{equation}\label{eq:duality}
+\subsection{The packing formula}
+All vector spaces are finite dimensional over a field \(\F\).
+Write \(U\restr T\) if \(U\) is the image of \(T\) under a
+tensor product of linear maps, one in each factor. We work
+with exact restrictions. In order \(d\), let
+\[
+       D_b=\sum_{j=1}^b e_j^{\otimes d},\qquad
+       \Q_\F(T)=\max\{b:D_b\restr T\}.
+\]
+We allow \(D_0=0\) and omit \(\F\) where understood. A direct
+sum takes disjoint spaces in every factor. Write \(T^{[n]}\)
+for a direct sum of \(n\) copies. A tensor is \emph{binary}
+if its entries lie in \(\{0,1\}\), and \emph{concise} if
+each one-factor flattening has full row rank.
+
+Consider a finite list of item types. Type \(i\) has positive
+integer weight \(k_i\), positive integer profit \(h_i\), and
+a finite system \(\mathcal P_i\) of polynomial equations with
+integer coefficients. Write \(I_\F\) for the types whose
+systems have solutions over \(\F\). Allow arbitrarily many
+items of each of these types, and put
+\begin{equation}\label{eq:packing}
+ P_\F(n)=\max\left\{\sum_{i\in I_\F} h_i v_i:
+        \sum_{i\in I_\F} k_i v_i\le n,\quad v_i\in\mathbb Z_{\ge0}\right\}.
+\end{equation}
+An empty system makes a type available over every field.
+
+\begin{theorem}[Packing formula]\label{thm:packing}
+For any such list and any \(d\ge3\) there are an integer \(B\)
+and a binary tensor \(Y\) of order \(d\), concise over every
+field, such that
+\begin{equation}\label{eq:main}
  \boxed{\displaystyle
- \gain(S,T)=\min_{P,b}\{\,|P|-b:\ D_b\oplus(T/P)\restr S\,\}.}
+              \Q_\F(Y^{[n]})=nB+P_\F(n)
+          \quad\text{for every field \(\F\) and every \(n\ge1\).}}
 \end{equation}
-The integer \(b\) lies between zero and \(\Q(S)\).
-One partner attains the maximum simultaneously for all \(S\)
-with a fixed bound on the factor dimensions. In particular,
-\begin{equation}\label{eq:activation}
- \max_X\{\Q(T\oplus X)-\Q(X)\}=\s(T).
-\end{equation}
-\end{theorema}
+For fixed \(d\) the construction is polynomial in the total
+arithmetic circuit size of the systems and the numerical
+weights and profits.
+\end{theorem}
 
-The minimum involves only the given factor dimensions. Over an
-infinite field there can still be infinitely many subspaces to
-consider. Formula~\eqref{eq:activation} implies that
-\(\Q(T\oplus X)=\Q(T)+\Q(X)\) for every \(X\) if and only if
-\(\Q(T)=\s(T)\). Section~\ref{sec:W} compares this conclusion
-with additivity on copies of a single tensor.
-
-\subsection*{Can one test restriction itself?}
-For tensors of order \(p\ge2\), define
-\begin{equation}\label{eq:distance}
- \loss(S,T)=\min_F \s\bigl(T-F(S)\bigr)
-           =\min\{\,|P|:T/P\restr S\,\}.
-\end{equation}
-Here and below \(F\) denotes a product of linear maps.
-For an integer \(h\ge1\) put
-\begin{equation}\label{eq:lift}
- \lift_h(T)=(\D{1}{p}\oplus T)\otimes\D{h+1}{2}.
-\end{equation}
-This is an outer tensor product on disjoint factors. Its order is
-\(p+2\). It has matrix rank one across the cut separating the
-original factors from the last two.
-
-\begin{theoremb}
-For each \(T,h\) there are an integer \(N\) and an order-\((p+2)\)
-tensor \(X_{T,h}\) of dimension \(N\) in every factor, independent
-of \(S\) and its dimensions, such that
-\begin{equation}\label{eq:probe}
- \boxed{\displaystyle
- \Q(\lift_h(S)\oplus X_{T,h})=N-\min\{h,\loss(S,T)\}.}
-\end{equation}
-One can take
+The baseline \(B\) need not equal \(\Q_\F(Y)\) when weights
+of one are allowed. A single item of weight and profit one
+gives a binary three-tensor for which
 \[
- N=(18h+41)\left(\sum_{i=1}^p(\dim V_i+1)+2(h+1)\right).
+       \Q_\F(Y^{[n]})=
+       \begin{cases}
+          n(B+1)&\text{if \(\mathcal P\) is soluble over \(\F\)},\\
+          nB&\text{otherwise}.
+       \end{cases}
 \]
-In particular, for \(h=1\) the answer is \(N\) exactly when
-\(T\restr S\), and \(N-1\) otherwise.
-\end{theoremb}
+Thus the one-copy decision persists with its full gap per copy
+even if arbitrary linear maps mix the copies.
 
-For \(T\ne0\) the two summands at \(h=1\) have individual
-subranks \(1\) and \(N-2\). Thus strict superadditivity itself
-is equivalent to \(T\restr S\) (Corollary~\ref{cor:strict}).
-
-An unmodified direct-sum comparison cannot do this. For example,
-any two tensors of equal subrank and slice rank equal to that
-same value have identical subranks after adding every common
-partner. Their tensor ranks can differ.
-For instance take \(D_3\) and \(U_4\) of Example~\ref{ex:unit}.
-For \(U_4\), the three products with indices
-\((1,2,2),(3,1,3),(4,4,1)\) survive alone when each factor
-retains the labels appearing there. Its slice rank is at most
-three and its first flattening has rank four. The two additional
-factors in \eqref{eq:lift} prevent a spare diagonal from compensating for
-an arbitrary deletion in the target.
-
-\subsection*{What can one unit of subrank encode?}
-A tensor is \emph{concise} if its flattening in each factor has
-full row rank. In the next two polynomial tests the same binary
-array is used over each field, and solvability is evaluated in
-that field. The growth construction in Section~\ref{sec:wdelay}
-also uses a single binary array over every field.
-
-\begin{theoremc}
-Given a finite system of polynomial equations with integer
-coefficients, one can construct an integer \(N\) and a concise
-order-five tensor \(Y\) with entries zero and one and minimum
-factor dimension \(N+2\). For every field \(\F\),
-\begin{equation}\label{eq:system}
- \Q_{\F}(Y)=
- \begin{cases}
- N&\text{if the system has a simultaneous solution in }\F,\\
- N-1&\text{otherwise}.
- \end{cases}
-\end{equation}
-The factor dimensions are polynomial in the size of an arithmetic
-circuit for the system using constants \(0,1,-1\).
-\end{theoremc}
-
-\subsection*{What survives joint processing of many copies?}
-Section~\ref{sec:stable} gives an analogue of Theorem A
-for this quantity. Theorem~\ref{thm:floor} recovers
-\(\loss(S,T)\) by rounding down the average subrank of one
-modified test at any number of copies, including the limit.
-For the polynomial application we obtain the following result.
-
-\begin{theoremd}
-For the same input as in Theorem C, an order-three concise
-binary tensor \(Y_3\) and an integer \(N_3\) can be constructed
-in polynomial dimensions. The two possible subranks are \(N_3\)
-for solvability and \(N_3-1\) otherwise. In addition, for an
-explicit integer \(\ell\) linear in the gate description, one
-can arrange that
+For a second example take unconditional types \((3,2),(4,3)\),
+listing weight first. Then
 \[
- \frac{\Q(Y_3^{[n]})}{n}
- \begin{cases}
- \ge N_3&\text{for solvability},\\
- \le N_3-1/(2\ell^4)&\text{otherwise}
- \end{cases}
- \qquad(n\ge1).
+\begin{array}{c|rrrrrrrrrr}
+ n&1&2&3&4&5&6&7&8&9&10\\ \hline
+ P(n)&0&0&2&3&3&4&5&6&6&7
+\end{array}
 \]
-\end{theoremd}
+At capacity six two items of weight three win. At capacity
+eight the optimum uses only items of weight four. The best
+ratio by itself loses information at small copy counts.
 
-A consequence links the comparison of fields to a single family
-of arrays. Write \(\mathcal E(K)\) for the systems of integer
-polynomial equations having solutions over \(K\).
+\subsection{Growth and the field}
+For a tensor \(T\) define
+\[
+ \begin{split}
+ g_{T,\F}(n)&=\Q_\F(T^{[n]})-n\Q_\F(T),\\
+ \Q_{+,\F}(T)&=\lim_{n\to\infty}\frac{\Q_\F(T^{[n]})}{n},
+ \qquad
+ \gamma_\F(T)=\Q_{+,\F}(T)-\Q_\F(T).
+ \end{split}
+\]
+Subrank is superadditive under direct sum and bounded by
+each factor dimension. Hence \(g_{T,\F}\) is superadditive
+with first term zero, and the limit exists with
+\(\gamma_\F(T)=\sup_n g_{T,\F}(n)/n\).
+In Theorem~\ref{thm:packing}, \(\Q_{+,\F}(Y)=B+\max_{i\in I_\F}h_i/k_i\),
+taking the maximum to be zero for an empty set. Indeed one
+may repeat an item of best ratio.
 
-\begin{theoreme}
-For any fields \(K,L\),
+\begin{corollary}[Prescribed growth]\label{cor:growth}
+Fix \(d\ge3\). A finite integer list \(g_1,\ldots,g_L\) occurs
+as the excess subrank of one binary tensor of order \(d\) over
+all fields simultaneously if and only if
+\begin{equation}\label{eq:super}
+        g_1=0,\qquad g_{i+j}\ge g_i+g_j\quad (i+j\le L).
+\end{equation}
+One may prescribe any rational \(\gamma\ge\max_{j\le L}g_j/j\)
+as the limiting excess per copy. An infinite list satisfying
+\eqref{eq:super} at all lengths can be realized at every index
+if \(\sup_j g_j/j\) is attained. In each case the tensor can
+be concise with field-independent one-copy subrank.
+\end{corollary}
+\begin{proof}
+For a finite list include the unconditional type \((j,g_j)\)
+whenever \(g_j>0\). Superadditivity and monotonicity show that
+\(P(n)\le g_n\) through \(L\), with equality by using the item
+of weight \(n\) or the empty packing. If \(\gamma>0\), add an
+item of ratio \(\gamma\) and weight greater than \(L\). This
+does not change the prefix. For \(\gamma=0\) take \(D_1\).
+
+In the infinite case let \(g_k/k\) attain the supremum.
+The nonnegative integers \(ng_k-kg_n\) are nonincreasing
+along each residue class modulo \(k\). Thus \(g_{n+k}=g_n+g_k\)
+for all sufficiently large \(n\). Take the types up through
+a prefix containing \(k\) and a full period of this recurrence.
+Repeated use of weight \(k\) gives equality thereafter when
+\(g_k>0\). Otherwise the sequence is zero.
+\end{proof}
+
+The order bound is sharp since matrix rank is additive.
+Theorem~\ref{thm:obstruction} gives a single computable sequence
+whose every prefix is realizable, yet over any finite field
+the excess of each fixed tensor disagrees with it on a set
+of lower density at least one half.
+Section~\ref{sec:profiles} describes the field dependence of
+finite lists. If the one-copy subrank is constant across fields,
+each threshold \(g_{T,\F}(n)\ge j\) must be a polynomial
+solvability condition. Allowing the one-copy value to vary
+gives exactly the finite Boolean combinations of such conditions,
+subject in both cases to \eqref{eq:super} and a uniform bound
+on the entries. Section~\ref{sec:size} gives smaller dimensions
+for unconditional items, including \eqref{eq:firstgain}.
+
+The distinction between the two field criteria has a
+computational counterpart. A threshold on \(\Q_\F(T)\)
+is a polynomial feasibility query. To compare
+\(\Q_\F(T\oplus T)\) with \(2\Q_\F(T)\) one can ask all
+threshold queries on the two arrays in parallel. Conversely
+this single comparison can encode \emph{any} Boolean circuit
+applied to a polynomial-size batch of such queries
+(Corollary~\ref{cor:complexity}). In particular the comparison
+is \(\mathrm{P}^{\mathrm{NP}}_{\parallel}\)-complete over each
+fixed finite field. The hard instances have just two possible
+excess sequences, zero and \(\lfloor n/2\rfloor\).
+
+\subsection{What can one summand contribute?}
+Fix \(T\) and allow an arbitrary other summand \(X\).
+A slice is a tensor factoring off one vector, and the
+slice rank \(\sr(T)\) is the least number of slices summing
+to \(T\). We show that this familiar upper bound for subrank
+has an exact interpretation in terms of subrank alone.
+For \(T\in\bigotimes_i V_i\) and \(P_i\le V_i\) let \(T/P\)
+be its image in \(\bigotimes_i(V_i/P_i)\) and put
+\(|P|=\sum_i\dim P_i\).
+
+\begin{theorem}[A common summand]\label{thm:partner}
+For tensors \(S,T\) of the same order \(d\ge3\) over a fixed field,
+\begin{equation}\label{eq:partner}
+ \max_X \big\{\Q(T\oplus X)-\Q(S\oplus X)\big\}
+   =\min_{P,b}\big\{|P|-b:D_b\oplus(T/P)\restr S\big\}
+   =: C(S,T).
+\end{equation}
+Here \(X\) ranges over all tensors of that order and \(b\) over
+nonnegative integers. For fixed \(T\) a single \(X\) works for
+all \(S\) with bounded factor dimensions. In particular,
+\begin{equation}\label{eq:single}
+               \max_X\{\Q(T\oplus X)-\Q(X)\}=\sr(T).
+\end{equation}
+For the direct-sum rate one has
+\[
+ \sup_X\big\{\Q_+(T\oplus X)-\Q_+(S\oplus X)\big\}
+     =\lim_{n\to\infty} C(S^{[n]},T^{[n]})/n .
+\]
+At \(S=0\) this supremum is again \(\sr(T)\).
+\end{theorem}
+
+In particular \(T\) is additive with every other summand
+precisely when \(\Q(T)=\sr(T)\). Additivity on its own copies
+is strictly weaker. The two-dimensional \(W\) tensor has
+\(\Q(W^{[n]})=n\) for every \(n\) and \(\sr(W)=2\).
+With a binary partner of side six, it raises subrank from
+four to six (Proposition~\ref{prop:six}). The proof for copies
+in Section~\ref{sec:blocks} also controls the packing blocks.
+
+There is a useful converse question. Can a subrank measurement
+test the restriction \(T\restr S\) itself? The diagonal
+\(D_b\) in \eqref{eq:partner} can obscure the answer.
+Section~\ref{sec:tests} recovers the least slice rank of
+\(T-A(S)\) over products \(A\) of linear maps. It uses two
+extra factors and a common summand depending only on \(T\).
+The measurement is exact at one copy, at every finite number
+of copies after division by the copy count, and in the limit.
+The key point is that the same summand works even when the
+dimensions of \(S\) are unbounded.
+
+\subsection{Relation to earlier work}
+Subrank originates in Strassen's study of bilinear complexity
+\cite{Strassen}. Derksen, Makam and Zuiddam \cite{DMZ} exhibited
+pairs of three-tensors for which the subrank of the sum grows
+quadratically in the sum of the subranks. Chen and Ye
+\cite[Corollary~1.8]{CY} gave a matching upper bound up to a
+constant over algebraically closed fields. Our growth problem
+asks for exact values when all summands are equal. The usual
+asymptotic subrank, as in \cite{BCLSZ}, takes Kronecker powers
+and \(n\)-th roots. Here the operation is direct sum and the
+normalization is division by \(n\). Slice rank \cite{ST} itself
+is additive under direct sums by Gowers \cite{Gow}.
+
+Ganz \cite[Theorem~2.1 and Corollary~4.5]{Ganz} proved the
+polynomial-time equivalence between polynomial feasibility
+and the subrank threshold problem for binary three-tensors
+over each fixed field, with a full-size test that persists
+under grouped powers. For certain matching tensors of order
+at least four, \cite[Proposition~13.6]{Ganz} also gives
+additivity on copies. In \eqref{eq:main} the additional
+requirement is to control the exact subrank of \emph{every
+direct sum of copies} of a single array, with several systems
+competing for capacity. The encoding by alternating forms
+below is designed for this requirement.
+
+This expanded second version supersedes the shorter 10-page first
+version \cite{CuiGrowth} (Hexagon 2612.10002v1), which treated
+unconditional growth and the quantitative five-group construction
+of Section~\ref{sec:size}. It also consolidates and extends an
+earlier 43-page preprint circulated on GitHub (P52c~v2.0): here
+the field-dependent packing formula is lifted from order four down
+to order three via a unified alternating-form construction,
+alongside the field-profile classification and
+\(\mathrm{P}^{\mathrm{NP}}_{\parallel}\)-completeness results, the
+computable half-density approximation obstruction, the uniform
+restriction test of Section~\ref{sec:tests}, and a 409-module
+Lean~4 formalization companion.
+
+\subsection{Proof strategy}
+The easy direction of \eqref{eq:partner} deletes one diagonal
+coordinate for each slice lost in a quotient. To reverse
+it, put a copy of \(T\) on a large diagonal, using separate
+groups of repeated coordinates in each factor. The original
+\(T\) cancels this perturbation. If a different tensor \(S\)
+extracts almost as large a diagonal with the same partner,
+one must recover a quotient of \(T\) from \(S\).
+Section~\ref{sec:recovery} proves this by recognizing individual
+products of the perturbed diagonal. A match needs the right
+coefficient as well as the right coordinate directions.
+
+In the packing problem there is a partner for each item.
+Its perturbation can be cancelled by a prescribed number of
+blocks of a common tensor \(S\) whenever the system is soluble.
+The profit comes from coordinates shared by all blocks of
+that item. Losing just one block forces these coordinates
+to vanish. The main difficulty is to rule out savings when
+the maps mix many different items and copies. We use three
+features of the construction.
+
+First, the systems are encoded by quotients of one alternating
+map with a common input space (Section~\ref{sec:gates}).
+We embed them in blocks with two kinds of rows. Contraction
+on a bottom row has small rank, while every row with a top
+component has large rank. Even after mixing copies, this
+distinction recovers individual input groups on almost all
+blocks. A failing system can then occur in only a bounded
+number of targets per lost source block
+(Lemma~\ref{lem:conversion}).
+
+Second, two estimates on arbitrary quotients control different
+errors. A diagonal extraction controls the loss of rows and
+columns. A bound on the joint images of row subspaces counts
+how many blocks can be used at once (Section~\ref{sec:estimates}).
+Together they give a bound in terms of the items still to be
+recovered and the apparent profit of failed systems.
+
+Finally, recognizing just the first and third factors of a
+product is enough to apply the block argument. This bounds
+the apparent profit of failed systems and recovers the missing
+row coefficients. The resulting error is proportional to the
+number of \emph{remaining} items, even if that number is one
+and the original number of copies was arbitrarily large.
+Consequently some entire item can always be recovered under
+a putative violation of the packing bound. Repeating this
+step proves the theorem (Sections~\ref{sec:packing}--\ref{sec:upper}).
+
+\section{Quotients, matching and a common summand}\label{sec:recovery}
+
+\subsection{Removing slices}
+For an order-\(d\) tensor \(T\in\bigotimes_i V_i\) and a tuple
+of subspaces \(P_i\le V_i\), let \(T/P\) be the image under
+the quotient maps and put \(|P|=\sum_i\dim P_i\).
+A slice factors off one vector in some factor. The slice rank
+\(\sr(T)\) is the least number of slices summing to \(T\).
+We say \(P\) covers \(T\) if \(T/P=0\). By extending bases,
+the kernel of the product of quotient maps is
+\[
+ \mathcal S(P)=\sum_i V_1\otimes\cdots\otimes V_{i-1}
+                    \otimes P_i\otimes V_{i+1}\otimes\cdots\otimes V_d .
+\]
+Expanding in bases of the \(P_i\) shows that
+\(\sr(T)=\min\{|P|:T/P=0\}\).
+
+\begin{lemma}[Deletion]\label{lem:delete}
+For tensors \(A,E\) in common spaces of order \(d\ge2\),
+\begin{equation}\label{eq:delete}
+ \Q(A+E)\le\Q(A)+\sr(E),\quad
+ \Q(D_b\oplus A)=b+\Q(A),\quad
+ \Q(A/P)\ge\Q(A)-|P| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a restriction of \(A+E\) to a diagonal take one surviving
+slice of \(E\) with distinguished vector \(u\). Choose \(j\)
+with \(u_j\ne0\). In that factor fix all other basis vectors
+and send \(e_j\) to \(-\sum_{i\ne j}(u_i/u_j)e_i\).
+Delete coordinate \(j\) in every other factor. This kills
+the slice at the cost of one diagonal label. Iteration proves
+the first inequality. For the second assertion put \(E=D_b\)
+in disjoint spaces and combine diagonal restrictions for the
+lower bound. For the third lift the quotient by sections.
+The difference is covered by \(P\).
+\end{proof}
+
+For two tensors of the same order write
+\begin{equation}\label{eq:cost}
+            C(S,T)=\min_{P,b}\{|P|-b:D_b\oplus(T/P)\restr S\}.
+\end{equation}
+The tuple \(P\) consists of quotient kernels on \(T\) and
+\(b\) is a nonnegative integer. The minimum exists since
+one can kill \(T\) and every feasible \(b\) is at most
+\(\Q(S)\). A feasible pair is called a certificate. By
+Lemma~\ref{lem:delete}, for every common summand \(X\),
+\begin{equation}\label{eq:oneway}
+            \Q(T\oplus X)-\Q(S\oplus X)\le C(S,T).
+\end{equation}
+The problem is to attain this bound. We will add a large
+diagonal carrying a copy of \(T\). To infer a certificate
+from an arbitrary restriction, we must identify much of
+that diagonal after the restriction.
+
+\subsection{Recognizing products using two factors}
+Work for the moment in three factors, called the first, row
+and column factors. Write \(\rk_i Z\) for the rank of a
+one-factor flattening. For a subspace
+\(\mathcal U\subseteq A\otimes C'\) let
+\(\operatorname{supp}_3\mathcal U\) be the smallest subspace
+\(C''\) of \(C'\) with \(\mathcal U\subseteq A\otimes C''\).
+This is the span of its contractions against \(A^*\).
+
+Suppose a sum contains designated terms
+\(a_j\otimes b_j\otimes c_j\) and the target contains a
+diagonal \(D_b\). A \emph{match} is an equality
+\(a_j\otimes b_j\otimes c_j=e_i\otimes e_i\otimes e_i\)
+on that diagonal, including the scalar coefficient.
+A \emph{pair match} requires only that \(a_j\otimes c_j\)
+be a nonzero multiple of \(e_i\otimes e_i\).
+Both kinds of matching use distinct indices and distinct
+labels. We use the same definition of a full match in
+higher orders.
+
+\begin{lemma}[Pairs]\label{lem:pairs}
+Suppose we have an equality
+\begin{equation}\label{eq:pairs}
+  \sum_{j=1}^M a_j\otimes b_j\otimes c_j+
+          (1\otimes B\otimes1)U=(D_b\oplus V_*)+E ,
+\end{equation}
+where \(B\) acts on the row factor of \(U\). Suppose that
+\begin{enumerate}
+\item \([B\ b_1\ \cdots\ b_M]\) has nullity at most \(f\), and
+      \(\dim\spn\{a_j\otimes c_j\}\ge M-f\),
+\item \(\rk_2E\le e\), and the space \(\mathcal V\) of row
+      contractions of \(V_*\) satisfies
+\begin{equation}\label{eq:spread}
+ \dim\operatorname{supp}_3\mathcal U\ge 2\dim\mathcal U-e
+                           \qquad(\mathcal U\subseteq\mathcal V).
+\end{equation}
+\end{enumerate}
+Then there is a pair matching omitting at most \(9(f+e)\)
+of the designated products.
+\end{lemma}
+\begin{proof}
+Write \(\mathcal D\) for the span of the \(b\) diagonal
+pairs. Let \(\mathcal L\) be the span of the designated
+pairs, \(l=\dim\mathcal L\), and \(g=f+e\).
+Modulo \(\mathcal D\oplus\mathcal V\) those pairs span at most
+\(g\) dimensions. Indeed project that side of the row flattening
+in \eqref{eq:pairs} to this quotient. After multiplication by
+the combined row map only the error remains, of rank at most
+\(e\), and multiplication loses at most \(f\) dimensions.
+
+Let \(\mathcal W=\mathcal L\cap(\mathcal D\oplus\mathcal V)\).
+Suppose its diagonal projection uses \(t\) labels and its
+projection to \(\mathcal V\) has dimension \(u\). Then
+\[
+        l-g\le\dim\mathcal W\le t+u,\qquad
+        t+2u-e\le\dim\operatorname{supp}_3\mathcal W\le l .
+\]
+For the lower support bound, contractions on the two disjoint
+first-factor spaces separate the projections. For the upper
+bound, a basis of \(\mathcal L\) consists of \(l\) products.
+It follows that \(u\le g+e\) and that
+\(\mathcal L\cap\mathcal D\) has codimension at most
+\(z=2g+e\) in \(\mathcal L\).
+
+A subspace of the diagonal of dimension \(l-z\) or more
+has column support of dimension at least \(l-z\). Thus we
+can keep at least \(M-f-z\) nonzero pairs with independent
+\(c_j\)'s. In the matrix with these pairs as columns, the
+rows outside the \(b\) diagonal positions have rank at most
+\(z\). Choose a basis of these rows and project the first
+factor onto their first indices. Every pair outside the
+diagonal stays nonzero, and these projected pairs remain
+independent by independence of the \(c_j\)'s. Yet the
+projected matrix has rank at most \(2z\), counting at most
+\(z\) diagonal rows and \(z\) other independent rows.
+Hence at most \(2z\) further pairs are lost. Every remaining
+product is supported at one diagonal label, and these labels
+are distinct. The total loss is at most \(f+3z\le9(f+e)\).
+\end{proof}
+
+A pair match allows us to write \(a_j=c_j=e_{i_j}\) after
+absorbing the nonzero scalars into \(b_j\). This preserves
+the combined row nullity. When the column map has small
+nullity as well, one more flattening gives full matches.
+Later we will need to do this with no such column bound.
+
+\subsection{The repeated coordinates}
+Return to order \(d\ge3\). If \(T\) has factor dimensions
+\(t_i\), fix a positive integer \(R\) and put \(N=R\sum_i t_i\).
+Partition the \(N\) labels into groups \(I_i\) of size \(Rt_i\).
+The map \(\phi_i\) sends each basis vector in the \(i\)-th
+factor to the sum of its own \(R\) distinct coordinate vectors
+in \(I_i\). Define
+\begin{equation}\label{eq:encoding}
+          X_R(T)=D_N+(\phi_1\otimes\cdots\otimes\phi_d)T .
+\end{equation}
+The added terms occupy disjoint boxes away from the diagonal,
+so a binary \(T\) gives a binary \(X_R(T)\). Fixing all indices
+but one at a common label recovers the corresponding basis
+vector, proving conciseness. Using the \(\phi_i\) with a minus
+sign on one factor gives
+\begin{equation}\label{eq:cancel}
+                D_N\restr T\oplus X_R(T).
+\end{equation}
+
+\begin{lemma}[Recovery]\label{lem:recover}
+Suppose a restriction
+\[
+                  D_b\oplus V_*\restr Z\oplus X_R(T)
+\]
+matches \(l\) of the \(N\) designated diagonal products of
+\(X_R(T)\). Let \(z\) be the number of input coordinates of
+\(T\), across all factors, whose \(R\) repetitions were all
+omitted. There are quotient kernels \(P\) on \(V_*\oplus T\)
+and an integer \(j\ge0\) with
+\begin{equation}\label{eq:recover}
+ D_{b-l-j}\oplus((V_*\oplus T)/P)\restr Z,\qquad
+             |P|+j\le N-l+z,\qquad z\le (N-l)/R .
+\end{equation}
+In particular \(z=0\) if \(N-l<R\).
+\end{lemma}
+\begin{proof}
+Let \(A_i\) be the maps on \(X_R(T)\), and \(\pi\) the
+coordinate projection retaining the matched input labels.
+Each \(A_i\pi\phi_i\) is injective on the span of the input
+coordinates with a surviving repetition. On matched labels
+\(A_i\) acts by distinct scaled coordinate vectors, so the
+images of those coordinates are nonzero with disjoint supports.
+
+Cancel the matched products and move the embedded \(T\) to
+the output side. In factor \(i\) take the span of \(A_i e_j\)
+for unmatched \(j\in I_i\). These spaces cover all unmatched
+products and also the error of replacing each \(A_i\phi_i\)
+by \(A_i\pi\phi_i\), at total cost at most \(N-l\).
+Take left inverses on the surviving coordinates within the
+matched output spaces, absorbing the minus sign and fixing
+the remaining diagonal and \(V_*\). The erased coordinates
+cost at most \(z\) additional slices, since the difference
+vanishes after quotienting by their span in each factor.
+This produces \(D_{b-l}\oplus V_*\oplus T\) from \(Z\)
+up to an error covered by spaces of total dimension at most
+\(N-l+z\).
+
+Whenever a covering vector has a nonzero component on the
+remaining diagonal, pivot there as in Lemma~\ref{lem:delete}.
+Each pivot fixes \(V_*\oplus T\) and lowers the covering
+dimension by at least one. After \(j\) pivots the remaining
+spaces lie in the factors of \(V_*\oplus T\). Quotient by them.
+\end{proof}
+
+\subsection{A common summand at one and many copies}
+
+For the next argument it is convenient to evaluate tensors on
+covectors. A map on a tensor factor then acts by precomposition
+with its transpose. The following variant of matching gives
+a useful bound when the only target is a diagonal.
+
+\begin{lemma}\label{lem:near}
+Let \(H\le\F^m\), and \(A,B,C:\F^m\to\F^N\) be linear. Assume
+\begin{equation}\label{eq:close}
+ \sum_{j=1}^N (Ax)_j(By)_j(Cz)_j=\sum_{i=1}^m x_i y_i z_i
+ \qquad\text{if any one of \(x,y,z\) belongs to \(H\)}.
+\end{equation}
+Put \(f=N-\dim H\). There is a full matching with at most
+\(8f\) omissions. More precisely, on any set \(G\) where the
+rows of \(A\) are independent, at most \(2f\) indices \(j\in G\)
+have \(A_{jk}B_{jl}\ne0\) for some \(k\ne l\).
+\end{lemma}
+\begin{proof}
+All three maps are injective on \(H\), by testing the other
+two arguments at equal coordinate vectors. In particular \(f\ge0\).
+For \(k\ne l\), the vector \((A_{jk}B_{jl})_{j=1}^N\) annihilates
+\(C(H)\) under the coordinate pairing. Choose a basis of the
+span of these vectors from the given list. Let \(L\) consist of
+the second indices \(l\) of the basis vectors, so \(|L|\le f\).
+
+Let \(E\) consist of the indices in \(G\) with the stated
+off-diagonal property. The map
+\[
+     H\longrightarrow\F^L\oplus\F^{[N]\setminus E},\qquad
+       z\longmapsto (z|_L,(Cz)|_{[N]\setminus E})
+\]
+is injective. Indeed suppose both components vanish. For
+\(j\in E\), some basis vector is nonzero at \(j\), so
+\(B_{jl}\ne0\) for some \(l\in L\). Prescribe \(Ax\) on
+\(G\) to be the unit vector at \(j\), and take \(y=e_l\)
+in \eqref{eq:close}. We get \(B_{jl}(Cz)_j=0\).
+This proves injectivity and gives \(|E|\le f+|L|\le2f\).
+
+Discard at most \(3f\) rows so that each map separately has
+independent rows on the remaining set. Apply the preceding
+bound to \(A,B\) and, cyclically, to \(B,C\). After at most
+\(4f\) further omissions the three rows at each retained index
+are nonzero multiples of a single coordinate functional.
+The labels are distinct by independence of the rows of \(A\).
+
+Let \(E'\) be the remaining indices at which the product of
+the three coefficients differs from one. If \(x\in H\) and
+\(Ax\) vanishes outside \(E'\), test \eqref{eq:close} with
+\(y,z\) both equal to the unit vector at each such label.
+The corresponding coordinate of \(x\) vanishes. Hence \(Ax=0\).
+Projection of \(A(H)\) off \(E'\) is injective, so \(|E'|\le f\).
+\end{proof}
+
+\begin{proposition}\label{prop:estimate}
+Bound all factor dimensions of \(S,T\) by \(a\ge1\).
+For \(X=X_R(T)\), \(m=\Q(S\oplus X)\), one has
+\[
+                  N-m\le C(S,T)\le N-m+14(d+1)a/R .
+\]
+\end{proposition}
+\begin{proof}
+The first inequality follows from \eqref{eq:oneway}
+and \eqref{eq:cancel}. For the reverse take maps to \(D_m\).
+By Lemma~\ref{lem:delete}, \(m\ge N-\sr(T)\ge N-a\).
+On covectors write \(A_i:\F^m\to\F^N\) for the maps into
+the auxiliary diagonal. In each slot there is a subspace
+\(H_i\le\F^m\) of codimension at most \(2a\) on which the
+maps into both \(S\) and the embedded \(T\) vanish. The
+diagonal products therefore give exactly the target form
+as soon as any one input lies in its \(H_i\).
+
+Choose three slots, fixing the other inputs to the all-ones
+vector. Absorb the product of the fixed coefficients in
+each term into the row of the third map. This gives
+\eqref{eq:close} with \(H\) the intersection of the three
+chosen \(H_i\)'s and \(f\le N-m+6a\le7a\).
+By Lemma~\ref{lem:near} we lose at most \(56a\) terms.
+For every retained term the three original rows are nonzero
+multiples of one coordinate functional. Moreover the product
+of the evaluations of \emph{all} rows at the all-ones vector
+is one.
+
+For each of the remaining \(d-3\) slots apply the two-row
+conclusion of the lemma to the first chosen slot and this
+new slot, using the second chosen slot as the third map.
+The first rows are already independent on the retained set.
+After losing at most \(14a\) further terms the new rows must
+point to the same labels, since their evaluations at the
+all-ones vector are nonzero. Once all slots are treated the
+coefficient test above gives full matches. The total loss is
+at most \(56a+14a(d-3)=14(d+1)a\). Lemma~\ref{lem:recover}
+with \(V_*=0\) now gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partner}]
+For \(R>14(d+1)a\) the lower bound in
+Proposition~\ref{prop:estimate} is exact by integrality. Thus
+\[
+ N-m\le\Q(T\oplus X)-\Q(S\oplus X)
+                   \le C(S,T)=N-m .
+\]
+This gives one maximizer for all \(S\) with the stated bound.
+When \(T=0\) one can simply use \(X=0\).
+When \(S=0\), a certificate requires \(b=0\) and \(T/P=0\),
+so the minimum is \(\sr(T)\).
+
+Taking direct sums of certificates shows that
+\(C(S^{[n]},T^{[n]})\) is subadditive in \(n\).
+It is bounded below by \(-n\min_i\dim S_i\), with \(S_i\)
+the factor spaces. Thus its average has a limit \(C_+(S,T)\).
+Apply Proposition~\ref{prop:estimate} to \(n\) copies, observing
+that \(X_R(T^{[n]})\) is \(X^{[n]}\) up to permutations.
+After division by \(n\) the error is at most \(14(d+1)a/R\).
+Passing to the limit yields
+\[
+ C_+(S,T)-14(d+1)a/R
+       \le\Q_+(T\oplus X)-\Q_+(S\oplus X)\le C_+(S,T).
+\]
+Take \(R\) arbitrarily large. For \(S=0\) use additivity of
+slice rank under direct sums \cite{Gow}.
+\end{proof}
+
+\subsection{Two examples}
+Write
+\[
+ U_d=\sum_{j=2}^d(e_1\otimes e_j\otimes e_j+
+       e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1).
+\]
+First take \(T=W=U_2\). Its three flattenings have rank two,
+so its slice rank is two. With \(a=2,\ R=113\) the common
+partner has subrank \(676\), rising to \(678\) on adjoining
+\(W\). For this particular tensor six labels suffice.
+
+\begin{proposition}\label{prop:six}
+Use labels \(a,b,c,a',b',c'\) and write \(ijk\) for
+\(e_i\otimes e_j\otimes e_k\). Over every field
+\[
+  X=D_6+a'bc+ab'c+abc'
+  \quad\text{satisfies}\quad \Q(X)=4,\qquad\Q(W\oplus X)=6 .
+\]
+\end{proposition}
+\begin{proof}
+Deleting \(a,b\) leaves \(D_4\). A negative copy of \(W\)
+cancels the three extra entries, giving \(D_6\).
+By Lemma~\ref{lem:delete} it remains to rule out
+\[
+             X(Au,Bv,Cw)=\sum_{i=1}^5 u_i v_i w_i .
+\]
+A larger diagonal would also give this one. All three maps
+from \(\F^5\) to \(\F^6\) must be injective.
+Call \(A,B,C\) active if their rows \(a,b,c\), respectively,
+are nonzero. Slots and their label pairs can be permuted together.
+
+If \(A\) is active, take \(x=Ae_s\) with \(x_a\ne0\).
+Choose \(w\ne0\) with \(w_s=0\) and \(z=Cw\) supported on
+\(a,c,c'\). These are four homogeneous conditions.
+Then \(f(y)=X(x,y,z)\) annihilates \(\operatorname{im}B\), and
+\[
+ (f(e_a),f(e_{b'}),f(e_b))=(x_a z_a,x_a z_c,x_{a'}z_c+x_a z_{c'}).
+\]
+Hence \(f\ne0\) and \(\operatorname{im}B=\ker f\). In particular
+\(e_{a'}\in\operatorname{im}B\). If \(e_{b'}\) belongs to this
+image, then \(z_c=0\), so \(e_c\) belongs as well.
+
+If all slots are active, \(e_{b'}\notin\operatorname{im}B\).
+Otherwise the preceding test with \(A\) and \(C\) would put
+all basis vectors except \(e_b\) in that hyperplane, forcing
+the \(b\)-row of \(B\) to vanish. Likewise \(e_{c'}\notin\operatorname{im}C\).
+We may therefore prescribe \(Bv,Cw\) modulo \(e_{b'},e_{c'}\)
+respectively. In the remaining case assume \(A\) inactive.
+Then both images miss \(e_a\), since this input would give a
+zero contraction. We may prescribe both vectors modulo \(e_a\).
+
+Choose \(Bv=e_{a'}\) in the active case and \(Bv=e_{a'}\)
+modulo \(e_a\) otherwise. Either way,
+\(X(Au,Bv,Cw)=(Au)_{a'}(Cw)_{a'}\).
+Take \(i\) with \(v_i\ne0\) and put \(p=Ae_i\). Thus
+\(p_{a'}\ne0\), and \(w_i=0\) whenever \((Cw)_{a'}=0\).
+Consequently \(X(p,y,z)=0\) for all \(y,z\) in the two images
+with \(z_{a'}=0\). In the active case prescribe \(y,z\) both
+at \(e_a\) modulo the indicated vectors to get \(p_a=0\).
+Otherwise this already holds. Now prescribe \(e_b,e_c\)
+respectively. The value is \(p_{a'}\), a contradiction.
+\end{proof}
+
+The extra diagonal in \eqref{eq:cost} is essential. Now
+take \(S=D_1,\ T=U_5\). Three slices suffice for \(U_5\).
+After any quotient of total dimension at most two some factor
+is untouched. Contract there with \(e_1^*\). The original
+matrix has rank four, and the other two quotients reduce
+its rank by at most two. Hence \(T/P\) cannot be a restriction
+of \(D_1\). The minimum without a diagonal is three, whereas
+\eqref{eq:delete} and the theorem give \(C(D_1,U_5)=2\).
+
+\section{A common source for polynomial tests}\label{sec:gates}
+
+We need several tests over the same field, with the same
+source for all tests. Their inputs must transform by a
+\emph{common} change of variables in both slots. We will
+also need binary coordinates that work on two additional
+families of outputs. This section builds these features before
+any direct sums are taken.
+
+\subsection{Alternating maps}
+Let \(V\) have dimension \(\lambda\ge3\). For a subspace
+\(K\subseteq\bigwedge^2 V\), write \(E_K\) for the order-three
+tensor of the alternating bilinear map
+\[
+ V\times V\longrightarrow \bigwedge^2 V/K,\qquad
+ (x,y)\longmapsto x\wedge y\bmod K .
+\]
+The first two tensor factors are copies of \(V^*\).
+The rank of a bivector is the rank of its contraction map
+\(V^*\to V\), and its support is the image of that map.
+These notions use the injection
+\(v\wedge w\mapsto v\otimes w-w\otimes v\), also in
+characteristic two. A nonzero simple wedge has rank two.
+
+\begin{lemma}\label{lem:orbit}
+Suppose every nonzero bivector of \(K\) has rank at least six.
+Then \(E_K\) is concise. For any \(J\subseteq\bigwedge^2 V\),
+\begin{equation}\label{eq:orbit}
+ E_K\restr E_J
+ \quad\Longleftrightarrow\quad
+ (\textstyle\bigwedge^2 g)J\subseteq K
+ \text{ for some }g\in\operatorname{GL}(V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(x\ne0\) the map \(y\mapsto E_K(x,y)\) has kernel
+\(\F x\), so its rank is \(\lambda-1\). The outputs span the
+quotient by construction. If
+\(E_K(x,y)=H E_J(Ax,By)\), both \(A,B\) are invertible by
+conciseness. Substituting \(x=A^{-1}z,\ y=B^{-1}z\) shows
+that the two vectors are dependent for every \(z\). Hence the
+maps \(A^{-1},B^{-1}\) are proportional, by applying them to
+basis vectors and their pairwise sums. Absorb the scalar into
+\(H\). Evaluating on linear combinations of wedges gives the
+inclusion in \eqref{eq:orbit} with \(g=A^{-1}\).
+Conversely such \(g\) induces a map between the two quotient
+outputs, and one uses \(g^{-1}\) on each bilinear input.
+\end{proof}
+
+\subsection{From gates to homogeneous linear conditions}
+
+Use gates \(x_i x_j=x_k,\ x_i+x_j=x_k,\ x_i=c\)
+with \(c=0,1\), introducing auxiliary variables as needed.
+Keep one variable per circuit node, reusing its value at every
+occurrence. Enforce subtraction by addition and negation by
+a sum with output zero. Read binary integers by repeated
+doubling and addition of a bit.
+Let there be \(u\) variables and \(v\) gates. Choose
+\(d_0\ge\max(3,1+u+v)\). Use matrix indices \(0,\ldots,d_0-1\),
+with the variables numbered \(1,\ldots,u\) and a fresh index
+\(s\) for each gate. Define a subspace \(\mathcal M\) of
+\(d_0\)-by-\(d_0\) matrices by \(X_{i0}=X_{0i}\) for all \(i>0\)
+and the two equations in the corresponding row of the table.
+\[
+\begin{array}{lll}
+ \toprule
+ \text{Gate} & \text{First equation} & \text{Second equation}\\
+ \midrule
+ x_i x_j=x_k & X_{s0}=X_{0i} & X_{sj}=X_{0k}\\
+ x_i+x_j=x_k & X_{s0}=X_{00} & X_{is}+X_{j0}=X_{0k}\\
+ x_i=c & X_{s0}=X_{00} & X_{is}=cX_{00}\\
+ \bottomrule
+\end{array}
+\]
+All variables are indexed away from zero, and gate indices
+are disjoint from variable indices. The conditions are
+independent over every field. First use the
+unique interior entry in each second equation as pivot. Then use
+\(X_{0s}\) in each fresh symmetry equation, \(X_{s0}\) in each
+first equation and \(X_{i0}\) in the remaining symmetry equations.
+Each equation, with all terms on the left, has at most two
+positive coefficients and one negative coefficient, all of
+absolute value one.
+
+The system has a solution if and only if \(\mathcal M\)
+contains a rank-one \(X\) with \(X_{00}\ne0\). Indeed normalize
+\(X_{00}=1\). A rank-one matrix then has
+\(X_{ij}=X_{i0}X_{0j}\), and the table gives precisely the
+gates. Conversely a solution sets the fresh indices by the
+first equations and gives the outer product of the resulting
+vector with itself, with zeroth entry one.
+
+\subsection{Two subspaces of an exterior square}
+
+Use three copies indexed by \(t=1,2,3\). A basis of \(V\)
+consists of one additional vector \(g_0\) and the vectors
+\[
+ e_{it}, f_{it}\quad(0\le i<d_0),\qquad
+ e'_{it}, f'_{it}\quad(1\le i<d_0).
+\]
+Put \(\epsilon_1=\epsilon_2=1,\ \epsilon_3=-1\), and define
 \begin{align*}
- \mathcal E(K)\subseteq\mathcal E(L)
- &\iff \Q_K(Y)\le\Q_L(Y)\quad\text{for every binary order-three }Y\\
- &\iff \Q_{+,K}(Y)\le\Q_{+,L}(Y)\quad\text{for every such }Y .
+ W(X)&=\sum_{t=1}^3\epsilon_t
+            \sum_{i,j=0}^{d_0-1}X_{ij}\,e_{it}\wedge f_{jt},\\
+ \Omega&=\sum_{t=1}^3\epsilon_t\sum_{i=1}^{d_0-1}
+          (e_{it}\wedge f'_{it}+e'_{it}\wedge f_{it}),\qquad
+ P=W(E_{00}),\\
+ J&=\F\Omega+\F P,\qquad
+ K=\F\Omega+W(\mathcal M).
 \end{align*}
-It suffices to consider arrays concise over every field.
-\end{theoreme}
-
-\subsection*{Can a first gain be delayed?}
-An exact finite profile is possible even with identical summands.
-
-\begin{theoremf}
-For any integers \(k\ge2,\ h\ge1\), one concise binary
-tensor \(Y\) of any prescribed order at least three can
-satisfy, over every field,
+Here \(E_{00}\) is the matrix unit. Write \(E\) for the space on
+the six unprimed zeroth vectors, \(H\) for the other unprimed
+vectors and \(Z\) for the primed vectors. Thus
 \[
- \Q(Y^{[n]})=n\Q(Y)+h\lfloor n/k\rfloor\quad(n\ge1),\qquad
- \Q_+(Y)-\Q(Y)=h/k .
+ h_0=\dim H=\dim Z=6(d_0-1),\qquad \lambda=\dim V=2h_0+7=12d_0-5 .
 \]
-In any fixed order at least four, the gain term can also be
-multiplied by the indicator of solvability of a specified
-polynomial system over the field, with the single-copy
-subrank independent of the field.
-\end{theoremf}
 
-Sections~\ref{sec:delay}--\ref{sec:wdelay} provide finite
-tests with smaller dimensions. Theorems~\ref{thm:exacthigh}
-and~\ref{thm:exactthree} give the all-count constructions,
-with the consequences for infinite sequences in
-Corollary~\ref{cor:attained}. The proof repeatedly finds
-an item with enough intact coordinates to recover it,
-measuring errors against the number of items still to recover.
-Theorems~\ref{thm:binary3} and~\ref{thm:fields} prove
-Theorems D and E. In order five,
-Corollary~\ref{cor:stablefive} gives an alternative with
-a half-unit gap per copy. We use exact restrictions throughout.
-All reductions are proved below so the field hypotheses are
-explicit. Sections~\ref{sec:W} and~\ref{sec:scope} return to
-the motivating example and the scope of the paper.
-
-\subsection*{Relation to earlier work}
-Derksen, Makam and Zuiddam~\cite[Theorems~5.1--5.2]{DMZ}
-give examples of strict superadditivity for pairs of tensors.
-In order three over algebraically closed fields, Chen and
-Ye~\cite[Corollary~1.8 and Remark~1.9]{CY} bound
-\(\Q(S\oplus T)\) by a constant times \(\Q(S)^2+\Q(T)^2\)
-and discuss the sharpness of this order of growth.
-Here we prescribe the excess at every count for repeated
-copies of the \emph{same} tensor, with exact rational
-limiting excess.
-Theorem A instead optimizes over a common summand, with the
-two tensors being compared held fixed.
-
-The preprint contributed by Ganz~\cite[Theorem~2.1]{Ganz}
-already states the uniform single-copy encoding in Theorem D,
-with additional sparsity and symmetry properties. Its encoding
-also yields the single-copy equivalence in Theorem E by writing
-the restriction equations. We give a separate construction using
-alternating maps. Its quantitative estimate in Theorem D is
-uniform in the number of summands, so the separation persists
-after division by that number and passage to the limit.
-
-\section{Deleting a coordinate and keeping a diagonal}\label{sec:removal}
-
-For an order-\(p\) tensor space write
+\begin{lemma}\label{lem:encode}
+Both \(J\) and \(K\) have minimum nonzero bivector rank at least
+six over every field. Moreover,
 \[
- \cS(P)=\sum_{i=1}^p V_1\otimes\cdots\otimes V_{i-1}
-       \otimes P_i\otimes V_{i+1}\otimes\cdots\otimes V_p .
+ E_K\restr E_J
+ \quad\Longleftrightarrow\quad
+ \exists\, X\in\mathcal M,\quad \rk X=1,\quad X_{00}\ne0.
 \]
-This is the kernel of the map to \(\bigotimes_i(V_i/P_i)\), as
-seen by extending bases. Expanding in bases of the \(P_i\) gives
-\(\s(T)=\min\{|P|:T\in\cS(P)\}\). A product of quotient maps can
-be lifted factor by factor through linear sections. This proves
-the second expression in \eqref{eq:distance}.
+\end{lemma}
+\begin{proof}
+The rank of \(W(X)\) is \(6\rk X\), by the three skew block
+matrices with off-diagonal blocks \(\pm X\) and \(\mp X^\top\).
+Every bivector with nonzero coefficient of \(\Omega\) has
+support containing \(H\), by contraction against \(Z^*\).
+It has rank at least \(2h_0\), since the square submatrix on
+\(H\oplus Z\) has a nonsingular pairing between \(H\) and \(Z\)
+and zero block on \(Z\otimes Z\). Here \(2h_0>6d_0\).
 
-\begin{lemma}\label{lem:delete}
-For \(p\ge2\), tensors \(A,E\) in common spaces and \(b\ge0\),
+For a map \(g\) in \eqref{eq:orbit}, the image of \(\Omega\)
+has rank \(2h_0\) and so must have nonzero \(\Omega\) coefficient.
+The image of \(P\) has rank six and must equal \(W(X)\)
+for a rank-one matrix \(X\in\mathcal M\). Their supports are
+disjoint, since the original supports are disjoint and \(g\)
+is invertible. The support of \(W(X)\) lies in \(E\oplus H\)
+and misses \(H\). Its projection onto \(E\) is therefore
+injective. Writing \(X=uv^\top\), the support is spanned by
+the three copies of \(u\) on the \(e\) vectors and of \(v\)
+on the \(f\) vectors. Thus \(u_0 v_0\ne0\).
+Conversely map the six zeroth vectors to those copies of
+\(u,v\) and fix \(H,Z,g_0\). This invertible map sends \(P\)
+to \(W(X)\) and fixes \(\Omega\), proving the equivalence.
+\end{proof}
+
+\subsection{Binary coordinates in every characteristic}
+
+The signs in these exterior formulas need not occur in the two
+arrays of bilinear maps. We give the bases explicitly.
+
+\begin{lemma}\label{lem:binary}
+There are common input bases in which \(E_J,E_K\) have
+binary arrays of field-independent dimensions, and a common
+output basis of \(V\) in which both input bases have binary
+columns. These choices work simultaneously over all fields.
+\end{lemma}
+\begin{proof}
+Order the left vectors \(e,e'\) by increasing copy, with the
+unprimed vectors first within each copy. Then put \(g_0\), then
+order the right vectors \(f,f'\) in the same manner. Use an
+auxiliary basis \(a_1,\ldots,a_\lambda\). A left vector at position
+\(i\) is \(a_i-a_{i+1}\), a right vector at position \(j\)
+is \(a_j-a_{j-1}\), and \(g_0\) is the central \(a\) vector.
+These prescriptions give a basis by successive differences.
+
+For \(p<q\), let \(R_{pq}\) be the alternating form with value
+one on \((a_i,a_j)\) for \(i\le p<q\le j\), minus one on
+reversed pairs and zero elsewhere. These rectangles form a
+basis of the alternating forms by triangularity on ordered
+pairs. On a wedge of a left vector in position \(i\) and a
+right vector in position \(j\), the value of \(R_{pq}\)
+is exactly \(\mathbf 1_{(p,q)=(i,j)}\), by taking both
+differences.
+
+For a list of pairs with strictly increasing \(p_1,\ldots,p_k\)
+and strictly increasing \(q_1,\ldots,q_k\), use the alternating
+form given in the upper triangle by the indicator of the union
+of their rectangles. Its expansion is
+\begin{equation}\label{eq:staircase}
+ \sum_{i=1}^k R_{p_i q_i}
+      -\sum_{i=1}^{k-1} R_{p_i q_{i+1}} .
+\end{equation}
+Indeed each successive rectangle meets the preceding union in
+the rectangle of the preceding \(p\) and the new \(q\).
+We use nonsingleton lists only for pairs of left and right
+positions in distinct increasing copies, one pair per copy.
+The subtracted rectangles then test off-copy pairs, which
+annihilate both \(J,K\).
+
+Here are bases of \(J^\perp,K^\perp\). Start with all individual
+rectangles except the positions used by \(\Omega\) or by
+some \(W(X)\) with arbitrary \(X\). The remaining coordinates
+of a bivector annihilated by these rectangles can be identified
+with the indicated same-copy wedges, since these wedges evaluate
+as dual coordinate vectors. On the \(\Omega\) positions impose
+one equation summing a positive and a negative position for
+each edge of a spanning tree of the complete bipartite graph
+between positive and negative positions. Each equation uses
+\eqref{eq:staircase} on two distinct copies. This leaves exactly
+a common multiple of the prescribed sign pattern on these
+positions, in characteristic two as well. Do the same on the
+three positions for each matrix cell. The remaining bivectors
+are precisely \(\gamma\Omega+W(X)\) with \(X\) unrestricted.
+
+For \(J^\perp\), add a single rectangle testing one position
+of each cell other than \(00\). For \(K^\perp\), impose the
+linear equations defining \(\mathcal M\) by choosing a different
+positive copy for each positive coefficient, and the negative
+copy for a negative coefficient. Equation~\eqref{eq:staircase}
+implements their sum. The tree equations are independent, and
+the last equations are independent on their common kernel by
+the pivot argument above. Thus each list is a basis of the
+required annihilator.
+
+Use these forms as output coordinates. In the first input use
+the \(a_i\). In the second input use
+\[
+ a_2-a_1,\ a_3-a_2,\ \ldots,\ a_\lambda-a_{\lambda-1},\ a_\lambda .
+\]
+For each chosen form and fixed first basis vector, the row on
+the \(a_j\) is nondecreasing, takes values in \(\{-1,0,1\}\),
+and has steps of size at most one. For single rectangles this
+is immediate. For the other lists the left and right positions
+are separated by the central axis, so a row cannot contain
+both signs. Its last value is zero or one. The second basis therefore
+gives only zeros and ones over the integers.
+
+Finally, use coordinates on \(V\) in which
+\begin{equation}\label{eq:commonbasis}
+                 a_i\ \longmapsto\ e_1+\cdots+e_i.
+\end{equation}
+The change is unitriangular. The second basis becomes
+\(e_2,\ldots,e_\lambda,\sum_i e_i\). Thus both bases
+have binary coordinates in this one space. Conciseness follows
+from Lemmas~\ref{lem:orbit} and~\ref{lem:encode}.
+\end{proof}
+
+\begin{corollary}\label{cor:gate}
+For any finite list of systems one can use the same \(V,J\)
+and one \(K_i\) per system such that
+\[
+      E_{K_i}\restr E_J
+      \quad\Longleftrightarrow\quad
+      \text{system \(i\) has a solution over \(\F\)}.
+\]
+The integer \(\lambda\) is linear in the largest gate
+description. The binary coordinates of Lemma~\ref{lem:binary}
+are common to the list.
+\end{corollary}
+\begin{proof}
+Use the same \(d_0\) for all systems, leaving unused entries
+free apart from the symmetry conditions on row and column
+zero. Neither \(J\) nor the input bases depend on the gates.
+Apply Lemmas~\ref{lem:encode} and~\ref{lem:binary}.
+\end{proof}
+
+\section{Blocks that test a restriction}\label{sec:blocks}
+
+A three-tensor will be written as a bilinear map on two input
+spaces with values in a third space. Its matrix of first
+contractions has rows indexed by the second input and columns
+indexed by the output. A restriction consists of two linear
+precompositions and a linear postcomposition. All three maps
+can mix blocks.
+
+\subsection{An upper bound from one contraction}
+
+The following observation will fix the subrank of the source.
+The letters in the matrix denote matrices of linear forms.
+\begin{lemma}\label{lem:one}
+Suppose \(S\) has first contraction matrix
+\[
+ \begin{pmatrix}H(y)&G(x)\\ B(x)&0\end{pmatrix},
+ \qquad x\in\F^s ,
+\]
+where \(H(y)\) has \(r\) rows and \(s\) columns and has rank
+\(r\) for every \(y\ne0\). Then
+\(\Q(S^{[n]})\le sn\) for all \(n\ge0\).
+\end{lemma}
+\begin{proof}
+Induct on \(n\) from zero. In a restriction to \(D_b\) with
+\(b>sn\), choose a nonzero first covector annihilating the
+images of all \(sn\) coordinates of type \(x\). Let \(J\)
+be its support on the output diagonal, of size \(l\).
+Let \(j\) count the blocks on which the induced \(y\) is nonzero.
+
+The contracted diagonal factors as \(UV^\top\) with \(rj\)
+columns on each side. On each contributing block use the
+images of the top row labels for \(U\), and the images of the
+\(r\) rows of \(H(y)\), viewed as column-factor vectors, for
+\(V\). Both column spans contain the coordinate space on \(J\).
+In particular \(j>0\), and rank-nullity gives
+\[
+                    \rk U+\rk V\le rj+l.
+\]
+Delete \(J\) in all three factors. Both ranks drop by \(l\).
+Before mapping, complete the \(r\) rows of each contributing
+\(H(y)\) to a basis of the first \(s\) column labels. After
+projection the two spans and the images of these additional
+vectors cover \emph{every term} of the same \(j\) blocks,
+since the lower right rectangle is zero. Their slice cost is
+at most \(rj-l+(s-r)j=sj-l\). The remaining \(n-j\) blocks
+give \(b-l\le s(n-j)+sj-l\) by induction and
+Lemma~\ref{lem:delete}, a contradiction.
+\end{proof}
+
+In particular, for \(W=U_2\) in bases giving the matrix
+\(\left(\begin{smallmatrix}y&x\\ x&0\end{smallmatrix}\right)\),
+taking one entry per copy gives equality \(\Q(W^{[n]})=n\),
+as in \cite[Section~3]{Cui}. Each induction step removes
+only the contributing copies. To see why, take three copies
+over \(\mathbb F_2\). In block \(i\), read cyclically, use
+\[
+ (x_i,y_i)=\Big(\sum_j u_j,u_i\Big),\qquad
+ (v_i,v_{i+1}),\qquad (w_i,w_{i-1})
+\]
+as the first, row and column inputs. All nine maps are onto.
+The extra terms cancel in pairs, leaving \(\sum_i u_i v_i w_i\).
+The conditions \(x_i=0\) force \(u\) to have even weight.
+Any two copies can contribute together, but never all three.
+
+\subsection{A source and a family of targets}\label{sec:source}
+
+Use the space \(V\) of dimension \(\lambda\) and the subspaces
+\(J,K_i\) from Section~\ref{sec:gates}. Thus \(E_{K_i}\restr E_J\)
+is equivalent to solvability of system \(i\). We also allow
+\(K_i=J\) as an unconditional choice. The following construction
+only needs \(\lambda\ge3\) and the absence of nonzero simple wedges
+in the subspaces. Fix a positive integer \(h\) bounding the profits
+of all item types. Set
+\begin{equation}\label{eq:parameters}
+ w=2h\lambda,\quad m=2w,\quad g=m-2h,\quad
+ s=m\lambda,\quad r=g\lambda=s-w,\quad p=r+m=s+w .
+\end{equation}
+Use inputs
+\[
+ (x,y)\in V^m\oplus\F^{2h},\qquad
+ u=(v,\xi)\in V^g\oplus\F^m=:\mathcal B .
+\]
+Call the \(g\) copies of \(V\) the top row groups and the \(m\)
+scalar labels the bottom rows. For \(D=J\) or \(K_i\), define
+\(S_D\) by the following left and right outputs.
 \begin{align}
- \Q(A+E)&\le\Q(A)+\s(E),\label{eq:remove}\\
- \Q(D_b\oplus A)&=b+\Q(A),&
- \s(D_b\oplus A)&=b+\s(A).\label{eq:unit}
+ &\left(\xi_j x_j+\sum_{i=1}^g y_{j-i}v_i\right)_{1\le j\le m}
+                                             &&\text{on the left},\label{eq:left}\\
+ &\left((x_j\otimes v_i)_{j\ne i},\ E_D(x_i,v_i)\right)_{1\le i\le g}
+                                             &&\text{on the right}.\label{eq:right}
+\end{align}
+Here \(y_0,\ldots,y_{2h-1}\) are extended by zero to all
+integer indices. In \eqref{eq:right} the index \(j\) runs from
+\(1\) to \(m\). Write \(S=S_J\) and \(F_D=S_D|_{y=0}\), using
+only \(V^m\) for the first input of \(F_D\).
+Let \(q\) be the largest output dimension of these blocks.
+In particular \(p\le q\le s+s^2\).
+
+All arrays admit simultaneous binary coordinates. Use the first
+and second bases of Lemma~\ref{lem:binary} for \(x_j,v_i\),
+respectively, and their product basis for each off-diagonal
+output. On a left output use the coordinates of
+\eqref{eq:commonbasis}, in which both input bases have binary
+columns. The terms of \eqref{eq:left} use distinct input pairs.
+The \(x\)'s are visible on the bottom rows and the \(y\)'s
+in the top left rectangle. At \(y=0\) the output coordinates
+are independent bilinear forms, by the separate pairs of
+input groups and surjectivity onto the span of the wedge outputs.
+Taking all \(x_j\ne0\) gives full row rank, using an
+off-diagonal output for each top group. This proves conciseness.
+
+\begin{lemma}\label{lem:source}
+If \(E_D\restr E_J\) by the change of variables in
+Lemma~\ref{lem:orbit}, then \(S_D\restr S\), with \(y\)
+unchanged. Also \(\Q(S^{[n]})=sn\) for all \(n\).
+\end{lemma}
+\begin{proof}
+Use the same invertible precomposition on all \(x_j,v_i\).
+Undo it on each left output and undo its tensor square on
+each off-diagonal right output. Use the prescribed map on
+each wedge output. This proves the first assertion.
+
+The top left rectangle consists of \(g\) shifts of \(y\)
+tensored with the identity on \(V\). Their first nonzero
+positions are distinct if \(y\ne0\), so the rectangle has
+rank \(r\). The upper bound follows from Lemma~\ref{lem:one}.
+We prove the lower bound in a form used also for the targets.
+At \(y=0\) each column belongs to one row group, counting
+bottom rows as singletons. Either omit \(w\) bottom rows or
+omit \(2h\) whole top groups. Both choices leave \(s\) rows.
+
+Use one coordinate of \(x_j\) for each retained bottom row
+\(j\), choosing the corresponding coordinate on the left.
+Assign the remaining \(x\)-coordinates bijectively to the
+remaining top rows, avoiding \(x_i\) in group \(i\). This
+is possible since there are at least \(s-m\ge2\lambda\)
+top rows left. If a row has a forbidden assignment, swap it
+with a row outside that group assigned outside that group.
+At most \(2\lambda-1\) positions are excluded from the swap.
+Each swap decreases the number of conflicts. The selected
+off-diagonal outputs and the selected left coordinates now
+give a diagonal of size \(s\).
+\end{proof}
+
+\subsection{A converse robust under mixing}\label{sec:conversion}
+
+A restriction to many \(F_D\)'s could conceivably assemble
+one target from parts of many sources. We shall bound the
+number of targets for which this can circumvent the individual
+test. We need a second conclusion about the \emph{given}
+output map, including when no system fails.
+
+\begin{lemma}[Conversion]\label{lem:conversion}
+Suppose
+\[
+                 \bigoplus_{j=1}^v F_{D_j}\restr S^{[n_0]}
+\]
+by first and second input maps \(A,B\) and output map \(C\).
+Set \(\Gamma=4p^3q\). Then \(v\le n_0\), and each of the
+following two counts is at most \(\Gamma(n_0-v)\).
+\begin{enumerate}
+\item the number of targets \(j\) for which \(E_{D_j}\npreceq E_J\),
+\item the number of source blocks on whose entire left output
+space \(V^m\) the map \(C\) fails to be injective.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The row precomposition \(B:\mathcal B^v\to\mathcal B^{n_0}\)
+is injective by conciseness of the targets. Thus \(v\le n_0\).
+Put \(\delta=n_0-v\). A projection onto the image of \(B\)
+can be chosen to fix that image pointwise and to change only
+\(p\delta\) scalar positions. Indeed solve its defining linear
+equations for pivot coordinates. Compose the projection with
+the inverse of \(B\) on its image to obtain a surjection
+\(\Psi_0:\mathcal B^{n_0}\to\mathcal B^v\).
+Call source blocks meeting the pivots exceptional. For every
+row input \(u\), the vector \(B\Psi_0 u\) agrees with \(u\)
+off those at most \(p\delta\) blocks.
+
+The images under \(C\) of all exceptional output spaces
+span a space \(Z\) of dimension at most \(qp\delta\).
+Choose at most \(\dim Z\) coordinate positions on which
+projection is injective on \(Z\). Set the first inputs of
+every target meeting these positions to zero, losing \(e\)
+targets. The surviving target output space meets \(Z\)
+trivially. Choose \(\pi\) fixing that space and killing \(Z\).
+Let \(\Psi\) be \(\Psi_0\) followed by restriction to the
+surviving target rows. It is surjective with kernel dimension
+\(p(\delta+e)\).
+
+Since a vector of this kernel is detected by at most
+\(p(\delta+e)\) fixed scalar coordinates, excluding their
+blocks leaves \(\Psi\) injective on each remaining row block.
+Call a source good if it survives both exclusions. The
+number of other sources is at most
+\begin{equation}\label{eq:badblocks}
+                         b_0=2p\delta+pe .
+\end{equation}
+For a good source we can now test one row at a time. Prescribe
+\(u\) on that block only and use \(\Psi_0u\) as target row
+input in the original restriction. The possible interference
+from the exceptional sources vanishes under \(\pi\).
+The image under \(\pi C\) of this single source therefore gives
+exactly the surviving targets evaluated at \(\Psi u\).
+
+A bottom unit of this source gives a map of rank at most
+\(\lambda\) in the first input. In a target \(F_D\), a row
+with a nonzero top component gives rank at least \(s-1\).
+Indeed if \(v_i\ne0\), the off-diagonal outputs detect all
+\(x_j\) with \(j\ne i\), and \(E_D(x_i,v_i)\) has kernel
+\(\F v_i\). A row with only bottom components has rank
+\(\lambda\) times their support size. These ranks add across
+targets. Thus each bottom unit \(j\) of the good source maps
+to a nonzero multiple of one target bottom unit \(\sigma(j)\),
+including its target block index. These labels are distinct
+within the block, by injectivity. The identity at that row is
+\begin{equation}\label{eq:leftidentity}
+              (\pi C)_j A_{x,j}(x)=
+                    c_j\,\iota_{\sigma(j)} x_{\sigma(j)},
+                      \qquad c_j\ne0 .
+\end{equation}
+Here \(A_{x,j}\) is the source \(x_j\)-component of the
+restricted first map, \((\pi C)_j\) is the map on the \(j\)-th
+left output, and \(\iota\) denotes inclusion into the target
+left output. The right side has rank \(\lambda\). Hence
+\((\pi C)_j\) maps onto that entire label and \(A_{x,j}\)
+is an invertible linear function of just \(x_{\sigma(j)}\).
+The labels are distinct, so \(C\) is injective on the left
+space of this good block.
+
+Project to the right outputs of the surviving targets.
+All left contributions of the good source disappear by
+\eqref{eq:leftidentity}, including all contributions of its
+\(y\)'s. Suppose top group \(i\) of this source has a nonzero
+component in top group \(k\) of a target \(j_0\) under \(\Psi\).
+For a row with this component nonzero, every \(x\)-group of
+\(j_0\) affects its right output, by the off-diagonal products
+and the kernel calculation above. Consequently the \(m\)
+labels \(\sigma(j)\) are exactly the \(m\) labels of \(j_0\).
+
+Write \(A_{x,i}(x)=Lx_{\sigma(i)}\) with \(L\) invertible.
+Let \(B'\) be the nonzero map from group \(i\) to group \(k\).
+For \(u\) with \(B'u\ne0\) use row input \(u\) on group \(i\)
+and set just \(x_{\sigma(i)}=L^{-1}u\). The right source
+outputs vanish. The off-diagonal target outputs force
+\(\sigma(i)\) to be label \(k\) in \(j_0\).
+Now allow \(x_{\sigma(i)}\) and \(u\) to vary independently.
+Projecting to the wedge output at \(k\) gives a linear map
+\(H\) with
+\[
+        H E_J(Lx,u)=E_{D_{j_0}}(x,B'u).
+\]
+In particular \(E_{D_{j_0}}(x,B'Lx)=0\) for all \(x\).
+The linear map \(B'L\) preserves every line and is nonzero,
+so it is a nonzero scalar by testing basis vectors and their
+pairwise sums. Hence \(B'\) is invertible and
+\(E_{D_{j_0}}\restr E_J\).
+
+For each surviving target that fails its test, its top rows
+must therefore be supplied by the other sources. Project
+onto one top coordinate per such target. Surjectivity of
+\(\Psi\) bounds their number by \(p b_0\).
+Including deleted targets gives at most \(e+p b_0\) failures.
+Both this count and \(b_0\) are at most \(4p^3q\delta\),
+using \(e\le qp\delta\) and \eqref{eq:badblocks}.
+\end{proof}
+
+In particular, for every \(n\ge1\),
+\[
+           S_{K_i}^{[n]}\restr S^{[n]}
+           \quad\Longleftrightarrow\quad
+           \mathcal P_i\text{ has a solution over \(\F\)} .
+\]
+Indeed a solution supplies the restriction on each copy by
+Lemma~\ref{lem:source}. Conversely, first set \(y=0\) in
+each target. Now \(v=n_0=n\), so Lemma~\ref{lem:conversion}
+allows no failed test, even if the original maps mixed every
+copy. The quantitative bound for \(v<n_0\) will be needed
+when we recover only some of the blocks.
+
+\section{Subrank and row rank after quotients}\label{sec:estimates}
+
+\subsection{Joining blocks into an item}
+An item of weight \(k_i\) and profit \(h_i\le h\) has a system
+of equations and the corresponding subspace \(K_i\) from
+Section~\ref{sec:gates}. An item is \emph{enabled} over \(\F\)
+if that system has a solution in \(\F\). Fix a positive integer
+\(a\), the number of source blocks per unit of capacity.
+The tensor \(T_i\) of the item consists of \(ak_i\) blocks
+of \(S_{K_i}\). Keep all row and output spaces separate.
+Each block has its own \(x\) and uses
+\begin{equation}\label{eq:sharing}
+              y=(z,\tau,0)\in\F^{2h},
+          \qquad z\in\F^h,\quad \tau\in\F^{h_i},
+\end{equation}
+where \(z\) is private to that block and \(\tau\) is common to
+the whole item. Thus the first dimension is
+\[
+                a_i=(s+h)ak_i+h_i\le pak_i .
+\]
+The other dimensions are at most \(pak_i,qak_i\). The array
+is binary because different occurrences of a shared coordinate
+have disjoint row labels. By Lemma~\ref{lem:source},
+\begin{equation}\label{eq:enabled}
+                  T_i\restr S^{[ak_i]}
+                    \quad\text{if the item is enabled}.
+\end{equation}
+Indeed the change of variables leaves \(y\) unchanged, so the
+identifications in \eqref{eq:sharing} are available after it.
+
+Let \(\overline T\) be any quotient of a direct sum of items,
+with arbitrary multiplicities. The first quotient restricts
+the allowed first covectors to a subspace \(L\) of the variables.
+The row and column kernels have dimensions \(\alpha,\beta\).
+All three quotients may mix items. Call a block \emph{active}
+if its \(y\) is nonzero somewhere on \(L\), and an item
+\emph{complete} if all its blocks are active. Completeness
+refers only to this support condition. It does not imply
+solvability of the item's equations.
+
+Let \(K\) be the number of active blocks and let \(H_1,H_0\)
+be the total profits of the complete enabled and complete
+disabled items, respectively. One inactive block forces the
+shared \(\tau\) of its entire item to vanish identically on \(L\).
+The active variables therefore have ambient dimension
+\(sK+U\), where
+\[
+                     U=hK+H_1+H_0 .
+\]
+Here we retain all the \(\tau\) coordinates of complete items
+in the ambient space even when some of them vanish on \(L\).
+Write \(\eta\) for the codimension of the projection of \(L\)
+in this space. Let \(t\) count the inactive blocks whose
+\(x\) is nonzero somewhere on \(L\). Thus
+\begin{equation}\label{eq:dimL}
+           sK+U-\eta\le\dim L\le sK+U+st .
+\end{equation}
+
+\subsection{Two bounds with different roles}
+The second estimate uses the row flattening, so the first
+covector may vary from block to block. This matters over small
+fields. For example, \(b,c,b+c\) cannot all be nonzero at
+one point over \(\F_2\).
+
+\begin{lemma}\label{lem:quotients}
+The quotient described above satisfies
+\begin{align}
+ \Q(\overline T)&\ge
+  \dim L-U-\alpha-\beta+\frac1{2\lambda+1}\max\{\alpha,\beta\},
+                                             \label{eq:Qquot}\\
+ \rk_2(\overline T)&\ge
+  \dim L-U-\alpha-\beta+wK+\tfrac12\eta+wt .
+                                             \label{eq:Mquot}
 \end{align}
 \end{lemma}
 \begin{proof}
-Suppose \(A+E\) gives a diagonal of size \(m\).
-The image of a slice is a slice or zero. To remove one nonzero
-slice with distinguished vector \(u\), pick \(j\) with
-\(u_j\ne0\). In this factor fix the other basis vectors and send
-\(e_j\) to \(-\sum_{i\ne j}(u_i/u_j)e_i\). In every other factor
-delete the coordinate \(j\). The slice disappears and the diagonal
-becomes \(D_{m-1}\). Repeat until all slices of the error are
-gone or the diagonal is exhausted. This proves \eqref{eq:remove}.
-The first identity in \eqref{eq:unit} follows by applying this
-inequality to the two embedded summands and using the direct sum
-of their diagonal restrictions for the lower bound.
+Set every \(y\) equal to zero on \(L\). This leaves a subspace
+of dimension at least \(\dim L-U\). For each diagonal selection
+in Lemma~\ref{lem:source} we can still extract a diagonal of
+this size before the two other quotients. Keep a maximal
+independent set among the \(x\)-coordinates restricted to the
+subspace and the corresponding rows and columns.
 
-For the second identity it suffices to treat \(b=1\).
-In any cover of \(D_1\oplus A\) by factor subspaces, some subspace
-must have nonzero projection onto the singleton coordinate. Use this
-coordinate as the pivot in the preceding operation. All factors of
-\(A\) are fixed and the cover loses at least one dimension.
-The reverse inequality follows by adding a single slice.
+There are \(2\lambda+1\) choices of rows to omit that
+partition all rows. Divide the \(m=2w\) bottom rows into two
+sets of \(w\). Divide the \(g=2h(2\lambda-1)\) top groups
+into \(2\lambda-1\) sets of \(2h\) groups. Use the same
+partition in every block. Each choice is allowed by
+Lemma~\ref{lem:source}. At \(y=0\) each column belongs to a
+single row group, giving a corresponding partition of the columns.
+
+Project the row kernel of dimension \(\alpha\) onto the
+parts of the partition. The sum of the projection ranks is
+at least \(\alpha\), since the projections together are
+injective. Omit a part of rank at least
+\(\alpha/(2\lambda+1)\). First retain only the columns of the
+corresponding diagonal selection. Only retained rows occur,
+so the row quotient now costs at most
+\(\alpha-\alpha/(2\lambda+1)\), the bound on the intersection
+of the kernel with those rows. The column selection commutes
+with the row quotient. Finally charge the full column loss
+\(\beta\) by Lemma~\ref{lem:delete}.
+
+Interchanging the roles gives a saving of
+\(\beta/(2\lambda+1)\). Indeed omit a part on which the
+column kernel has large projection, retain the other rows
+before the column quotient and charge the full row loss last.
+Taking the better bound proves \eqref{eq:Qquot}.
+
+To prove \eqref{eq:Mquot}, consider the family of maps \(A_v\)
+from row covectors to columns as \(v\) varies over \(L\).
+Say a block with \(p\) rows contributes at least \(a'\) if
+\[
+ \dim P\le \dim Q+p-a'
+ \quad\text{whenever}\quad A_v P\subseteq Q\quad(v\in L).
+\]
+A single map of rank \(a'\) suffices by rank--nullity.
+The bounds add for block triangular families with the same
+parameter \(v\). Indeed, project both \(P,Q\) onto the first
+block of a lower triangular family and apply the bound there. Apply the next
+bound to the two projection kernels. This also proves the
+rule for any number of blocks by induction.
+
+In a block with some nonzero input on \(L\), let \(e\) count
+the \(x_j\)'s nonzero somewhere on \(L\), and \(l\) be the
+local \(x\)-projection dimension. Then \(l\le\lambda e\).
+We claim a contribution of at least
+\begin{equation}\label{eq:localrank}
+                   p-\tfrac12(s-l)\ \ge\ l+w .
+\end{equation}
+For \(e\ge2\), two such \(x_j\)'s can be made nonzero
+simultaneously, since two proper subspaces cannot cover \(L\).
+The right outputs then detect all \(r\) top rows. With top
+rows zero, use the left outputs. Each of the \(e\) visible
+bottom rows contributes one in its own output space, possibly
+at a different point. The triangular rule gives \(r+e\), and
+\(m-e\le(s-l)/\lambda\). For \(e=1\), use a point with that
+\(x_j\ne0\). The right outputs detect at least \(r-1\) top
+directions and the bottom contributes one. For \(e=0\) the
+shifts of a nonzero \(y\) give \(r\). In these last two cases
+\(m\le(s-\lambda)/2\).
+
+In the active blocks the sum of the deficits \(s-l\) is at
+most \(\eta\), by projecting to their \(x\)'s. Their total
+contribution is at least \(pK-\eta/2\). For the \(t\) remaining
+nonzero blocks the sum of the local dimensions is at least
+\(\dim L-(sK+U-\eta)\). Add \(wt\) by \eqref{eq:localrank}.
+Finally take \(Q\) to be the column kernel and \(P\) the allowed
+row covectors killed by all maps modulo \(Q\). Thus the row
+flattening rank is at least the total contribution less
+\(\alpha+\beta\), which proves \eqref{eq:Mquot}.
 \end{proof}
 
-\begin{lemma}\label{lem:net}
-For \(p\ge2\) let
-\[
- C(S,T)=\min\{|P|-b:D_b\oplus(T/P)\restr S\}.
-\]
-Then
-\begin{equation}\label{eq:net}
- \gain(S,T)\le C(S,T)=
- \min_{b\ge0,F}\bigl(\s(D_b\oplus T-F(S))-b\bigr).
+\subsection{The active summand in the original output spaces}
+
+Write \(\overline T=V_*+E_0\), separating the images of active
+and inactive blocks under the given quotients. These images
+need not be in direct sum. We have
+\begin{equation}\label{eq:E0}
+                 \rk_j E_0\le pt\qquad (j=1,2).
 \end{equation}
-The maximum defining \(\gain\) exists.
+Let \(\mathcal V\) be the space of row contractions of \(V_*\).
+The following estimates are for \(V_*\) itself, even when
+their proofs use further projections.
+
+\begin{lemma}\label{lem:active}
+With the preceding notation,
+\begin{align}
+ \Q(V_*)&\ge sK-\eta-\alpha-\beta, \label{eq:VQ}\\
+ \rk_2 V_*&\ge pK-(\lambda+1)\eta-\alpha-\beta,\label{eq:Vr}\\
+ \dim\operatorname{supp}_3\mathcal U
+   &\ge 2\dim\mathcal U-2(\lambda+1)\eta-\beta
+                 \qquad(\mathcal U\subseteq\mathcal V).\label{eq:Vs}
+\end{align}
 \end{lemma}
 \begin{proof}
-Fix \(b,F\) and an error of slice rank \(c\) on the right.
-For any partner \(X\), apply \eqref{eq:remove} after embedding
-the error trivially on the \(X\) block. This gives
-\[
- b+\Q(T\oplus X)\le \Q(S\oplus X)+c .
-\]
-Taking \(b=0,F=0\) bounds the possible integers from above,
-and \(X=0\) is allowed. This proves existence and the upper
-bound by every net cost.
+Project \(L\) to the active variables, then intersect the
+projection with \(y=0\). The resulting \(x\)-space has
+codimension at most \(\eta\) in \((V^m)^K\). The diagonal
+selection gives \eqref{eq:VQ} after the two quotient losses.
 
-Lifting a quotient certificate through linear sections gives an
-error of slice rank at most \(|P|\), keeping \(D_b\) unchanged.
-Conversely suppose the error is covered by subspaces of total
-dimension \(c\). As long as a subspace has a nonzero projection
-on any of the \(b\) diagonal coordinates, pivot there as in
-Lemma~\ref{lem:delete}. Each step removes one diagonal coordinate
-and at least one dimension of the cover, while fixing \(T\).
-At the end, the remaining spaces lie in the \(T\) factors.
-Quotient by them to obtain \(D_{b'}\oplus(T/P)\restr S\) with
-\(|P|\le c-(b-b')\). This proves equality of the two minima.
-The quotient minimum is attained since it has integer values,
-is feasible with \(T/P=0,b=0\), and \(b\le\Q(S)\).
+In every \(x_j\) keep only its first coordinate, setting all
+others to zero. The intersection of the \(x\)-space with this
+coordinate space has codimension at most \(\eta\) there.
+Pick a vector with at most \(\eta\) zeros among these \(mK\)
+coordinates by prescribing ones on independent coordinates.
+Do the same with the second coordinate of each \(x_j\).
+Lift both vectors to \(L\), with all active \(y\)'s zero.
+
+Before the row and column quotients, consider the two resulting
+maps from the row covectors to the column space. Ignore the
+wedge outputs. The maps now have disjoint coordinate supports
+on the left and on the off-diagonal outputs, in the product
+bases for the two copies of \(V\). Each loses at most \(\eta\)
+bottom rows. A top group \(i\) is detected whenever \(x_{i+1}\ne0\), using
+the off-diagonal output with \(j=i+1\). These labels are
+distinct and \(g<m\). Thus each map loses at most \((\lambda+1)\eta\)
+dimensions. Restoring the wedge outputs can only increase the
+rank of the map from two copies of the row space obtained by
+summing the two maps.
+
+Restricting a single contraction to the allowed row covectors
+costs at most \(\alpha\), and the column quotient costs at
+most \(\beta\). This gives \eqref{eq:Vr}. For a subspace
+\(\mathcal U\) of row contractions lift a basis to allowed
+row covectors on the active blocks. The lifts are independent.
+On two copies of their span the sum map has rank at least
+\(2\dim\mathcal U-2(\lambda+1)\eta\) before the column quotient.
+Its image afterwards lies in \(\operatorname{supp}_3\mathcal U\),
+giving \eqref{eq:Vs}.
 \end{proof}
 
-\section{Recovering matched coordinates}\label{sec:matching}
+\section{From items to a single tensor}\label{sec:packing}
 
-We give two estimates for the same elementary problem.
-For maps \(A_i:\F^N\to\F^m\), write \(a_{ij}=A_i e_j\).
-Suppose that
-\begin{equation}\label{eq:near}
- \sum_{j=1}^N a_{1j}\otimes\cdots\otimes a_{pj}=D_m+E.
+We prove Theorem~\ref{thm:packing}. The empty list is realized
+by \(D_1\). Otherwise write \(k=\max_i k_i\), \(h=\max_i h_i\)
+and adjoin a filler with \((k_i,h_i)=(1,0)\) and \(K_i=J\).
+The optimum \(P_\F(n)\) can now always be attained at weight
+exactly \(n\). Use the construction of Sections~\ref{sec:gates}--\ref{sec:estimates}
+and set
+\begin{equation}\label{eq:counts}
+ \Gamma=4p^3q,\qquad
+ a=2^{12}h\Gamma p,\qquad
+ R=2^{13}p^3\Gamma ak .
 \end{equation}
-Call a set \(H\subseteq[N]\) \emph{matched} if there is an injection
-\(\sigma:H\to[m]\) with
-\[
- \bigotimes_i a_{ij}=e_{\sigma(j)}^{\otimes p}
- \quad(j\in H).
-\]
-In particular all the factors of each such column are nonzero
-multiples of the indicated basis vector. The coefficients of the
-products must equal one.
+These choices serve different purposes. The number \(a\) of
+blocks per unit of weight makes an item expensive to complete
+when its system has no solution. The number \(R\) of repetitions
+allows an entire item to be recovered at each step.
 
-\begin{lemma}\label{lem:general}
-Let \(p\ge3\). Suppose that for every \(i\) both \(\dim\ker A_i\)
-and the rank of the mode-\(i\) flattening of \(E\) are at most
-\(d_i\). Put \(d=\sum_i d_i\). There exists a matched set with
-at most \(13d\) omitted columns.
+For each type, including the filler, take \(X_i=X_R(T_i)\)
+as in \eqref{eq:encoding}, with \(N_i\) diagonal labels. Put
+\begin{equation}\label{eq:array}
+ \begin{split}
+ Y&=S^{[a]}\oplus\bigoplus_i X_i,\qquad
+           A=\sum_i a_i,\qquad N=\sum_i N_i,\\
+ B&=N-A+(s+h)a.
+ \end{split}
+\end{equation}
+All input arrays are binary in the displayed bases and
+\(Y\) is concise. The integer \(B\) is independent of the field.
+Our claim is
+\begin{equation}\label{eq:goal}
+              \Q_\F(Y^{[n]})=nB+P_\F(n)\qquad(n\ge1).
+\end{equation}
+
+\subsection{A diagonal from a packing}
+Choose an optimum of weight \(n\). At most \(n\) items of
+each type occur, so there are enough \(X_i\)'s in \(Y^{[n]}\).
+For each selected item use \(ak_i\) blocks of \(S\) to
+supply \(T_i\) by \eqref{eq:enabled}. With a minus sign on
+the first factor and the repetition maps this cancels the
+perturbation in \(X_i\), leaving \(D_{N_i}\).
+For an unselected item kill the \(a_i\) first-factor repetition
+vectors. In each group of \(R\) repetitions send one basis
+vector to the negative sum of the others and delete its
+label in both other factors. This leaves \(D_{N_i-a_i}\).
+The total size is
+\[
+      nN-nA+\sum_{\text{selected }i}\big((s+h)ak_i+h_i\big)
+              =nB+P_\F(n).
+\]
+
+\subsection{Recovering items without increasing the cost}
+Fix \(n\) and write \(n_0=an\). Partition the individual items
+in the \(n\) copies into a recovered set \(J_0\) and a pending
+set \(I\). Subscripts by sets indicate direct sums, counting
+multiplicity. Consider restrictions of the form
+\begin{equation}\label{eq:state}
+ D_b\oplus(T_{J_0}/\mathcal K)\restr S^{[n_0]}\oplus X_I,
+ \qquad M=\sum_{i\in I} N_i,\qquad c=M+|\mathcal K|-b ,
+\end{equation}
+where \(\mathcal K\) is a tuple of quotient kernels.
+Initially \(J_0\) is empty, \(M=nN\), and \(b=\Q_\F(Y^{[n]})\).
+A violation of the proposed upper bound gives
+\begin{equation}\label{eq:bad}
+                  c<nA-(s+h)n_0-P_\F(n).
+\end{equation}
+Put \(\ell=|I|\). The \(M\) designated products are the images
+of the pending diagonal terms. Let \(\rho\le M\) be the
+dimension spanned by their first--third factor pairs.
+A match means equality, including the coefficient, with a
+product of \(D_b\) in the original spaces of \eqref{eq:state}.
+
+If \(\ell>0\) and a matching omits fewer than \(R\ell\)
+products, some pending item \(i\) has fewer than \(R\)
+omissions. Apply Lemma~\ref{lem:recover} to that item, treating
+every other source summand as part of the residual tensor.
+If there were \(l\) matches on this item, \(M\) decreases by
+\(N_i\), \(b\) decreases by \(l+j\), and the quotient cost
+increases by at most \(N_i-l-j\). The new quotients compose
+with the old ones, with kernel dimensions adding. The new
+cost is at most
+\[
+       (M-N_i)+|\mathcal K|+(N_i-l-j)-(b-l-j)=c.
+\]
+Thus \eqref{eq:bad} persists. We will prove that it forces
+\(\ell>0\) and allows this step every time. The eventual
+contradiction is that a finite set cannot keep losing items.
+
+\subsection{Controlling the cost of disabled items}\label{sec:balance}
+Use \(K,U,H_0,H_1,\eta,t,\alpha,\beta,L\) of Section~\ref{sec:estimates}
+on \(T_{J_0}/\mathcal K\). Define
+\[
+     \delta=hn_0+P_\F(n)-hK-H_1,\qquad
+     \varepsilon=2pak\ell,\qquad D=H_0+\varepsilon .
+\]
+The complete enabled items have total weight at most \(K/a\).
+If necessary, remove at most \(K-n_0\) items to reach capacity,
+losing at most \(h(K-n_0)\) profit. Consequently
+\begin{equation}\label{eq:offset}
+ \delta\ \ge\
+ \begin{cases}
+ h(n_0-K)&(K\le n_0),\\
+ -2h(K-n_0)&(K>n_0).
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:control}
+If \eqref{eq:state} satisfies \eqref{eq:bad}, then \(D>0\), \(M-\rho<2D\) and
+\begin{align}
+ |K-n_0|&<D,\quad t<D,\quad\eta<4\lambda D,\quad
+                  \alpha+\beta<16\lambda D,\label{eq:loss}\\
+ b&>M-(2s+3)D .\label{eq:diagonal}
+\end{align}
 \end{lemma}
 \begin{proof}
-First bound the union of the supports of any set \(J\) of rows
-of \(A_3\). Write \(w\) for its size. Project mode 3 in
-\eqref{eq:near} onto these rows and flatten in mode 1.
-The rank on the right is at most \(|J|+d_1\).
-On the left start with the \(w\) columns having nonzero restricted
-third vector. In each mode \(i\ne1,3\) pass to an independent
-subfamily of the current columns, losing at most \(d_i\).
-There is at least one such mode. The products in the factors
-other than 1 are now independent on that subfamily, by applying
-dual basis functionals in one independent mode. Thus the matrix of
-all these product columns has rank at least
-\(w-\sum_{i\ne1,3}d_i\). Multiplying its transpose by \(A_1\)
-loses at most \(d_1\) more dimensions. Hence
-\begin{equation}\label{eq:row}
- w\le |J|+2d .
+Let \(E=\sum_{i\in I}a_i\le pak\ell=\varepsilon/2\).
+The first quotient has kernel dimension
+\(nA-E-\dim L\), so
+\begin{equation}\label{eq:book}
+ c=M+nA-E-\dim L+\alpha+\beta-b .
 \end{equation}
+The image of the designated terms has row rank at most
+\(\rho\), hence slice rank at most \(\rho\). Each pending
+perturbation costs at most \(pak\) slices. By
+Lemmas~\ref{lem:delete} and~\ref{lem:source}, the target of
+\eqref{eq:state} has subrank at most \(sn_0+\rho+pak\ell\).
+Its row rank is at most the source row dimension \(pn_0+M\).
+The output diagonal adds \(b\) to each invariant. Compare these bounds with
+Lemma~\ref{lem:quotients} and substitute \eqref{eq:book}
+and \eqref{eq:bad}. Using \(U=hK+H_1+H_0\) and weakening
+\(1/(2\lambda+1)\) to \(1/(4\lambda)\) gives
+\begin{align}
+ M-\rho+\delta+\frac1{4\lambda}\max\{\alpha,\beta\}&<D,\label{eq:first}\\
+ \delta+w(K-n_0)+\eta/2+wt&<D.\label{eq:second}
+\end{align}
 
-For \(i=1,2\) form a matrix whose rows are the coordinatewise
-products of rows of the \(A_k\), \(k\ne i\), indexed by tuples
-that are not constant. Applying \(A_i\) to any such row, viewed
-as a column, gives a column of the mode-\(i\) flattening of \(E\).
-The row span therefore has dimension at most \(2d_i\). Choose a
-basis from the actual product rows in each matrix. All nonzero
-columns of either matrix occur in the union of the supports of
-at most \(2(d_1+d_2)\) rows of \(A_3\). By \eqref{eq:row} there
-are at most \(4d\) such columns.
-
-Discard these and all columns with any zero factor, at most \(d\)
-additional columns. For every remaining column, the product
-omitting factor 1 and the product omitting factor 2 are each
-supported on the diagonal. A nonzero product of at least two
-vectors on the diagonal must consist of coordinate vectors on the
-same label, up to scalars. The two tests share factor 3, so all
-labels agree. Remove repeated labels, discarding at most
-\(\dim\ker A_1\le d\) more columns. At most \(6d\) columns have
-been discarded. The retained weighted diagonal differs from
-\(D_m\) by a tensor of flattening rank at most \(d_1+6d\le7d\)
-in mode 1. Each retained coefficient different from one costs a
-unit of this rank. Discarding those columns proves the claim.
+If \(K\ge n_0\), \eqref{eq:offset} and \eqref{eq:second} give
+\[
+           (w-2h)(K-n_0)+\eta/2+wt<D .
+\]
+As \(w-2h\ge2h\), we have \(\delta>-D\).
+If \(K<n_0\), first apply \eqref{eq:first} to get
+\(h(n_0-K)\le\delta<D\). Now \eqref{eq:second} gives
+\[
+       \eta/2+wt<D+(w-h)(n_0-K)<(w/h)D=2\lambda D .
+\]
+In either case \(D>0\) and \(\delta>-D\). Now \eqref{eq:first}
+gives \(M-\rho<2D\) and the remaining bound in \eqref{eq:loss}.
+Finally \eqref{eq:book}, \eqref{eq:bad} and \eqref{eq:dimL}
+give
+\[
+ b>M-E-s(K-n_0)+\delta-H_0-st>M-(2s+3)D .\qedhere
+\]
 \end{proof}
 
-The next estimate uses only one matrix flattening. Its key feature
-is independence of the individual factor dimensions of the error.
+The estimates so far allow a loss proportional to the profit
+of complete disabled items. To remove it we will use
+Lemma~\ref{lem:conversion}. It cannot yet be applied directly,
+because the pending diagonals in \eqref{eq:state} may interact
+with the target blocks.
 
-\begin{lemma}\label{lem:cut}
-Partition the factors in \eqref{eq:near} into two groups, each of
-size at least two. If the matrix rank of \(E\) across this cut is
-at most \(r\), put \(k=N-m+r\). Then \(k\ge0\) and a matched set
-exists with at most \(18k+2r\) omitted columns.
+\section{Closing the upper bound}\label{sec:upper}
+
+There is a difficulty particular to the field-dependent problem.
+The column dimension of \(S_J\) can exceed that of \(F_{K_i}\).
+The surplus grows with the original number of copies, even
+if very few items are pending. We first recognize pairs on
+the first and third factors without any nullity estimate on
+the third map. The conversion lemma then bounds the loss on
+the left output spaces of the sources. This suffices to
+recover the missing row coefficients.
+
+\subsection{Recognizing pairs}
+In the notation of \eqref{eq:state} suppose \eqref{eq:bad}.
+Use \(\overline T=V_*+E_0\) as in Lemma~\ref{lem:active}.
+Let \(A_*,B_*,C_*\) be the three factor maps on \(S^{[n_0]}\)
+in \eqref{eq:state}. Thus \(A_*,B_*\) are transposes of
+precompositions on the bilinear inputs. Write
+\(a_j\otimes b_j\otimes c_j\) for the \(M\) designated
+products, in the original output spaces. Moving the pending
+perturbations gives
+\begin{equation}\label{eq:full}
+ \sum_{j=1}^M a_j\otimes b_j\otimes c_j+
+             (A_*\otimes B_*\otimes C_*)S^{[n_0]}
+          =(D_b\oplus V_*)+E_* .
+\end{equation}
+We use a common bound \(\Delta=32pD\) for the errors below.
+
+\begin{lemma}\label{lem:pairapp}
+The combined row map \([B_*\ b_1\ \cdots\ b_M]\) has
+nullity at most \(\Delta\). Also \(\rk_i E_*\le\Delta\) for
+\(i=1,2\). Omitting at most \(18\Delta\) designated products,
+we can arrange
+\[
+                  a_j=c_j=e_{i_j}
+\]
+at distinct output diagonal labels, transferring scalars
+to the \(b_j\).
 \end{lemma}
 \begin{proof}
-In the two groups form matrices \(P,Q\) whose columns are the
-products of the corresponding vectors \(a_{ij}\). On each side
-the diagonal space is the span of the \(m\) constant-index basis
-tensors. Write \(\Delta\) for the matrix of \(D_m\) across the cut.
-Thus \(PQ^\top=\Delta+E\). The intersection of \(\im P\) with
-its diagonal space has dimension at least \(m-r\). Indeed, map
-\(\ker E\) by \(\Delta\). The same assertion holds for \(Q\)
-by transposition. This gives \(N\ge m-r\). If \(u_P=\dim\ker P\)
-and \(v_P\) is the rank of \(P\) after keeping only its
-off-diagonal rows, then
+For \(i=1,2\), \(\rk_i E_*\le pt+pak\ell\le \Delta\) by
+\eqref{eq:E0} and \eqref{eq:loss}. The support bound in
+\eqref{eq:Vs} has defect at most \(\Delta\), since
+\(2(\lambda+1)\eta+\beta<(8\lambda(\lambda+1)+16\lambda)D\)
+and \(p=2h\lambda(2\lambda+1)\).
+The target of \eqref{eq:state} has row rank at least
 \[
- u_P+v_P\le k,\qquad u_Q+v_Q\le k.
+                b+pK-(\lambda+1)\eta-\alpha-\beta-pt .
 \]
-Each individual \(A_i\) also has nullity at most \(k\). On its
-side the intersection just found consists of diagonal tensors
-supported on at least \(m-r\) labels in total. Contracting the
-other factors on that side separately at each such label puts
-the corresponding basis vector in \(\im A_i\).
+Subtracting this from the source dimension \(pn_0+M\)
+bounds the nullity by \(\Delta\), using \eqref{eq:loss}
+and \eqref{eq:diagonal}.
 
-In each group designate two distinct factors, the first and
-second within the group. Discard at most \(2k\) columns so that
-the second-factor columns on each side are independent.
-Discard also the zero columns of \(P,Q\), at most \(u_P+u_Q\)
-further columns. To bound the remaining nondiagonal columns of
-\(P\), choose \(v_P\) of its off-diagonal rows spanning all such
-rows. Their first-factor indices form a set \(J\) of at most
-\(v_P\) labels. Project the first factor to \(J\).
-Every nondiagonal column remains nonzero, and these projected
-columns are independent by the second factor. Their span has
-dimension at most \(|J|+v_P\), since at most \(|J|\) diagonal
-rows remain and the other rows have rank at most \(v_P\).
-Thus at most \(2v_P\) columns must be discarded on this side,
-and at most \(2v_Q\) on the other. Altogether we discarded at most
-\[
- 2k+u_P+u_Q+2v_P+2v_Q\le6k .
-\]
-
-On the retained columns the two products are multiples of
-coordinate tensors with distinct labels within each side, by the
-independence already imposed. The two labels of a column may
-differ. On the diagonal spaces the retained sum is a weighted
-partial permutation matrix \(M\) with
-\(\rk(M-I_m)\le r+6k\). At most \(2\rk(M-I_m)\) of its entries
-can be off the diagonal or have diagonal weight different from
-one. To see this, decompose the partial permutation into directed
-paths and cycles. A path component gives full rank for \(M-I\).
-A cycle of length \(l\ge2\) gives rank at least \(l-1\), since
-a fixed vector on a cycle is determined by one entry. A loop of
-weight different from one has rank cost one. Discarding all the
-incorrect entries gives the claimed bound.
+By Lemma~\ref{lem:control}, the pairs \(a_j\otimes c_j\)
+span \(\rho>M-2D\) dimensions. Apply
+Lemma~\ref{lem:pairs} with \(f=e=\Delta\).
+Rescaling the row columns by nonzero scalars leaves the
+nullity unchanged.
 \end{proof}
 
-\section{One partner and a finite certificate}\label{sec:partner}
+\subsection{A restriction between complete blocks}
 
-Given an order-\(p\) target \(T\in\bigotimes_i V_i\), choose
-disjoint groups of coordinates \(I_i\) partitioning \([N]\).
-In group \(i\) embed \(V_i\) by a linear injection
-\(\phi_i:V_i\to\F^N\) such that every nonzero vector in its image
-has more than \(l\) nonzero coordinates. A construction that works
-over all fields at once repeats each input coordinate \(l+1\)
-times in its own group. Set
-\begin{equation}\label{eq:X}
- X=D_N-(\otimes_i\phi_i)T .
-\end{equation}
-Then \(D_N\restr T\oplus X\) by using the \(\phi_i\) on \(T\)
-and identity maps on \(X\). The sign in \eqref{eq:X} may be
-reversed without changing the restriction class. Negate the
-coordinates in \(I_1\) in factors 1 and 2. This fixes \(D_N\)
-and negates the embedded \(T\).
+Keep the pairs just recognized and let \(u\le18\Delta\) be the
+number discarded. We now use projections to obtain information
+about the maps in \eqref{eq:full}. We will make no further
+matches in the projected spaces.
 
-\begin{lemma}\label{lem:extract}
-Let \(m=\Q(S\oplus X)\), attained by maps \(B_i\) on \(S\) and
-\(A_i\) on \(X\). Suppose that in
-\begin{equation}\label{eq:exact}
- (\otimes_i A_i)D_N=D_m+(\otimes_i A_i\phi_i)T-(\otimes_i B_i)S
+\begin{lemma}\label{lem:activation}
+There is a linear map \(\pi\) on the column output space
+annihilating all \(b\) diagonal labels such that \(\pi C_*\)
+is injective on the left space of each of the \(n_0\) source
+blocks except for at most \(21\Gamma \Delta\) blocks.
+Moreover
+\begin{equation}\label{eq:absorb}
+                   0<D\le2\varepsilon,\qquad \ell>0 .
 \end{equation}
-there is a matched set omitting at most \(l\) columns. Then
-\[
- \Q(T\oplus X)=N,\qquad
- \gain(S,T)=C(S,T)=N-m.
-\]
 \end{lemma}
 \begin{proof}
-Use a matched input set \(H\) and write \(J=[N]\setminus H\).
-Let \(b=m-|H|\). In the output of factor \(i\) put
-\[
- P_i'=\spn\{A_i e_j:j\in J\cap I_i\},\qquad
- Z_i=A_i\pi_H\phi_i ,
-\]
-where \(\pi_H\) zeros out \(J\). Each \(Z_i\) is an injection
-into the matched output coordinates. Indeed \(\pi_H\phi_i\)
-is injective by the support assumption, and \(A_i\) acts by
-distinct scaled coordinate vectors on \(H\).
+Project away the \(b\) labels on all three factors of
+\eqref{eq:full}. This kills every recognized pair, regardless
+of its row vector. Kill the other \(u\) products by their row
+vectors and the error \(E_*\) by its row support, at total
+additional row cost at most \(u+\Delta\).
+On the first input of \(V_*\), project \(L\) to the active
+variables and intersect with \(y=0\), as in
+Lemma~\ref{lem:active}. A linear section lifts this subspace
+of \(x\)'s to \(L\). This costs at most \(\eta\) dimensions
+relative to the \(sK\) free \(x\)'s. The maps on the active
+row and column spaces lose at most \(\alpha+\beta\) dimensions
+before the additional row projection. Taking left inverses
+on images, we have obtained from \(S^{[n_0]}\) a quotient
+of \(K\) blocks \(F_{K_i}\) of total kernel dimension at most
+\begin{equation}\label{eq:cutloss}
+                \eta+\alpha+\beta+u+\Delta\le20\Delta.
+\end{equation}
 
-The unmatched input terms of the left side of \eqref{eq:exact}
-lie in \(\cS(P')\). Each such term is covered in the factor
-assigned by its input group, so \(\sum_i\dim P_i'\le |J|\).
-Also, \(\im(A_i\phi_i-Z_i)\subseteq P_i'\) by the disjoint
-support condition. Replacing \(A_i\phi_i\) by \(Z_i\) changes
-the tensor by an element of the same space. Cancelling the
-matched diagonal in \eqref{eq:exact} gives
+A quotient of a direct sum by kernels of total dimension \(d\)
+still restricts to all but at most \(d\) whole summands.
+On the first input solve the quotient constraints for
+pivot coordinates, marking the blocks that contain them.
+On the second input set the marked blocks to zero, then
+solve its constraints and mark the new pivot blocks.
+On the output mark blocks whose coordinates detect its
+kernel, using at most the dimension of that kernel.
+Prescribe arbitrary inputs on unmarked blocks and set all
+other free coordinates to zero before solving. Every marked
+block now has at least one zero input, since the two sets
+of input pivots are disjoint. The output map is injective
+on the unmarked blocks, so a left inverse recovers them.
+
+Apply this observation to \eqref{eq:cutloss}, obtaining
+\(v\ge K-20\Delta\) whole blocks as a restriction of \(S^{[n_0]}\).
+Its column map is of the form \(\pi C_*\), with \(\pi\)
+annihilating the original diagonal. By Lemma~\ref{lem:conversion},
+\(0\le n_0-v\le21\Delta\), and at most \(21\Gamma \Delta\) sources
+can fail the stated injectivity condition.
+
+Each complete disabled item contributed at least \(a\)
+active blocks, and its profit was at most \(h\).
+Thus the initial \(K\) blocks included at least \(aH_0/h\)
+failed tests. At most \(20\Delta\) were lost and at most
+\(21\Gamma \Delta\) survive, by the other conclusion of
+Lemma~\ref{lem:conversion}. Hence
 \[
- D_b+(\otimes_i Z_i)T-(\otimes_i B_i)S\in\cS(P'),
+             aH_0/h\le41\Gamma \Delta=1312\Gamma p D.
 \]
-where \(D_b\) uses the unmatched output coordinates. Keep those
-coordinates and take left inverses of the \(Z_i\) on the matched
-spaces, extended linearly there. We obtain a product map \(F\)
-with
-\[
- \s(D_b\oplus T-F(S))\le |J|.
-\]
-Consequently equality holds throughout the following chain.
-\[
- N-m\le\Q(T\oplus X)-\Q(S\oplus X)
- \le\gain(S,T)\le C(S,T)\le |J|-b=N-m .
-\]
-The last inequality uses Lemma~\ref{lem:net}.
+By \eqref{eq:counts} this gives \(H_0<D/2\). Since
+\(D=H_0+\varepsilon>0\), we obtain \eqref{eq:absorb}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem A]
-Let \(a_i=\dim V_i\), and bound the dimension of factor \(i\)
-of \(S\) by \(c_i\). Take \(d_i=a_i+c_i,\ d=\sum_i d_i\),
-and \(l=13d\) in \eqref{eq:X}. For a zero target one may also
-take \(X=0\), since \(\Q(S\oplus X)\ge\Q(S)+\Q(X)\) for all \(X\).
-Otherwise use \eqref{eq:exact}. By Lemma~\ref{lem:delete},
+\subsection{The remaining factor}\label{sec:coefficients}
+
+The projected restriction has served its purpose. We now check
+the coefficients in the original identity \eqref{eq:full}.
+First note that for every source block on which \(\pi C_*\)
+is injective on the left output, this map alone preserves
+full first flattening rank. Indeed, if a first contraction
+vanishes after the map, the bottom rows give \(x=0\).
+The remaining left outputs then give \(y=0\) by the shifts.
+
+Consider the source row covectors \(v\) for which \((v,0)\)
+lies in the image of the transpose of the combined row map
+in Lemma~\ref{lem:pairapp}. The zero here prescribes zero
+on every designated row. These \(v\)'s form a space of
+codimension at most \(\Delta\). Choose at most \(\Delta\)
+pivot coordinates for its defining equations. Outside the
+blocks meeting the pivots we can prescribe all row covectors
+freely, solving for the pivots afterwards. Call these pivot
+blocks and the exceptions from Lemma~\ref{lem:activation}
+the excluded blocks. There are at most
+\(\Delta+21\Gamma\Delta\) of them.
+
+Take a first covector \(x\) supported on the output diagonal
+and impose three sets of linear conditions. Kill \(E_*\) in
+the first factor, kill the first vectors of the \(u\) unmatched
+pairs, and set \(A_*^\top x\) to zero on the excluded blocks.
+The total codimension within the diagonal is at most
+\begin{equation}\label{eq:remaining}
+          \Delta+u+(s+2h)(\Delta+21\Gamma\Delta).
+\end{equation}
+For any other source block take a row covector as above
+isolating that block outside the excluded ones. Test the
+column factor against the image of \(\pi^\top\). The diagonal
+on the right of \eqref{eq:full} vanishes, and \(x\) kills
+\(V_*\). On the left we see only the isolated block.
+Its full first flattening rank gives \(A_*^\top x=0\)
+there as well. Thus \(A_*^\top x=0\) on all blocks.
+
+Finally take arbitrary row covectors and test the original
+column factor at \(e_{i_j}^*\) for each recognized pair.
+Identity~\eqref{eq:full} now gives
 \[
- m\ge\Q(X)\ge N-\s(T).
+                        x_{i_j}(b_j-e_{i_j})=0 .
 \]
-The combined maps \([A_i\ B_i]\) have full row rank since the
-diagonal has full flattening ranks. Thus
-\(\dim\ker A_i\le N-m+c_i\le d_i\).
-The error on the right of \eqref{eq:exact} has mode-\(i\)
-flattening rank at most \(d_i\). Lemmas~\ref{lem:general}
-and~\ref{lem:extract} give \eqref{eq:duality}. When \(S=0\),
-the sole possible diagonal in the certificate is \(D_0\), and
-the minimum cost of killing \(T\) by quotients is \(\s(T)\).
-This gives \eqref{eq:activation}.
+Each incorrect row forces a different coordinate of every
+allowed \(x\) to be zero. There are at most \eqref{eq:remaining}
+such rows. Counting also the \(u\) unmatched products gives
+at most
+\begin{align*}
+  2u+\Delta+(s+2h)(\Delta+21\Gamma\Delta)
+       &\le 59p\Gamma\Delta\\
+       &\le 7552p^3\Gamma ak\ell<R\ell
+\end{align*}
+omissions. We used \(s+2h\le p\), \(u\le18\Delta\),
+\(\Delta=32pD\le128p^2ak\ell\) and \eqref{eq:counts}.
+We can now recover another item while preserving
+\eqref{eq:bad}. Iteration reaches \(\ell=0\), contradicting
+\eqref{eq:absorb}. This proves \eqref{eq:goal} in order three.
+
+\subsection{Higher orders}\label{sec:higher}
+For \(t=d-2>1\) split the column factor differently on the
+two parts of \eqref{eq:array}. On \(X_i\) send a column basis
+vector \(e_j\) to \(e_j^{\otimes t}\). On each \(S\) send
+a column basis vector \(e_j\) to
+\begin{equation}\label{eq:split}
+            \sum_{l=1}^{\lambda^2}\ \sum_{\nu=1}^R
+                         e_{j,l,\nu}^{\otimes t}.
+\end{equation}
+The two replacements are injective. The array is binary and
+concise, since the nonzero slices in any new factor have
+disjoint supports in another new factor. Grouping the last
+\(t\) factors gives an injective image of the three-tensor
+\(Y\). A diagonal restriction survives this grouping, by
+sending the independent \(e_j^{\otimes t}\) to \(e_j\).
+This proves the upper bound at every copy count.
+
+For the lower bound, each contributing source block serves
+one block of one selected item. Its output map from
+Lemma~\ref{lem:source} preserves the separate groups in
+\eqref{eq:left} and \eqref{eq:right}. A left group has
+dimension \(\lambda\), a product group \(\lambda^2\), and an
+alternating output at most \(\binom{\lambda}{2}\). Thus the
+image of \(e_j\) has at most \(\lambda^2\) nonzero coordinates.
+Enumerate them locally as \(u_{jl}\) with coefficients
+\(c_{jl}\). In each new factor send \(e_{j,l,\nu}\) to the
+\(\nu\)-th repetition of \(u_{jl}\), multiplying by \(c_{jl}\)
+in just one factor. Send unused positions to zero.
+The common indices in \eqref{eq:split} prevent mixed products.
+Put the cancelling sign on the first factor. For unselected
+items delete each pivot label in all new factors as before.
+
+One could instead index all \(qak\) potential output positions
+of the item, or all \(N\) partner labels in the copy containing it.
+Neither count grows with \(n\), even if a source block comes
+from a different copy.
+
+For an explicit size bound, let \(u\) bound \(\lambda,h,k\)
+and the number of types including the filler.
+By \eqref{eq:parameters} and \eqref{eq:counts}, the quantities
+\(p,q,\Gamma,a,R\) are respectively
+\(O(u^3),O(u^6),O(u^{15}),O(u^{19}),O(u^{44})\).
+Hence \(N=O(u^{71})\), and each new factor adds at most
+\(aq\lambda^2R=O(u^{71})\) source coordinates.
+For fixed \(d\) the array has polynomially many entries.
+Integer indexing and binary copying suffice to list them.
+Only the maps witnessing the lower bound depend on solutions
+over \(\F\). This proves Theorem~\ref{thm:packing}.
+\hfill\(\square\)
+
+\section{Growth over different fields}\label{sec:profiles}
+
+A \emph{solvability condition} on a field is the assertion that
+a given finite system of integer polynomial equations has a
+solution in it. Such conditions are closed under conjunction
+by using separate variables, and under disjunction by imposing
+\(t^2=t\) and multiplying the two systems by \(t\) and \(1-t\),
+respectively. A finite Boolean combination also permits negation.
+
+\subsection{Finite profiles and their continuations}
+For a nonnegative integer list \(g(1),\ldots,g(L)\) write
+\[
+ \mathcal P_g(n)=
+ \max\left\{\sum_{i=1}^L g(i)v_i:
+          \sum_{i=1}^L i v_i\le n,\quad v_i\in\mathbb Z_{\ge0}\right\}.
+\]
+For a superadditive list this is its pointwise least nonnegative
+superadditive continuation, by taking repeated sums.
+
+\begin{theorem}[Finite profiles]\label{thm:profiles}
+Fix \(d\ge3\) and positive integers \(L,H\).
+For each field \(\F\) let \(g_\F(1),\ldots,g_\F(L)\) be an
+integer list in \([0,H]\) satisfying \eqref{eq:super}.
+There is a single binary tensor \(Y\) of order \(d\), concise
+over every field, with
+\[
+          g_{Y,\F}(i)=g_\F(i)\qquad(1\le i\le L)
+\]
+for every field if and only if each threshold \(g_\F(i)\ge j\)
+is a finite Boolean combination of solvability conditions.
+If \(\Q_\F(Y)\) must be constant across fields, the criterion
+is that each threshold itself be a solvability condition.
+In either version one can impose
+\begin{equation}\label{eq:least}
+ g_{Y,\F}(n)=\mathcal P_{g_\F}(n)\quad(n\ge1),\qquad
+ \gamma_\F(Y)=\max_{i\le L}g_\F(i)/i .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any integer array \(Y\), a threshold on the subrank of
+\(Y^{[n]}\) is a solvability condition, by writing equations
+for the entries of the restricting maps. This gives necessity
+when the one-copy value is constant. In general take a finite
+disjunction over the possible values \(t\) of \(\Q_\F(Y)\).
+Require \(\Q_\F(Y)\ge t\), negate \(\Q_\F(Y)\ge t+1\) and
+require \(\Q_\F(Y^{[i]})\ge it+j\).
+
+For sufficiency with constant one-copy subrank, include type
+\((i,j)\) whenever \(1\le i\le L,\ 1\le j\le H\), with the
+system for \(g_\F(i)\ge j\). The best available profit at
+weight \(i\) is \(g_\F(i)\), counting absence as zero.
+Theorem~\ref{thm:packing} gives \eqref{eq:least}, since there
+is no positive profit at weight one.
+
+For general thresholds let \(I_\F\) be the set of true atoms
+among the finitely many solvability conditions used. On an
+arbitrary subset \(I\) of these atoms let \(u_i(I)\) be the
+largest \(j\) from \(1\) through \(H\) whose threshold formula
+is true on \(I\), or zero if none is true. Set \(u_1(I)=0\).
+The functions
+\begin{equation}\label{eq:bonus}
+       f_i(I)=i(H+1)|I|+u_i(I)
+\end{equation}
+are increasing under strict inclusion, even on subsets that
+occur over no field. The assertion \(f_i(I_\F)\ge j\) is
+equivalent to the existence of a subset \(I\subseteq I_\F\)
+with \(f_i(I)\ge j\). This last assertion is a solvability
+condition, by taking a disjunction over subsets and requiring
+the selected atoms.
+
+Use items \((i,j)\) for all positive thresholds of \(f_i\)
+up to its uniform bound. On the field \(\F\) the maximum
+profit at weight \(i\) is \(ic_\F+g_\F(i)\), where
+\(c_\F=(H+1)|I_\F|\). Every packing earns at most
+\(nc_\F+\mathcal P_{g_\F}(n)\). Equality holds since one can
+fill all unused capacity with items of weight one and profit
+\(c_\F\) when \(c_\F>0\). The one-copy subrank is \(B+c_\F\),
+so subtracting \(n\) times this value proves \eqref{eq:least}.
 \end{proof}
 
-\begin{example}[Why the extra diagonal matters]\label{ex:unit}
-For \(d\ge2\) put
-\[
- U_d=\sum_{j=2}^d(e_1\otimes e_j\otimes e_j+
- e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1).
-\]
-For \(S=D_1\) and \(T=U_5\) one has
-\(\gain(S,T)=2\) and \(\loss(S,T)=3\).
-Indeed three slices suffice for \(U_5\). After quotienting by
-spaces of total dimension at most two, some factor is untouched.
-Contract it with \(e_1^*\). The original matrix has rank four,
-and the other two quotients reduce its rank by at most two.
-The quotient tensor therefore cannot be the image of \(D_1\).
-This gives \(\loss(S,T)=\s(T)=3\), whereas
-\eqref{eq:unit} and \eqref{eq:activation} give the value two.
+One can also specify any compatible rational rate
+\(\rho_\F\ge\max_{i\le L}g_\F(i)/i\) taking finitely many
+values, provided its thresholds meet the same logical
+condition. Choose a common multiple \(b>L\) of the denominators.
+Extend the list by \(\mathcal P_{g_\F}\) through \(b-1\) and
+give it value \(b\rho_\F\) at \(b\). The extended list is
+superadditive since all earlier ratios are at most \(\rho_\F\).
+Every new threshold before \(b\) is a finite disjunction of
+conjunctions of old thresholds, by enumerating packings and
+lower bounds on their profits. Apply Theorem~\ref{thm:profiles}
+to this list.
+
+\begin{example}\label{ex:negated}
+Use the type \((1,1)\) conditional on \(x^2+1=0\) and the
+unconditional type \((2,1)\). Over \(\mathbb F_3\) the excess
+is \(\lfloor n/2\rfloor\). Over \(\mathbb F_5\) and
+\(\mathbb F_2\) it is zero, since \(2\) and \(1\), respectively,
+solve the equation. More generally the excess is positive
+at two copies precisely when \(-1\) is not a square.
+This property cannot hold with constant one-copy subrank,
+as it fails to persist from \(\mathbb R\) to \(\mathbb C\).
 \end{example}
 
-\subsection*{Size of a partner}
-The repetition construction above gives \(N=(13d+1)\sum_i a_i\).
-For fixed order, linear dimension is also possible in Theorem A.
+\subsection{The complexity of a strict gain}
+The disjunction over subsets in the proof need not be
+expanded. This gives a precise complexity statement for a
+fixed number of copies. For a fixed field \(\F\), let
+\(\mathrm{FEAS}_\F\) be feasibility of finite systems of
+integer polynomial equations given by arithmetic circuits.
+We use the usual discrete encoding, with integer constants
+in binary. Write \(\mathrm{P}^{\,\mathrm{FEAS}_\F}_{\parallel}\)
+for polynomial time with one batch of nonadaptive queries to
+this problem. Equivalently the input determines in polynomial
+time a list of systems and a Boolean circuit to apply to their
+answer bits. The circuit can be obtained by unrolling the
+polynomial-time computation after the answers arrive.
 
-\begin{proposition}\label{prop:code}
-For all integers \(a,D\ge1\) there is a single zero-one matrix
-with \(a\) columns and \(32(a+D)\) rows such that over every field
-a nonzero input gives at least \(D\) nonzero output coordinates.
-\end{proposition}
-\begin{proof}
-Write \(n=a+D\). Draw independent uniform binary entries.
-Fix \(D-1\) erased rows and split the original matrix into halves.
-Over any fixed field a proper subspace of \(\F^a\) contains at
-most half of the binary vectors, by solving one nonzero linear
-equation for a pivot variable. If the surviving rows in a half
-do not span, their span is generated by a choice of \(a-1\)
-surviving rows, padding the choice if necessary. Hence the failure
-probability for that half is at most
-\[
- \binom{16n}{a-1}2^{-(16n-D+1-a+1)}
- \le 2^{6n}2^{-15n-2}.
-\]
-Test the first half over the rationals. Upon success choose a
-nonzero maximal minor of the surviving rows. Its determinant
-has absolute value at most \(a!\) by expansion. Only primes
-dividing that determinant can fail, and there are at most \(a^2\)
-of them. Conditional on the first half, test the second half at
-those primes. Summing also over the fewer than \(2^{7n}\) possible
-erasure sets bounds the total failure probability by
-\((1+a^2)2^{-2n-2}<1\). The binomial estimates used here follow
-from \(\binom{cn}{j}\le\binom{cn}{n}\le(ce)^n\) for
-\(0\le j\le n,\ c\ge2\). Full rank over the prime field persists
-over every extension.
-\end{proof}
-
-Taking \(D=13d+1\) gives an existence bound. The explicit
-construction in Theorem B will instead use a constant number of
-repetitions for each fixed \(h\).
-
-\section{Recovering individual restrictions}\label{sec:lift}
-
-\begin{lemma}[Cancelling a singleton]\label{lem:cancel}
-For any two tensors of order \(p\ge2\),
-\[
- D_1\oplus T\restr D_1\oplus S\ \Longrightarrow\ T\restr S,
- \qquad
- \loss(D_1\oplus S,D_1\oplus T)=\loss(S,T).
-\]
-\end{lemma}
-\begin{proof}
-For the first assertion let \(\otimes_i u_i\) be the image of
-the source singleton. If one \(u_i\) has a nonzero component in
-the target singleton coordinate, pivot there and delete that
-coordinate in all other factors as in Lemma~\ref{lem:delete}.
-The image of \(S\) then gives \(T\). Otherwise the product lies
-in the \(T\) spaces, and the image of \(S\) is
-\(D_1\oplus(T-\otimes_i u_i)\). Sending the singleton basis
-vector to \(u_i\) in each factor and fixing the other coordinates
-gives \(T\).
-
-For the equality the direction \(\le\) preserves the singleton.
-In the reverse direction suppose the larger problem has error
-covered by spaces of total dimension \(c\). If those spaces have
-zero projection onto the singleton in every factor, quotient by
-them and cancel the singleton using the first assertion. Otherwise
-pivot one such dimension on the singleton. The remaining error is
-covered by at most \(c-1\) dimensions. The image of the source
-singleton is one product and can be counted as one additional
-slice. Thus \(\loss(S,T)\le c\) in either case.
-\end{proof}
-
-\begin{proposition}\label{prop:lift}
-For the lift in \eqref{eq:lift},
-\[
- \Q(\lift_h(T))=1,\quad
- \s(\lift_h(T))=\min\{1+\s(T),h+1\},\quad
- C(\lift_h(S),\lift_h(T))=\min\{h,\loss(S,T)\}.
-\]
-\end{proposition}
-\begin{proof}
-The cut separating the last two factors has rank one and the
-tensor is nonzero. A product over disjoint factors becomes zero
-under factorwise quotients exactly when one side becomes zero.
-This proves the first two claims using \eqref{eq:unit}.
-
-In a certificate for the lifted pair, \(D_b\) and the residual
-product are in disjoint blocks on both sides of the cut. Their
-matrix ranks add. Thus \(b\le1\). For \(b=1\) the residual
-product must vanish, and the optimal net cost is precisely
-\(\min\{\s(T),h\}\), since the source supplies a singleton.
-For \(b=0\), killing the product costs its full slice rank.
-If it survives, the old part of the target after quotienting
-must be a restriction of \(D_1\oplus S\), up to a nonzero scalar
-that can be absorbed in one map. This follows by equating two
-nonzero simple tensors across the cut. Lemma~\ref{lem:cancel}
-bounds the cost below by \(\loss(S,T)\). This cost is attainable
-by keeping the last two factors unchanged and performing an
-optimal quotient on the old factors. In this construction the
-singleton on the old side survives. Since \(\loss(S,T)\le\s(T)\),
-the minimum of the alternatives is the asserted value.
-\end{proof}
-
-\begin{proof}[Proof of Theorem B]
-Apply \eqref{eq:X} to the target \(\lift_h(T)\) with \(18h+41\)
-copies of each coordinate. The partner so obtained is \(X_{T,h}\).
-Let \(m=\Q(\lift_h(S)\oplus X_{T,h})\).
-By Lemma~\ref{lem:delete} and Proposition~\ref{prop:lift},
-\[
- m\ge1+\Q(X_{T,h})\ge1+N-\s(\lift_h(T))\ge N-h .
-\]
-The error in \eqref{eq:exact} for this pair is a difference of two
-outer products across the specified cut. Its matrix rank is at
-most two, regardless of the dimensions of \(S\). Both sides of
-the cut contain at least two factors. Lemma~\ref{lem:cut} with
-\(r=2\) leaves at most \(18(h+2)+4=18h+40\) exceptional columns.
-Lemma~\ref{lem:extract} and Proposition~\ref{prop:lift} now give
-\eqref{eq:probe}.
-\end{proof}
-
-\begin{corollary}[Strict superadditivity as an exact test]\label{cor:strict}
-For \(T\ne0\), the partner of Theorem B with \(h=1\) satisfies
-\[
- \Q(X_{T,1})=N-2,\qquad \Q(\lift_1(S))=1
-\]
-for all \(S\), and
+\begin{corollary}\label{cor:complexity}
+For every field \(\F\), deciding
 \begin{equation}\label{eq:strict}
- \boxed{\ \Q(\lift_1(S)\oplus X_{T,1})
-  -\Q(\lift_1(S))-\Q(X_{T,1})=\mathbf 1_{\{T\restr S\}}.\ }
+              \Q_\F(Y\oplus Y)>2\Q_\F(Y)
 \end{equation}
+on dense binary three-tensors is complete for
+\(\mathrm{P}^{\,\mathrm{FEAS}_\F}_{\parallel}\) under polynomial-time
+many-one reductions. Over every fixed finite field this is
+\(\mathrm{P}^\mathrm{NP}_{\parallel}\)-completeness. Hardness holds
+on arrays concise over all fields whose excess, on each
+field, is either identically zero or \(\lfloor n/2\rfloor\).
 \end{corollary}
 \begin{proof}
-Take \(S=0\) in Theorem B. Then \(\loss(0,T)=\s(T)\ge1\),
-while \(\lift_1(0)\) has both subrank and slice rank one.
-Adjoining it adds exactly one to the subrank of \(X_{T,1}\).
-This fixes the individual value. Apply \eqref{eq:probe} again.
-\end{proof}
+For a table of \(s\) entries, ask in parallel whether
+\(\Q(Y)\ge j+1\) and \(\Q(Y^{[2]})\ge2j+1\) for
+\(0\le j\le s\). Accept if, for some \(j\), only the
+second inequality holds.
+Indeed \(j=\Q(Y)\) witnesses any strict gain. Expanding the
+restriction equations gives polynomial size in the dense format.
 
-\begin{corollary}\label{cor:rank}
-Fix any tensor \(T\) of order \(p\ge2\). Its ordinary tensor rank
-\(\R(T)\) is the smallest nonnegative integer \(u\) for which
+Conversely, let \(C\) act on \(m\) feasibility answers. In
+\eqref{eq:bonus} it suffices here to take
+\(f_1(I)=|I|\) and \(f_2(I)=2|I|+C(\mathbf1_I)\).
+Both are increasing. For each weight \(i=1,2\) and each
+profit threshold \(j\le2m+1\), use selector bits \(b_l\)
+and fresh variables for every query. Replace every gate fixing
+a variable to one in query \(l\) by equality to \(b_l\).
+This permits the all-zero assignment when the selector is
+zero. At one it enforces the original system.
+
+Use an extra bit \(y\), forced to zero at weight one.
+If \(y=1\) require \(C(b)=1\). To do this, feed the circuit
+\(yb_l\), use multiplication for AND, \(y-x\) for NOT and
+\(y\) for the constant one, and require output \(y\).
+All bits satisfy \(x^2=x\). Count each \(b_l\) with
+multiplicity \(i\), then append \(y\). For the resulting list
+\(z\), impose
 \[
- \Q\bigl((\D{u+1}{p}\otimes\D{2}{2})\oplus X_{T,1}\bigr)=N.
+   \sum_t u_{at}=1,\qquad u_{at}z_t=u_{at},\qquad
+   u_{at}u_{a't}=0\quad(a\ne a')
 \]
-For every smaller integer the subrank is \(N-1\).
-\end{corollary}
-\begin{proof}
-A rank decomposition with at most \(u\) terms is exactly a
-restriction from \(\D{u}{p}\). Use Theorem B with \(h=1\).
+on \(j\) rows. Each row needs a different active column,
+and coordinate rows suffice. This tests the count even in
+small characteristic. The selectors range over subsets of
+the true answers, so monotonicity gives exactly the desired
+threshold. There are \(O(m+1)\) systems of polynomial size.
+Theorem~\ref{thm:packing} gives excess
+\(C(\mathbf1_{I_\F})\lfloor n/2\rfloor\) for every \(n\).
+
+Over a fixed finite field one can guess a solution and verify
+the equations in polynomial time. Boolean circuit satisfiability
+reduces to feasibility by the same bit equations. Thus one
+batch of these queries is equivalent to parallel access to
+NP, in the truth-table formulation of \cite{BH}.
 \end{proof}
 
-\input{stable}
+For \(u_k=hC\), \(u_i=0\) for \(i<k\), use
+\eqref{eq:bonus} with \(H=h\). Repeat each selector
+\(i(h+1)\) times at weight \(i\), adding \(h\) copies of
+the bonus bit at weight \(k\). This gives excess
+\(hC(\mathbf1_{I_\F})\lfloor n/k\rfloor\)
+for any \(k\ge2\). This also proves hardness of testing
+\(\Q_{+,\F}(Y)>\Q_\F(Y)\). The upper bound above uses a fixed
+number of copies. It gives no finite query bound for the rate
+of an arbitrary input.
 
-\section{An unweighted tensor for a polynomial system}\label{sec:system}
+\subsection{Comparing fields}
+Let \(\mathcal E(K)\) consist of the systems soluble in \(K\).
+This records the existential theory of \(K\) in the language
+of rings, since \(f\ne0\) can be written as \(\exists z,\ fz=1\).
 
-Here we give an explicit reduction to Corollary~\ref{cor:rank}.
-All input entries of the resulting tensor can be chosen from
-\(\{0,1\}\). The negative signs in the proof will occur in
-the maps or in the values assigned to unknowns.
+\begin{corollary}\label{cor:fields}
+For fields \(K,L\) the following are equivalent.
+\begin{enumerate}
+\item \(\mathcal E(K)\subseteq\mathcal E(L)\).
+\item \(\Q_K(Y)\le\Q_L(Y)\) for every binary three-tensor \(Y\).
+\item \(\Q_{+,K}(Y)\le\Q_{+,L}(Y)\) for every binary three-tensor \(Y\).
+\end{enumerate}
+In either comparison it suffices to use tensors that are concise
+and additive on their own copies over every field. One may
+also enlarge the tests to all integer arrays of order at least two.
+\end{corollary}
+\begin{proof}
+Solvability transfers the restriction equations on each direct
+sum. Taking limits gives the rate comparison. Conversely a
+system soluble in \(K\) and insoluble in \(L\) reverses both
+comparisons on the weight-one example following
+Theorem~\ref{thm:packing}. This array has the stated additivity.
+\end{proof}
 
-Shitov~\cite[Theorem~7]{Shitov} relates polynomial solvability
-to rank-three matrix completion. We use a variable target rank
-so that all specified entries can be binary and both dimensions
-linear in the circuit description.
+The single-copy equivalence \((1)\iff(2)\) for general binary
+three-tensors also follows from Ganz's polynomial-feasibility
+encoding \cite{Ganz}; Corollary~\ref{cor:fields} simultaneously
+restricts the test family to concise tensors additive on their own
+copies over every field and extends the equivalence to the
+direct-sum rate comparison \((3)\).
 
-\begin{lemma}\label{lem:partial}
-A finite system of polynomial equations over the integers can be
-encoded in a rectangular partial matrix with specified entries
-zero or one and an identity submatrix of size \(r\).
-Over every field it has a completion of rank \(r\) exactly when
-the system has a solution. The number of rows and columns can
-be taken linear in the number of variables and arithmetic gates.
+For finite \(K\), the comparison holds exactly when \(K\)
+embeds in \(L\). One system can prescribe the addition and
+multiplication tables of \(K\) with zero and one fixed. A
+solution in \(L\) gives an injective unital field map. In
+the other direction transport solutions along an embedding.
+
+\subsection{A limitation for infinite profiles}
+Attainment in Corollary~\ref{cor:growth} is equivalent to
+representation by some finite list of unconditional items
+of weights at least two, since an item of best ratio attains
+the supremum. For such a list, if \((k,h)\) is a best item
+and the largest weight is \(b\), then
+\[
+             P(n)=h+P(n-k)\qquad(n\ge(k-1)b+k).
+\]
+Indeed, maximize the number of copies of this item in an
+optimum. Among any \(k\) other items two of the \(k+1\)
+partial weights are congruent modulo \(k\). Replacing the
+intervening group by best items cannot decrease profit.
+Hence there are at most \(k-1\) other items, and at the
+stated capacity there must be a best item.
+
+Every finite prefix in the next theorem is realizable by
+Corollary~\ref{cor:growth}. We measure approximation by the
+number of indices at which the values disagree.
+
+\begin{theorem}[One sequence over all finite fields]\label{thm:obstruction}
+There is a computable superadditive sequence \(g\) with
+\(g_1=0\), \(g_j\in\{j-1,j-2\}\) for \(j\ge2\), and
+\(g_j/j\to1\), with the following property.
+Fix a finite field of size \(q\) and an order \(d\ge2\).
+For all sufficiently large \(N\), every tensor \(T\) of
+side at most \(M\) in that order satisfies
+\begin{equation}\label{eq:correction}
+ 2^N < A_N q^{M^d} \sum_{i=0}^e\binom Ni,
+ \qquad A_N=4(N+1)^4(N+2),
+\end{equation}
+where \(e\) counts the positions \(2\le j\le N+1\) at which
+\(g_{T,\F}(j)\ne g_j\). For \(q=2\), \eqref{eq:correction}
+holds for \(N\ge2(d-2)\).
+In particular exact agreement requires
+\(M^d\log_2 q>N-O(\log N)\). With
+\(L=\lceil\log_2(A_N q^{M^d})\rceil\) one has
+\begin{equation}\label{eq:halfgap}
+                    e\ge N/2-\sqrt{NL}.
+\end{equation}
+Thus \(\liminf e/N\ge1/2\) whenever \(M^d=o(N)\).
+If \(16M^d\lceil\log_2 q\rceil\le N\), then \(e>N/4\).
+\end{theorem}
+\begin{proof}
+For each \(N\) suppose a computable list forbids at most
+\(2^N/[4(N+1)(N+2)]\) words of length \(N\), counting repetitions.
+After \(k\) choices give each word agreeing through position
+\(\min(k,N)\) weight \(2^{\min(k,N)-N}\), the rest zero.
+Choose the next bit minimizing total weight for \(N<4^{k+1}\),
+favoring one in a tie. The two totals average to the old weight
+over that same range. The increase over the previous
+total, taken for \(N<4^k\), is at most
+\[
+   \sum_{N\ge4^k}\frac{2^k}{4(N+1)(N+2)}
+    =\frac{2^k}{4(4^k+1)}\le2^{-k-2}.
+\]
+The initial total is at most \(1/4\), so it stays below one.
+A matching prefix would contribute one. This gives a
+computable avoiding word \(x_1x_2\cdots\).
+
+Set \(g_j=j-2+x_{j-1}\) for \(j\ge2\). The deficits \(j-g_j\)
+lie in \(\{1,2\}\), giving superadditivity.
+Enumerate pairs of finite field tables and orders effectively
+at odd indices, reserving \(2(d-2)\) for \((\mathbb F_2,d)\).
+Use triples \((a,M,r)\in\{0,\ldots,N\}^3\). For pair \(a\),
+pad tensors by zeros to side \(M\). Each of the \(q^{M^d}\)
+tables predicts bit \(j-1\) by testing
+\(g_{T,\F}(j)=j-1\) over all restriction matrices.
+Forbid these words with up to \(r\) flips, truncating each
+list to the first \(\lfloor2^N/A_N\rfloor\) entries.
+
+There are at most \((N+1)^3\) triples, as required.
+Once the field and order occur, take \(r=e\).
+At most \(e\) flips correct the prediction, so the list
+of \(q^{M^d}\sum_{i\le e}\binom Ni\) entries must have been
+truncated. This proves \eqref{eq:correction}, which is automatic
+for \(M>N\).
+
+To see \eqref{eq:halfgap}, suppose \(h=N-2e>0\). Put
+\(k=\lfloor N/h\rfloor+1\) and \(t=1/k\). The binomial
+expansion of \(((1-t)+(1+t))^N\) and \eqref{eq:correction} give
+\[
+  2^L\ge A_N q^{M^d}>(1+t)^{N-e}(1-t)^e=(1+t)^h(1-t^2)^e .
+\]
+Since \(2e\le(k-1)h\), squaring gives
+\[
+ 2^{2L}>\big[(1+t)^2(1-t^2)^{k-1}\big]^h
+         \ge(1+t)^h\ge 2^{\lfloor h/k\rfloor}.
+\]
+Indeed Bernoulli's inequality gives
+\((1-t^2)^{k-1}\ge1-t+t^2\) and \((1+t)^k\ge2\).
+Thus \(h<2kL\), and \(kh\le2N\) gives \(h^2<4NL\).
+
+Finally \(2^{N-e}\sum_{i\le e}\binom Ni\le3^N\) by the
+binomial theorem. Under the stated size condition,
+\(A_Nq^{M^d}\le2^{N/8}\) for large \(N\).
+If \(e\le N/4\), \eqref{eq:correction} would imply
+\(2^{13N/8}<3^N\), contrary to \(3^8<2^{13}\).
+\end{proof}
+
+\section{Testing a restriction at every copy count}\label{sec:tests}
+
+The extra diagonal in Theorem~\ref{thm:partner} can make
+\(C(S,T)\) smaller than the slice cost of obtaining a quotient
+of \(T\) from \(S\). In this section we recover that cost itself.
+For tensors of order \(d\ge2\) put
+\begin{equation}\label{eq:distance}
+ \sigma(S,T)=\min_A\sr(T-A(S))
+            =\min\{|P|:T/P\restr S\},
+\end{equation}
+where \(A\) ranges over products of linear maps into the spaces
+of \(T\). To see the equality, quotient by spaces covering the
+error in the first minimum. For the converse lift the maps
+of a restriction by linear sections.
+
+\begin{theorem}\label{thm:test}
+For each \(T\) of order \(d\ge2\) there are positive integers
+\(q,a,N\) and an order-\((d+2)\) tensor \(X\), independent of
+\(S\) and its dimensions, with the following property.
+Write
+\[
+               L(Z)=(D_q\oplus Z)\otimes I_a ,
+\]
+where \(I_a\) is an identity matrix on two new factors.
+For every \(S\) of order \(d\) and every \(n\ge1\),
+\begin{equation}\label{eq:uniform}
+       \Q\big((L(S)\oplus X)^{[n]}\big)
+                    =n\big(N-\sigma(S,T)\big).
+\end{equation}
+One may take \(X=X_R(L(T))\) with \(N\) as in
+\eqref{eq:encoding}. In particular \(X\) is binary for binary
+\(T\), and the same choices work over every field in that case.
+\end{theorem}
+
+In particular \(T\restr S\) if and only if the value per copy
+is \(N\), and one may equally well use \(\Q_+\) in this test.
+For comparison, \(\Q(L(S)^{[n]})=n\). Each copy is nonzero
+and has rank one across the cut separating the original \(d\)
+factors from the two new ones. This gives the upper bound by
+flattening, and one diagonal entry per copy gives equality.
+
+\subsection{Cancellation and the two sides of the cut}
+First observe that
+\begin{equation}\label{eq:cancelunit}
+       \sigma(D_1\oplus S,D_1\oplus T)=\sigma(S,T).
+\end{equation}
+Indeed \(D_1\oplus T\restr D_1\oplus S\) implies \(T\restr S\).
+Write \(\bigotimes_i u_i\) for the image of the source
+singleton. If some \(u_i\) has a nonzero singleton coordinate,
+pivot there as in Lemma~\ref{lem:delete}, deleting the singleton
+in the other factors. Otherwise the image of \(S\) is
+\(D_1\oplus(T-\bigotimes_i u_i)\). Sending each singleton
+vector to \(u_i\) gives \(T\).
+
+For \eqref{eq:cancelunit}, preserving the singleton gives the
+upper bound. Suppose an error of slice cost \(c\) is covered
+by subspaces in the larger target. If they lie in the spaces
+of \(T\), quotient by them and cancel the singleton. Otherwise
+pivot one covering vector on the singleton. The projected
+error costs at most \(c-1\) slices, and the source singleton
+costs at most one more. This proves the reverse bound.
+
+Choose \(h\ge\max\{1,\sr(T)\}\) and an upper bound \(r_T\)
+on the number of simple tensors needed to sum to \(T\).
+For choices independent of the field, take one plus a fixed
+factor dimension for \(h\) and the number of entries for \(r_T\). Put
+\begin{equation}\label{eq:testcounts}
+       q=r_T+4h+4,\qquad a=8h+4,\qquad R\ge75a,\qquad
+       \Theta(Z)=D_q\oplus Z.
+\end{equation}
+Fix \(S\) and write \(\delta=\sigma(S,T)\le h\).
+If \(\delta>0\), then \(\Q(S)<r_T\), since \(T\restr D_{r_T}\).
+The lower bound in \eqref{eq:uniform} follows by lifting a
+restriction with slice error \(\delta\) to the original
+factors of \(L(T)\). Tensoring a slice with \(I_a\) leaves
+a slice. Use \eqref{eq:cancel} and Lemma~\ref{lem:delete}
+on each copy.
+
+For the upper bound repeat the recovery in
+Section~\ref{sec:packing}. If the bound fails, there is a state
+\begin{align}
+  D_b\oplus(L(T)^{[m]}/P)&\restr L(S)^{[n]}\oplus X^{[\ell]},
+             \qquad m=n-\ell,\quad M=N\ell, \label{eq:teststate}\\
+            x+y+M-b&<n\delta,\label{eq:testbad}
+\end{align}
+initially with \(m=0\). Here \(x\) and \(y\) are the costs
+of the quotient \(P\) in the original and matrix factors,
+respectively. A matching with fewer than \(R\ell\) omissions
+allows one more recovery by Lemma~\ref{lem:recover}, preserving
+\eqref{eq:testbad}. We prove that such a matching always exists
+and \(\ell>0\).
+
+Across the cut the identity of tensors in \eqref{eq:teststate}
+takes the form
+\begin{equation}\label{eq:testcut}
+ \sum_{j=1}^{M} P_j\otimes Q_j+
+ \sum_{j=1}^n U_j\otimes H_j+
+ \sum_{j=1}^{\ell} G_j\otimes J_j
+       = D_b+\sum_{i=1}^m V_i\otimes M_i .
+\end{equation}
+The first sum consists of the designated products, simple in
+all factors. The second comes from \(L(S)^{[n]}\), so
+\(U_j\restr\Theta(S)\). The third consists of the perturbations.
+All \(H_j,J_j\) have matrix rank at most \(a\).
+On the right \(V_i,M_i\) are the images under \(P\) of the
+individual \(\Theta(T), I_a\), respectively. We call their
+ambient spaces the residual spaces, disjoint from the diagonal
+labels in every factor.
+
+\subsection{Counting losses on the original factors}
+For \(H\subseteq[m]\) keep only the residual blocks indexed by
+\(H\) on the original side of the cut. In each factor project the
+quotient kernel onto those blocks and quotient by its image.
+Let \(c(H)\) be the sum of the resulting kernel dimensions.
+Choose \(H\) of minimum cardinality subject to
+\[
+             (2h+2)(m-|H|)+c(H)\le x.
+\]
+The full set is admissible. For any nonempty \(E\subseteq H\),
+minimality gives \(c(H)-c(H\setminus E)<(2h+2)|E|\).
+By rank--nullity this difference is the total kernel dimension
+on the blocks in \(E\) alone. Indeed, in each factor it counts
+the vectors of the projected kernel supported on \(E\).
+
+Write \(V_i'\) for the images of the surviving blocks.
+A combination with support \(E\) has subrank at least
+\(q|E|\) before quotienting, by the disjoint diagonals.
+Lemma~\ref{lem:delete} therefore gives
+\begin{equation}\label{eq:survivors}
+   \Q\left(\sum_{i\in E}c_iV_i'\right)
+        \ge |E|(q-2h-2)=|E|(r_T+2h+2)
+        \quad(c_i\ne0).
+\end{equation}
+This is at least \(2|E|\), and exceeds \(q+\Q(S)\) if
+\(\delta>0\) and \(|E|\ge2\). In particular the surviving
+\(V_i'\) are independent. The same bounds hold for the
+\(V_i\) before this projection.
+
+Put \(e=m-|H|\). Of the survivors let \(u\) count those with
+\(V_i'\restr\Theta(S)\), and put \(v=m-e-u\).
+Each of the \(u\) blocks costs at least \(\delta\) in the
+original factors. Indeed restrict each current quotient map
+to that block and take a left inverse on its image after
+dividing out its kernel. The resulting quotient of \(\Theta(T)\)
+is a restriction of \(\Theta(S)\). Apply \eqref{eq:cancelunit}
+\(q\) times. The individual kernels lie in disjoint original
+blocks, giving
+\begin{equation}\label{eq:oldcost}
+                     x\ge(2h+2)e+\delta u .
+\end{equation}
+
+\subsection{Estimating the unmatched part of the cut}
+A combination of \(t\) of the \(M_i\) with all coefficients
+nonzero has matrix rank at least \(at-y\), even over an
+extension field. In particular any \(t\) of these matrices
+span at least \(t-y/a\) dimensions. To see this take pivot
+coordinates in their space of relations and prescribe ones
+there. The resulting relation has support at least the
+dimension of that space and at most \(y/a\).
+
+Put \(z=y/a\). Projecting the original side as above shows
+that the cut rank of the right side of \eqref{eq:testcut} is
+at least \(b+m-e-z\), by independence of the surviving
+\(V_i'\). There are \(M+n+\ell\) terms on the left. Thus
+\begin{equation}\label{eq:slack}
+              f=M-b+2\ell+e+z\ge0.
+\end{equation}
+The two lists of cut vectors on the left each have nullity
+at most \(f\). On either side their span modulo the corresponding
+support of the right side has dimension at most \(f\).
+Indeed that support is contained in the span and has dimension
+at least \(M+n+\ell-f\).
+
+We apply these facts in the \emph{original} spaces of
+\eqref{eq:testcut}, before the extra projections. Let \(p_0,q_0\)
+be the dimensions spanned by \(P_j,Q_j\), respectively,
+after projecting each to the residual spaces in all factors
+on its side. Then
+\begin{equation}\label{eq:residual}
+             p_0\le2(f+e),\qquad q_0\le2(f+z).
+\end{equation}
+Indeed the first projected span meets the span of the
+surviving \(V_i\) in dimension at least \(p_0-f-e\).
+An intersection of dimension \(l\) contains a combination
+on at least \(l\) indices by prescribing pivot coefficients.
+This has subrank at least \(2l\), whereas the projected span
+has a basis of \(p_0\) products. This proves the first bound.
+On the other side the intersection with the span of all
+\(M_i\) has dimension at least \(q_0-f\). Lift an independent
+basis to coefficient vectors and again use pivots. Since the
+projected span has a basis of rank-one matrices,
+\(q_0\ge a(q_0-f)-y\), proving the second bound.
+
+\begin{lemma}\label{lem:smallslack}
+In any state satisfying \eqref{eq:testbad},
+\[
+                    f+e+z<a\ell .
+\]
 \end{lemma}
 \begin{proof}
-Introduce variables for intermediate values. It suffices to use
-equations
-\[
- x_i x_j=x_k,\qquad x_i+x_j+x_k=0,\qquad x_i=c
- \quad(c\in\{0,1\}).
-\]
-For instance, negation uses the second equation with one zero
-input, and addition uses negation of its output. This works
-in characteristic two as well.
-
-With \(n\) variables let \(r=n+4\), and label coordinates by
-\(g_1,\ldots,g_n,z,s_1,s_2,s_3\). Use a block matrix
-\[
- \begin{pmatrix} I_r&B\\ A&C\end{pmatrix}.
-\]
-A completion has rank \(r\) exactly when \(C=AB\), by eliminating
-the lower left block. The first row of \(A\), called the master
-row, is \((x_1,\ldots,x_n,1,1,0,0)\), where each \(x_i\) is a
-separate blank. For each arithmetic gate add a row with all
-\(g\)-entries zero, entry one at \(z\), and three local slots
-at \(s_1,s_2,s_3\).
-
-To copy \(x_i\) into slot \(t\) of a gate, insert a column of \(B\)
-of the form \(e_{g_i}+u e_z+e_{s_t}\), with a fresh blank \(u\).
-The entries of \(C\) in this column for the master and the gate
-are prescribed to be \(\mathbf 1_{t=1}\) and zero, respectively.
-The two dot products force \(u=-x_i\) and the slot to equal
-\(x_i\). Complete the prescriptions as follows.
-\begin{itemize}
-\item For a zero sum, copy \(x_i,x_j,x_k\) into the three slots.
-Insert the column \(e_{s_1}+e_{s_2}+e_{s_3}\) and prescribe its
-gate entry in \(C\) to be zero.
-\item For multiplication, copy \(x_i,x_k\) into slots 1 and 2
-and set slot 3 to zero. Insert \(e_{g_j}+w e_{s_1}+e_{s_2}\)
-with a fresh blank \(w\). Prescribe zero on the master and gate
-rows in \(C\). The two equations are \(w=-x_j\) and
-\(w x_i+x_k=0\).
-\item For \(x_i=c\), insert \(e_{g_i}\) and prescribe \(c\) on
-the master row in \(C\).
-\end{itemize}
-All unmentioned entries of \(C\) are free. The columns of \(B\)
-are zero outside the listed positions. Each blank is an independent
-matrix entry. A solution fills the copy columns, gate rows and
-all remaining entries of \(C=AB\). Conversely a rank-\(r\)
-completion satisfies every gate by the displayed dot products.
-\end{proof}
-
-\begin{lemma}[{Derksen \cite[Theorem~2]{Derksen}}]\label{lem:rank}
-For a partial matrix with \(b\) blanks, let \(M_0\) be the zero
-fill and \(E_1,\ldots,E_b\) the distinct matrix units at the
-blank positions. Then
-\[
- U=M_0\otimes f_0+\sum_{j=1}^b E_j\otimes f_j
- \quad\text{satisfies}\quad
- \R(U)=b+\min_{\lambda\in\F^b}\rk\!\left(M_0+\sum_j\lambda_j E_j\right).
-\]
-\end{lemma}
-\begin{proof}
-For the upper bound, use a matrix rank decomposition of a
-completion in slice \(f_0\) and the \(b\) products
-\(E_j\otimes(f_j-\lambda_j f_0)\). For the other direction,
-project the third vectors of an arbitrary decomposition to the
-blank coordinates. They span \(\F^b\) because the \(E_j\) are
-independent. Select \(b\) of them with independent projections.
-There is a covector taking value one on \(f_0\) and annihilating
-all \(b\) selected vectors. Its contraction gives a completion as
-a sum of at most the remaining number of products.
-\end{proof}
-
-\begin{proof}[Proof of Theorem C]
-Use \(U\) from the two lemmas and \(u=b+r\) in
-Corollary~\ref{cor:rank}. The matrix contains \(I_r\), so its
-completion rank is at least \(r\). Choose the plus sign for
-the partner as permitted after \eqref{eq:X}. The resulting tensor
-is
-\begin{equation}\label{eq:binary}
- Y=\bigl(\D{u+1}{3}\otimes\D{2}{2}\bigr)\oplus
- \bigl(\D{N}{5}+(\otimes_i\phi_i)\lift_1(U)\bigr).
+By \eqref{eq:oldcost}, \eqref{eq:testbad} and \eqref{eq:slack},
+\begin{equation}\label{eq:testbudget}
+ (2h+1-\delta)e+(a-1)z+f<(\delta+2)\ell+\delta v .
 \end{equation}
-Repetition places copies of individual coefficients on disjoint
-rectangles. Each rectangle uses five different coordinate groups,
-so none meets the diagonal. All entries of \(Y\) are zero or one.
-Each flattening of the second summand has an identity submatrix
-on the constant-index columns of its other four factors.
-The first summand is also concise. The minimum dimension is
-\(N+2\), since \(u+1\ge2\). The partial matrix has at most
-quadratically many blanks in the size of the gate description.
-The formula in Theorem B gives at most quadratic factor
-dimensions for \eqref{eq:binary}. The order is fixed. This proves
-\eqref{eq:system}.
+This suffices if \(\delta=0\). Suppose \(\delta>0\).
+Project away the diagonal in all factors, and use the
+additional original-side projections giving the \(V_i'\).
+The residual \(Q_j\)'s are spanned by \(q_0\) rank-one matrices,
+so a quotient in one matrix factor of cost at most \(q_0\)
+kills them all. The perturbations cost at most \(a\ell\)
+more in that factor. We are left with
+\[
+             \sum_{i\ \mathrm{surviving}}V_i'\otimes M_i'
+                     =\sum_{j=1}^n U_j'\otimes H_j'
+\]
+with total matrix cost at most \(y'=y+q_0+a\ell\).
+Each \(U_j'\) is still a restriction of \(\Theta(S)\).
+If it belongs to the span of the \(V_i'\), it must be zero
+or a multiple of an obtainable \(V_i'\), by \eqref{eq:survivors}
+and \(\Q(\Theta(S))=q+\Q(S)\).
+
+Let \(A\) be the indices of the \(U_j'\) outside that span.
+We need a bound on the row and column spaces of the \(H_j'\).
+For each \(j\in A\), a linear functional vanishing on the
+surviving span and nonzero on \(U_j'\) gives a relation among
+the active matrices in which \(H_j'\) has nonzero coefficient.
+Different \(j\)'s may use different relations.
+
+Write each \(H_j'=B_j C_j^\top\) with \(a\) columns on each
+side, padding with zeros. Concatenate the \(B_j\)'s for
+\(j\in A\), and do the same for the \(C_j\)'s. Write
+\(Y,Z\le\F^{a|A|}\) for the two row spaces. For each coordinate
+there is a vector \(w\) nonzero at that coordinate such that
+\(\sum_i w_i y_i z_i=0\) for every \(y\in Y,\ z\in Z\).
+Indeed repeat the coefficient of each matrix in its relation
+on all \(a\) coordinates of the corresponding block.
+
+It follows that \(\dim Y+\dim Z\le a|A|\). To see this,
+take any nonzero such \(w\) and project both spaces onto
+its support \(J\). Their projected dimensions sum to at most
+\(|J|\) by orthogonality under the nonsingular weighted
+pairing. The two projection kernels are supported on the
+complement of \(J\), where the same hypothesis still holds.
+Induct on the number of coordinates, starting with the empty
+set. Thus the dimensions of the joint row and column spaces
+of the active matrices sum to at most \(a|A|\). The other
+\(n-|A|\) matrices add at most \(2a(n-|A|)\), giving a
+bound of \(2an-a|A|\) for the whole family.
+
+A functional taking value one on all surviving \(V_i'\)
+gives a matrix of rank at least \(a(m-e)-y'\). A functional
+taking value one on the \(v\) unobtainable \(V_i'\) and zero
+on the others gives rank at least \(av-y'\), using only
+the indices in \(A\). Each rank is a lower bound on both
+joint dimensions of the corresponding family. Therefore
+\[
+  2\big(a(m-e)-y'+av-y'\big)\le2an,\qquad
+  v\le e+3\ell+2z+4(f+z)/a
+\]
+by \eqref{eq:residual}. Substitute in \eqref{eq:testbudget} to get
+\[
+ (2h+1-2\delta)e+(a-1-2\delta-4\delta/a)z+
+         (1-4\delta/a)f < (4\delta+2)\ell .
+\]
+All three coefficients are at least \(1/2\), proving the
+lemma since \(a=8h+4\).
 \end{proof}
 
-\begin{example}\label{ex:field}
-Consider \(x^2+1=0\), written as \(x^2=y,\ y+z+w=0,\ z=1,\ w=0\).
-Here \(n=4,\ r=8\). The partial matrix has 11 rows, 17
-columns and 27 blanks, giving \(u=35\) and \(N=3717\).
-The same binary array has subrank \(3716\) over \(\F_3\) and
-\(3717\) over \(\F_5\), since only the latter field contains
-a square root of \(-1\) among these two fields.
-\end{example}
+\subsection{Recovering an entire copy}
+Write \(s_0=f+e+z\). In particular \(\ell>0\).
+We now recognize products in the original identity
+\eqref{eq:testcut}. On each side its diagonal space is
+spanned by the \(b\) constant-index products. The rank of the
+list of \(P_j\)'s modulo the diagonal space is at most
+\(f+p_0\le3s_0\). Indeed modulo the diagonal and the residual
+\(V_i\)'s it is at most \(f\), and the intersection of the
+list span with their combined space projects into the residual
+span counted by \(p_0\). The same argument for \(Q_j\) uses
+\(f+q_0\le3s_0\).
 
-\begin{corollary}\label{cor:stablefive}
-In the construction of Theorem C one can alternatively use five
-factors of minimum dimension \(N+3\) and obtain the same two
-single-copy answers, with
+On one side, let \(t\) be the rank of the designated products
+modulo the diagonal space. Group the first factor against the
+rest. The products span at least \(M-f\) dimensions, of which
+at least \(M-f-t\) lie in the diagonal space. Contracting the
+first factor against the all-ones vector on the labels shows
+that the grouped second vectors span at least \(M-f-t\)
+dimensions. Discard at most \(f+t\) indices to make those
+vectors independent and at most \(f\) more to remove zeros.
+
+In bases extending the diagonal labels, the off-diagonal rows
+of the product list have rank at most \(t\). As in the proof
+of Lemma~\ref{lem:pairs}, project the first factor onto the
+coordinates used by a basis of these rows. Every nondiagonal
+product survives, and the surviving products are independent.
+The projected list has rank at most \(2t\), since at most
+\(t\) diagonal rows remain. Thus at most \(2f+3t\) indices
+are lost on this side. Applying this on both sides leaves a
+weighted partial permutation with at most
+\(w=10f+3p_0+3q_0\) discarded products in total.
+
+It remains to check labels and coefficients. On projecting
+only the original side to the residual spaces, the list of
+\(U_j\)'s has rank at least \(m-e-z-p_0-\ell\), by the cut
+rank bound and the contributions of the other two lists.
+Project also the matrix side to its diagonal space. The
+right side of \eqref{eq:testcut} vanishes. Thus the projected
+\(H_j\)'s span at most
 \[
- \Q(Y^{[n]})\ge nN\quad\text{in the solvable case},\qquad
- \Q(Y^{[n]})\le nN-\lceil n/2\rceil\quad\text{otherwise}.
+             (n-m+e+z+p_0+\ell)+p_0+\ell
+                =e+z+2p_0+3\ell
 \]
-\end{corollary}
-\begin{proof}
-For the partial matrix tensor \(U\) and \(u=b+r\),
-\(\loss(D_u,U)\le1\), since the \(b\) matrix-unit terms
-are available and the remaining term has one slice.
-Apply Proposition~\ref{prop:stabledistance} with \(S=D_u\),
-\(T=U,\ h=1,\ q=u+6,\ a=3\), and use a partner for \(B(U)\)
-with \(R=98\) repetitions. In the unsolvable case \(d=1\),
-so \eqref{eq:uniformaverage} gives an excess at most
-\(58/116=1/2\) over \(N-1\). For \(d=0\) the lower bound
-is \(N\), and the excess is strictly less than one. Integrality
-gives both single-copy claims. The same embedding as in
-\eqref{eq:binary} gives binary entries and conciseness.
-\end{proof}
+dimensions, by the nullity bound just obtained for the
+projected \(U_j\)'s. Projecting instead to the two diagonal
+spaces shows that the partial permutation differs from the
+identity by rank at most \(w+e+z+2p_0+4\ell\).
 
-\input{delay}
-\input{packing}
-\input{wdelay}
-\input{exact}
-\input{exactthree}
-\input{rates}
-\input{exterior}
-\input{binary}
+If a weighted partial permutation differs from the identity
+by a matrix of rank \(r\), at most \(2r\) columns are
+incorrect. Indeed each row of the difference has at most
+two nonzero entries. The supports of \(r\) basis rows chosen
+from these rows cover every nonzero column.
+The total number of omissions from a full matching is thus
+at most
+\begin{align*}
+ w+2(w+e+z+2p_0+4\ell)
+   &\le 74f+28e+20z+8\ell\\
+   &\le 74s_0+8\ell<75a\ell\le R\ell ,
+\end{align*}
+using \eqref{eq:residual} and \(a\ge12\).
+By Lemma~\ref{lem:smallslack} and \eqref{eq:testcounts},
+recovery can continue until \(\ell=0\), a contradiction.
+This proves Theorem~\ref{thm:test}.\hfill\(\square\)
 
-\input{fields}
+\section{Smaller dimensions for unconditional items}\label{sec:size}
 
-\section{A tensor additive on its own copies}\label{sec:W}
+When all systems are empty, a different choice of block
+reduces the dimensions. The following bounds concern the
+largest factor dimension. Constants are independent of the
+field.
 
-For completeness we give the argument for \(W=U_2\) that
-motivated the comparison of partners. It uses a single contraction
-at each stage of induction.
-
-\begin{proposition}\label{prop:W}
-For \(t\ge1\) over every field,
+\begin{proposition}\label{prop:size}
+For a nonempty unconditional list, let \(h,k\) be the largest
+profit and weight. In Theorem~\ref{thm:packing} one can take
+all dimensions to be
 \[
- \Q(W^{\oplus t})=t,\qquad \s(W^{\oplus t})=2t .
+                    O\big(h^2 k(1+\textstyle\sum_i k_i)\big).
 \]
-There exists a tensor \(X\) such that adjoining \(W^{\oplus t}\)
-increases its subrank by \(2t\).
+In particular the excess \(h\lfloor n/k\rfloor\), \(k\ge2\),
+has a realization in dimensions \(O(k^2)\) for fixed \(h\).
+More generally, a superadditive prefix of length \(L\) with
+first term zero and entries at most \(H\ge1\) has a realization
+of its least continuation with all dimensions \(O(H^2L^3)\).
+If \(M_d(L)\) is the least side length sufficient for all
+length-\(L\) lists in Corollary~\ref{cor:growth} with entries
+at most \(L\), without a prescribed rate, then
+\[
+                 (L-1)^{1/d}\le M_d(L)\le O(L^5).
+\]
 \end{proposition}
-\begin{proof}
-Each block supplies one diagonal entry. Suppose that \(m>t\)
-were attainable, writing products without tensor signs as
-\[
- D_m=\sum_{j=1}^{t}(a_j v_j w_j+u_j b_j w_j+u_j v_j c_j).
-\]
-Choose a nonzero covector \(x\) annihilating all \(u_j\).
-For \(I=\{j:x(a_j)\ne0\}\) and \(J=\{i:x(e_i)\ne0\}\), put
-\(l=|I|,\ j_0=|J|\). Contracting gives
-\[
- \operatorname{diag}(x)=B\Lambda C^\top,\qquad
- B=[v_j]_{j\in I},\quad C=[w_j]_{j\in I},\quad
- \Lambda=\operatorname{diag}(x(a_j))_{j\in I}.
-\]
-Both column spaces contain the coordinate space on \(J\).
-Rank-nullity for \(B\Lambda\) restricted to the image of
-\(C^\top\) gives \(\rk B+\rk C\le l+j_0\), with
-\(1\le j_0\le l\). Deleting \(J\) in all factors drops both
-ranks by \(j_0\). The blocks in \(I\) now have total slice rank
-at most \(l-j_0\), since every term contains its \(v_j\) or
-its \(w_j\) for the same set \(I\). The remaining \(t-l\) blocks
-have subrank at most \(t-l\) by induction, starting with zero
-blocks. Lemma~\ref{lem:delete} gives
-\(m-j_0\le (t-l)+(l-j_0)\), a contradiction.
 
-For slice rank, let a cover use dimensions \(a,b,c\) in the three
-factors. Contract against a generic vector of the first
-annihilator, of dimension \(2t-a\), by taking a basis combination
-with independent indeterminates. Each two-dimensional block with
-coordinates \(s,v\) gives the matrix
-\(\left(\begin{smallmatrix}0&v\\v&s\end{smallmatrix}\right)\).
-Its rank is at least the dimension of the projection of that
-annihilator onto the block. These dimensions sum to at least
-\(2t-a\), while the two remaining spaces bound the rank by
-\(b+c\). This works over a rational function field even when the
-original field is finite. It gives \(a+b+c\ge2t\). The first
-factor supplies the matching upper bound. The final assertion
-follows from Theorem A.
+The lower bound follows by counting. Use \(g_j=j-c_j\)
+with \(c_1=1\) and \(c_j\in\{1,2\}\) independently for \(j\ge2\).
+All \(2^{L-1}\) lists qualify. Padding smaller arrays with
+zeros preserves every subrank on copies, and there are only
+\(2^{M^d}\) binary arrays of side \(M\). For the upper bound
+we give a second block with \(p,q=O(h)\) and use \(a=1\).
+Its column dimension is the same for every item, so a column
+rank estimate can take the place of Lemma~\ref{lem:conversion}.
+
+\subsection{Five groups of rows}
+For \(w\ge2\) and \(z\in\F^w\), define the \(w\times(3w-3)\)
+matrix \(C(z)\) by
+\[
+ v^\top C(z)=\left((v_i z_i)_{i=1}^w,\ 
+       \left(\sum_{\substack{i+j=l\\ i\ne j}} v_i z_j\right)_{l=3}^{2w-1}
+                                                    \right).
+\]
+Its first \(w\) columns form a diagonal. Its entries also give
+all coefficients of the product of the polynomials with
+coefficient vectors \(v,z\), by adding back the diagonal terms.
+Thus \(C(z)\) has full row rank for \(z\ne0\). The displayed
+bilinear forms have disjoint nonempty supports.
+
+Put \(x=(x_1,x_2,x_3,x_4)=(x',x'')\), where each \(x_i\in\F^w\)
+and \(x',x''\) are the two halves. Set
+\[
+ s=4w,\quad r=3w,\quad p=5w,\quad q=40w-36,\qquad
+ G(x)=[\,C(x_1)\ \cdots\ C(x_4)\,].
+\]
+Let \(H(y)\) have as rows the \(r\) consecutive shifts of
+\(y^\top\) for \(y\in\F^w\), starting at columns \(1,\ldots,r\)
+and padded to length \(s\). For \(y\ne0\) the leading entries
+give rank \(r\). Define the \(p\times p\times q\) tensor \(S\) by
+\begin{equation}\label{eq:block}
+ S(x,y)=
+ \begin{pmatrix}
+ H(y)&I_3\otimes G(x)\\
+ [\,\diag(x')\ \diag(x'')\,]&0
+ \end{pmatrix}.
+\end{equation}
+Fix a positive integer \(h\) and take \(w=4h\). An item of weight \(k\)
+and profit \(b\in\{0,\ldots,h\}\) consists of \(k\) diagonal
+blocks of \eqref{eq:block}. Each block has its own \(x\) and
+uses \(y=(z,\tau,0)\), with \(h\) private variables \(z\) and
+\(b\) variables \(\tau\) shared by the whole item. Thus
+\begin{equation}\label{eq:item}
+     T(k,b)\restr S^{[k]},\qquad
+     \operatorname{format}T(k,b)=((s+h)k+b,pk,qk).
+\end{equation}
+Only the first map is needed in this restriction. The arrays
+are binary and concise. The first variables are visible in the
+entries, and setting every \(x\)-coordinate to one gives full
+row rank. The columns are independent even at \(y=0\), as
+linear forms with values in the row space, by disjointness of
+their supports.
+
+Divide the rows into five groups of \(w\). At \(y=0\) each
+column is confined to one group. \emph{Any four groups give
+a diagonal of size \(s\).} Use \(x_i\) in each retained
+bottom group \(i=1,2\), and assign the remaining \(x_i\)'s
+bijectively to the retained top groups, using the diagonal
+columns of \(C(x_i)\). Lemma~\ref{lem:one} now gives
+\begin{equation}\label{eq:source}
+                   \Q(S^{[n]})=sn .
+\end{equation}
+Moreover the two choices \(y=0\), \((x',x'')=(\mathbf1,0)\)
+and \((0,\mathbf1)\) give full row rank with disjoint row
+spaces, since they use disjoint sets of columns. These two
+choices will certify \eqref{eq:spread}.
+
+\subsection{Column rank after two restrictions}
+The next estimate allows both restrictions to mix all the blocks.
+
+\begin{lemma}\label{lem:column}
+Take \(K\) blocks of \eqref{eq:block} at \(y=0\). Restrict
+the \(x\)'s and row covectors to arbitrary subspaces of
+codimensions \(b,c\), respectively. The column rank is at least
+\(qK-38(b+c)\).
+\end{lemma}
+\begin{proof}
+First consider \(v^\top C(z)\) with \(z,v\) restricted in
+codimensions \(b,c\). We claim its values span at least
+\(3w-3-3(b+c)\) dimensions. Assume \(b+c<w-1\). Regard both
+inputs as polynomials of degree less than \(w\). The product
+is a linear image of the output. Products span at least
+\(2w-1-b-c\) dimensions, since bases of distinct degrees give
+at least this many distinct sums of degrees.
+
+To find directions in the kernel of this linear image, take
+polynomials \(u,v\) of degree below \(w-1\) such that both
+\((Xu,v)\) and \((u,Xv)\) are allowed inputs, where \(X\)
+is the indeterminate. This costs at most \(2b,2c\) dimensions,
+respectively. Subtract the two outputs. Their diagonal part has
+entries \(u_{i-1}v_i-u_i v_{i-1}\) for \(2\le i\le w-1\),
+indexing coefficients from one. Choose \(u\) with at most
+\(2b\) zero entries by setting pivot coordinates to one.
+The rows with \(u_{i-1}\ne0\) are independent in \(v\)
+by triangularity, giving at least \(w-2-2b-2c\) dimensions
+after restriction. This proves the claim in every characteristic.
+
+For one block apply the claim separately to the twelve copies
+of \(C\), using inputs supported on the corresponding groups.
+Intersecting with a group costs at most the original
+codimension there. For the left columns take a bottom row covector
+with at most \(c\) zeros. This loses at most \(2c+b\) of the
+\(4w\) dimensions. The resulting thirteen parts of the output occupy disjoint sets
+of columns, so the total loss is at most \(38(b+c)\).
+
+For block \(j\), use \(x\)'s supported on blocks \(\le j\)
+and row covectors supported on blocks \(\ge j\). Their products
+are confined to block \(j\). Project each of these input spaces
+to that block. The projected dimensions sum to the original
+dimensions by successive differences along the two flags.
+Thus the local codimensions sum to \(b,c\), as required.
 \end{proof}
 
-\input{six}
-\input{small}
+\subsection{Applying the recovery argument}
+Include the filler \((1,0)\), use \(a=1\) and set
+\(R=36\,000pk\) in \eqref{eq:array}. Thus \(a_i=(s+h)k_i+h_i\),
+\(N_i=R(a_i+(p+q)k_i)\), \(B=N-A+s+h\). The diagonal from
+a packing in Section~\ref{sec:packing} still applies. Assume
+there is a state satisfying \eqref{eq:state} and \eqref{eq:bad},
+with \(n_0=n,\ H_0=0,\ \varepsilon=2pk\ell\).
+We give the changes to the quotient and matching estimates.
 
-\section{Scope and open questions}\label{sec:scope}
-The starting point was the direct-sum calculation for
-\(U_d\) in the companion manuscript \cite{P52b}. The definitions
-of slice rank and the diagonal example are discussed in \cite{ST}.
-For background on exact subrank and its behaviour under direct
-sums see \cite{DMZ}. All reductions used here are proved above.
-The scope is exact restriction by independent maps over a common
-field. No conclusion on border restriction, tensor powers or
-approximate extraction is required.
+The definitions of \(L,K,U,\eta,t,\alpha,\beta\) in
+Section~\ref{sec:estimates} apply with the new dimensions.
+In \eqref{eq:Qquot} the coefficient of the maximum is now
+\(1/5\), by applying the same projection argument to the
+partition into five groups. Inequality
+\eqref{eq:Mquot} is unchanged. The triangular argument gives
+a contribution of \(r+e\) per nonzero block, where \(e\)
+counts the pairs \((x'_i,x''_i)\) nonzero somewhere on \(L\).
+At any point with \(x\ne0\) the right outputs detect all top
+rows. Each visible bottom row contributes one separately.
+If \(x\) vanishes identically, use \(H(y)\). The local projection dimension \(l\) satisfies
+\(l\le2e\), giving \eqref{eq:localrank}.
 
-The estimates on omitted columns are sufficient for the
-constructions. Their optimal constants are open here. It would
-also be useful to know how far one can reduce the number of
-additional factors in Theorem B while retaining a uniform
-construction. Theorems C and D transfer solvability to a subrank
-test. The dimensions are large and the reductions supply no
-efficient algorithm for evaluating that test. The limiting rates
-of the packing constructions in Sections~\ref{sec:exact}
-and~\ref{sec:exactthree} are rational and attained at finite
-indices. We have not proved that every tensor has this property.
-In particular we leave open here the possibility of irrational
-rates or rational rates approached strictly from below. The
-smaller tensor in Example~\ref{ex:three} has an interval
-estimate, even though a different three-factor array realizes the
-exact half-unit rate. We also leave open whether the full
-field-dependent classification of Theorem~\ref{thm:classification}
-holds in order three.
+Consequently \eqref{eq:first}--\eqref{eq:second} hold with
+\(D=\varepsilon\) and \(1/5\) in the first inequality.
+For \(K\ge n\) we have \(2h(K-n)+\eta/2+wt<\varepsilon\)
+and \(\delta>-\varepsilon\). For \(K<n\) we have
+\(h(n-K)\le\delta<\varepsilon\), whence
+\(\eta/2+wt<4\varepsilon\). This gives \(\ell>0\) and
+\begin{equation}\label{eq:sparseloss}
+ \begin{gathered}
+ w|K-n|<4\varepsilon,\quad\eta<8\varepsilon,\quad
+ wt<4\varepsilon,\quad\alpha+\beta<20\varepsilon,\\
+ b>M-34\varepsilon .
+ \end{gathered}
+\end{equation}
+The last bound follows from \eqref{eq:book} as before, since
+\(s=4w\), \(E\le\varepsilon/2\) and
+\(s|K-n|+st<32\varepsilon\).
 
-\subsection*{Verification and disclosure}
-The accompanying \texttt{checks/verify.py} reproduces the finite
-calculations across eleven standalone standard-library scripts,
-including the exhaustive enumeration in Proposition~\ref{prop:small}
-and the exact all-count checks for Sections~\ref{sec:exact}
-and~\ref{sec:exactthree}. The general theorems rely on the
-proofs above. AI tools assisted with exploration, drafting,
-programming and internal review. The proofs have not been
-formally verified. We make no claim of exhaustive priority review.
+Write the quotient of the recovered items as \(V_*+E_0\)
+as in Section~\ref{sec:estimates}. The inactive part satisfies
+\(\rk_i E_0\le qt<160\varepsilon\) for \(i=2,3\).
+Project \(L\) to the active variables and set \(y=0\) there.
+The resulting \(x\)-space has codimension at most \(\eta\).
+Lemma~\ref{lem:column} gives
+\[
+ \rk_3 V_*\ge qK-38(\eta+\alpha)-\beta>qn-1250\varepsilon .
+\]
+Indeed the allowed row covectors project to the active rows
+in codimension at most \(\alpha\), and \(q<40w\).
 
-\begin{thebibliography}{9}
-\bibitem{CY} Q.~Chen and K.~Ye,
+Intersect the \(x\)-space separately with the coordinate
+halves \(x''=0\) and \(x'=0\). In each half pick a vector
+with at most \(\eta\) zeros by setting independent coordinates
+to one, and lift to \(L\). Before row and column quotients
+these contractions have disjoint column supports. Each loses
+at most \(\eta\) bottom rows and \(3w\eta/(2w)\) top rows,
+since top rows have full rank unless a whole half-block
+vanishes. Thus
+\[
+        \rk_2 V_*\ge pK-5\eta-\alpha-\beta>pn-80\varepsilon .
+\]
+On a lifted basis of any \(u\)-dimensional space of row
+contractions the two maps together give at least
+\(2u-5\eta-\beta\) column directions, as in
+Lemma~\ref{lem:active}. This gives \eqref{eq:spread}
+with \(e=200\varepsilon\).
+
+For \(c=p,q\), the corresponding source factor has dimension
+\(cn+M\) and the target flattening rank is at least
+\(b+cn-1410\varepsilon\). By \eqref{eq:sparseloss} both
+maps have nullity at most \(f=1500\varepsilon\).
+Since \(\delta>-\varepsilon\), inequality \eqref{eq:first}
+also gives \(M-\rho<2\varepsilon\).
+Moving the pending perturbations to the
+target adds at most \(qk\ell\le4\varepsilon\) to each error
+rank. Thus Lemma~\ref{lem:pairs} gives pair matches with
+at most \(9(f+e)\) omissions. For the remaining row coefficients,
+project the first factor to the paired labels, which kills
+\(V_*\). Subtract the corresponding diagonal using the
+paired columns on the left side of \eqref{eq:full}. Before
+applying the combined column map, the column flattening
+contains the vectors \(e_{i_j}\otimes(b_j-e_{i_j})\).
+The nonzero ones are independent. After applying the map
+only the error remains, of column rank at most \(e\).
+Thus at most \(f+e\) further products are lost. This gives fewer than \(R\ell\) omissions since
+\[
+           10(f+e)=17\,000\varepsilon=34\,000pk\ell .
+\]
+Recovery continues to \(\ell=0\), a contradiction.
+
+In higher order use the splitting in Section~\ref{sec:higher}
+without the index \(l\) in \eqref{eq:split}. The map
+\eqref{eq:item} preserves each contributing column, so only
+the \(R\) repeated labels of its corresponding output are
+needed. All dimensions are at most \(N+qR\), proving the
+first bound in Proposition~\ref{prop:size}. For a prefix \(g\)
+take the items \((i,g(i))\) with \(g(i)>0\). Lower profits
+at the same weight never improve a packing. This gives
+the least continuation at every capacity, with
+\(h\le H\), \(k\le L\) and total weight at most \(L(L+1)/2\).
+The all-zero list needs only \(D_1\). Taking \(H=L\)
+gives the stated fifth-power bound.
+\hfill\(\square\)
+
+\begin{samepage}
+For instance the unconditional list \((3,2),(4,3)\)
+from the introduction has \(w=12\), \(R=8\,640\,000\),
+\(A=51+155+207=413\) and \(N=4445R\) with this choice.
+Thus \(B=N-362\) and \(\Q(Y^{[6]})=6B+4\).
+The bounds are uniform in the copy count.\par
+\end{samepage}
+
+\subsection*{Two questions}
+Finite packing lists always attain their optimal rate.
+By Corollary~\ref{cor:growth}, attainment also suffices for
+realizing every superadditive excess sequence with first
+term zero. Can a fixed tensor satisfy
+\(\Q(T^{[n]})<n\Q_+(T)\) for every \(n\ge1\)?
+Such a tensor would go beyond finite packing lists.
+
+Can one realize \(g(n)=\lfloor n/k\rfloor\) in order three
+with all dimensions \(O(k)\), using the same binary array
+over every field?
+
+\subsection*{Formal verification}
+A companion Lean~4 archive (409 modules, 1{,}901 named theorems and
+lemmas built against Mathlib~\texttt{v4.37.1}, accompanied by 9
+independent stdlib-only Python checks) is maintained separately, as
+its file count exceeds Hexagon's 99-file archive limit. The
+following files in \texttt{Subrank} give the main Lean~4 statements.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Scope & File\\
+\midrule
+Theorem~\ref{thm:packing} & Integer polynomials, all fields and copies & \texttt{Paper.lean}\\
+ & Arithmetic circuits and array size & \texttt{CircuitPacking.lean}\\
+Corollary~\ref{cor:growth} & Prefixes, rates and attained maxima & \texttt{UniformGrowth.lean}\\
+Theorem~\ref{thm:partner} & Common summands and slice rank & \texttt{SliceFormula.lean}\\
+Proposition~\ref{prop:six} & Six labels and nine entries & \texttt{SixPartner.lean}\\
+Theorem~\ref{thm:profiles} & Both field-dependent criteria & \texttt{FieldClassification.lean}\\
+Corollary~\ref{cor:complexity} & Parallel queries and gate counts & \texttt{ParallelQueries.lean}\\
+ & Boolean circuits and exact excess & \texttt{CircuitPacking.lean}\\
+Corollary~\ref{cor:fields} & Field comparison and finite sources & \texttt{FiniteFields.lean}\\
+Theorem~\ref{thm:obstruction} & Finite bounds and error density & \texttt{HalfDensity.lean}\\
+Theorem~\ref{thm:test} & Uniform test and rate criterion & \texttt{UniformRate.lean}\\
+Proposition~\ref{prop:size} & Five groups and both size bounds & \texttt{SlimProfiles.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proofs cover both splits in Section~\ref{sec:higher}
+and the computable sequence in Theorem~\ref{thm:obstruction}.
+For Corollary~\ref{cor:complexity} they verify correctness and
+polynomial output sizes in both directions. Running times and
+complexity-class identifications remain outside the
+formalization. See \texttt{SCOPE.md} in the companion archive for
+exact hypotheses.
+
+\subsection*{Use of AI}
+OpenAI Codex contributed extensively to the mathematical constructions,
+proofs, Lean formalization, computational checks, literature
+searches and writing.
+
+\begin{thebibliography}{10}
+\bibitem{BCLSZ}
+J.~Bri\"et, M.~Christandl, I.~Leigh, A.~Shpilka and J.~Zuiddam,
+\emph{Discreteness of asymptotic tensor ranks},
+\href{https://doi.org/10.19086/da.143834}{Discrete Anal.
+(2025), Paper No.~15}, 51 pp.
+
+\bibitem{BH}
+S.~R.~Buss and L.~Hay,
+\emph{On truth-table reducibility to SAT},
+\href{https://www.sciencedirect.com/science/article/pii/089054019190075D}
+{Inform. and Comput. \textbf{91} (1991), no.~1, 86--102}.
+
+\bibitem{CY}
+Q.~Chen and K.~Ye,
 \emph{Bounds for geometric rank in terms of subrank},
-\href{https://arxiv.org/abs/2506.16132v1}{arXiv:2506.16132v1} (2025).
-\bibitem{P52b} K.~Cui, \emph{Diagonal restrictions of direct sums of
-the small Coppersmith--Winograd tensor},
-\href{https://github.com/nfz/math/tree/8c40b091cf853d7ae65755a4ca25528462774ee7/papers/atg-small-cw-direct-sums}{working paper P52b, version 1.0} (2026), Sections 2--3.
-\bibitem{Derksen} H.~Derksen, \emph{Matrix completion and tensor rank},
-\href{https://arxiv.org/abs/1302.2639v2}{arXiv:1302.2639v2} (2013).
-\bibitem{DMZ} H.~Derksen, V.~Makam and J.~Zuiddam,
+\href{https://arxiv.org/abs/2506.16132}{arXiv:2506.16132} (2025).
+
+\bibitem{Cui}
+K.~Cui, \emph{Diagonal restrictions of direct sums of the small
+Coppersmith--Winograd tensor}, manuscript (2026).
+
+\bibitem{CuiGrowth}
+K.~Cui, \emph{Prescribing subrank growth under direct sums},
+\href{https://hexagonmath.org/abs/2612.10002v1}{Hexagon 2612.10002v1}
+(2026).
+
+\bibitem{DMZ}
+H.~Derksen, V.~Makam and J.~Zuiddam,
 \emph{Subrank and optimal reduction of scalar multiplications to
-generic tensors}, \href{https://arxiv.org/abs/2205.15168v2}{arXiv:2205.15168v2} (2022).
-\bibitem{Ganz} D.~Ganz (contributor),
-\emph{The complexity of tensor subrank and border subrank},
+generic tensors},
+\href{https://doi.org/10.1112/jlms.12963}{J. Lond. Math. Soc.
+(2) \textbf{110} (2024), no.~2, e12963}.
+
+\bibitem{Ganz}
+D.~Ganz, \emph{The complexity of tensor subrank and border subrank},
 \href{https://hexagonmath.org/2612.02495v1}{Hexagon 2612.02495v1}
-(2026). The record identifies the preprint as primarily AI-generated.
-\bibitem{Gowers} W.~T.~Gowers, \emph{The slice rank of a direct sum},
-\href{https://arxiv.org/abs/2105.08394v2}{arXiv:2105.08394v2} (2021).
-\bibitem{ST} W.~Sawin and T.~Tao,
-\emph{Notes on the ``slice rank'' of tensors},
-\emph{What's New}, August 24, 2016.
-\bibitem{Shitov} Y.~Shitov, \emph{How hard is the tensor rank?},
-\href{https://arxiv.org/abs/1611.01559v1}{arXiv:1611.01559v1} (2016).
+(2026).
+
+\bibitem{Gow}
+W.~T.~Gowers, \emph{The slice rank of a direct sum},
+\href{https://arxiv.org/abs/2105.08394}{arXiv:2105.08394} (2021).
+
+\bibitem{ST}
+W.~Sawin and T.~Tao,
+\href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}
+{\emph{Notes on the \textquotedblleft slice rank\textquotedblright\
+of tensors}}, What's New, 24 August 2016.
+
+\bibitem{Strassen}
+V.~Strassen, \emph{Relative bilinear complexity and matrix multiplication},
+\href{https://doi.org/10.1515/crll.1987.375-376.406}
+{J. Reine Angew. Math. \textbf{375/376} (1987), 406--443}.
 \end{thebibliography}
 \end{document}

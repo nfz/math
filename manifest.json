@@ -4,14 +4,14 @@
     "track": "atg",
     "slug": "subrank-growth-under-direct-sums",
     "path": "papers/subrank-growth-under-direct-sums",
-    "title": "Subrank growth under direct sums of tensors",
-    "pages": 44,
-    "version": "2.0",
+    "title": "Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality",
+    "pages": 33,
+    "version": "3.0",
     "pdf": "papers/subrank-growth-under-direct-sums/output/pdf/P52c.pdf",
     "tex": "papers/subrank-growth-under-direct-sums/main.tex",
-    "verifier": "checks/verify.py",
-    "pdf_sha256": "185117babf646e8f336b088a8d6bc7c2f36ada07b639e633ad98e0adb1eef21f",
-    "tex_sha256": "f7d465f3a12c6a1e55d5fe8bce4eca0310d9d2f998ca1aef4380ebe9583117d4"
+    "verifier": "checks/replay.py",
+    "pdf_sha256": "46dba32919cecaa20b979d997d444be0ca3332a5a347f98407ff6c4f62b365a2",
+    "tex_sha256": "5b63bb8d0757c5e6b9097c4dbadfd5c0803d1e9002ea19f24212dd15518f6459"
   },
   {
     "id": "P40",

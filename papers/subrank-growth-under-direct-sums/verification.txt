@@ -1,12 +1,17 @@
-PASS delay.py matches delay.json
-PASS exact.py matches exact.json
-PASS exterior.py matches exterior.json
-PASS field_witness.py matches field_witness.json
-PASS four.py matches four.json
-PASS extension_fields.py matches extension_fields.json
-PASS completion_controls.py matches completion_controls.json
-PASS packing.py matches packing.json
-PASS partial.py matches partial.json
-PASS shift.py matches shift.json
-PASS small_partner.py matches small_partner.json
-PASS All 11 checks matched their archived JSON.
+# Recorded replay of checks/replay.py (P52c v3.0)
+# Command: python3 -I -B checks/replay.py
+
+u2 PASS
+six PASS
+short_binary PASS
+conversion PASS
+exterior PASS
+sparse PASS
+cut_profiles PASS
+column_groups PASS
+prefix PASS
+
+# Companion Lean 4 archive: output/lean-verification.zip
+# Scope: 409 Lean 4 modules, 1,901 named theorems/lemmas (Mathlib v4.37.1); see LEAN-SCOPE.md.
+# Replay command (inside unpacked output/lean-verification.zip):
+#   python3 -B verify.py --mathlib /absolute/path/to/mathlib --reference verification.json --out reproduced.json

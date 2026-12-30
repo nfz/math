@@ -1,11 +1,14 @@
 {
-  "title": "nfz/math: Tensor Subrank, Arithmetic Tensor Geometry, and Selected Mathematical Working Papers (23-Paper Release)",
+  "title": "nfz/math: Unified Mathematical Research Portal — P52c v3.0 Flagship, 23 GitHub Working Papers & 45 HexagonMath Preprints (67 Unique Papers)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Curated 23-paper release of nfz/math by Kevin Cui (475 pages), led by Track I (11 papers on Tensor Subrank, Arithmetic Tensor Geometry, and the asymptotic spectrum of tensors, anchored by P52c v2.0 'Subrank growth under direct sums of tensors', 44 pp., and P03 v2.0 on robust partition rank, cut entropy and Gaussian fluctuations, 92 pp. with a 29-page Section 8 reading copy) and Track II (12 self-contained papers anchored by P01 v3.0 on exact causal channel seed entropy, 44 pp., and the three-paper P38 series totaling 120 pp.: P38 v2.0 on second-order exact sampling with input preview, 20 pp.; P38b 'Decision times, attainable martingale laws and exact sampling', 59 pp.; and P38c 'Two regularity thresholds for Gaussian decisions', 41 pp., alongside works on two-reflection odd sign sums, lattice quantizer minimax prediction and saturation rigidity, non-commutative powers of overlapping marginals, bilinear matrix multiplication compression/stability tradeoffs, three-vote majority under quartic penalties, and exact local certificates for the square-lattice Heisenberg antiferromagnet). Every paper includes standalone LaTeX source, compiled PDF, explicit scope boundaries, SHA-256 manifest, and zero-dependency Python standard-library verification suites.",
+  "description": "Unified 67-paper release (1,391 unique pages; 19 papers with Lean 4 formalizations) of nfz/math by Kevin Cui, combining 23 self-contained GitHub working papers (464 pages) with an indexed catalog of all 45 HexagonMath published preprints (937 pages; P52c cross-linked with hexagon:2612.10002). Track I (11 GitHub papers) is anchored by the upgraded P52c v3.0 flagship ('Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality', 33 pp., with a 409-module / 1,901-theorem Lean 4 archive in output/lean-verification.zip and 9 Python checks via checks/replay.py) and P03 v2.0 (92 pp.). Track II (12 GitHub papers) includes P01 v3.0 (44 pp.) and the 120-page P38 series on exact sampling and controlled Gaussian martingales. Track III indexes all 45 HexagonMath published preprints across Batch 2 Flagships (15 papers: Oganesyan Fourier concentration conjectures, Fermat torsion packets, Bergman-Rubin weighted Chebyshev conjectures, fractional chromatic denominators, channel simulation noise thresholds, online tight-frame discrepancy, additive code list recovery, random graph edge insertion, joint Hilbert range, skew Hilbert cube-root correction, quiver flag homology, perturbed 4-tensor subrank, finite extremal cores, finite-cover integer specialization, and local-filter precision), Batch 0 Foundational releases (5 papers), and Batch 1 Core & Series preprints (25 papers).",
+  "version": "2026.12.31-hexagon-portal",
+  "publication_date": "2026-12-31",
   "creators": [
     {
-      "name": "Cui, Kevin"
+      "name": "Cui, Kevin",
+      "orcid": "0009-0000-7935-6525"
     }
   ],
   "license": "cc-by-4.0",
@@ -16,7 +19,12 @@
     "arithmetic tensor geometry",
     "asymptotic spectrum of tensors",
     "partition rank",
-    "subrank",
+    "Lean 4 formalization",
+    "HexagonMath",
+    "Fourier concentration",
+    "Fermat curves",
+    "weighted Chebyshev polynomials",
+    "fractional chromatic number",
     "information theory",
     "channel simulation",
     "lattice quantization",
@@ -25,6 +33,11 @@
     "quantum many-body certificates"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.10002",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
     {
       "identifier": "https://arxiv.org/abs/2612.27484v1",
       "relation": "cites",

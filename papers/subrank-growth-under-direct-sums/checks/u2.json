@@ -1,0 +1,101 @@
+{
+  "full_local_witness": {
+    "2": {
+      "active_sets": [
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cross_block_cancellations": 144,
+      "failed_with_term_removed": 112,
+      "full_local_projections": 9,
+      "input_triples": 512
+    },
+    "3": {
+      "active_sets": [
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cross_block_cancellations": 10584,
+      "failed_with_term_removed": 8424,
+      "full_local_projections": 9,
+      "input_triples": 19683
+    }
+  },
+  "sharp_threshold": {
+    "2": {
+      "blocks": 3,
+      "detectable_subsets": 7,
+      "input_vectors": 4,
+      "missed_subsets": 1
+    },
+    "3": {
+      "blocks": 4,
+      "detectable_subsets": 15,
+      "input_vectors": 9,
+      "missed_subsets": 1
+    },
+    "5": {
+      "blocks": 6,
+      "detectable_subsets": 63,
+      "input_vectors": 25,
+      "missed_subsets": 1
+    },
+    "7": {
+      "blocks": 8,
+      "detectable_subsets": 255,
+      "input_vectors": 49,
+      "missed_subsets": 1
+    },
+    "11": {
+      "blocks": 12,
+      "detectable_subsets": 4095,
+      "input_vectors": 121,
+      "missed_subsets": 1
+    }
+  },
+  "two_copy_D3_test": {
+    "2": {
+      "D2_witness": true,
+      "D3_extractions": 0,
+      "D4_positive_control": true,
+      "kernel_pairs": 225,
+      "pairs_with_three_or_more_rank_one_directions": 116,
+      "projective_contractions": 3375
+    },
+    "3": {
+      "D2_witness": true,
+      "D3_extractions": 0,
+      "D4_positive_control": true,
+      "kernel_pairs": 1600,
+      "pairs_with_three_or_more_rank_one_directions": 614,
+      "projective_contractions": 64000
+    }
+  }
+}

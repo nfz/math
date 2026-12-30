@@ -2,6 +2,22 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
+## December 31, 2026 — P52c v3.0 Flagship & 45-Paper HexagonMath Unified Portal (`v2026.12.31-hexagon-portal`, 67 Unique Papers)
+
+### Updated
+
+- **P52c** — **[Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality](papers/subrank-growth-under-direct-sums/)** (`v2.0` 44 pp. → `v3.0` 33 pp. flagship, Kevin Cui; cross-linked with [`hexagon:2612.10002`](https://hexagonmath.org/abs/2612.10002))
+  - Consolidates and elevates the field-dependent integer packing theorem from order $4$ down to **order $3$** over every field simultaneously (Theorem 1.1: $Q_F(Y^{\oplus n}) = nB + P_F(n)$), proves $\mathrm{P}^{\mathrm{NP}}_{\parallel}$-completeness of strict two-copy gain over fixed finite fields (Corollary 8.3), refines field-comparison tests to order $\ge 2$ with explicit priority attribution to Ganz (`2612.02495v1`, Corollary 8.4), exhibits a computable sequence with lower disagreement density $\ge 1/2$ (Theorem 8.5), and adds uniform restriction tests (Theorem 9.1) alongside exact slice-rank common-summand duality.
+  - Archives the full **409-module / 1,901-theorem Lean 4 formalization** in `output/lean-verification.zip` (708 KB) with explicit scope boundaries in `LEAN-SCOPE.md`, and streamlines computational verification to 9 independent standard-library suites executed via `checks/replay.py` (31-file `SHA256SUMS`, `verify_all.py --paper P52c` PASS).
+
+### Added — Unified 67-Paper Portal & Track III (45 HexagonMath Published Preprints)
+
+- Added verified machine-readable catalog [`hexagon_papers.json`](hexagon_papers.json) indexing all **45 HexagonMath published preprints** (937 pages; 18 with Lean 4 formalizations):
+  - **Batch 2 — Flagship Tier-A Release (15 papers, `2612.12379`–`2612.12422`)**: Oganesyan Fourier concentration conjectures, Fermat curve torsion packets, Bergman–Rubin weighted Chebyshev conjectures, fractional chromatic denominators, channel-simulation noise thresholds, online tight-frame discrepancy, additive code list recovery, random graph union edge insertion, joint Hilbert sum range, finite skew Hilbert cube-root correction, five-subspace quiver flag homology, perturbed 4-tensor subrank minimax order, finite extremal subgraph cores, finite-cover integer specialization, and local-filter precision on the binary square.
+  - **Batch 0 — Foundational HexagonMath Releases (5 papers, `2612.10002`–`2612.10540`)**: `P52c` (cross-linked with GitHub `v3.0`), real vs. complex factor-analysis submatrix thresholds (`FA`), matroid representability via tensor/symmetric powers (`S05`), phase-only vs. magnitude-only recovery masks (`ATG-F2`), and symmetric torus degree of AND (`P42`).
+  - **Batch 1 — Core & Series Preprints (25 papers, `2612.11426`–`2612.11508`)**: Hopf-action nilpotence, zero-dimensional Abelian integral zeros, iterated algebra subrank, Gray–Wyner cut-set tightness, matrix-product removal, coefficient Bautin bounds, finite-group prefix sums, asymptotic tensor restriction, distributed Rényi sampling, slice/partition rank of 4-APs, mixed characteristic roots, discrete projection rounding, blow-up ranks, polynomial zero-height inverse problems, conic sampling rigidity/certificates, and character generator thresholds.
+- Upgraded `build_site.py`, `docs/index.html`, `docs/papers.json`, `docs/references.bib`, `docs/feed.atom`, `docs/sitemap.xml`, `README.md`, `.zenodo.json`, and `CITATION.cff` into a searchable **67-paper unified portal** (1,391 unique pages; 23 GitHub working papers [464 pp.] + 45 HexagonMath preprints [937 pp.], `P52c` cross-linked; 19 papers with Lean 4 formalizations), linking HexagonMath preprints directly to their canonical `hexagonmath.org` URLs without duplicating PDFs.
+
 ## December 28, 2026 — P38 Series: Exact Sampling v2.0, Timing-Laws & Gaussian Decision Regularity (`v2026.12.28-p38-series`, 23 Papers)
 
 ### Updated

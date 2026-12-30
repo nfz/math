@@ -1,19 +1,23 @@
 cff-version: 1.2.0
-message: "Please cite the working paper when using these results or the accompanying examples."
+message: "Please cite the working paper when using these results or the accompanying verification artifacts."
 type: software
-title: "Subrank growth under direct sums of tensors — verification suite"
-version: "2.0"
+title: "Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank — verification suite and Lean 4 companion"
+version: "3.0"
 authors:
   - family-names: "Cui"
     given-names: "Kevin"
+    orcid: "https://orcid.org/0009-0000-7935-6525"
 license: Apache-2.0
+url: "https://hexagonmath.org/abs/2612.10002"
 preferred-citation:
   type: unpublished
-  title: "Subrank growth under direct sums of tensors"
+  title: "Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality"
   authors:
     - family-names: "Cui"
       given-names: "Kevin"
+      orcid: "https://orcid.org/0009-0000-7935-6525"
   year: 2026
-  version: "2.0"
-  notes: "Working paper P52c, version 2.0, December 27, 2026."
+  version: "3.0"
+  url: "https://hexagonmath.org/abs/2612.10002"
+  notes: "Working paper P52c, version 3.0 (33 pages), December 30, 2026; HexagonMath 2612.10002v2."
   license: CC-BY-4.0

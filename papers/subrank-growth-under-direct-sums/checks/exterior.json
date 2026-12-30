@@ -1,48 +1,17 @@
 {
-  "square_plus_one": {
-    "d": 9,
-    "l": 103,
-    "matrix_constraints": 16,
-    "source": [
-      103,
-      103,
-      5251
-    ],
-    "target": [
-      103,
-      103,
-      5187
-    ],
-    "repetitions": 141051,
-    "N": 760688043,
-    "shape": [
-      760688146,
-      760688146,
-      760693294
-    ]
-  },
-  "stable_variant": {
-    "d": 9,
-    "l": 103,
-    "matrix_constraints": 16,
-    "source": [
-      103,
-      103,
-      5251
-    ],
-    "target": [
-      103,
-      103,
-      5187
-    ],
-    "repetitions": 31750603530101,
-    "N": 171231004837834693,
-    "shape": [
-      171231004837834796,
-      171231004837834796,
-      171231004837839944
-    ]
-  },
+  "parameter_d0": 9,
+  "lambda": 103,
+  "source": [
+    103,
+    103,
+    5251
+  ],
+  "target": [
+    103,
+    103,
+    5187
+  ],
+  "padded_common_source": true,
   "array_check": {
     "distinct_staircases": 5266,
     "binary_rows": 542398,
@@ -53,11 +22,11 @@
       ],
       [
         1,
-        184545
+        186052
       ],
       [
         2,
-        186052
+        184545
       ]
     ]
   },
@@ -67,34 +36,28 @@
       "2": {
         "roots": [
           1
-        ],
-        "predicted_Q": 760688043
+        ]
       },
       "3": {
-        "roots": [],
-        "predicted_Q": 760688042
+        "roots": []
       },
       "5": {
         "roots": [
           2,
           3
-        ],
-        "predicted_Q": 760688043
+        ]
       },
       "7": {
-        "roots": [],
-        "predicted_Q": 760688042
+        "roots": []
       },
       "11": {
-        "roots": [],
-        "predicted_Q": 760688042
+        "roots": []
       },
       "13": {
         "roots": [
           5,
           8
-        ],
-        "predicted_Q": 760688043
+        ]
       }
     }
   },

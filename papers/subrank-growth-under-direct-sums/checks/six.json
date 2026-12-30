@@ -1,0 +1,327 @@
+{
+  "five_labels_binary": {
+    "both_spans_full": 2,
+    "extractions": 0,
+    "kernel_pairs": 961,
+    "n": 5,
+    "p": 2,
+    "ranks": [
+      0,
+      2,
+      8,
+      9,
+      11,
+      1
+    ]
+  },
+  "five_labels_counterexamples": [
+    {
+      "equations": 64,
+      "extracted": 4,
+      "first_kernel": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "first_rows": [
+        [
+          2,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "p": 3,
+      "second_kernel": [
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "second_rows": [
+        [
+          2,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          2
+        ]
+      ],
+      "third_rows": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "equations": 64,
+      "extracted": 4,
+      "first_kernel": [
+        1,
+        0,
+        0,
+        1,
+        3
+      ],
+      "first_rows": [
+        [
+          4,
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          2
+        ]
+      ],
+      "p": 5,
+      "second_kernel": [
+        0,
+        1,
+        0,
+        1,
+        3
+      ],
+      "second_rows": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          3
+        ]
+      ],
+      "third_rows": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "four_map_formula": [
+    {
+      "equations": 0,
+      "field_size": 2,
+      "parameters": 0,
+      "wrong_last_row": 0
+    },
+    {
+      "equations": 64,
+      "field_size": 3,
+      "parameters": 1,
+      "wrong_last_row": 3
+    },
+    {
+      "equations": 128,
+      "field_size": 4,
+      "parameters": 2,
+      "wrong_last_row": 16
+    },
+    {
+      "equations": 192,
+      "field_size": 5,
+      "parameters": 3,
+      "wrong_last_row": 19
+    },
+    {
+      "equations": 320,
+      "field_size": 7,
+      "parameters": 5,
+      "wrong_last_row": 35
+    },
+    {
+      "equations": 384,
+      "field_size": 8,
+      "parameters": 6,
+      "wrong_last_row": 48
+    },
+    {
+      "equations": 576,
+      "field_size": 11,
+      "parameters": 9,
+      "wrong_last_row": 67
+    },
+    {
+      "equations": 704,
+      "field_size": 13,
+      "parameters": 11,
+      "wrong_last_row": 83
+    }
+  ],
+  "integer_check": {
+    "entries": 216,
+    "ones": 9,
+    "retained": 4,
+    "wrong_sign": 3
+  },
+  "six_labels": [
+    {
+      "both_spans_full": 0,
+      "extractions": 0,
+      "kernel_pairs": 3969,
+      "n": 6,
+      "p": 2,
+      "ranks": [
+        0,
+        4,
+        9,
+        20,
+        20,
+        9,
+        1
+      ]
+    },
+    {
+      "both_spans_full": 0,
+      "extractions": 0,
+      "kernel_pairs": 132496,
+      "n": 6,
+      "p": 3,
+      "ranks": [
+        0,
+        4,
+        17,
+        65,
+        126,
+        120,
+        32
+      ]
+    }
+  ]
+}

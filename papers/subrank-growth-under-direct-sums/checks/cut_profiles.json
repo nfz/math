@@ -1,0 +1,30 @@
+{
+  "partial_permutations": {
+    "2": {
+      "matrices": 1799,
+      "sharp_nonzero": 38,
+      "diagonal_miscalibrations": 0
+    },
+    "3": {
+      "matrices": 20724,
+      "sharp_nonzero": 112,
+      "diagonal_miscalibrations": 57
+    }
+  },
+  "mixed_kernels": {
+    "spaces": 374,
+    "removal_orders": 2244,
+    "nontrivial_projections": 2592
+  },
+  "active": {
+    "subspace_pairs": 4775,
+    "covered": 628,
+    "without_single_full_relation": 33
+  },
+  "Boolean": {
+    "Boolean_functions": 278,
+    "valuations": 2122,
+    "threshold_comparisons": 41924,
+    "capacity_tests": 44562
+  }
+}

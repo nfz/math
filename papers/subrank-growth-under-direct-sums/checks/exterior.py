@@ -1,7 +1,8 @@
-"""Uniform binary order-three subrank test. Python 3.9+, no dependencies.
+"""Section 3. Simultaneous exterior spaces and the two binary input bases.
 
-The entry oracle uses zero-based array coordinates. Gate variables are
-numbered from 1. No output array or search over large linear maps is needed.
+Adapted from the long manuscript's exterior check. Unlike that version the
+last vector of the second basis is a_lambda. The scripts test the local
+maps, not an optimum for the final tensor. Python 3.9+, standard library.
 """
 from itertools import combinations, product
 from collections import Counter
@@ -68,14 +69,18 @@ def alternating(form, i, j):
 
 def evaluate(form, l, i, j):
     if j == l-1:
-        return -alternating(form, i, 0)
+        return alternating(form, i, l-1)
     return alternating(form, i, j+1)-alternating(form, i, j)
 
 
 class ExteriorProgram:
-    def __init__(self, n, gates, stable=False):
+    def __init__(self, n, gates, padded=None):
         self.n, self.gates = n, tuple(gates)
         d, self.equations = matrix_system(n, self.gates)
+        if padded is not None:
+            require(padded >= d, "invalid padding")
+            self.equations += [((1, i, 0), (-1, 0, i)) for i in range(d, padded)]
+            d = padded
         self.d = d
         width = 2*d-1
         self.center = 3*width
@@ -112,40 +117,10 @@ class ExteriorProgram:
         require(len(self.source) == comb(l, 2)-2, "wrong source dimension")
         require(len(self.target) == comb(l, 2)-1-d*d+len(self.equations),
                 "wrong target dimension")
-        self.budget = sum(self.source_shape) + sum(self.target_shape)
-        self.repeat = (26*l**4 if stable else 13)*self.budget+1
-        self.N = self.repeat * sum(self.target_shape)
-        self.shape = tuple(self.N + z for z in self.source_shape)
-        self.starts = (0, l*self.repeat, 2*l*self.repeat)
-
-    def entry(self, i, j, k):
-        """The actual three-index binary tensor S +direct (D_N + phi T)."""
-        idx = (i, j, k)
-        require(all(0 <= a < h for a, h in zip(idx, self.shape)), "out of range")
-        relative = tuple(a-b for a, b in zip(idx, self.source_shape))
-        if max(relative) < 0:
-            return evaluate(self.source[k], self.l, i, j)
-        if min(relative) < 0:
-            return 0
-        if len(set(relative)) == 1:
-            return 1
-        x, y, z = tuple((a-start)//self.repeat for a, start in zip(relative, self.starts))
-        if not (0 <= x < self.l and 0 <= y < self.l and 0 <= z < len(self.target)):
-            return 0
-        return evaluate(self.target[z], self.l, x, y)
-
-    def lifted(self, x, y, z, last=False):
-        return tuple(a + start + self.repeat*i + (self.repeat-1 if last else 0)
-                     for a, start, i in zip(self.source_shape, self.starts, (x, y, z)))
 
     def bivector(self, X):
         return {pair: val*sign for ij, val in X.items() if val
                 for pair, sign in zip(self.cells[ij], (1, 1, -1))}
-
-    def data(self):
-        return {"d": self.d, "l": self.l, "matrix_constraints": len(self.equations),
-                "source": self.source_shape, "target": self.target_shape,
-                "repetitions": self.repeat, "N": self.N, "shape": self.shape}
 
 
 def sparse_rank(rows, p):
@@ -172,7 +147,7 @@ def row_mask(form, i, l):
     """All second-index entries, by adding signed binary masks over Z."""
     raw = {}
     for (p, q), sign in rectangle_expansion(form).items():
-        for j in ((q-1,) if i <= p else (p, l-1) if i >= q else ()):
+        for j in ((q-1, l-1) if i <= p else (p,) if i >= q else ()):
             raw[j] = raw.get(j, 0) + sign
     require(all(t in (0, 1) for t in raw.values()), "nonbinary coefficient")
     v = sum(t << j for j, t in raw.items())
@@ -180,7 +155,7 @@ def row_mask(form, i, l):
     pos = [q-1 for p, q in form if i <= p]
     neg = [p for p, q in form if i >= q]
     require(not (pos and neg), "row overlaps both halves")
-    z = (1 << min(pos)) if pos else ((1 << max(neg))+(1 << (l-1))) if neg else 0
+    z = ((1 << min(pos))+(1 << (l-1))) if pos else (1 << max(neg)) if neg else 0
     require(v == z, "signed rectangle expansion inconsistent")
     return z
 
@@ -205,19 +180,24 @@ def audit_array(program):
             counts.append(bin(bits).count("1"))
             for j in ({i, (i*37+5) % l, l-1} if len(form) > 1 else ()):
                 require((bits >> j & 1) == evaluate(form, l, i, j), "row value")
-    for i in (0, 1, program.N-1):
-        require(program.entry(*(s+i for s in program.source_shape)) == 1, "D_N")
-    require(program.entry(0, 0, len(program.source)) == 0, "cross direct summand")
-    require(program.entry(*(s+i for s, i in zip(program.source_shape, (1, 2, 3)))) == 0,
-            "outside repeated group")
-    for z in range(0, len(program.target), 31):
-        form = program.target[z]
-        i = form[0][0]
-        j = form[0][1]-1
-        for last in (False, True):
-            require(program.entry(*program.lifted(i, j, z, last)) == 1, "replica")
-            require(program.entry(*program.lifted(i, i, z, last)) ==
-                    evaluate(form, l, i, i), "interior entry")
+    # The a_i have prefix columns in the output basis. Check both
+    # changes of input basis as integer matrices before field reduction.
+    heads = [[int(i <= j) for i in range(l)] for j in range(l)]
+    second = [[r-s for r,s in zip(heads[j+1], heads[j])] for j in range(l-1)]
+    second.append(heads[-1])
+    for i, c in enumerate(second):
+        require(c == ([int(j == i+1) for j in range(l)] if i+1 < l else [1]*l),
+                "simultaneous basis")
+    for p in (2,3,5):
+        for basis in (heads,second):
+            require(sparse_rank([dict(enumerate(c)) for c in basis],p) == l,
+                    "input basis rank")
+    for f in all_forms:
+        if len(f) > 1:
+            for i in range(l):
+                row = row_mask(f,i,l)
+                for j in range(l):
+                    require(row >> j & 1 == evaluate(f,l,i,j), "independent evaluation")
     return {"distinct_staircases": len(all_forms), "binary_rows": len(counts),
             "row_weights": sorted(Counter(counts).items())}
 
@@ -268,7 +248,7 @@ def check_fields(prog):
                             for f in prog.target), "g(P) outside K")
         require(sorted(roots) == [x for x in range(p) if (x*x+1) % p == 0],
                 ("square root test", p))
-        out[p] = {"roots": roots, "predicted_Q": prog.N-int(not roots)}
+        out[p] = {"roots": roots}
     return {"base_assignments": tests, "fields": out}
 
 
@@ -342,8 +322,11 @@ def compare_kernels(prog):
 
 def main():
     prog = ExteriorProgram(*SQUARE)
-    stable = ExteriorProgram(*SQUARE, stable=True)
-    results = {"square_plus_one": prog.data(), "stable_variant": stable.data(),
+    blank = ExteriorProgram(0, (), padded=prog.d)
+    require(prog.source == blank.source, "padded common source")
+    require(prog.target != blank.target, "different systems")
+    results = {"parameter_d0": prog.d, "lambda":prog.l, "source":prog.source_shape,
+               "target":prog.target_shape, "padded_common_source":True,
                "array_check": audit_array(prog), "field_check": check_fields(prog),
                "binary_kernel": [compare_kernels(ExteriorProgram(1, gates))
                                  for gates in [(("const", 1, 1),),

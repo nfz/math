@@ -1,15 +1,17 @@
 cff-version: 1.2.0
-message: "If you use or cite papers or verification code from this repository, please cite using these metadata (and specify the individual paper title/ID and release tag or Zenodo DOI)."
+message: "If you use or cite papers, Lean 4 formalizations, or verification code from this repository, please cite using these metadata (and specify the individual paper title/ID, HexagonMath identifier, or release tag / Zenodo DOI)."
 type: software
-title: "nfz/math: Tensor Subrank, Arithmetic Tensor Geometry, and Selected Mathematical Working Papers"
-version: "2026.12.28-p38-series"
+title: "nfz/math: Unified Mathematical Research Portal — 23 GitHub Working Papers & 45 HexagonMath Preprints (67 Unique Papers)"
+version: "2026.12.31-hexagon-portal"
 doi: "10.5281/zenodo.25680005"
-date-released: "2026-12-28"
+date-released: "2026-12-31"
 license: Apache-2.0
 authors:
   - family-names: "Cui"
     given-names: "Kevin"
+    orcid: "https://orcid.org/0009-0000-7935-6525"
 repository-code: "https://github.com/nfz/math"
+url: "https://nfz.github.io/math/"
 keywords:
   - mathematics
   - tensor subrank
@@ -17,6 +19,12 @@ keywords:
   - arithmetic tensor geometry
   - asymptotic spectrum of tensors
   - partition rank
+  - Lean 4 formalization
+  - HexagonMath
+  - Fourier concentration
+  - Fermat curves
+  - weighted Chebyshev polynomials
+  - fractional chromatic number
   - information theory
   - lattice quantization
   - boolean analysis

@@ -1,0 +1,32 @@
+[
+  {
+    "dimension": 3,
+    "output_columns": 1056,
+    "checked_input_pairs": 1596,
+    "largest_support": 9,
+    "test_repetitions": 2,
+    "fixed_diagonal_rank": 18,
+    "synchronized_checks": 15,
+    "naive_failures": 15
+  },
+  {
+    "dimension": 4,
+    "output_columns": 3508,
+    "checked_input_pairs": 4752,
+    "largest_support": 16,
+    "test_repetitions": 2,
+    "fixed_diagonal_rank": 32,
+    "synchronized_checks": 15,
+    "naive_failures": 15
+  },
+  {
+    "dimension": 5,
+    "output_columns": 8830,
+    "checked_input_pairs": 11220,
+    "largest_support": 25,
+    "test_repetitions": 2,
+    "fixed_diagonal_rank": 50,
+    "synchronized_checks": 15,
+    "naive_failures": 15
+  }
+]

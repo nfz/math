@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Powers of overlapping marginals">
   <meta name="twitter:description" content="On three tensor factors, trace out one of the first two factors, take a power α between zero and one, then trace out the other factor. The two orders give positive matrices on the last factor. We bound the trace of their product from below in terms of the common linear marginal and the...">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Powers of overlapping marginals", "name": "Powers of overlapping marginals", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "description": "On three tensor factors, trace out one of the first two factors, take a power α between zero and one, then trace out the other factor. The two orders give positive matrices on the last factor. We bound the trace of their product from below in terms of the common linear marginal and the second moment of the original matrix. We characterize equality and show that 2/(2-α) is the largest admissible Schatten exponent in a dimension-independent comparison for pure states. A version for partial sums of eigenvalues yields a regularized square-root bound whose error term scales with the number of eigenvalues retained. We apply this bound to compressions by random sign vectors.", "keywords": "overlapping marginals, non-commutative trace inequalities, Schatten norm, partial eigenvalue sums, quantum information", "url": "https://nfz.github.io/math/papers/powers-of-overlapping-marginals/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/papers/powers-of-overlapping-marginals/P35.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Independent Mathematical Working Papers", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Powers of overlapping marginals", "name": "Powers of overlapping marginals", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "description": "On three tensor factors, trace out one of the first two factors, take a power α between zero and one, then trace out the other factor. The two orders give positive matrices on the last factor. We bound the trace of their product from below in terms of the common linear marginal and the second moment of the original matrix. We characterize equality and show that 2/(2-α) is the largest admissible Schatten exponent in a dimension-independent comparison for pure states. A version for partial sums of eigenvalues yields a regularized square-root bound whose error term scales with the number of eigenvalues retained. We apply this bound to compressions by random sign vectors.", "keywords": "overlapping marginals, non-commutative trace inequalities, Schatten norm, partial eigenvalue sums, quantum information", "url": "https://nfz.github.io/math/papers/powers-of-overlapping-marginals/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/papers/powers-of-overlapping-marginals/P35.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Unified Mathematical Research Portal", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
   <style>
 :root {
   --bg: #ffffff;
@@ -35,6 +35,10 @@
   --card: #f8fafc;
   --accent: #1449a8;
   --accent-soft: #eef4ff;
+  --lean-bg: #ecfdf3;
+  --lean-fg: #067647;
+  --feat-bg: #fff7ed;
+  --feat-fg: #b45309;
   --code-bg: #f1f5f9;
 }
 * { box-sizing: border-box; }
@@ -45,12 +49,13 @@ body {
   background: var(--bg);
   line-height: 1.6;
 }
-.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 64px; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
 h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
 h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3.subhead { margin: 22px 0 10px; font-size: 1.02rem; color: var(--muted); font-weight: 600; }
 .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
 .badge {
@@ -61,27 +66,30 @@ h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--bor
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  margin-right: 6px;
+  margin: 0 5px 4px 0;
 }
 .badge-muted { background: var(--code-bg); color: var(--muted); }
-.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.badge-lean { background: var(--lean-bg); color: var(--lean-fg); }
+.badge-feat { background: var(--feat-bg); color: var(--feat-fg); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 12px; }
 .controls input {
-  flex: 1 1 280px;
+  flex: 1 1 300px;
   padding: 9px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 0.95rem;
 }
 .controls button {
-  padding: 8px 14px;
+  padding: 8px 13px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
   color: var(--fg);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 .controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filter-status { font-size: 0.86rem; color: var(--muted); margin: 0 0 18px; }
 .paper-card {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -89,10 +97,11 @@ h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--bor
   margin-bottom: 14px;
   background: var(--bg);
 }
-.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.07rem; line-height: 1.35; }
 .paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
 .paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
 .paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.tag-row { margin: 0 0 8px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
 .btn {
   display: inline-block;
@@ -114,12 +123,12 @@ h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--bor
 }
 .kw {
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   background: var(--code-bg);
   color: var(--muted);
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
-  margin: 0 6px 6px 0;
+  margin: 0 5px 5px 0;
 }
 pre {
   background: var(--code-bg);
@@ -142,7 +151,7 @@ footer {
   <div class="wrap">
     <header>
       <div class="nav-links" style="margin-bottom:12px;">
-        <a href="../../">&larr; All 23 Papers (nfz/math)</a>
+        <a href="../../">&larr; All 67 Papers (nfz/math)</a>
         <a href="https://github.com/nfz/math/tree/main/papers/powers-of-overlapping-marginals">GitHub Directory</a>
         <a href="../../papers.json">papers.json</a>
       </div>
@@ -151,11 +160,15 @@ footer {
         <span class="badge badge-muted">8 pages</span>
         <span class="badge badge-muted">2026-12-27</span>
         <span class="badge badge-muted">Track II · Core Mathematics &amp; Certificates</span>
+        
       </div>
       <h1 style="margin-top:10px;">Powers of overlapping marginals</h1>
       <p class="sub"><strong>Kevin Cui</strong> &middot; Matrix Analysis &amp; Quantum Information (math.FA / quant-ph)</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="P35.pdf">Download PDF (P35.pdf)</a>
+        
+        
+        
         
         <a class="btn" href="https://github.com/nfz/math/blob/main/papers/powers-of-overlapping-marginals/main.tex">LaTeX Source</a>
         <a class="btn" href="https://github.com/nfz/math/blob/main/papers/powers-of-overlapping-marginals/SCOPE.md">Scope &amp; Limits</a>
@@ -174,7 +187,8 @@ footer {
 
       <h2>Scope &amp; Verification Status</h2>
       <div class="box">
-        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and finite verification scripts were produced with AI assistance under author supervision.</p>
+        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and verification scripts were produced with AI assistance under author supervision.</p>
+        
         <p>All spaces are finite-dimensional. Theorem 3.1 establishes a non-commutative partial-sum eigenvalue inequality for powers of overlapping marginals of three-factor positive semidefinite operators, with a full-sum equality characterization for nonzero inputs. Section 4 characterizes pure-state equality and provides three-label and four-label counterexamples establishing the sharp pure-state Schatten exponent 2 / (2 - alpha).</p>
         <p style="margin-bottom:0;"><strong>Reproduce finite checks (Python 3.9+, stdlib only):</strong></p>
         <pre><code>git clone https://github.com/nfz/math.git

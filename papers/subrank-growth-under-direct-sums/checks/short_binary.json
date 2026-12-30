@@ -1,0 +1,32 @@
+[
+  {
+    "labels": 3,
+    "tails": [
+      1,
+      2,
+      4
+    ],
+    "heads": 216,
+    "basis_triples": 1728
+  },
+  {
+    "labels": 4,
+    "tails": [
+      1,
+      2,
+      4
+    ],
+    "heads": 2744,
+    "basis_triples": 74088
+  },
+  {
+    "labels": 4,
+    "tails": [
+      1,
+      2,
+      12
+    ],
+    "heads": 2744,
+    "basis_triples": 74088
+  }
+]

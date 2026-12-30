@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Zero-dependency static academic site & discovery-metadata builder for nfz/math.
 
-Reads manifest.json and each paper's main.tex / SCOPE.md, and generates docs/:
-  - docs/index.html                  (searchable catalog with Open Graph + JSON-LD)
-  - docs/papers/<slug>/index.html    (per-paper landing pages with Google Scholar citation_* tags)
-  - docs/papers/<slug>/<pdf>         (same-origin PDF copies; deduplicated by Git blob SHA)
+Reads manifest.json (23 GitHub working papers) and hexagon_papers.json (45
+HexagonMath preprints; P52c <-> hexagon:2612.10002 cross-linked -> 67 unique
+papers) and generates docs/:
+  - docs/index.html                  (searchable 67-paper unified portal + JSON-LD)
+  - docs/papers/<slug>/index.html    (per-paper landing pages for the 23 GitHub papers)
+  - docs/papers/<slug>/<pdf>         (same-origin PDF copies for the 23 GitHub papers)
   - docs/papers.json                 (machine-readable catalog for crawlers & AI agents)
-  - docs/feed.atom                   (Atom 1.0 feed)
-  - docs/references.bib              (complete BibTeX bibliography)
+  - docs/feed.atom                   (Atom 1.0 feed for all 67 unique papers)
+  - docs/references.bib              (complete BibTeX bibliography for all 67 unique papers)
   - docs/sitemap.xml                 (XML sitemap)
   - docs/robots.txt                  (crawler rules + sitemap pointer)
   - docs/.nojekyll                   (disable Jekyll processing on GitHub Pages)
@@ -31,24 +33,36 @@ ZENODO_URL = "https://doi.org/10.5281/zenodo.25680005"
 AUTHOR = "Kevin Cui"
 AUTHOR_CITE = "Cui, Kevin"
 
+GITHUB_FEATURED_IDS = {"P52c", "P03", "P01", "P40", "P38b", "P38c"}
+
 EXTRA_META: dict[str, dict[str, object]] = {
     "P52c": {
-        "subject": "Algebraic Complexity & Tensor Theory (math.AC / cs.CC)",
+        "subject": "Algebraic Complexity & Tensor Theory (cs.CC / math.AC / math.CO / math.RA)",
         "keywords": [
             "tensor subrank",
+            "order-3 field-dependent packing",
             "direct sum of tensors",
-            "slice rank",
-            "superadditive growth",
+            "parallel-NP completeness",
+            "half-density obstruction",
+            "slice-rank duality",
+            "uniform restriction tests",
+            "Lean 4 formalization",
             "asymptotic spectrum of tensors",
-            "polynomial solvability",
             "0-1 tensors",
         ],
         "anchors": [
             ("Derksen-Makam-Zuiddam (arXiv:2205.15168)", "https://arxiv.org/abs/2205.15168"),
             ("Chen-Ye (arXiv:2506.16132)", "https://arxiv.org/abs/2506.16132"),
             ("Gowers (arXiv:2105.08394)", "https://arxiv.org/abs/2105.08394"),
-            ("Ganz (Hexagon 2612.02495v1)", "https://hexagonmath.org/pdf/2612.02495v1"),
+            ("Buss-Hay (1991, parallel NP queries)", "https://doi.org/10.1007/BF01275856"),
+            ("Ganz (Hexagon 2612.02495v1)", "https://hexagonmath.org/abs/2612.02495"),
+            ("HexagonMath record (hexagon:2612.10002)", "https://hexagonmath.org/abs/2612.10002"),
         ],
+        "hexagon_id": "2612.10002",
+        "hexagon_url": "https://hexagonmath.org/abs/2612.10002",
+        "lean_zip": "output/lean-verification.zip",
+        "lean_scope": "LEAN-SCOPE.md",
+        "lean_note": "409 Lean 4 modules / 1,901 named theorems & lemmas (output/lean-verification.zip)",
     },
     "P40": {
         "subject": "Arithmetic Tensor Geometry & Asymptotic Spectrum (math.CO / cs.IT)",
@@ -341,55 +355,110 @@ EXTRA_META: dict[str, dict[str, object]] = {
 
 
 def tex_to_plain(raw: str) -> str:
-    """Convert clean amsart abstract LaTeX into readable plain Unicode text."""
+    """Convert clean amsart/LaTeX abstract text into readable plain Unicode."""
     s = raw
+    s = s.replace("~", " ")
+    s = s.replace(r"\`e", "è").replace(r"\'e", "é").replace(r"\"o", "ö").replace(r"\"u", "ü")
     s = re.sub(r"\\(?:normalsize|small|large|emph)\b", "", s)
-    s = re.sub(r"\\(?:mathrm|operatorname|text)\{([^}]*)\}", r"\1", s)
-    s = re.sub(r"\\tfrac\{([^}]*)\}\{([^}]*)\}", r"(\1)/(\2)", s)
-    s = re.sub(r"\\frac\{([^}]*)\}\{([^}]*)\}", r"(\1)/(\2)", s)
-    s = re.sub(r"\\tfrac([0-9A-Za-z])([0-9A-Za-z])", r"\1/\2 ", s)
-    s = re.sub(r"\\frac([0-9A-Za-z])([0-9A-Za-z])", r"\1/\2 ", s)
-    s = re.sub(r"\\sqrt\{([^}]*)\}", r"sqrt(\1)", s)
-    s = re.sub(r"\\sqrt([0-9A-Za-z])", r"sqrt(\1)", s)
-    # Protect escaped braces \{ and \} as temporary placeholders before stripping TeX group braces
+    bb_map = {"F": "𝔽", "R": "ℝ", "C": "ℂ", "Q": "ℚ", "Z": "ℤ", "N": "ℕ", "P": "ℙ", "E": "𝔼"}
+    s = re.sub(r"\\mathbb\{([A-Z])\}", lambda m: bb_map.get(m.group(1), m.group(1)), s)
+    s = re.sub(r"\\mathbb\s+([A-Z])(?![A-Za-z])", lambda m: bb_map.get(m.group(1), m.group(1)), s)
+    # Protect escaped braces \{ and \} before stripping TeX group braces
     s = s.replace(r"\{", "\uE000").replace(r"\}", "\uE001")
-    repl = {
-        r"\%": "%",
-        r"\,": " ",
-        r"\;": " ",
-        r"\:": " ",
-        r"\!": "",
-        r"\Gamma": "Γ",
-        r"\Theta": "Θ",
-        r"\alpha": "α",
-        r"\delta": "δ",
-        r"\kappa": "κ",
-        r"\mu": "μ",
-        r"\pi": "π",
-        r"\ge": "≥",
-        r"\le": "≤",
-        r"\infty": "∞",
-        r"\to": "→",
-        r"\sum": "∑",
-        r"\ln": "ln ",
-        r"\log": "log ",
-        r"\min": "min",
-        r"\csc": "csc ",
-        r"\(": "",
-        r"\)": "",
-        "---": "—",
-        "--": "–",
-        "``": '"',
-        "''": '"',
-        "~": " ",
-        "$": "",
-    }
-    for k, v in repl.items():
-        s = s.replace(k, v)
-    s = re.sub(r"\{([^{}]*)\}", r"\1", s)
-    s = re.sub(r"\{([^{}]*)\}", r"\1", s)
+    op_repl = [
+        (r"\deg", " deg "),
+        (r"\exp", " exp"),
+        (r"\cos", " cos "),
+        (r"\sin", " sin "),
+        (r"\csc", " csc "),
+        (r"\max", " max"),
+        (r"\min", " min"),
+        (r"\sup", " sup"),
+        (r"\inf", " inf"),
+        (r"\log", " log "),
+        (r"\ln", " ln "),
+    ]
+    for k, v in op_repl:
+        s = re.sub(re.escape(k) + r"(?![A-Za-z])", v, s)
+    for _ in range(3):
+        s = re.sub(r"\\(?:mathrm|operatorname|text|mathbf|mathcal|mathfrak)\{([^{}]*)\}", r"\1", s)
+    repl = [
+        (r"\varepsilon", "ε"),
+        (r"\epsilon", "ε"),
+        (r"\parallel", "∥"),
+        (r"\subseteq", "⊆"),
+        (r"\subset", "⊂"),
+        (r"\lambda", "λ"),
+        (r"\lfloor", "⌊"),
+        (r"\rfloor", "⌋"),
+        (r"\approx", "≈"),
+        (r"\ldots", "…"),
+        (r"\cdots", "⋯"),
+        (r"\infty", "∞"),
+        (r"\Gamma", "Γ"),
+        (r"\Delta", "Δ"),
+        (r"\Sigma", "Σ"),
+        (r"\Theta", "Θ"),
+        (r"\alpha", "α"),
+        (r"\gamma", "γ"),
+        (r"\delta", "δ"),
+        (r"\kappa", "κ"),
+        (r"\sigma", "σ"),
+        (r"\oplus", "⊕"),
+        (r"\times", "×"),
+        (r"\prod", "∏"),
+        (r"\circ", "∘"),
+        (r"\ell", "ℓ"),
+        (r"\eta", "η"),
+        (r"\rho", "ρ"),
+        (r"\neq", "≠"),
+        (r"\ne", "≠"),
+        (r"\mid", "|"),
+        (r"\sim", " ∼ "),
+        (r"\sum", "∑"),
+        (r"\mu", "μ"),
+        (r"\pi", "π"),
+        (r"\pm", "±"),
+        (r"\ge", "≥"),
+        (r"\le", "≤"),
+        (r"\in", "∈"),
+        (r"\to", "→"),
+        (r"\sr", "sr"),
+        (r"\Q", "Q"),
+        (r"\F", "𝔽"),
+        (r"\|", "‖"),
+        (r"\%", "%"),
+        (r"\,", " "),
+        (r"\;", " "),
+        (r"\:", " "),
+        (r"\!", ""),
+        (r"\(", ""),
+        (r"\)", ""),
+    ]
+    for k, v in repl:
+        if k.startswith("\\") and len(k) > 1 and k[1].isalpha():
+            s = re.sub(re.escape(k) + r"(?![A-Za-z])", v, s)
+        else:
+            s = s.replace(k, v)
+    for _ in range(3):
+        s = re.sub(r"\\(?:t|d)?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", s)
+    s = re.sub(r"\\(?:t|d)?frac([0-9A-Za-z])([0-9A-Za-z])", r"\1/\2", s)
+    s = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", s)
+    s = re.sub(r"\\sqrt\s*([0-9A-Za-zπ]+)", r"√\1", s)
+    s = s.replace("---", "—").replace("--", "–").replace("``", '"').replace("''", '"').replace("$", "")
+    s = re.sub(r"\^\{([^{}]*[/⊕\s][^{}]*)\}", lambda m: "^(" + m.group(1).strip() + ")", s)
+    for _ in range(4):
+        s = re.sub(r"\{([^{}]*)\}", r"\1", s)
     s = s.replace("\uE000", "{").replace("\uE001", "}")
-    s = re.sub(r"log\s+_", "log_", s)
+    s = re.sub(r"\(([0-9A-Za-z]+)\)/\(([0-9A-Za-z]+)\)", r"\1/\2", s)
+    s = re.sub(r"\(\s*([0-9A-Za-z]+)\s*\)", r"(\1)", s)
+    s = re.sub(r"\b(log|ln|cos|sin|csc|deg)\s+_", r"\1_", s)
+    s = re.sub(r"\b(log|ln|cos|sin|csc|exp|max|min)\s+\(", r"\1(", s)
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+\)", ")", s)
+    s = re.sub(r"⌊\s+", "⌊", s)
+    s = re.sub(r"\s+⌋", "⌋", s)
+    s = re.sub(r"\s+([,.;:!?])", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
@@ -398,7 +467,10 @@ def parse_date(tex_text: str) -> tuple[str, str]:
     """Return (ISO YYYY-MM-DD, Scholar YYYY/MM/DD) from \\date{...}."""
     m = re.search(r"\\date\{([^}]*)\}", tex_text)
     raw = m.group(1) if m else "December 27, 2026"
-    m_date = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})", raw)
+    m_date = re.search(
+        r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})",
+        raw,
+    )
     if m_date:
         parsed = dt.datetime.strptime(f"{m_date.group(1)} {m_date.group(2)} {m_date.group(3)}", "%B %d %Y")
         return parsed.strftime("%Y-%m-%d"), parsed.strftime("%Y/%m/%d")
@@ -454,6 +526,25 @@ def make_bibtex(item: dict[str, object]) -> str:
     )
 
 
+def make_hexagon_bibtex(hx: dict[str, object]) -> str:
+    digits = re.sub(r"[^0-9]", "", str(hx["short_id"]))
+    key = f"Cui2026Hex{digits}"
+    year = str(hx["date"])[:4]
+    return (
+        f"@misc{{{key},\n"
+        f"  author        = {{{AUTHOR}}},\n"
+        f"  title         = {{{{{hx['title']}}}}},\n"
+        f"  year          = {{{year}}},\n"
+        f"  month         = {{dec}},\n"
+        f"  eprint        = {{{hx['identifier']}}},\n"
+        f"  archivePrefix = {{HexagonMath}},\n"
+        f"  primaryClass  = {{{hx['subject']}}},\n"
+        f"  note          = {{HexagonMath preprint {hx['version_id']} ({hx['pages']} pp.)}},\n"
+        f"  url           = {{{hx['record_url']}}}\n"
+        f"}}"
+    )
+
+
 COMMON_CSS = """
 :root {
   --bg: #ffffff;
@@ -463,6 +554,10 @@ COMMON_CSS = """
   --card: #f8fafc;
   --accent: #1449a8;
   --accent-soft: #eef4ff;
+  --lean-bg: #ecfdf3;
+  --lean-fg: #067647;
+  --feat-bg: #fff7ed;
+  --feat-fg: #b45309;
   --code-bg: #f1f5f9;
 }
 * { box-sizing: border-box; }
@@ -473,12 +568,13 @@ body {
   background: var(--bg);
   line-height: 1.6;
 }
-.wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 64px; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
 h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
 h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3.subhead { margin: 22px 0 10px; font-size: 1.02rem; color: var(--muted); font-weight: 600; }
 .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
 .badge {
@@ -489,27 +585,30 @@ h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--bor
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  margin-right: 6px;
+  margin: 0 5px 4px 0;
 }
 .badge-muted { background: var(--code-bg); color: var(--muted); }
-.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.badge-lean { background: var(--lean-bg); color: var(--lean-fg); }
+.badge-feat { background: var(--feat-bg); color: var(--feat-fg); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 12px; }
 .controls input {
-  flex: 1 1 280px;
+  flex: 1 1 300px;
   padding: 9px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 0.95rem;
 }
 .controls button {
-  padding: 8px 14px;
+  padding: 8px 13px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
   color: var(--fg);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 .controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filter-status { font-size: 0.86rem; color: var(--muted); margin: 0 0 18px; }
 .paper-card {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -517,10 +616,11 @@ h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--bor
   margin-bottom: 14px;
   background: var(--bg);
 }
-.paper-card h3 { margin: 6px 0 8px; font-size: 1.08rem; line-height: 1.35; }
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.07rem; line-height: 1.35; }
 .paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
 .paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
 .paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.tag-row { margin: 0 0 8px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
 .btn {
   display: inline-block;
@@ -542,12 +642,12 @@ h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--bor
 }
 .kw {
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   background: var(--code-bg);
   color: var(--muted);
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
-  margin: 0 6px 6px 0;
+  margin: 0 5px 5px 0;
 }
 pre {
   background: var(--code-bg);
@@ -569,6 +669,14 @@ footer {
 
 def build() -> None:
     entries = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+    hexagon_entries = json.loads((ROOT / "hexagon_papers.json").read_text(encoding="utf-8"))
+    hexagon_only = [h for h in hexagon_entries if not h.get("github_counterpart")]
+
+    unique_paper_count = len(entries) + len(hexagon_only)
+    github_total_pages = sum(int(e["pages"]) for e in entries)
+    hexagon_total_pages = sum(int(h["pages"]) for h in hexagon_entries)
+    unique_total_pages = github_total_pages + sum(int(h["pages"]) for h in hexagon_only)
+
     if DOCS.exists():
         shutil.rmtree(DOCS)
     DOCS.mkdir(parents=True)
@@ -590,6 +698,12 @@ def build() -> None:
         keywords = list(extra.get("keywords", []))
         anchors = list(extra.get("anchors", []))
         subject = str(extra.get("subject", "Mathematics"))
+        hexagon_id = extra.get("hexagon_id")
+        hexagon_url = extra.get("hexagon_url")
+        lean_zip_rel = extra.get("lean_zip")
+        lean_scope_rel = extra.get("lean_scope")
+        lean_note = extra.get("lean_note")
+        has_lean = bool(lean_zip_rel and (pdir / str(lean_zip_rel)).is_file())
 
         out_dir = DOCS / "papers" / slug
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -610,6 +724,12 @@ def build() -> None:
         github_scope = f"{REPO_URL}/blob/main/{e['path']}/SCOPE.md"
         github_rev = f"{REPO_URL}/blob/main/{e['path']}/REVISION.md" if (pdir / "REVISION.md").is_file() else None
         github_check = f"{REPO_URL}/blob/main/{e['path']}/{e['verifier']}"
+        github_lean_zip = f"{REPO_URL}/blob/main/{e['path']}/{lean_zip_rel}" if has_lean else None
+        github_lean_scope = (
+            f"{REPO_URL}/blob/main/{e['path']}/{lean_scope_rel}"
+            if (lean_scope_rel and (pdir / str(lean_scope_rel)).is_file())
+            else None
+        )
 
         rec: dict[str, object] = {
             "id": pid,
@@ -635,6 +755,13 @@ def build() -> None:
             "github_scope": github_scope,
             "github_revision": github_rev,
             "github_verifier": github_check,
+            "hexagon_id": hexagon_id,
+            "hexagon_url": hexagon_url,
+            "has_lean": has_lean,
+            "lean_note": lean_note if has_lean else None,
+            "github_lean_zip": github_lean_zip,
+            "github_lean_scope": github_lean_scope,
+            "featured": pid in GITHUB_FEATURED_IDS,
             "pdf_sha256": e["pdf_sha256"],
             "tex_sha256": e["tex_sha256"],
             "verify_command": f"python3 -I -B verify_all.py --paper {pid}",
@@ -645,7 +772,7 @@ def build() -> None:
 
         # Render per-paper landing page
         desc_meta = (abstract[:290].rsplit(" ", 1)[0] + "...") if len(abstract) > 295 else abstract
-        json_ld = {
+        json_ld: dict[str, object] = {
             "@context": "https://schema.org",
             "@type": "ScholarlyArticle",
             "headline": rec["title"],
@@ -664,13 +791,15 @@ def build() -> None:
             },
             "isPartOf": {
                 "@type": "Collection",
-                "name": "nfz/math: Independent Mathematical Working Papers",
+                "name": "nfz/math: Unified Mathematical Research Portal",
                 "url": f"{SITE_URL}/",
             },
             "license": "https://creativecommons.org/licenses/by/4.0/",
         }
         if anchors:
             json_ld["citation"] = [u for _, u in anchors]
+        if hexagon_url:
+            json_ld["sameAs"] = str(hexagon_url)
 
         kw_html = "".join(f'<span class="kw">{html.escape(k)}</span>' for k in keywords)
         anchor_html = ""
@@ -685,9 +814,26 @@ def build() -> None:
             f'<a class="btn" href="{html.escape(fn)}">Reading Copy PDF ({html.escape(fn)})</a>'
             for fn, _ in extra_pdf_links
         )
-        rev_btn = (
-            f'<a class="btn" href="{html.escape(github_rev)}">Revision Notes</a>'
-            if github_rev
+        rev_btn = f'<a class="btn" href="{html.escape(github_rev)}">Revision Notes</a>' if github_rev else ""
+        hex_btn = (
+            f'<a class="btn" href="{html.escape(str(hexagon_url))}" rel="noopener">HexagonMath ({html.escape(str(hexagon_id))})</a>'
+            if hexagon_url
+            else ""
+        )
+        lean_btn = (
+            f'<a class="btn" href="{html.escape(str(github_lean_zip))}">Lean 4 Archive (lean-verification.zip)</a>'
+            if github_lean_zip
+            else ""
+        )
+        lean_scope_btn = (
+            f'<a class="btn" href="{html.escape(str(github_lean_scope))}">Lean Scope</a>'
+            if github_lean_scope
+            else ""
+        )
+        lean_badge = '<span class="badge badge-lean">Lean 4 Verified</span>' if has_lean else ""
+        lean_box_line = (
+            f"<p><strong>Lean 4 formalization:</strong> {html.escape(str(lean_note))}</p>"
+            if (has_lean and lean_note)
             else ""
         )
 
@@ -726,7 +872,7 @@ def build() -> None:
   <div class="wrap">
     <header>
       <div class="nav-links" style="margin-bottom:12px;">
-        <a href="../../">&larr; All 23 Papers (nfz/math)</a>
+        <a href="../../">&larr; All {unique_paper_count} Papers (nfz/math)</a>
         <a href="{html.escape(github_dir)}">GitHub Directory</a>
         <a href="../../papers.json">papers.json</a>
       </div>
@@ -735,12 +881,16 @@ def build() -> None:
         <span class="badge badge-muted">{e['pages']} pages</span>
         <span class="badge badge-muted">{html.escape(iso_date)}</span>
         <span class="badge badge-muted">{html.escape(track_label)}</span>
+        {lean_badge}
       </div>
       <h1 style="margin-top:10px;">{html.escape(e['title'])}</h1>
       <p class="sub"><strong>{AUTHOR}</strong> &middot; {html.escape(subject)}</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="{html.escape(pdf_name)}">Download PDF ({html.escape(pdf_name)})</a>
         {extra_btns}
+        {hex_btn}
+        {lean_btn}
+        {lean_scope_btn}
         <a class="btn" href="{html.escape(github_tex)}">LaTeX Source</a>
         <a class="btn" href="{html.escape(github_scope)}">Scope &amp; Limits</a>
         {rev_btn}
@@ -758,7 +908,8 @@ def build() -> None:
 
       <h2>Scope &amp; Verification Status</h2>
       <div class="box">
-        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and finite verification scripts were produced with AI assistance under author supervision.</p>
+        <p style="margin-top:0;"><strong>Working paper notice:</strong> This manuscript has not undergone external journal peer review, and no exhaustive global priority claim is made. Exploration, drafting, and verification scripts were produced with AI assistance under author supervision.</p>
+        {lean_box_line}
         <p>{html.escape(scope_summary)}</p>
         <p style="margin-bottom:0;"><strong>Reproduce finite checks (Python 3.9+, stdlib only):</strong></p>
         <pre><code>git clone {REPO_URL}.git
@@ -783,7 +934,15 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
 """
         (out_dir / "index.html").write_text(paper_html, encoding="utf-8")
 
-    # Write papers.json
+    # Compute unified stats
+    gh_lean_count = sum(1 for r in records if r["has_lean"])
+    hx_only_lean_count = sum(1 for h in hexagon_only if h["has_lean"])
+    unique_lean_count = gh_lean_count + hx_only_lean_count
+    gh_featured_count = sum(1 for r in records if r["featured"])
+    hx_only_featured_count = sum(1 for h in hexagon_only if h["featured"])
+    unique_featured_count = gh_featured_count + hx_only_featured_count
+
+    # Write papers.json (backward compatible: `papers` = 23 GitHub works + `hexagon_papers` = all 45 Hexagon works)
     catalog_json = {
         "repository": REPO_URL,
         "site": f"{SITE_URL}/",
@@ -791,17 +950,28 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
         "zenodo_concept_doi": "10.5281/zenodo.25680005",
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "paper_count": len(records),
-        "total_pages": sum(int(r["pages"]) for r in records),
+        "total_pages": github_total_pages,
+        "unique_paper_count": unique_paper_count,
+        "github_paper_count": len(records),
+        "hexagon_paper_count": len(hexagon_entries),
+        "unique_total_pages": unique_total_pages,
+        "github_total_pages": github_total_pages,
+        "hexagon_total_pages": hexagon_total_pages,
+        "lean_paper_count": unique_lean_count,
+        "featured_paper_count": unique_featured_count,
         "papers": records,
+        "hexagon_papers": hexagon_entries,
     }
     (DOCS / "papers.json").write_text(json.dumps(catalog_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Write references.bib
-    bib_text = "\n\n".join(str(r["bibtex"]) for r in records) + "\n"
-    (DOCS / "references.bib").write_text(bib_text, encoding="utf-8")
+    # Write references.bib (all 67 unique papers: 23 GitHub + 44 Hexagon-only)
+    bib_entries = [str(r["bibtex"]) for r in records] + [make_hexagon_bibtex(h) for h in hexagon_only]
+    (DOCS / "references.bib").write_text("\n\n".join(bib_entries) + "\n", encoding="utf-8")
 
-    # Write feed.atom
-    updated_iso = max(str(r["date"]) for r in records) + "T00:00:00Z"
+    # Write feed.atom (all 67 unique papers)
+    all_dates = [str(r["date"]) for r in records] + [str(h["date"]) for h in hexagon_only]
+    latest_date = max(all_dates)
+    updated_iso = latest_date + "T00:00:00Z"
     atom_entries = []
     for r in records:
         atom_entries.append(
@@ -815,11 +985,23 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
     <summary type="text">{xml_escape(str(r['abstract']))}</summary>
   </entry>"""
         )
+    for h in hexagon_only:
+        atom_entries.append(
+            f"""  <entry>
+    <id>{xml_escape(str(h['record_url']))}</id>
+    <title>{xml_escape(f"[{h['identifier']}] {h['title']}")}</title>
+    <link href="{xml_escape(str(h['record_url']))}" rel="alternate" type="text/html"/>
+    <link href="{xml_escape(str(h['pdf_url']))}" rel="related" type="application/pdf"/>
+    <updated>{h['date']}T00:00:00Z</updated>
+    <author><name>{AUTHOR}</name></author>
+    <summary type="text">{xml_escape(str(h['abstract']))}</summary>
+  </entry>"""
+        )
     atom_xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>{SITE_URL}/feed.atom</id>
-  <title>nfz/math — Mathematical Working Papers by {AUTHOR}</title>
-  <subtitle>Tensor subrank under direct sums, arithmetic tensor geometry, exact causal channel simulation, controlled martingales, lattice quantization, and exact mathematical certificates.</subtitle>
+  <title>nfz/math — Unified Mathematical Research Portal by {AUTHOR}</title>
+  <subtitle>{unique_paper_count} unique papers ({unique_total_pages} pages): 23 GitHub working papers and 45 HexagonMath published preprints with Lean 4 formalizations and reproducible verification suites.</subtitle>
   <link href="{SITE_URL}/feed.atom" rel="self" type="application/atom+xml"/>
   <link href="{SITE_URL}/" rel="alternate" type="text/html"/>
   <updated>{updated_iso}</updated>
@@ -829,11 +1011,12 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
 """
     (DOCS / "feed.atom").write_text(atom_xml, encoding="utf-8")
 
-    # Write sitemap.xml
+    # Write sitemap.xml (same-origin GitHub Pages URLs only)
     sitemap_urls = [
-        (f"{SITE_URL}/", max(str(r["date"]) for r in records), "1.0"),
-        (f"{SITE_URL}/papers.json", max(str(r["date"]) for r in records), "0.7"),
-        (f"{SITE_URL}/feed.atom", max(str(r["date"]) for r in records), "0.6"),
+        (f"{SITE_URL}/", latest_date, "1.0"),
+        (f"{SITE_URL}/papers.json", latest_date, "0.8"),
+        (f"{SITE_URL}/references.bib", latest_date, "0.7"),
+        (f"{SITE_URL}/feed.atom", latest_date, "0.6"),
     ]
     for r in records:
         sitemap_urls.append((str(r["page_url"]), str(r["date"]), "0.9"))
@@ -853,12 +1036,14 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
     robots_txt = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
     (DOCS / "robots.txt").write_text(robots_txt, encoding="utf-8")
 
-    # Write index.html
-    total_pages = sum(int(r["pages"]) for r in records)
+    # Render index.html
     track1 = [r for r in records if r["track"] == "atg"]
     track2 = [r for r in records if r["track"] != "atg"]
+    hx_batch2 = [h for h in hexagon_entries if h["batch"] == "batch2"]
+    hx_batch0 = [h for h in hexagon_entries if h["batch"] == "batch0"]
+    hx_batch1 = [h for h in hexagon_entries if h["batch"] == "batch1"]
 
-    def render_cards(items: list[dict[str, object]]) -> str:
+    def render_gh_cards(items: list[dict[str, object]]) -> str:
         out = []
         for r in items:
             search_blob = " ".join(
@@ -868,6 +1053,8 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
                     str(r["subject"]),
                     " ".join(r["keywords"]),
                     " ".join(a["label"] for a in r["anchors"]),
+                    str(r.get("hexagon_id") or ""),
+                    str(r.get("lean_note") or ""),
                     str(r["abstract"]),
                 ]
             ).lower()
@@ -876,20 +1063,41 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
                 short_abs = short_abs[:357].rsplit(" ", 1)[0] + "..."
             anchor_str = " · ".join(a["label"] for a in r["anchors"][:3])
             anchor_line = f'<div class="paper-meta">Anchors: {html.escape(anchor_str)}</div>' if anchor_str else ""
+            feat_badge = '<span class="badge badge-feat">Featured</span>' if r["featured"] else ""
+            lean_badge = '<span class="badge badge-lean">Lean 4</span>' if r["has_lean"] else ""
+            hex_link = (
+                f'<a href="{html.escape(str(r["hexagon_url"]))}" rel="noopener">Hexagon ({html.escape(str(r["hexagon_id"]))})</a>'
+                if r.get("hexagon_url")
+                else ""
+            )
+            lean_link = (
+                f'<a href="{html.escape(str(r["github_lean_zip"]))}">Lean 4 Archive</a>'
+                if r.get("github_lean_zip")
+                else ""
+            )
+            lean_line = (
+                f'<div class="paper-meta">Lean 4: {html.escape(str(r["lean_note"]))}</div>'
+                if r.get("lean_note")
+                else ""
+            )
             out.append(
-                f"""<article class="paper-card" data-track="{html.escape(str(r['track']))}" data-search="{html.escape(search_blob)}">
+                f"""<article class="paper-card" data-track="{html.escape(str(r['track']))}" data-featured="{'1' if r['featured'] else '0'}" data-lean="{'1' if r['has_lean'] else '0'}" data-uid="gh:{html.escape(str(r['id']))}" data-search="{html.escape(search_blob)}">
   <div class="paper-meta">
     <span class="badge">{html.escape(str(r['id']))} · v{html.escape(str(r['version']))}</span>
     <span class="badge badge-muted">{r['pages']} pp.</span>
     <span class="badge badge-muted">{html.escape(str(r['date']))}</span>
+    {feat_badge}{lean_badge}
     <span>{html.escape(str(r['subject']))}</span>
   </div>
   <h3><a href="papers/{html.escape(str(r['slug']))}/">{html.escape(str(r['title']))}</a></h3>
   {anchor_line}
+  {lean_line}
   <p class="paper-abs">{html.escape(short_abs)}</p>
   <div class="paper-links">
     <a href="papers/{html.escape(str(r['slug']))}/">Landing Page &amp; BibTeX</a>
     <a href="papers/{html.escape(str(r['slug']))}/{html.escape(str(r['pdf_filename']))}">PDF</a>
+    {hex_link}
+    {lean_link}
     <a href="{html.escape(str(r['github_tex']))}">LaTeX</a>
     <a href="{html.escape(str(r['github_scope']))}">Scope</a>
     <a href="{html.escape(str(r['github_verifier']))}">Verifier</a>
@@ -898,23 +1106,91 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
             )
         return "\n".join(out)
 
+    def render_hex_cards(items: list[dict[str, object]]) -> str:
+        out = []
+        for h in items:
+            uid = f"gh:{h['github_counterpart']}" if h.get("github_counterpart") else f"hx:{h['short_id']}"
+            cross = list(h.get("cross_list_subjects") or [])
+            subj_text = h["subject"] + (f" ({', '.join(cross)})" if cross else "")
+            msc = list(h.get("msc_codes") or [])
+            tags = list(h.get("tags") or [])
+            search_blob = " ".join(
+                [
+                    str(h["identifier"]),
+                    str(h["short_id"]),
+                    str(h["code"]),
+                    str(h["title"]),
+                    str(h["subject"]),
+                    " ".join(cross),
+                    " ".join(msc),
+                    " ".join(tags),
+                    str(h.get("lean_note") or ""),
+                    str(h["abstract"]),
+                ]
+            ).lower()
+            short_abs = str(h["abstract"])
+            if len(short_abs) > 360:
+                short_abs = short_abs[:357].rsplit(" ", 1)[0] + "..."
+            feat_badge = '<span class="badge badge-feat">Featured</span>' if h["featured"] else ""
+            lean_badge = '<span class="badge badge-lean">Lean 4</span>' if h["has_lean"] else ""
+            dup_badge = (
+                '<span class="badge badge-muted">Also Track I: P52c v3.0</span>'
+                if h.get("github_counterpart") == "P52c"
+                else ""
+            )
+            msc_str = f"MSC2020: {', '.join(msc)}" if msc else ""
+            lean_str = f"Lean 4: {h['lean_note']}" if h.get("lean_note") else ""
+            meta_extras = " · ".join(x for x in [msc_str, lean_str] if x)
+            extra_line = f'<div class="paper-meta">{html.escape(meta_extras)}</div>' if meta_extras else ""
+            tags_html = (
+                '<div class="tag-row">' + "".join(f'<span class="kw">{html.escape(t)}</span>' for t in tags) + "</div>"
+                if tags
+                else ""
+            )
+            gh_link = (
+                '<a href="papers/subrank-growth-under-direct-sums/">GitHub v3.0 Flagship (33 pp. + Lean 4)</a>'
+                if h.get("github_counterpart") == "P52c"
+                else ""
+            )
+            out.append(
+                f"""<article class="paper-card" data-track="hexagon" data-batch="{html.escape(str(h['batch']))}" data-featured="{'1' if h['featured'] else '0'}" data-lean="{'1' if h['has_lean'] else '0'}" data-uid="{html.escape(uid)}" data-search="{html.escape(search_blob)}">
+  <div class="paper-meta">
+    <span class="badge">{html.escape(str(h['identifier']))}</span>
+    <span class="badge badge-muted">{h['pages']} pp.</span>
+    <span class="badge badge-muted">{html.escape(str(h['date']))}</span>
+    {feat_badge}{lean_badge}{dup_badge}
+    <span>{html.escape(subj_text)}</span>
+  </div>
+  <h3><a href="{html.escape(str(h['record_url']))}" rel="noopener">{html.escape(str(h['title']))}</a></h3>
+  {extra_line}
+  <p class="paper-abs">{html.escape(short_abs)}</p>
+  {tags_html}
+  <div class="paper-links">
+    <a href="{html.escape(str(h['record_url']))}" rel="noopener">Hexagon Record</a>
+    <a href="{html.escape(str(h['pdf_url']))}" rel="noopener">PDF ({html.escape(str(h['version_id']))})</a>
+    <a href="{html.escape(str(h['source_url']))}" rel="noopener">Source</a>
+    {gh_link}
+  </div>
+</article>"""
+            )
+        return "\n".join(out)
+
     index_ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": f"nfz/math — Independent Mathematical Working Papers by {AUTHOR}",
+        "name": f"nfz/math — Unified Mathematical Research Portal by {AUTHOR}",
         "url": f"{SITE_URL}/",
         "author": {"@type": "Person", "name": AUTHOR},
         "description": (
-            f"Curated collection of {len(records)} mathematical working papers ({total_pages} pages) "
-            "with standalone LaTeX sources and zero-dependency reproducible Python verifiers covering "
-            "tensor subrank under direct sums, slice rank, arithmetic tensor geometry, exact causal channel "
-            "simulation, controlled martingales, lattice quantization, bilinear matrix multiplication, "
-            "Boolean analysis, and exact Heisenberg local certificates."
+            f"Unified mathematical research portal of {unique_paper_count} unique papers ({unique_total_pages} pages) "
+            f"by {AUTHOR}: {len(records)} GitHub working papers ({github_total_pages} pages) with reproducible Python "
+            f"verification suites and {len(hexagon_entries)} HexagonMath published preprints ({hexagon_total_pages} pages; "
+            f"P52c cross-linked), including {unique_lean_count} papers with Lean 4 formalizations."
         ),
-        "hasPart": [
-            {"@type": "ScholarlyArticle", "name": r["title"], "url": r["page_url"]}
-            for r in records
-        ],
+        "hasPart": (
+            [{"@type": "ScholarlyArticle", "name": r["title"], "url": r["page_url"]} for r in records]
+            + [{"@type": "ScholarlyArticle", "name": h["title"], "url": h["record_url"]} for h in hexagon_only]
+        ),
     }
 
     index_html = f"""<!doctype html>
@@ -922,15 +1198,15 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>nfz/math — Mathematical Working Papers by {AUTHOR}</title>
-  <meta name="description" content="23 mathematical working papers (475 pages) and reproducible verification suites by Kevin Cui: tensor subrank under direct sums, slice rank, arithmetic tensor geometry, exact causal channel seed entropy, controlled martingales, lattice quantizer rigidity, matrix multiplication complexity, odd sign sums, and Heisenberg certificates.">
-  <meta name="keywords" content="tensor subrank, direct sums of tensors, slice rank, arithmetic tensor geometry, partition rank, exact causal channel simulation, Maniches, Eto Problem 7.13, lattice quantization, controlled martingales, bilinear matrix multiplication, Boolean analysis, Heisenberg antiferromagnet">
+  <title>nfz/math — {unique_paper_count} Mathematical Papers &amp; Verification Suites by {AUTHOR}</title>
+  <meta name="description" content="{unique_paper_count} unique mathematical papers ({unique_total_pages} pages) by Kevin Cui: 23 GitHub working papers with reproducible verification suites and 45 HexagonMath published preprints (19 with Lean 4 formalizations), spanning tensor subrank, arithmetic tensor geometry, Fourier concentration, Fermat curves, Chebyshev zeros, chromatic denominators, information theory, and exact certificates.">
+  <meta name="keywords" content="tensor subrank, direct sums of tensors, slice rank, arithmetic tensor geometry, partition rank, HexagonMath, Lean 4 formalization, Fourier concentration, Fermat curves, weighted Chebyshev polynomials, fractional chromatic number, exact causal channel simulation, lattice quantization, controlled martingales, Heisenberg antiferromagnet">
   <meta name="author" content="{AUTHOR}">
   <link rel="canonical" href="{SITE_URL}/">
   <link rel="alternate" type="application/atom+xml" title="nfz/math Atom Feed" href="{SITE_URL}/feed.atom">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="nfz/math — Mathematical Working Papers by {AUTHOR}">
-  <meta property="og:description" content="23 independent mathematical working papers (475 pages) with standalone LaTeX sources, explicit scope boundaries, and zero-dependency verification suites.">
+  <meta property="og:title" content="nfz/math — {unique_paper_count} Mathematical Papers by {AUTHOR}">
+  <meta property="og:description" content="{unique_paper_count} unique mathematical papers ({unique_total_pages} pages): 23 GitHub working papers + 45 HexagonMath published preprints (P52c cross-linked), 19 with Lean 4 formalizations.">
   <meta property="og:url" content="{SITE_URL}/">
   <script type="application/ld+json">{json.dumps(index_ld, ensure_ascii=False)}</script>
   <style>{COMMON_CSS}</style>
@@ -939,74 +1215,108 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
   <div class="wrap">
     <header>
       <h1>nfz/math</h1>
-      <p class="sub">Independent mathematical working papers and reproducible verification suites by <strong>{AUTHOR}</strong> &middot; {len(records)} papers ({total_pages} pages)</p>
+      <p class="sub">Unified mathematical research portal by <strong>{AUTHOR}</strong> &middot; <strong>{unique_paper_count} unique papers</strong> ({unique_total_pages:,} pages) &middot; {len(records)} GitHub working papers ({github_total_pages} pp.) + {len(hexagon_entries)} HexagonMath preprints ({hexagon_total_pages} pp.; P52c cross-linked) &middot; {unique_lean_count} Lean 4 verified</p>
       <div class="nav-links">
         <a href="{REPO_URL}">GitHub Repository</a>
+        <a href="https://hexagonmath.org/" rel="noopener">HexagonMath</a>
         <a href="{ZENODO_URL}">Zenodo Archive (DOI)</a>
-        <a href="papers.json">JSON Index</a>
-        <a href="feed.atom">Atom Feed</a>
-        <a href="references.bib">BibTeX (All 23)</a>
+        <a href="papers.json">JSON Index (67)</a>
+        <a href="feed.atom">Atom Feed (67)</a>
+        <a href="references.bib">BibTeX (All 67)</a>
         <a href="sitemap.xml">Sitemap</a>
       </div>
     </header>
 
     <div class="box" style="margin-top:0;">
       <p style="margin:0;font-size:0.92rem;">
-        <strong>Core topics &amp; problem anchors:</strong>
-        tensor subrank growth under direct sums and slice-rank partner duality (Derksen–Makam–Zuiddam 2205.15168, Chen–Ye 2506.16132, Ganz 2612.02495),
-        arithmetic tensor geometry and robust partition rank (Eto Problem 7.13 / 2612.04265, OpenAI ATG, Berczi et al. 2307.08555),
-        exact causal channel seed entropy and second-order sampling with input preview (Maniches 2612.27484, Peng–Zhou 1909.03530),
-        controlled Gaussian martingales and regularity thresholds,
-        two-reflection odd sign sums (Yu 2608.29703),
-        lattice quantizer minimax prediction and Diophantine saturation rigidity,
-        bilinear matrix multiplication compression and stability (Dai–Lim 2207.08769),
-        and exact rational local certificates for the 2D square-lattice Heisenberg antiferromagnet.
+        <strong>Research tracks &amp; highlights:</strong>
+        <strong>Track I</strong> (11 GitHub papers, led by <code>P52c v3.0</code> flagship with 409-module / 1,901-theorem Lean 4 archive) covers order-3 field-dependent tensor subrank packing, parallel-NP completeness, slice-rank duality, and arithmetic tensor geometry;
+        <strong>Track II</strong> (12 GitHub papers) covers exact causal channel seed entropy (Maniches), controlled Gaussian martingales, lattice quantizer rigidity, bilinear matrix multiplication, and exact Heisenberg certificates;
+        <strong>Track III</strong> (45 HexagonMath published preprints, 18 with Lean 4) spans Oganesyan's Fourier concentration conjectures, Fermat torsion packets, Bergman–Rubin weighted Chebyshev conjectures, fractional chromatic denominators, Hopf actions, partition rank of 4-APs, online spectral discrepancy, and finite-cover inverse problems.
       </p>
     </div>
 
     <div class="controls">
-      <input id="q" type="search" placeholder="Filter by keyword, theorem, ID (e.g. P52c, subrank, Maniches, Eto, lattice, Heisenberg)..." aria-label="Search papers">
-      <button type="button" class="active" data-filter="all">All ({len(records)})</button>
+      <input id="q" type="search" placeholder="Search all 67 papers by keyword, theorem, Hexagon ID, MSC2020, tag (e.g. P52c, 2612.12379, Fermat, Lean)..." aria-label="Search papers">
+      <button type="button" class="active" data-filter="all">All ({unique_paper_count})</button>
+      <button type="button" data-filter="featured">Featured ({unique_featured_count})</button>
       <button type="button" data-filter="atg">Track I: Subrank &amp; ATG ({len(track1)})</button>
       <button type="button" data-filter="core">Track II: Core &amp; Certificates ({len(track2)})</button>
+      <button type="button" data-filter="hexagon">Track III: HexagonMath Preprints ({len(hexagon_entries)})</button>
+      <button type="button" data-filter="lean">Lean 4 Verified ({unique_lean_count})</button>
     </div>
+    <p id="filter-status" class="filter-status">Showing {unique_paper_count} unique papers (Track I &amp; II: {len(records)} GitHub working papers; Track III: {len(hexagon_entries)} HexagonMath preprints, with P52c / hexagon:2612.10002 cross-linked).</p>
 
-    <section id="sec-atg">
-      <h2>Track I — Tensor Subrank, Arithmetic Tensor Geometry &amp; Asymptotic Spectrum ({len(track1)} Papers)</h2>
-      {render_cards(track1)}
+    <section id="sec-atg" class="track-sec">
+      <h2>Track I — Tensor Subrank, Arithmetic Tensor Geometry &amp; Asymptotic Spectrum ({len(track1)} GitHub Papers)</h2>
+      {render_gh_cards(track1)}
     </section>
 
-    <section id="sec-core">
-      <h2>Track II — Core Self-Contained Mathematics &amp; Exact Certificates ({len(track2)} Papers)</h2>
-      {render_cards(track2)}
+    <section id="sec-core" class="track-sec">
+      <h2>Track II — Core Self-Contained Mathematics &amp; Exact Certificates ({len(track2)} GitHub Papers)</h2>
+      {render_gh_cards(track2)}
+    </section>
+
+    <section id="sec-hexagon" class="track-sec">
+      <h2>Track III — HexagonMath Published Preprints ({len(hexagon_entries)} Papers)</h2>
+      <div class="batch-group" id="grp-batch2">
+        <h3 class="subhead">Flagship Tier-A Release — Batch 2 ({len(hx_batch2)} Papers)</h3>
+        {render_hex_cards(hx_batch2)}
+      </div>
+      <div class="batch-group" id="grp-batch0">
+        <h3 class="subhead">Foundational HexagonMath Releases — Batch 0 ({len(hx_batch0)} Papers)</h3>
+        {render_hex_cards(hx_batch0)}
+      </div>
+      <div class="batch-group" id="grp-batch1">
+        <h3 class="subhead">Core &amp; Series Preprints — Batch 1 ({len(hx_batch1)} Papers)</h3>
+        {render_hex_cards(hx_batch1)}
+      </div>
     </section>
 
     <footer>
-      <p><strong>Transparency notice:</strong> All manuscripts are working papers that have not undergone external journal peer review, with AI-assisted exploration, drafting, and finite verification under author supervision. Each paper provides explicit scope boundaries (<code>SCOPE.md</code>) and zero-dependency Python verification suites (<code>python3 -I -B verify_all.py</code>).</p>
+      <p><strong>Transparency notice:</strong> All manuscripts are independent preprints / working papers that have not undergone external journal peer review, with AI-assisted exploration, drafting, and formal/computational verification under author supervision. GitHub working papers include explicit scope boundaries (<code>SCOPE.md</code>) and zero-dependency verification suites (<code>python3 -I -B verify_all.py</code>); HexagonMath preprints link directly to their canonical permanent records and PDFs.</p>
     </footer>
   </div>
   <script>
     (function() {{
       const q = document.getElementById('q');
+      const statusEl = document.getElementById('filter-status');
       const btns = Array.from(document.querySelectorAll('.controls button'));
       const cards = Array.from(document.querySelectorAll('.paper-card'));
-      let track = 'all';
+      const secs = Array.from(document.querySelectorAll('.track-sec'));
+      const grps = Array.from(document.querySelectorAll('.batch-group'));
+      let mode = 'all';
       function apply() {{
         const needle = q.value.trim().toLowerCase();
+        const visibleUids = new Set();
+        let visibleCards = 0;
         cards.forEach(c => {{
-          const okTrack = track === 'all' || c.dataset.track === track;
+          let okMode = true;
+          if (mode === 'featured') okMode = c.dataset.featured === '1';
+          else if (mode === 'lean') okMode = c.dataset.lean === '1';
+          else if (mode !== 'all') okMode = c.dataset.track === mode;
           const okText = !needle || c.dataset.search.includes(needle);
-          c.style.display = (okTrack && okText) ? '' : 'none';
+          const show = okMode && okText;
+          c.style.display = show ? '' : 'none';
+          if (show) {{
+            visibleCards += 1;
+            visibleUids.add(c.dataset.uid);
+          }}
         }});
-        ['atg', 'core'].forEach(t => {{
-          const sec = document.getElementById('sec-' + t);
+        grps.forEach(g => {{
+          const any = Array.from(g.querySelectorAll('.paper-card')).some(c => c.style.display !== 'none');
+          g.style.display = any ? '' : 'none';
+        }});
+        secs.forEach(sec => {{
           const any = Array.from(sec.querySelectorAll('.paper-card')).some(c => c.style.display !== 'none');
           sec.style.display = any ? '' : 'none';
         }});
+        const dupNote = visibleCards > visibleUids.size ? ' (P52c / hexagon:2612.10002 cross-listed in Track I & III)' : '';
+        statusEl.textContent = 'Showing ' + visibleUids.size + ' unique paper' + (visibleUids.size === 1 ? '' : 's') + dupNote + '.';
       }}
       q.addEventListener('input', apply);
       btns.forEach(b => b.addEventListener('click', () => {{
-        track = b.dataset.filter;
+        mode = b.dataset.filter;
         btns.forEach(x => x.classList.toggle('active', x === b));
         apply();
       }}));
@@ -1016,7 +1326,11 @@ python3 -I -B verify_all.py --paper {html.escape(pid)}</code></pre>
 </html>
 """
     (DOCS / "index.html").write_text(index_html, encoding="utf-8")
-    print(f"Built docs/ for {len(records)} papers ({total_pages} pages).")
+    print(
+        f"Built docs/ for {unique_paper_count} unique papers "
+        f"({len(records)} GitHub [{github_total_pages} pp.] + {len(hexagon_entries)} HexagonMath [{hexagon_total_pages} pp.], "
+        f"{unique_total_pages} unique pages, {unique_lean_count} Lean 4 verified)."
+    )
 
 
 if __name__ == "__main__":

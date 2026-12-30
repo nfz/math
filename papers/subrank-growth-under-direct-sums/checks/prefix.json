@@ -1,0 +1,15 @@
+{
+  "conditional": {
+    "finite_catalogue_prefix": "10111111111111111",
+    "admitted_words": 9,
+    "new_threat_steps": 1
+  },
+  "masks": 55987,
+  "bounds": {
+    "lengths": 513,
+    "mask_radii": 131841,
+    "overhead_from": 1024,
+    "positive_gaps": 65792,
+    "fails_without_positive_part": 58177
+  }
+}
