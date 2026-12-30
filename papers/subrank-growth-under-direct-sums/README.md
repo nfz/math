@@ -1,4 +1,4 @@
-# Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality
+# Prescribing Tensor Subrank Growth under Direct Sums
 
 **Kevin Cui** · Working paper P52c · Version 3.0 · December 30, 2026 · 33 pages · [HexagonMath 2612.10002](https://hexagonmath.org/abs/2612.10002)
 
@@ -69,7 +69,7 @@ The distributed PDF (`output/pdf/P52c.pdf`, 33 pages) was compiled with 3-pass T
 
 ## Citation and status
 
-Kevin Cui. *Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality*. Working paper P52c, version 3.0, December 30, 2026. Also posted on HexagonMath at [https://hexagonmath.org/abs/2612.10002](https://hexagonmath.org/abs/2612.10002). [Citation metadata](CITATION.cff)
+Kevin Cui. *Prescribing Tensor Subrank Growth under Direct Sums*. Working paper P52c, version 3.0, December 30, 2026. Also posted on HexagonMath at [https://hexagonmath.org/abs/2612.10002](https://hexagonmath.org/abs/2612.10002). [Citation metadata](CITATION.cff)
 
 This paper extends a question motivated by the [earlier small Coppersmith–Winograd paper, P52b](../atg-small-cw-direct-sums) and is completely self-contained. It has not undergone independent external peer review. AI assistance, verification boundaries, and prior-work attribution are documented in [SCOPE.md](SCOPE.md) and [LEAN-SCOPE.md](LEAN-SCOPE.md).
 

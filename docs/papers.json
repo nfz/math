@@ -3,7 +3,7 @@
   "site": "https://nfz.github.io/math/",
   "author": "Kevin Cui",
   "zenodo_concept_doi": "10.5281/zenodo.25680005",
-  "generated_at": "2026-12-30T16:17:26Z",
+  "generated_at": "2026-12-30T16:45:36Z",
   "paper_count": 23,
   "total_pages": 464,
   "unique_paper_count": 67,
@@ -19,7 +19,7 @@
       "id": "P52c",
       "track": "atg",
       "slug": "subrank-growth-under-direct-sums",
-      "title": "Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality",
+      "title": "Prescribing Tensor Subrank Growth under Direct Sums",
       "author": "Kevin Cui",
       "version": "3.0",
       "pages": 33,
@@ -82,11 +82,11 @@
       "github_lean_zip": "https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/output/lean-verification.zip",
       "github_lean_scope": "https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/LEAN-SCOPE.md",
       "featured": true,
-      "pdf_sha256": "46dba32919cecaa20b979d997d444be0ca3332a5a347f98407ff6c4f62b365a2",
-      "tex_sha256": "5b63bb8d0757c5e6b9097c4dbadfd5c0803d1e9002ea19f24212dd15518f6459",
+      "pdf_sha256": "3520994b6b837e3114bcb26bcd013bc8a35bd01019fc8e5b69ec02cbd7106212",
+      "tex_sha256": "6a5f39fdfe39a057f5b68b2c3d8f84d1470eb9937eca0792897949508a3c3a06",
       "verify_command": "python3 -I -B verify_all.py --paper P52c",
       "peer_reviewed": false,
-      "bibtex": "@misc{Cui2026P52c,\n  author = {Kevin Cui},\n  title  = {{Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality}},\n  year   = {2026},\n  month  = {dec},\n  note   = {Working paper, P52c v3.0 (33 pp.), nfz/math},\n  url    = {https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/}\n}"
+      "bibtex": "@misc{Cui2026P52c,\n  author = {Kevin Cui},\n  title  = {{Prescribing Tensor Subrank Growth under Direct Sums}},\n  year   = {2026},\n  month  = {dec},\n  note   = {Working paper, P52c v3.0 (33 pp.), nfz/math},\n  url    = {https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/}\n}"
     },
     {
       "id": "P40",

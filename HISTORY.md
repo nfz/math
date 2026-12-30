@@ -6,7 +6,7 @@ This file records additions, revisions, and any retractions in `nfz/math`. For a
 
 ### Updated
 
-- **P52c** — **[Exact Field-Dependent Integer Packing in Order-3 Tensor Subrank: Parallel-NP-Complete Two-Copy Gain, Half-Density Obstructions, and Slice-Rank Duality](papers/subrank-growth-under-direct-sums/)** (`v2.0` 44 pp. → `v3.0` 33 pp. flagship, Kevin Cui; cross-linked with [`hexagon:2612.10002`](https://hexagonmath.org/abs/2612.10002))
+- **P52c** — **[Prescribing Tensor Subrank Growth under Direct Sums](papers/subrank-growth-under-direct-sums/)** (`v2.0` 44 pp. → `v3.0` 33 pp. flagship, Kevin Cui; cross-linked with [`hexagon:2612.10002`](https://hexagonmath.org/abs/2612.10002))
   - Consolidates and elevates the field-dependent integer packing theorem from order $4$ down to **order $3$** over every field simultaneously (Theorem 1.1: $Q_F(Y^{\oplus n}) = nB + P_F(n)$), proves $\mathrm{P}^{\mathrm{NP}}_{\parallel}$-completeness of strict two-copy gain over fixed finite fields (Corollary 8.3), refines field-comparison tests to order $\ge 2$ with explicit priority attribution to Ganz (`2612.02495v1`, Corollary 8.4), exhibits a computable sequence with lower disagreement density $\ge 1/2$ (Theorem 8.5), and adds uniform restriction tests (Theorem 9.1) alongside exact slice-rank common-summand duality.
   - Archives the full **409-module / 1,901-theorem Lean 4 formalization** in `output/lean-verification.zip` (708 KB) with explicit scope boundaries in `LEAN-SCOPE.md`, and streamlines computational verification to 9 independent standard-library suites executed via `checks/replay.py` (31-file `SHA256SUMS`, `verify_all.py --paper P52c` PASS).
 
