@@ -411,7 +411,7 @@ MONOGRAPH_SPECS: list[dict[str, object]] = [
             "and intentionally NOT double-counted in the 71 standalone papers or manifest.json."
         ),
         "provenance": (
-            "OpenAI Codex (GPT-6) contributed substantially to developing the mathematical arguments, "
+            "OpenAI Codex (GPT-6.3) contributed substantially to developing the mathematical arguments, "
             "drafting and editing the text and proofs, conducting literature searches, and writing and "
             "running the 23 finite checks. The finite calculations do not mechanically validate every "
             "general proof; no external journal peer review or new formal proof is claimed."

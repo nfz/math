@@ -60,10 +60,10 @@ All 49 HexagonMath published preprints are indexed in [`hexagon_papers.json`](he
 
 | Hexagon ID | Pages | Subject | Lean 4 | Title | Links |
 | --- | ---: | --- | --- | --- | --- |
-| `2612.12964` | 54 | `math.CO` | — | **Treewidth thresholds for graphic tests of matroid representability** | [abs](https://hexagonmath.org/abs/2612.12964) · [pdf](https://hexagonmath.org/pdf/2612.12964v1) · [src](https://hexagonmath.org/src/2612.12964v1) |
-| `2612.12959` | 40 | `math.CO` | — | **Symmetric powers of Latin square matroids and the classification of infinite chains** | [abs](https://hexagonmath.org/abs/2612.12959) · [pdf](https://hexagonmath.org/pdf/2612.12959v1) · [src](https://hexagonmath.org/src/2612.12959v1) |
-| `2612.12958` | 34 | `math.CO` | — | **Symmetric squares without tensor squares and amalgamation in rank three** | [abs](https://hexagonmath.org/abs/2612.12958) · [pdf](https://hexagonmath.org/pdf/2612.12958v1) · [src](https://hexagonmath.org/src/2612.12958v1) |
-| `2612.12967` | 30 | `math.CO` | — | **Rank-three excluded minors for symmetric powers at every admissible size** | [abs](https://hexagonmath.org/abs/2612.12967) · [pdf](https://hexagonmath.org/pdf/2612.12967v1) · [src](https://hexagonmath.org/src/2612.12967v1) |
+| `2612.12964` | 54 | `math.CO` | — | **Treewidth thresholds for graphic tests of matroid representability** | [abs](https://hexagonmath.org/abs/2612.12964) · [pdf](https://hexagonmath.org/pdf/2612.12964v2) · [src](https://hexagonmath.org/src/2612.12964v2) |
+| `2612.12959` | 40 | `math.CO` | — | **Symmetric powers of Latin square matroids and the classification of infinite chains** | [abs](https://hexagonmath.org/abs/2612.12959) · [pdf](https://hexagonmath.org/pdf/2612.12959v2) · [src](https://hexagonmath.org/src/2612.12959v2) |
+| `2612.12958` | 34 | `math.CO` | — | **Symmetric squares without tensor squares and amalgamation in rank three** | [abs](https://hexagonmath.org/abs/2612.12958) · [pdf](https://hexagonmath.org/pdf/2612.12958v2) · [src](https://hexagonmath.org/src/2612.12958v2) |
+| `2612.12967` | 30 | `math.CO` | — | **Rank-three excluded minors for symmetric powers at every admissible size** | [abs](https://hexagonmath.org/abs/2612.12967) · [pdf](https://hexagonmath.org/pdf/2612.12967v2) · [src](https://hexagonmath.org/src/2612.12967v2) |
 
 ### Batch 2 — Flagship Tier-A Release (15 Papers)
 
