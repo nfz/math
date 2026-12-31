@@ -2,6 +2,25 @@
 
 This file records additions, revisions, and any retractions in `nfz/math`. For any updated paper, earlier snapshots remain accessible through Git tags and Zenodo release archives.
 
+## December 31, 2026 — Matroid Representability Quartet (4 HexagonMath Preprints), P52c Hexagon v2 Sync & 337-Page Collected Monograph (`v2026.12.31-matroids-monograph`, 71 Unique Papers + 1 Monograph)
+
+### Added — Matroid Representability Quartet (4 HexagonMath Published Preprints, 158 Pages)
+
+- Added the four new HexagonMath preprints on matroid representability via tensor products and ordinary symmetric powers to [`hexagon_papers.json`](hexagon_papers.json) (`batch: "matroids"`, orders `1`–`4`, expanding Track III from 45 to **49 HexagonMath preprints** and the unified catalog from 67 to **71 unique papers**, **1,549 unique pages**):
+  - [`hexagon:2612.12964v1`](https://hexagonmath.org/abs/2612.12964) (`54 pp.`, `math.CO`) — **Treewidth thresholds for graphic tests of matroid representability**: proves exact treewidth threshold 3 for division-ring graphic tensor tests on connected matroids and treewidth threshold 2 for field representability when each product admits a full-rank ordinary symmetric square (including disconnected inputs), alongside sharp clique-product grid-minor bounds and flag-splitting criteria.
+  - [`hexagon:2612.12959v1`](https://hexagonmath.org/abs/2612.12959) (`40 pp.`, `math.CO` / `math.AG` / `math.AC`) — **Symmetric powers of Latin square matroids and the classification of infinite chains**: proves a Latin square matroid admits all-degree ordinary symmetric powers iff it is cyclic or elementary abelian (with a single-degree cyclicity test under one marked vertex), classifies all infinite labelled chains on noncyclic elementary abelian tables via prime ideals avoiding nonzero affine linear forms, and establishes a homeomorphism to the constructible topology.
+  - [`hexagon:2612.12958v1`](https://hexagonmath.org/abs/2612.12958) (`34 pp.`, `math.CO` / `math.AG`) — **Symmetric squares without tensor squares and amalgamation in rank three**: constructs two 13-point and one 14-point simple 3-connected rank-three matroids admitting symmetric squares but no tensor squares (every proper minor field-representable), proves a greatest simultaneous extension theorem in the weak order via rank-six amalgamation, and gives greatest ordered lifts through rank two.
+  - [`hexagon:2612.12967v1`](https://hexagonmath.org/abs/2612.12967) (`30 pp.`, `math.CO`) — **Rank-three excluded minors for symmetric powers at every admissible size**: constructs simple rank-three excluded minors for symmetric powers at every size $n \ge 9$ (all proper minors rational-representable for $n \ge 12$) and exponentially many nonisomorphic noncommutative division-ring examples admitting compatible tensor powers in all degrees.
+
+### Updated — P52c Live HexagonMath v2 Synchronization
+
+- Synchronized `2612.10002` (`P52c`) in [`hexagon_papers.json`](hexagon_papers.json) and `README.md` with the live published HexagonMath **`2612.10002v2`** record (`Prescribing Tensor Subrank Growth under Direct Sums`, 33 pp., `2026-12-31`, 4 MSC2020 codes `15A69, 14N07, 68Q17, 68Q15`, 10 subject tags, `has_lean: true` pointing to the 409-module / 1,901-theorem Lean 4 companion archive in `nfz/math`). Both the GitHub `v3.0` flagship and HexagonMath `2612.10002v2` now match identically at 33 pages (`464 + 1,118 - 33 = 1,549` unique pages; **19** unique Lean 4 verified papers).
+
+### Archived — 337-Page Collected Monograph (Separate Archive, Not Double-Counted)
+
+- Archived the 337-page collected monograph **[Matroid Representability through Products and Powers](monographs/matroid-representability/)** (9 Parts, 63 Chapters, 23 finite verification tasks via `python3 anc/run.py`) under `monographs/matroid-representability/` (`Matroid-Representability-Monograph.pdf`, `Matroid-Representability-source.zip`, `README.md`, and `SHA256SUMS`), keeping `papers/` and `manifest.json` strictly scoped to the 23 standalone `verify_all.py` GitHub working papers so there is zero double-counting.
+- Rebuilt GitHub Pages (`docs/` via `build_site.py`) with a dedicated monograph landing page ([`docs/monographs/matroid-representability/`](https://nfz.github.io/math/monographs/matroid-representability/)), monograph showcase block on `docs/index.html`, `Matroid Quartet` badges and updated filter counts (`71` All / `30` Featured / `49` HexagonMath / `19` Lean 4), updated `docs/papers.json` (`unique_paper_count: 71`, `hexagon_paper_count: 49`, `monograph_count: 1`), `docs/references.bib` (72 unique entries), `docs/feed.atom` (72 entries), `docs/sitemap.xml`, `README.md`, `.zenodo.json`, and `CITATION.cff`.
+
 ## December 31, 2026 — P52c v3.0 Flagship & 45-Paper HexagonMath Unified Portal (`v2026.12.31-hexagon-portal`, 67 Unique Papers)
 
 ### Updated

@@ -39,6 +39,8 @@
   --lean-fg: #067647;
   --feat-bg: #fff7ed;
   --feat-fg: #b45309;
+  --matroid-bg: #eefbf8;
+  --matroid-fg: #0f766e;
   --code-bg: #f1f5f9;
 }
 * { box-sizing: border-box; }
@@ -71,6 +73,37 @@ h3.subhead { margin: 22px 0 10px; font-size: 1.02rem; color: var(--muted); font-
 .badge-muted { background: var(--code-bg); color: var(--muted); }
 .badge-lean { background: var(--lean-bg); color: var(--lean-fg); }
 .badge-feat { background: var(--feat-bg); color: var(--feat-fg); }
+.badge-matroid { background: var(--matroid-bg); color: var(--matroid-fg); }
+.monograph-showcase {
+  background: linear-gradient(180deg, #f5fcfa 0%, #ffffff 100%);
+  border: 1px solid #bfe3dc;
+  border-left: 4px solid var(--matroid-fg);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 18px 0 22px;
+}
+.monograph-showcase h2 {
+  margin: 6px 0 6px;
+  font-size: 1.18rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.part-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  margin: 12px 0 20px;
+}
+.part-table th, .part-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.part-table th {
+  background: var(--card);
+  font-weight: 600;
+}
 .controls { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 12px; }
 .controls input {
   flex: 1 1 300px;
@@ -151,7 +184,7 @@ footer {
   <div class="wrap">
     <header>
       <div class="nav-links" style="margin-bottom:12px;">
-        <a href="../../">&larr; All 67 Papers (nfz/math)</a>
+        <a href="../../">&larr; All 71 Papers (nfz/math)</a>
         <a href="https://github.com/nfz/math/tree/main/papers/atg-precision-cut-costs-shared-bit">GitHub Directory</a>
         <a href="../../papers.json">papers.json</a>
       </div>

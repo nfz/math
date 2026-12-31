@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nfz.github.io/math/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
-  <url><loc>https://nfz.github.io/math/papers.json</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://nfz.github.io/math/references.bib</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://nfz.github.io/math/feed.atom</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nfz.github.io/math/</loc><lastmod>2026-12-31</lastmod><priority>1.0</priority></url>
+  <url><loc>https://nfz.github.io/math/papers.json</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nfz.github.io/math/references.bib</loc><lastmod>2026-12-31</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nfz.github.io/math/feed.atom</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nfz.github.io/math/monographs/matroid-representability/</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://nfz.github.io/math/monographs/matroid-representability/Matroid-Representability-Monograph.pdf</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/P52c.pdf</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://nfz.github.io/math/papers/atg-trees/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>

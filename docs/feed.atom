@@ -2,10 +2,10 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://nfz.github.io/math/feed.atom</id>
   <title>nfz/math — Unified Mathematical Research Portal by Kevin Cui</title>
-  <subtitle>67 unique papers (1391 pages): 23 GitHub working papers and 45 HexagonMath published preprints with Lean 4 formalizations and reproducible verification suites.</subtitle>
+  <subtitle>71 unique papers (1549 pages) plus 1 collected monograph (337 pages): 23 GitHub working papers and 49 HexagonMath published preprints with Lean 4 formalizations and reproducible verification suites.</subtitle>
   <link href="https://nfz.github.io/math/feed.atom" rel="self" type="application/atom+xml"/>
   <link href="https://nfz.github.io/math/" rel="alternate" type="text/html"/>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Kevin Cui</name></author>
   <entry>
     <id>https://nfz.github.io/math/papers/subrank-growth-under-direct-sums/</id>
@@ -213,6 +213,42 @@
     <updated>2026-12-27T00:00:00Z</updated>
     <author><name>Kevin Cui</name></author>
     <summary type="text">We certify a lower bound on the energy per site of the spin-one-half Heisenberg antiferromagnet on every square torus of side at least eleven. A local polynomial on a diamond of 61 sites has twenty positive Gram blocks. On averaging the polynomial, only the constant and three nearest-neighbor Pauli coefficients survive. Integer arithmetic gives a lower bound of approximately -0.6819001663, with an explicit positive correction from one row of the Gram decomposition. We also give a direct sector reduction for bipartite clusters and explain why an upper estimate on a cluster ground energy can fail after averaging. The two methods use the same normalization of bonds.</summary>
+  </entry>
+  <entry>
+    <id>https://hexagonmath.org/abs/2612.12964</id>
+    <title>[hexagon:2612.12964] Treewidth thresholds for graphic tests of matroid representability</title>
+    <link href="https://hexagonmath.org/abs/2612.12964" rel="alternate" type="text/html"/>
+    <link href="https://hexagonmath.org/pdf/2612.12964v1" rel="related" type="application/pdf"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <author><name>Kevin Cui</name></author>
+    <summary type="text">Unrestricted graphic tensor tests for matroid representability over a division ring have exact treewidth threshold three on connected inputs, whereas requiring each product to admit a full-rank ordinary symmetric square drops the threshold to treewidth two and characterizes representability over a commutative field even for disconnected inputs. Start from a tetrahedron or a single edge and repeatedly attach a separate new triangle to every current edge. A finite connected matroid is representable over a division ring if and only if it admits a tensor product with the cycle matroid of every expanded tetrahedron; passing all tests of treewidth at most two is equivalent to having rank at most three or being skew-representable. By contrast, any finite matroid, possibly disconnected, is representable over a field if and only if at every round some product with the expanded edge admits an ordinary symmetric square, with no compatibility across depths. The proofs build rank-preserving intersection completions that preserve prescribed products, enforce Desargues incidences via a tetrahedron and Pappus incidences via a symmetric square, and use mixed terms of the square to synchronize component characteristics. We classify core graphs, characterize extendibility of prescribed width-two products, and show that certifying representation implications to targets of bounded rank requires treewidth linear in that bound. For simple coloopless matroids and cliques on at least five vertices, the worst-case grid side forcing a clique-product minor grows as clique size times the square root of the rank. Finally, splitting ordinary symmetric powers along flags of flats yields a single-extension field criterion with two attached triangles and a rank-gap theorem toward the single-triangle conjecture.</summary>
+  </entry>
+  <entry>
+    <id>https://hexagonmath.org/abs/2612.12959</id>
+    <title>[hexagon:2612.12959] Symmetric powers of Latin square matroids and the classification of infinite chains</title>
+    <link href="https://hexagonmath.org/abs/2612.12959" rel="alternate" type="text/html"/>
+    <link href="https://hexagonmath.org/pdf/2612.12959v1" rel="related" type="application/pdf"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <author><name>Kevin Cui</name></author>
+    <summary type="text">Every Latin square of order at least two defines a simple rank-three matroid on three disjoint supporting lines by declaring its transversal triples to be lines. We prove that this matroid admits ordinary full-rank symmetric powers in every degree if and only if it is representable over a field: up to isotopy, the admissible tables are precisely the cyclic and elementary abelian group tables, while marking even one pairwise intersection of supporting lines off the third forces cyclicity already in a single explicit degree (giving a finite-degree representability test for Dowling geometries of rank at least three). For every noncyclic elementary abelian group, all infinite compatible labelled chains of ordinary symmetric powers of the unmarked table are governed by algebraic geometry over the prime field: every chain arises in all degrees from a single list of linear forms, and the labelled chains biject with the prime ideals avoiding all nonzero affine linear forms in an explicit polynomial ring over the prime field, with ideal inclusion reversing the simultaneous weak order. Through a self-contained single-degree rank test simulating polynomial evaluation, we recover these prime ideals from ranks alone, prove that this bijection is a homeomorphism to the constructible topology on the prime spectrum, and show that a chain is determined by a finite prefix if and only if it is realized over a finite field. Over the smallest possible field, a four-column test in degree two already determines the entire chain; for two generators, the worst-case first degree distinguishing a finite-field chain from the generic chain has square-root growth up to logarithmic factors in the extension degree.</summary>
+  </entry>
+  <entry>
+    <id>https://hexagonmath.org/abs/2612.12958</id>
+    <title>[hexagon:2612.12958] Symmetric squares without tensor squares and amalgamation in rank three</title>
+    <link href="https://hexagonmath.org/abs/2612.12958" rel="alternate" type="text/html"/>
+    <link href="https://hexagonmath.org/pdf/2612.12958v1" rel="related" type="application/pdf"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <author><name>Kevin Cui</name></author>
+    <summary type="text">We construct two thirteen-point matroids and a fourteen-point matroid that admit a symmetric square but no tensor square. This answers one direction of Anderson's question on the existence of the two powers. Each example is simple, 3-connected and of rank three. Every proper minor is representable over a field, yet none of the examples admits a symmetric cube or two successive symmetric squares. More generally, suppose that a finite simple rank-three matroid is partitioned so that each collinear triple lies in one part. Any prescribed symmetric squares of the parts admit a greatest simultaneous extension in the weak order. We prove this by constructing a rank-six matroid on the mixed pairs and establishing a rank formula for amalgamation. The proof includes finite certificates. In ranks at most two every prescribed symmetric square has a greatest ordered lift.</summary>
+  </entry>
+  <entry>
+    <id>https://hexagonmath.org/abs/2612.12967</id>
+    <title>[hexagon:2612.12967] Rank-three excluded minors for symmetric powers at every admissible size</title>
+    <link href="https://hexagonmath.org/abs/2612.12967" rel="alternate" type="text/html"/>
+    <link href="https://hexagonmath.org/pdf/2612.12967v1" rel="related" type="application/pdf"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <author><name>Kevin Cui</name></author>
+    <summary type="text">For every integer n at least nine, we construct a simple rank-three matroid on n points with no full-rank symmetric square and with all proper minors representable over fields. The same examples are excluded minors for the existence of a symmetric power in each fixed degree above one and for representability over some field. The lower bound on n is sharp. From twelve points onwards all proper minors can be represented over the rationals. We detect a missing incidence of a quadrangle by the rank of three unordered pairs and transport this rank along a chain of perspectivities. Exchanging two marks gives exponentially many nonisomorphic examples at each sufficiently large size, each representable over every noncommutative division ring and admitting compatible tensor powers in all degrees.</summary>
   </entry>
   <entry>
     <id>https://hexagonmath.org/abs/2612.12379</id>
@@ -609,5 +645,14 @@
     <updated>2026-12-29T00:00:00Z</updated>
     <author><name>Kevin Cui</name></author>
     <summary type="text">Let f be a complex class function of degree d on a finite group. Suppose its restriction to every subgroup generated by at most k elements is a character. We prove that f is a character if d&lt;2^k-1, or if f is an integral virtual character and d&lt;2^k+1-2. Both bounds are sharp. For k≥ 2 we classify the minimal failures at equality. The proof passes to a projective representation on a multiplicity space and uses the structure of finite groups requiring more generators than any proper quotient. We also obtain sharp refinements under restrictions on prime divisors or elementary abelian sections.</summary>
+  </entry>
+  <entry>
+    <id>https://nfz.github.io/math/monographs/matroid-representability/</id>
+    <title>[Monograph · 337 pp.] Matroid Representability through Products and Powers</title>
+    <link href="https://nfz.github.io/math/monographs/matroid-representability/" rel="alternate" type="text/html"/>
+    <link href="https://nfz.github.io/math/monographs/matroid-representability/Matroid-Representability-Monograph.pdf" rel="related" type="application/pdf"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <author><name>Kevin Cui</name></author>
+    <summary type="text">We study the extent to which tensor products and ordinary symmetric powers determine whether a finite matroid is representable over a field or a division ring. We construct simple rank-three matroids with symmetric squares and no tensor squares. We show that prescribed squares of the components of the hypergraph of collinear triples have a greatest simultaneous extension. For connected inputs the least uniform treewidth of graphic tests for division-ring representability is three. Requiring each test product to admit a symmetric square gives a width-two criterion for representability over a field, also for disconnected inputs. We classify complete Latin square configurations admitting powers in all degrees. For the unmarked configurations arising from noncyclic elementary abelian groups, every infinite chain of ordinary symmetric powers is realized by one list of linear forms and the labelled chains are parametrized by prime ideals. We also establish rigidity for prime projective geometries, construct excluded minors at every admissible size in rank three and give obstructions to recovering iterated squares from ordinary powers. Whether the existence of all ordinary symmetric powers alone implies field representability remains open.</summary>
   </entry>
 </feed>

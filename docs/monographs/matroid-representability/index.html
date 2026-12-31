@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matroid Representability through Products and Powers — Collected Monograph by Kevin Cui (nfz/math)</title>
+  <meta name="description" content="337-page collected monograph by Kevin Cui (9 parts, 63 chapters) on matroid representability through tensor products and ordinary symmetric powers, uniting five HexagonMath preprints with three monograph-exclusive parts and 23 finite verification tasks.">
+  <meta name="keywords" content="matroid representability, tensor products, symmetric powers, division rings, excluded minors, treewidth, Latin squares, projective geometry">
+  <meta name="author" content="Kevin Cui">
+  <link rel="canonical" href="https://nfz.github.io/math/monographs/matroid-representability/">
+  <meta name="citation_title" content="Matroid Representability through Products and Powers">
+  <meta name="citation_author" content="Cui, Kevin">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_online_date" content="2026/12/31">
+  <meta name="citation_pdf_url" content="https://nfz.github.io/math/monographs/matroid-representability/Matroid-Representability-Monograph.pdf">
+  <meta name="citation_abstract_html_url" content="https://nfz.github.io/math/monographs/matroid-representability/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="matroid representability; tensor products; symmetric powers; division rings; excluded minors; treewidth; Latin squares; projective geometry">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Matroid Representability through Products and Powers (337 pp. Collected Monograph)">
+  <meta property="og:description" content="337-page collected monograph by Kevin Cui (9 parts, 63 chapters) on matroid representability through tensor products and ordinary symmetric powers, uniting five HexagonMath preprints with three monograph-exclusive parts and 23 finite verification tasks.">
+  <meta property="og:url" content="https://nfz.github.io/math/monographs/matroid-representability/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Matroid Representability through Products and Powers">
+  <meta name="twitter:description" content="337-page collected monograph by Kevin Cui (9 parts, 63 chapters) on matroid representability through tensor products and ordinary symmetric powers, uniting five HexagonMath preprints with three monograph-exclusive parts and 23 finite verification tasks.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Matroid Representability through Products and Powers", "alternateName": "Geometric tests, graded obstructions, and the problem of polarization", "author": {"@type": "Person", "name": "Kevin Cui"}, "datePublished": "2026-12-31", "inLanguage": "en", "numberOfPages": 337, "description": "We study the extent to which tensor products and ordinary symmetric powers determine whether a finite matroid is representable over a field or a division ring. We construct simple rank-three matroids with symmetric squares and no tensor squares. We show that prescribed squares of the components of the hypergraph of collinear triples have a greatest simultaneous extension. For connected inputs the least uniform treewidth of graphic tests for division-ring representability is three. Requiring each test product to admit a symmetric square gives a width-two criterion for representability over a field, also for disconnected inputs. We classify complete Latin square configurations admitting powers in all degrees. For the unmarked configurations arising from noncyclic elementary abelian groups, every infinite chain of ordinary symmetric powers is realized by one list of linear forms and the labelled chains are parametrized by prime ideals. We also establish rigidity for prime projective geometries, construct excluded minors at every admissible size in rank three and give obstructions to recovering iterated squares from ordinary powers. Whether the existence of all ordinary symmetric powers alone implies field representability remains open.", "keywords": "matroid representability, tensor products, symmetric powers, division rings, excluded minors, treewidth, Latin squares, projective geometry", "url": "https://nfz.github.io/math/monographs/matroid-representability/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nfz.github.io/math/monographs/matroid-representability/Matroid-Representability-Monograph.pdf"}, "isPartOf": {"@type": "Collection", "name": "nfz/math: Unified Mathematical Research Portal", "url": "https://nfz.github.io/math/"}, "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #525d6d;
+  --border: #dfe4ec;
+  --card: #f8fafc;
+  --accent: #1449a8;
+  --accent-soft: #eef4ff;
+  --lean-bg: #ecfdf3;
+  --lean-fg: #067647;
+  --feat-bg: #fff7ed;
+  --feat-fg: #b45309;
+  --matroid-bg: #eefbf8;
+  --matroid-fg: #0f766e;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.015em; }
+h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3.subhead { margin: 22px 0 10px; font-size: 1.02rem; color: var(--muted); font-weight: 600; }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.92rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin: 0 5px 4px 0;
+}
+.badge-muted { background: var(--code-bg); color: var(--muted); }
+.badge-lean { background: var(--lean-bg); color: var(--lean-fg); }
+.badge-feat { background: var(--feat-bg); color: var(--feat-fg); }
+.badge-matroid { background: var(--matroid-bg); color: var(--matroid-fg); }
+.monograph-showcase {
+  background: linear-gradient(180deg, #f5fcfa 0%, #ffffff 100%);
+  border: 1px solid #bfe3dc;
+  border-left: 4px solid var(--matroid-fg);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 18px 0 22px;
+}
+.monograph-showcase h2 {
+  margin: 6px 0 6px;
+  font-size: 1.18rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.part-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  margin: 12px 0 20px;
+}
+.part-table th, .part-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.part-table th {
+  background: var(--card);
+  font-weight: 600;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 12px; }
+.controls input {
+  flex: 1 1 300px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.controls button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filter-status { font-size: 0.86rem; color: var(--muted); margin: 0 0 18px; }
+.paper-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg);
+}
+.paper-card h3 { margin: 6px 0 8px; font-size: 1.07rem; line-height: 1.35; }
+.paper-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.paper-abs { font-size: 0.93rem; color: #242b35; margin: 0 0 10px; }
+.paper-links { font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.tag-row { margin: 0 0 8px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--card);
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { text-decoration: none; opacity: 0.92; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.kw {
+  display: inline-block;
+  font-size: 0.8rem;
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin: 0 5px 5px 0;
+}
+pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav-links" style="margin-bottom:12px;">
+        <a href="../../">&larr; All 71 Papers (nfz/math)</a>
+        <a href="https://github.com/nfz/math/tree/main/monographs/matroid-representability">GitHub Monograph Archive</a>
+        <a href="../../papers.json">papers.json</a>
+      </div>
+      <div>
+        <span class="badge badge-matroid">Collected Monograph</span>
+        <span class="badge badge-muted">337 pages</span>
+        <span class="badge badge-muted">9 Parts &middot; 63 Chapters</span>
+        <span class="badge badge-muted">2026-12-31</span>
+        <span class="badge badge-muted">math.CO</span>
+      </div>
+      <h1 style="margin-top:10px;">Matroid Representability through Products and Powers</h1>
+      <p class="sub"><em>Geometric tests, graded obstructions, and the problem of polarization</em> &middot; <strong>Kevin Cui</strong> &middot; MSC2020: 05B35, 05C83, 05B15, 16K40, 51A20</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="Matroid-Representability-Monograph.pdf">Download Collected PDF (337 pp.)</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/monographs/matroid-representability/Matroid-Representability-source.zip">Download Source ZIP + anc/ (GitHub)</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/monographs/matroid-representability/README.md">Full 63-Chapter README</a>
+        <a class="btn" href="https://github.com/nfz/math/blob/main/monographs/matroid-representability/SHA256SUMS">SHA256SUMS</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="box" style="margin-top:0;border-left:4px solid var(--matroid-fg);">
+        <p style="margin:0;font-size:0.92rem;"><strong>Collected-edition scope &amp; non-double-counting notice:</strong> Collected monograph (337 pp., 9 Parts, 63 Chapters) unifying five standalone HexagonMath preprints (S05 2612.10510v1 and the 4-paper Matroid Representability Quartet: 2612.12958v1, 2612.12959v1, 2612.12964v1, 2612.12967v1) together with three monograph-exclusive parts (Parts IV, VII, and IX). Archived separately under monographs/matroid-representability/ and intentionally NOT double-counted in the 71 standalone papers or manifest.json.</p>
+      </div>
+
+      <h2>Abstract</h2>
+      <p>We study the extent to which tensor products and ordinary symmetric powers determine whether a finite matroid is representable over a field or a division ring. We construct simple rank-three matroids with symmetric squares and no tensor squares. We show that prescribed squares of the components of the hypergraph of collinear triples have a greatest simultaneous extension. For connected inputs the least uniform treewidth of graphic tests for division-ring representability is three. Requiring each test product to admit a symmetric square gives a width-two criterion for representability over a field, also for disconnected inputs. We classify complete Latin square configurations admitting powers in all degrees. For the unmarked configurations arising from noncyclic elementary abelian groups, every infinite chain of ordinary symmetric powers is realized by one list of linear forms and the labelled chains are parametrized by prime ideals. We also establish rigidity for prime projective geometries, construct excluded minors at every admissible size in rank three and give obstructions to recovering iterated squares from ordinary powers. Whether the existence of all ordinary symmetric powers alone implies field representability remains open.</p>
+      <div style="margin: 14px 0 20px;"><span class="kw">matroid representability</span><span class="kw">tensor products</span><span class="kw">symmetric powers</span><span class="kw">division rings</span><span class="kw">excluded minors</span><span class="kw">treewidth</span><span class="kw">Latin squares</span><span class="kw">projective geometry</span></div>
+
+      <h2>9-Part / 63-Chapter Structure</h2>
+      <table class="part-table">
+        <thead>
+          <tr><th style="width:15%;">Part</th><th>Topics &amp; Scope</th><th style="width:26%;">Companion Preprint</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Part I</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 1–10</span></td><td><strong>Representation by product tests</strong><br><span style="color:var(--muted);">Adapts Hexagon 2612.10510v1 (complete-graph products, square grids, non-Pappus separation, diamond factor).</span></td><td><a href="https://hexagonmath.org/abs/2612.10510" rel="noopener">S05 · 2612.10510v1</a></td></tr><tr><td><strong>Part II</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 11–17</span></td><td><strong>Symmetric and ordered products</strong><br><span style="color:var(--muted);">13- and 14-point symmetric squares without tensor squares; rank-six amalgamation and greatest simultaneous extensions.</span></td><td><a href="https://hexagonmath.org/abs/2612.12958" rel="noopener">2612.12958v1</a></td></tr><tr><td><strong>Part III</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 18–23</span></td><td><strong>Graphic tests and their complexity</strong><br><span style="color:var(--muted);">Treewidth-3 skew and treewidth-2 symmetric-square field graphic tests, relative target-rank width, and sharp grid bounds.</span></td><td><a href="https://hexagonmath.org/abs/2612.12964" rel="noopener">2612.12964v1</a></td></tr><tr><td><strong>Part IV</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 24–30</span></td><td><strong>From ordinary powers to iterated squares</strong><br><span style="color:var(--muted);">Monograph-exclusive: extracting products from one ordinary power, field recovery, arbitrary-contraction obstructions, and positive-characteristic weak order.</span></td><td><span class="badge badge-matroid">Monograph-exclusive</span></td></tr><tr><td><strong>Part V</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 31–37</span></td><td><strong>Coordinates and finite obstructions</strong><br><span style="color:var(--muted);">Grid interpolation, marked-vertex Latin square cyclicity (Ch. 31–32), Desargues involution, and rank-three excluded minors at every size n ≥ 9 (Ch. 33–37).</span></td><td><a href="https://hexagonmath.org/abs/2612.12967" rel="noopener">2612.12967v1</a> · <a href="https://hexagonmath.org/abs/2612.12959" rel="noopener">2612.12959v1</a></td></tr><tr><td><strong>Part VI</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 38–40</span></td><td><strong>Complete nets without a vertex</strong><br><span style="color:var(--muted);">Unmarked complete Latin square classification (cyclic and elementary abelian), prime-ideal parametrization, and constructible topology homeomorphism.</span></td><td><a href="https://hexagonmath.org/abs/2612.12959" rel="noopener">2612.12959v1</a></td></tr><tr><td><strong>Part VII</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 41–50</span></td><td><strong>Tropical realization and graded systems</strong><br><span style="color:var(--muted);">Monograph-exclusive: graded elimination, scalar commutation lifts, prime projective geometry rigidity &amp; uniqueness, and single-rank-query standard-lift detection.</span></td><td><span class="badge badge-matroid">Monograph-exclusive</span></td></tr><tr><td><strong>Part VIII</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 51–53</span></td><td><strong>Independent directions in a single degree</strong><br><span style="color:var(--muted);">Flag-of-flats splitting, two-triangle single-extension field criterion, and characteristic-locking restrictions.</span></td><td><a href="https://hexagonmath.org/abs/2612.12964" rel="noopener">2612.12964v1</a></td></tr><tr><td><strong>Part IX</strong><br><span style="color:var(--muted);font-size:0.82rem;">Ch. 54–63</span></td><td><strong>Recovering coordinates from a product</strong><br><span style="color:var(--muted);">Monograph-exclusive: normalized coordinates, single-copy polynomial tests, uniform finite-field order bounds, disconnected configurations, normalized realization ring, and Ch. 63 Index &amp; verification notes.</span></td><td><span class="badge badge-matroid">Monograph-exclusive</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Companion HexagonMath Preprints (5 Papers)</h2>
+      <ul>
+        <li><strong><a href="https://hexagonmath.org/abs/2612.10510" rel="noopener">hexagon:2612.10510v1</a></strong> (32 pp. · Part I (Ch. 1–10)): Tensor products, symmetric squares, and matroid representability [ <a href="https://hexagonmath.org/pdf/2612.10510v1" rel="noopener">PDF</a> · <a href="https://hexagonmath.org/src/2612.10510v1" rel="noopener">Source</a> ]</li><li><strong><a href="https://hexagonmath.org/abs/2612.12958" rel="noopener">hexagon:2612.12958v1</a></strong> (34 pp. · Part II (Ch. 11–17)): Symmetric squares without tensor squares and amalgamation in rank three [ <a href="https://hexagonmath.org/pdf/2612.12958v1" rel="noopener">PDF</a> · <a href="https://hexagonmath.org/src/2612.12958v1" rel="noopener">Source</a> ]</li><li><strong><a href="https://hexagonmath.org/abs/2612.12964" rel="noopener">hexagon:2612.12964v1</a></strong> (54 pp. · Parts III (Ch. 18–23) &amp; VIII (Ch. 51–53)): Treewidth thresholds for graphic tests of matroid representability [ <a href="https://hexagonmath.org/pdf/2612.12964v1" rel="noopener">PDF</a> · <a href="https://hexagonmath.org/src/2612.12964v1" rel="noopener">Source</a> ]</li><li><strong><a href="https://hexagonmath.org/abs/2612.12959" rel="noopener">hexagon:2612.12959v1</a></strong> (40 pp. · Parts V (Ch. 31–32) &amp; VI (Ch. 38–40)): Symmetric powers of Latin square matroids and the classification of infinite chains [ <a href="https://hexagonmath.org/pdf/2612.12959v1" rel="noopener">PDF</a> · <a href="https://hexagonmath.org/src/2612.12959v1" rel="noopener">Source</a> ]</li><li><strong><a href="https://hexagonmath.org/abs/2612.12967" rel="noopener">hexagon:2612.12967v1</a></strong> (30 pp. · Part V (Ch. 33–37)): Rank-three excluded minors for symmetric powers at every admissible size [ <a href="https://hexagonmath.org/pdf/2612.12967v1" rel="noopener">PDF</a> · <a href="https://hexagonmath.org/src/2612.12967v1" rel="noopener">Source</a> ]</li>
+      </ul>
+
+      <h2>Finite Verification &amp; AI Provenance</h2>
+      <div class="box">
+        <p style="margin-top:0;"><strong>Provenance &amp; review notice:</strong> OpenAI Codex (GPT-6) contributed substantially to developing the mathematical arguments, drafting and editing the text and proofs, conducting literature searches, and writing and running the 23 finite checks. The finite calculations do not mechanically validate every general proof; no external journal peer review or new formal proof is claimed.</p>
+        <p style="margin-bottom:6px;"><strong>Reproduce all 23 finite verification tasks (Python 3.11+, stdlib only, assertions enabled):</strong></p>
+        <pre><code>git clone https://github.com/nfz/math.git
+cd math/monographs/matroid-representability
+shasum -a 256 -c SHA256SUMS
+unzip Matroid-Representability-source.zip -d matroid-monograph-src
+cd matroid-monograph-src
+python3 anc/run.py</code></pre>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0;">
+          PDF SHA-256: <code>e84b3bdee906c21fde9e88bcbd3a9e7baeb6eecca724433ca9c56e624eb7daab</code><br>
+          Source ZIP SHA-256: <code>a12ed5bd8920430119796d3167785225fd601df44eb2a53bb8ff2262c0b4a414</code>
+        </p>
+      </div>
+
+      <h2>BibTeX</h2>
+      <pre><code>@book{Cui2026MatroidMonograph,
+  author    = {Kevin Cui},
+  title     = {{Matroid Representability through Products and Powers}},
+  year      = {2026},
+  month     = {dec},
+  publisher = {Independent collected preprint (nfz/math)},
+  note      = {Collected monograph (337 pp., 9 parts, 63 chapters; not double-counted in the standalone papers)},
+  url       = {https://nfz.github.io/math/monographs/matroid-representability/}
+}</code></pre>
+    </main>
+
+    <footer>
+      <p>Monograph text &amp; PDF: <a href="https://github.com/nfz/math/blob/main/LICENSE-PAPER">CC BY 4.0</a> &middot; Verification scripts (<code>anc/</code>): <a href="https://github.com/nfz/math/blob/main/LICENSE">Apache 2.0</a> &middot; Archive DOI: <a href="https://doi.org/10.5281/zenodo.25680005">10.5281/zenodo.25680005</a></p>
+    </footer>
+  </div>
+</body>
+</html>

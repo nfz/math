@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use or cite papers, Lean 4 formalizations, or verification code from this repository, please cite using these metadata (and specify the individual paper title/ID, HexagonMath identifier, or release tag / Zenodo DOI)."
+message: "If you use or cite papers, monographs, Lean 4 formalizations, or verification code from this repository, please cite using these metadata (and specify the individual paper title/ID, HexagonMath identifier, monograph title, or release tag / Zenodo DOI)."
 type: software
-title: "nfz/math: Unified Mathematical Research Portal — 23 GitHub Working Papers & 45 HexagonMath Preprints (67 Unique Papers)"
-version: "2026.12.31-hexagon-portal"
+title: "nfz/math: Unified Mathematical Research Portal — 23 GitHub Working Papers, 49 HexagonMath Preprints (71 Unique Papers) & 337-Page Matroid Monograph"
+version: "2026.12.31-matroids-monograph"
 doi: "10.5281/zenodo.25680005"
 date-released: "2026-12-31"
 license: Apache-2.0
@@ -19,6 +19,11 @@ keywords:
   - arithmetic tensor geometry
   - asymptotic spectrum of tensors
   - partition rank
+  - matroid representability
+  - symmetric powers
+  - excluded minors
+  - treewidth
+  - Latin squares
   - Lean 4 formalization
   - HexagonMath
   - Fourier concentration

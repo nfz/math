@@ -1,6 +1,166 @@
 [
   {
     "order": 1,
+    "identifier": "hexagon:2612.12964",
+    "short_id": "2612.12964",
+    "version_id": "2612.12964v1",
+    "code": "02-Treewidth-Thresholds",
+    "batch": "matroids",
+    "featured": true,
+    "title": "Treewidth thresholds for graphic tests of matroid representability",
+    "abstract": "Unrestricted graphic tensor tests for matroid representability over a division ring have exact treewidth threshold three on connected inputs, whereas requiring each product to admit a full-rank ordinary symmetric square drops the threshold to treewidth two and characterizes representability over a commutative field even for disconnected inputs. Start from a tetrahedron or a single edge and repeatedly attach a separate new triangle to every current edge. A finite connected matroid is representable over a division ring if and only if it admits a tensor product with the cycle matroid of every expanded tetrahedron; passing all tests of treewidth at most two is equivalent to having rank at most three or being skew-representable. By contrast, any finite matroid, possibly disconnected, is representable over a field if and only if at every round some product with the expanded edge admits an ordinary symmetric square, with no compatibility across depths. The proofs build rank-preserving intersection completions that preserve prescribed products, enforce Desargues incidences via a tetrahedron and Pappus incidences via a symmetric square, and use mixed terms of the square to synchronize component characteristics. We classify core graphs, characterize extendibility of prescribed width-two products, and show that certifying representation implications to targets of bounded rank requires treewidth linear in that bound. For simple coloopless matroids and cliques on at least five vertices, the worst-case grid side forcing a clique-product minor grows as clique size times the square root of the rank. Finally, splitting ordinary symmetric powers along flags of flats yields a single-extension field criterion with two attached triangles and a rank-gap theorem toward the single-triangle conjecture.",
+    "subject": "math.CO",
+    "cross_list_subjects": [],
+    "msc_codes": [
+      "05B35",
+      "05C83",
+      "51A30",
+      "51A35",
+      "16K40"
+    ],
+    "tags": [
+      "matroid representability",
+      "division rings",
+      "field representability",
+      "tensor products",
+      "symmetric powers",
+      "graphic matroids",
+      "treewidth",
+      "grid minors",
+      "projective geometry",
+      "Pappus theorem"
+    ],
+    "pages": 54,
+    "date": "2026-12-31",
+    "record_url": "https://hexagonmath.org/abs/2612.12964",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.12964v1",
+    "source_url": "https://hexagonmath.org/src/2612.12964v1",
+    "has_lean": false,
+    "lean_note": null,
+    "github_counterpart": null
+  },
+  {
+    "order": 2,
+    "identifier": "hexagon:2612.12959",
+    "short_id": "2612.12959",
+    "version_id": "2612.12959v1",
+    "code": "03-Latin-Square-Chains",
+    "batch": "matroids",
+    "featured": true,
+    "title": "Symmetric powers of Latin square matroids and the classification of infinite chains",
+    "abstract": "Every Latin square of order at least two defines a simple rank-three matroid on three disjoint supporting lines by declaring its transversal triples to be lines. We prove that this matroid admits ordinary full-rank symmetric powers in every degree if and only if it is representable over a field: up to isotopy, the admissible tables are precisely the cyclic and elementary abelian group tables, while marking even one pairwise intersection of supporting lines off the third forces cyclicity already in a single explicit degree (giving a finite-degree representability test for Dowling geometries of rank at least three). For every noncyclic elementary abelian group, all infinite compatible labelled chains of ordinary symmetric powers of the unmarked table are governed by algebraic geometry over the prime field: every chain arises in all degrees from a single list of linear forms, and the labelled chains biject with the prime ideals avoiding all nonzero affine linear forms in an explicit polynomial ring over the prime field, with ideal inclusion reversing the simultaneous weak order. Through a self-contained single-degree rank test simulating polynomial evaluation, we recover these prime ideals from ranks alone, prove that this bijection is a homeomorphism to the constructible topology on the prime spectrum, and show that a chain is determined by a finite prefix if and only if it is realized over a finite field. Over the smallest possible field, a four-column test in degree two already determines the entire chain; for two generators, the worst-case first degree distinguishing a finite-field chain from the generic chain has square-root growth up to logarithmic factors in the extension degree.",
+    "subject": "math.CO",
+    "cross_list_subjects": [
+      "math.AG",
+      "math.AC"
+    ],
+    "msc_codes": [
+      "05B35",
+      "05B15",
+      "51A45",
+      "13A15"
+    ],
+    "tags": [
+      "matroid representability",
+      "symmetric powers",
+      "Latin squares",
+      "Dowling geometries",
+      "projective configurations",
+      "elementary abelian groups",
+      "prime ideals",
+      "constructible topology",
+      "weak order",
+      "finite fields"
+    ],
+    "pages": 40,
+    "date": "2026-12-31",
+    "record_url": "https://hexagonmath.org/abs/2612.12959",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.12959v1",
+    "source_url": "https://hexagonmath.org/src/2612.12959v1",
+    "has_lean": false,
+    "lean_note": null,
+    "github_counterpart": null
+  },
+  {
+    "order": 3,
+    "identifier": "hexagon:2612.12958",
+    "short_id": "2612.12958",
+    "version_id": "2612.12958v1",
+    "code": "01-Symmetric-Squares",
+    "batch": "matroids",
+    "featured": true,
+    "title": "Symmetric squares without tensor squares and amalgamation in rank three",
+    "abstract": "We construct two thirteen-point matroids and a fourteen-point matroid that admit a symmetric square but no tensor square. This answers one direction of Anderson's question on the existence of the two powers. Each example is simple, 3-connected and of rank three. Every proper minor is representable over a field, yet none of the examples admits a symmetric cube or two successive symmetric squares. More generally, suppose that a finite simple rank-three matroid is partitioned so that each collinear triple lies in one part. Any prescribed symmetric squares of the parts admit a greatest simultaneous extension in the weak order. We prove this by constructing a rank-six matroid on the mixed pairs and establishing a rank formula for amalgamation. The proof includes finite certificates. In ranks at most two every prescribed symmetric square has a greatest ordered lift.",
+    "subject": "math.CO",
+    "cross_list_subjects": [
+      "math.AG"
+    ],
+    "msc_codes": [
+      "05B35",
+      "51E20",
+      "06A06"
+    ],
+    "tags": [
+      "matroid",
+      "symmetric square",
+      "tensor product",
+      "amalgamation",
+      "weak order",
+      "Fano plane",
+      "non-Fano plane",
+      "excluded minor",
+      "ordered lift",
+      "matroid representability"
+    ],
+    "pages": 34,
+    "date": "2026-12-31",
+    "record_url": "https://hexagonmath.org/abs/2612.12958",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.12958v1",
+    "source_url": "https://hexagonmath.org/src/2612.12958v1",
+    "has_lean": false,
+    "lean_note": null,
+    "github_counterpart": null
+  },
+  {
+    "order": 4,
+    "identifier": "hexagon:2612.12967",
+    "short_id": "2612.12967",
+    "version_id": "2612.12967v1",
+    "code": "05-Rank-Three-Excluded-Minors",
+    "batch": "matroids",
+    "featured": true,
+    "title": "Rank-three excluded minors for symmetric powers at every admissible size",
+    "abstract": "For every integer n at least nine, we construct a simple rank-three matroid on n points with no full-rank symmetric square and with all proper minors representable over fields. The same examples are excluded minors for the existence of a symmetric power in each fixed degree above one and for representability over some field. The lower bound on n is sharp. From twelve points onwards all proper minors can be represented over the rationals. We detect a missing incidence of a quadrangle by the rank of three unordered pairs and transport this rank along a chain of perspectivities. Exchanging two marks gives exponentially many nonisomorphic examples at each sufficiently large size, each representable over every noncommutative division ring and admitting compatible tensor powers in all degrees.",
+    "subject": "math.CO",
+    "cross_list_subjects": [],
+    "msc_codes": [
+      "05B35",
+      "51A30",
+      "16K40"
+    ],
+    "tags": [
+      "matroid representation",
+      "symmetric power",
+      "excluded minor",
+      "division ring",
+      "projective geometry",
+      "rank-three matroid",
+      "tensor power",
+      "algebraic matroid",
+      "multilinear representation",
+      "Desargues involution"
+    ],
+    "pages": 30,
+    "date": "2026-12-31",
+    "record_url": "https://hexagonmath.org/abs/2612.12967",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.12967v1",
+    "source_url": "https://hexagonmath.org/src/2612.12967v1",
+    "has_lean": false,
+    "lean_note": null,
+    "github_counterpart": null
+  },
+  {
+    "order": 5,
     "identifier": "hexagon:2612.12379",
     "short_id": "2612.12379",
     "version_id": "2612.12379v1",
@@ -41,7 +201,7 @@
     "github_counterpart": null
   },
   {
-    "order": 2,
+    "order": 6,
     "identifier": "hexagon:2612.12382",
     "short_id": "2612.12382",
     "version_id": "2612.12382v1",
@@ -81,7 +241,7 @@
     "github_counterpart": null
   },
   {
-    "order": 3,
+    "order": 7,
     "identifier": "hexagon:2612.12385",
     "short_id": "2612.12385",
     "version_id": "2612.12385v1",
@@ -122,7 +282,7 @@
     "github_counterpart": null
   },
   {
-    "order": 4,
+    "order": 8,
     "identifier": "hexagon:2612.12387",
     "short_id": "2612.12387",
     "version_id": "2612.12387v1",
@@ -161,7 +321,7 @@
     "github_counterpart": null
   },
   {
-    "order": 5,
+    "order": 9,
     "identifier": "hexagon:2612.12389",
     "short_id": "2612.12389",
     "version_id": "2612.12389v1",
@@ -201,7 +361,7 @@
     "github_counterpart": null
   },
   {
-    "order": 6,
+    "order": 10,
     "identifier": "hexagon:2612.12394",
     "short_id": "2612.12394",
     "version_id": "2612.12394v1",
@@ -243,7 +403,7 @@
     "github_counterpart": null
   },
   {
-    "order": 7,
+    "order": 11,
     "identifier": "hexagon:2612.12395",
     "short_id": "2612.12395",
     "version_id": "2612.12395v1",
@@ -284,7 +444,7 @@
     "github_counterpart": null
   },
   {
-    "order": 8,
+    "order": 12,
     "identifier": "hexagon:2612.12396",
     "short_id": "2612.12396",
     "version_id": "2612.12396v1",
@@ -328,7 +488,7 @@
     "github_counterpart": null
   },
   {
-    "order": 9,
+    "order": 13,
     "identifier": "hexagon:2612.12399",
     "short_id": "2612.12399",
     "version_id": "2612.12399v1",
@@ -369,7 +529,7 @@
     "github_counterpart": null
   },
   {
-    "order": 10,
+    "order": 14,
     "identifier": "hexagon:2612.12404",
     "short_id": "2612.12404",
     "version_id": "2612.12404v1",
@@ -411,7 +571,7 @@
     "github_counterpart": null
   },
   {
-    "order": 11,
+    "order": 15,
     "identifier": "hexagon:2612.12406",
     "short_id": "2612.12406",
     "version_id": "2612.12406v1",
@@ -453,7 +613,7 @@
     "github_counterpart": null
   },
   {
-    "order": 12,
+    "order": 16,
     "identifier": "hexagon:2612.12409",
     "short_id": "2612.12409",
     "version_id": "2612.12409v1",
@@ -494,7 +654,7 @@
     "github_counterpart": null
   },
   {
-    "order": 13,
+    "order": 17,
     "identifier": "hexagon:2612.12417",
     "short_id": "2612.12417",
     "version_id": "2612.12417v1",
@@ -535,7 +695,7 @@
     "github_counterpart": null
   },
   {
-    "order": 14,
+    "order": 18,
     "identifier": "hexagon:2612.12422",
     "short_id": "2612.12422",
     "version_id": "2612.12422v1",
@@ -576,7 +736,7 @@
     "github_counterpart": null
   },
   {
-    "order": 15,
+    "order": 19,
     "identifier": "hexagon:2612.12419",
     "short_id": "2612.12419",
     "version_id": "2612.12419v1",
@@ -618,15 +778,15 @@
     "github_counterpart": null
   },
   {
-    "order": 16,
+    "order": 20,
     "identifier": "hexagon:2612.10002",
     "short_id": "2612.10002",
-    "version_id": "2612.10002v1",
+    "version_id": "2612.10002v2",
     "code": "P52c",
     "batch": "batch0",
     "featured": true,
-    "title": "Prescribing subrank growth under direct sums",
-    "abstract": "For a tensor T let g_T(n)=Q(T^(⊕ n))-nQ(T) be its excess subrank on n copies. For every k≥ 2 we construct a zero-one three-tensor of dimensions O(k^2) with g_T(n)=⌊n/k⌋ over every field. More generally, the possible finite initial segments are exactly the superadditive integer lists starting at zero. For any such list, any compatible rational limiting excess per copy and any order at least three, we give a single binary tensor realizing these data over all fields. We also realize every such infinite sequence g for which g(n)/n attains its supremum. A rational limit alone does not suffice. Our proof encodes integer packing in direct sums and identifies slice rank as the largest increase in subrank a fixed summand can produce.",
+    "title": "Prescribing Tensor Subrank Growth under Direct Sums",
+    "abstract": "Can one binary three-tensor encode an arbitrary field-dependent integer packing problem across every direct-sum power? For any d≥ 3 and any finite list of weights, profits, and integer polynomial systems, we construct a constant B and one concise {0,1} tensor Y satisfying Q_𝔽(Y^[n])=nB+P_𝔽(n) over every field 𝔽 and every n≥ 1, where P_𝔽(n) is the packing optimum over systems soluble in 𝔽—already in order three, of polynomial size for fixed d. This characterizes all realizable finite excess-subrank lists (superadditive integer lists starting at 0, with field dependence via solvability conditions or Boolean combinations), realizes every supremum-attaining infinite sequence, and realizes ⌊n/k⌋ in side O(k^2). Deciding strict two-copy gain Q_𝔽(Y⊕ Y)>2Q_𝔽(Y) is P^FEAS_𝔽_∥-complete over every field—hence P^NP_∥-complete over each fixed finite field—while comparing subranks or direct-sum rates across fields captures inclusion of existential ring theories; moreover, one computable universally prefix-realizable sequence forces disagreement lower density at least 1/2 against every fixed tensor over every finite field. Finally, an exact common-summand formula proves max_X(Q(T⊕ X)-Q(X))=sr(T) (identifying slice rank as maximal single-summand gain), an order-(d+2) uniform test measures slice-rank restriction distance σ(S,T) at every copy count independent of S's dimensions, and all main theorems (excluding running-time and complexity-class claims) are verified in a separate 409-module, 1,901-theorem Lean 4 companion.",
     "subject": "cs.CC",
     "cross_list_subjects": [
       "math.AG",
@@ -636,20 +796,32 @@
     "msc_codes": [
       "15A69",
       "14N07",
-      "68Q17"
+      "68Q17",
+      "68Q15"
     ],
-    "tags": [],
-    "pages": 10,
-    "date": "2026-12-28",
+    "tags": [
+      "tensor subrank",
+      "direct sums of tensors",
+      "integer packing",
+      "slice rank",
+      "binary tensors",
+      "bilinear complexity",
+      "parallel NP completeness",
+      "polynomial feasibility",
+      "superadditive sequences",
+      "Lean 4 formalization"
+    ],
+    "pages": 33,
+    "date": "2026-12-31",
     "record_url": "https://hexagonmath.org/abs/2612.10002",
-    "pdf_url": "https://hexagonmath.org/pdf/2612.10002v1",
-    "source_url": "https://hexagonmath.org/src/2612.10002v1",
-    "has_lean": false,
-    "lean_note": null,
+    "pdf_url": "https://hexagonmath.org/pdf/2612.10002v2",
+    "source_url": "https://hexagonmath.org/src/2612.10002v2",
+    "has_lean": true,
+    "lean_note": "409-module / 1,901-theorem Lean 4 companion archive in nfz/math",
     "github_counterpart": "P52c"
   },
   {
-    "order": 17,
+    "order": 21,
     "identifier": "hexagon:2612.10396",
     "short_id": "2612.10396",
     "version_id": "2612.10396v2",
@@ -680,7 +852,7 @@
     "github_counterpart": null
   },
   {
-    "order": 18,
+    "order": 22,
     "identifier": "hexagon:2612.10510",
     "short_id": "2612.10510",
     "version_id": "2612.10510v1",
@@ -717,7 +889,7 @@
     "github_counterpart": null
   },
   {
-    "order": 19,
+    "order": 23,
     "identifier": "hexagon:2612.10529",
     "short_id": "2612.10529",
     "version_id": "2612.10529v1",
@@ -748,7 +920,7 @@
     "github_counterpart": null
   },
   {
-    "order": 20,
+    "order": 24,
     "identifier": "hexagon:2612.10540",
     "short_id": "2612.10540",
     "version_id": "2612.10540v1",
@@ -786,7 +958,7 @@
     "github_counterpart": null
   },
   {
-    "order": 21,
+    "order": 25,
     "identifier": "hexagon:2612.11482",
     "short_id": "2612.11482",
     "version_id": "2612.11482v1",
@@ -816,7 +988,7 @@
     "github_counterpart": null
   },
   {
-    "order": 22,
+    "order": 26,
     "identifier": "hexagon:2612.11426",
     "short_id": "2612.11426",
     "version_id": "2612.11426v1",
@@ -845,7 +1017,7 @@
     "github_counterpart": null
   },
   {
-    "order": 23,
+    "order": 27,
     "identifier": "hexagon:2612.11465",
     "short_id": "2612.11465",
     "version_id": "2612.11465v1",
@@ -875,7 +1047,7 @@
     "github_counterpart": null
   },
   {
-    "order": 24,
+    "order": 28,
     "identifier": "hexagon:2612.11507",
     "short_id": "2612.11507",
     "version_id": "2612.11507v1",
@@ -902,7 +1074,7 @@
     "github_counterpart": null
   },
   {
-    "order": 25,
+    "order": 29,
     "identifier": "hexagon:2612.11467",
     "short_id": "2612.11467",
     "version_id": "2612.11467v1",
@@ -932,7 +1104,7 @@
     "github_counterpart": null
   },
   {
-    "order": 26,
+    "order": 30,
     "identifier": "hexagon:2612.11469",
     "short_id": "2612.11469",
     "version_id": "2612.11469v1",
@@ -962,7 +1134,7 @@
     "github_counterpart": null
   },
   {
-    "order": 27,
+    "order": 31,
     "identifier": "hexagon:2612.11495",
     "short_id": "2612.11495",
     "version_id": "2612.11495v1",
@@ -992,7 +1164,7 @@
     "github_counterpart": null
   },
   {
-    "order": 28,
+    "order": 32,
     "identifier": "hexagon:2612.11508",
     "short_id": "2612.11508",
     "version_id": "2612.11508v1",
@@ -1022,7 +1194,7 @@
     "github_counterpart": null
   },
   {
-    "order": 29,
+    "order": 33,
     "identifier": "hexagon:2612.11494",
     "short_id": "2612.11494",
     "version_id": "2612.11494v1",
@@ -1052,7 +1224,7 @@
     "github_counterpart": null
   },
   {
-    "order": 30,
+    "order": 34,
     "identifier": "hexagon:2612.11502",
     "short_id": "2612.11502",
     "version_id": "2612.11502v1",
@@ -1082,7 +1254,7 @@
     "github_counterpart": null
   },
   {
-    "order": 31,
+    "order": 35,
     "identifier": "hexagon:2612.11486",
     "short_id": "2612.11486",
     "version_id": "2612.11486v1",
@@ -1111,7 +1283,7 @@
     "github_counterpart": null
   },
   {
-    "order": 32,
+    "order": 36,
     "identifier": "hexagon:2612.11500",
     "short_id": "2612.11500",
     "version_id": "2612.11500v1",
@@ -1142,7 +1314,7 @@
     "github_counterpart": null
   },
   {
-    "order": 33,
+    "order": 37,
     "identifier": "hexagon:2612.11499",
     "short_id": "2612.11499",
     "version_id": "2612.11499v1",
@@ -1169,7 +1341,7 @@
     "github_counterpart": null
   },
   {
-    "order": 34,
+    "order": 38,
     "identifier": "hexagon:2612.11487",
     "short_id": "2612.11487",
     "version_id": "2612.11487v1",
@@ -1196,7 +1368,7 @@
     "github_counterpart": null
   },
   {
-    "order": 35,
+    "order": 39,
     "identifier": "hexagon:2612.11472",
     "short_id": "2612.11472",
     "version_id": "2612.11472v1",
@@ -1226,7 +1398,7 @@
     "github_counterpart": null
   },
   {
-    "order": 36,
+    "order": 40,
     "identifier": "hexagon:2612.11479",
     "short_id": "2612.11479",
     "version_id": "2612.11479v1",
@@ -1256,7 +1428,7 @@
     "github_counterpart": null
   },
   {
-    "order": 37,
+    "order": 41,
     "identifier": "hexagon:2612.11473",
     "short_id": "2612.11473",
     "version_id": "2612.11473v1",
@@ -1285,7 +1457,7 @@
     "github_counterpart": null
   },
   {
-    "order": 38,
+    "order": 42,
     "identifier": "hexagon:2612.11504",
     "short_id": "2612.11504",
     "version_id": "2612.11504v1",
@@ -1315,7 +1487,7 @@
     "github_counterpart": null
   },
   {
-    "order": 39,
+    "order": 43,
     "identifier": "hexagon:2612.11466",
     "short_id": "2612.11466",
     "version_id": "2612.11466v1",
@@ -1345,7 +1517,7 @@
     "github_counterpart": null
   },
   {
-    "order": 40,
+    "order": 44,
     "identifier": "hexagon:2612.11474",
     "short_id": "2612.11474",
     "version_id": "2612.11474v1",
@@ -1375,7 +1547,7 @@
     "github_counterpart": null
   },
   {
-    "order": 41,
+    "order": 45,
     "identifier": "hexagon:2612.11480",
     "short_id": "2612.11480",
     "version_id": "2612.11480v1",
@@ -1405,7 +1577,7 @@
     "github_counterpart": null
   },
   {
-    "order": 42,
+    "order": 46,
     "identifier": "hexagon:2612.11490",
     "short_id": "2612.11490",
     "version_id": "2612.11490v1",
@@ -1432,7 +1604,7 @@
     "github_counterpart": null
   },
   {
-    "order": 43,
+    "order": 47,
     "identifier": "hexagon:2612.11492",
     "short_id": "2612.11492",
     "version_id": "2612.11492v1",
@@ -1462,7 +1634,7 @@
     "github_counterpart": null
   },
   {
-    "order": 44,
+    "order": 48,
     "identifier": "hexagon:2612.11493",
     "short_id": "2612.11493",
     "version_id": "2612.11493v1",
@@ -1492,7 +1664,7 @@
     "github_counterpart": null
   },
   {
-    "order": 45,
+    "order": 49,
     "identifier": "hexagon:2612.11476",
     "short_id": "2612.11476",
     "version_id": "2612.11476v1",

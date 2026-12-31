@@ -39,6 +39,8 @@
   --lean-fg: #067647;
   --feat-bg: #fff7ed;
   --feat-fg: #b45309;
+  --matroid-bg: #eefbf8;
+  --matroid-fg: #0f766e;
   --code-bg: #f1f5f9;
 }
 * { box-sizing: border-box; }
@@ -71,6 +73,37 @@ h3.subhead { margin: 22px 0 10px; font-size: 1.02rem; color: var(--muted); font-
 .badge-muted { background: var(--code-bg); color: var(--muted); }
 .badge-lean { background: var(--lean-bg); color: var(--lean-fg); }
 .badge-feat { background: var(--feat-bg); color: var(--feat-fg); }
+.badge-matroid { background: var(--matroid-bg); color: var(--matroid-fg); }
+.monograph-showcase {
+  background: linear-gradient(180deg, #f5fcfa 0%, #ffffff 100%);
+  border: 1px solid #bfe3dc;
+  border-left: 4px solid var(--matroid-fg);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 18px 0 22px;
+}
+.monograph-showcase h2 {
+  margin: 6px 0 6px;
+  font-size: 1.18rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.part-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  margin: 12px 0 20px;
+}
+.part-table th, .part-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.part-table th {
+  background: var(--card);
+  font-weight: 600;
+}
 .controls { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 12px; }
 .controls input {
   flex: 1 1 300px;
@@ -151,7 +184,7 @@ footer {
   <div class="wrap">
     <header>
       <div class="nav-links" style="margin-bottom:12px;">
-        <a href="../../">&larr; All 67 Papers (nfz/math)</a>
+        <a href="../../">&larr; All 71 Papers (nfz/math)</a>
         <a href="https://github.com/nfz/math/tree/main/papers/subrank-growth-under-direct-sums">GitHub Directory</a>
         <a href="../../papers.json">papers.json</a>
       </div>
@@ -167,7 +200,7 @@ footer {
       <div class="btn-row">
         <a class="btn btn-primary" href="P52c.pdf">Download PDF (P52c.pdf)</a>
         
-        <a class="btn" href="https://hexagonmath.org/abs/2612.10002" rel="noopener">HexagonMath (2612.10002)</a>
+        <a class="btn" href="https://hexagonmath.org/abs/2612.10002" rel="noopener">HexagonMath (2612.10002v2)</a>
         <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/output/lean-verification.zip">Lean 4 Archive (lean-verification.zip)</a>
         <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/LEAN-SCOPE.md">Lean Scope</a>
         <a class="btn" href="https://github.com/nfz/math/blob/main/papers/subrank-growth-under-direct-sums/main.tex">LaTeX Source</a>
@@ -183,7 +216,7 @@ footer {
 
       <div style="margin: 14px 0 20px;"><span class="kw">tensor subrank</span><span class="kw">order-3 field-dependent packing</span><span class="kw">direct sum of tensors</span><span class="kw">parallel-NP completeness</span><span class="kw">half-density obstruction</span><span class="kw">slice-rank duality</span><span class="kw">uniform restriction tests</span><span class="kw">Lean 4 formalization</span><span class="kw">asymptotic spectrum of tensors</span><span class="kw">0-1 tensors</span></div>
 
-      <h2>Related Work &amp; Open Problem Anchors</h2><ul><li><a href="https://arxiv.org/abs/2205.15168" rel="noopener">Derksen-Makam-Zuiddam (arXiv:2205.15168)</a></li><li><a href="https://arxiv.org/abs/2506.16132" rel="noopener">Chen-Ye (arXiv:2506.16132)</a></li><li><a href="https://arxiv.org/abs/2105.08394" rel="noopener">Gowers (arXiv:2105.08394)</a></li><li><a href="https://doi.org/10.1007/BF01275856" rel="noopener">Buss-Hay (1991, parallel NP queries)</a></li><li><a href="https://hexagonmath.org/abs/2612.02495" rel="noopener">Ganz (Hexagon 2612.02495v1)</a></li><li><a href="https://hexagonmath.org/abs/2612.10002" rel="noopener">HexagonMath record (hexagon:2612.10002)</a></li></ul>
+      <h2>Related Work &amp; Open Problem Anchors</h2><ul><li><a href="https://arxiv.org/abs/2205.15168" rel="noopener">Derksen-Makam-Zuiddam (arXiv:2205.15168)</a></li><li><a href="https://arxiv.org/abs/2506.16132" rel="noopener">Chen-Ye (arXiv:2506.16132)</a></li><li><a href="https://arxiv.org/abs/2105.08394" rel="noopener">Gowers (arXiv:2105.08394)</a></li><li><a href="https://doi.org/10.1007/BF01275856" rel="noopener">Buss-Hay (1991, parallel NP queries)</a></li><li><a href="https://hexagonmath.org/abs/2612.02495" rel="noopener">Ganz (Hexagon 2612.02495v1)</a></li><li><a href="https://hexagonmath.org/abs/2612.10002" rel="noopener">HexagonMath record (hexagon:2612.10002v2)</a></li></ul>
 
       <h2>Scope &amp; Verification Status</h2>
       <div class="box">
